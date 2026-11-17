@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars and replace every placeholder. Never commit real values.
+subscription_id        = "00000000-0000-0000-0000-000000000000"
+name_prefix            = "contoso-aks"
+environment            = "dev"
+location               = "westeurope"
+firewall_private_ip    = "10.0.1.4"
+hub_vnet_id            = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-hub/providers/Microsoft.Network/virtualNetworks/vnet-hub"
+admin_group_object_ids = ["11111111-1111-1111-1111-111111111111"]
