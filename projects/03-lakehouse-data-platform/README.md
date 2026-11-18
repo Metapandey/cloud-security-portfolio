@@ -1,0 +1,114 @@
+# 03. Lakehouse data platform
+
+A private data lake on Azure with bronze, silver and gold zones, Databricks for processing, Data Factory for ingestion and a SQL serving layer for Power BI.
+
+All names, IDs and data here are placeholders or synthetic. Nothing comes from a real customer. The Terraform was not run through `terraform validate` or deployed, because Terraform is not installed in the environment that built it, and the PySpark notebook and SQL were not run against a live workspace. Treat all of it as a starting point and test it in a lab subscription first.
+
+## What it builds
+
+- ADLS Gen2 storage with `bronze`, `silver` and `gold` containers, no public network access and no shared keys
+- Private endpoints and private DNS for the lake (blob and dfs) and for Key Vault
+- A Key Vault with RBAC authorization and purge protection
+- Azure Data Factory with a managed virtual network and a managed identity
+- A Databricks workspace and an access connector for Unity Catalog
+- Role assignments by Entra group: engineers on the account, analysts on the gold container only
+- A medallion notebook on synthetic data, an ACL script for folder level access and a serving view for Synapse serverless SQL
+
+## Architecture
+
+```mermaid
+flowchart LR
+    S1[(On-premises SQL)] --> ADF
+    S2[(Files)] --> ADF
+    S3[(SaaS sources)] --> ADF
+    ADF[Data Factory<br/>managed VNet] --> B[(Bronze<br/>raw Delta)]
+    B --> DBX[Databricks<br/>PySpark]
+    DBX --> S[(Silver<br/>clean Delta)]
+    S --> DBX
+    DBX --> G[(Gold<br/>business Delta)]
+    G --> SQL[Synapse serverless SQL<br/>serving views]
+    SQL --> PBI[Power BI]
+    KV[Key Vault] -.secrets.-> ADF
+    PV[Purview] -.scans and classifies.-> B
+    PV -.-> S
+    PV -.-> G
+```
+
+Everything inside the platform is reached over private endpoints.
+
+## Zones
+
+| Zone | Contents | Who writes | Who reads |
+|---|---|---|---|
+| Bronze | Data as received, plus ingestion time and source file | Data Factory, Databricks | Engineers |
+| Silver | Typed, de-duplicated, quality checked. Rejected rows go to a quarantine table | Databricks | Engineers |
+| Gold | Business aggregates and conformed tables | Databricks | Engineers and analysts |
+
+## Deploy
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars   # fill in real values
+terraform init
+terraform validate
+terraform plan -out tfplan
+terraform apply tfplan
+```
+
+Prerequisites: a virtual network with a subnet for private endpoints, two Entra groups (engineers and analysts), and a way to reach the lake from where Terraform runs, for example a pipeline agent inside the network.
+
+## After deploy
+
+1. **Unity Catalog:** create a storage credential in Databricks from `databricks_access_connector_id`, then external locations for `bronze`, `silver` and `gold`.
+2. **Notebook:** import `databricks/medallion_pipeline.py`, set the `storage_account` widget and run it. It creates a few synthetic rows, including a duplicate, a bad quantity and a bad date, so you can see the quality rules work.
+3. **Folder access:** where groups need different folders in gold, run `scripts/set-acls.sh <account> <folder> <group-id>`.
+4. **Serving layer:** run `sql/serving_views.sql` on a Synapse serverless database after replacing the account name, then connect Power BI to the `serving` schema.
+5. **Purview:** register the storage account as a source in Microsoft Purview and schedule a scan so data is classified. This step is done in Purview and is not in the Terraform.
+
+## Verify
+
+```bash
+# No public path to the lake: this should fail from outside the network
+curl -I https://<storage-account>.dfs.core.windows.net/
+
+# Inside the network the name should resolve to a private IP
+nslookup <storage-account>.dfs.core.windows.net
+
+# Analysts can read gold and cannot read silver
+az storage fs file list -f gold   --account-name <account> --auth-mode login   # as an analyst: works
+az storage fs file list -f silver --account-name <account> --auth-mode login   # as an analyst: denied
+```
+
+After running the notebook on the synthetic rows, the quarantine table should hold two rows (the negative quantity and the invalid date). The duplicate order is dropped in silver, so `daily_sales` should show two rows: EMEA on 2026-01-05 with 2 orders, and APAC on 2026-01-06 with 1 order.
+
+## Design decisions
+
+| Decision | Reason |
+|---|---|
+| Three zones in separate containers | Access and retention can differ by zone, and RBAC can be scoped to one container. |
+| Shared keys off, Entra ID only | No account keys to leak or rotate. Every call is tied to an identity. |
+| Private endpoints for dfs and blob | Data never travels over the public internet. |
+| RBAC on the container, ACLs for folders | RBAC is simple and auditable. ACLs only where folder level control is really needed. |
+| Access connector for Databricks | The workspace reaches the lake through a managed identity, with no stored secret. |
+| Quarantine table in silver | Bad rows are kept for review and do not silently disappear. |
+| Delta format | Gives ACID writes, schema enforcement and time travel on the lake. |
+| Serving through SQL views | Power BI never touches the lake and analysts get a stable contract. |
+
+## Checklist
+
+- [ ] Private endpoint subnet and DNS resolution tested
+- [ ] Entra groups exist and have owners
+- [ ] Unity Catalog credential and external locations created
+- [ ] Quality rules agreed with the data owner and added to silver
+- [ ] ACLs set for any folder level restrictions
+- [ ] Purview scan scheduled and classifications reviewed
+- [ ] Retention and backup settings agreed for each zone
+
+## Going further
+
+- Add Data Factory pipelines and linked services for each source. They are not included here.
+- Move Databricks to VNet injection with secure cluster connectivity and a private front end.
+- Provision the Synapse workspace and a dedicated SQL pool in Terraform if you need more than serverless.
+- Add a Purview account in Terraform and automate source registration.
+- Add data quality tests (for example expectations on silver) to the pipeline and alert on failures.
+- Add a deployment pipeline that promotes notebooks and infrastructure from dev to test to prod.

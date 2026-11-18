@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars and replace every placeholder. Never commit real values.
+subscription_id            = "00000000-0000-0000-0000-000000000000"
+name_prefix                = "contosodata"
+environment                = "dev"
+location                   = "westeurope"
+virtual_network_id         = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-network/providers/Microsoft.Network/virtualNetworks/vnet-data"
+private_endpoint_subnet_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-network/providers/Microsoft.Network/virtualNetworks/vnet-data/subnets/snet-private-endpoints"
+data_engineer_group_id     = "11111111-1111-1111-1111-111111111111"
+analyst_group_id           = "22222222-2222-2222-2222-222222222222"
