@@ -4,6 +4,28 @@ A repeatable way for a managed services provider to get delegated, least-privile
 
 All IDs in this folder are placeholders. Nothing here comes from a real customer.
 
+## Overview
+
+A managed services provider runs many customer tenants. Logging in to each one with separate accounts, or sharing admin credentials, does not scale and is hard to audit. Azure Lighthouse lets the provider manage customer subscriptions from its own tenant, with access that the customer approves, limits to specific roles and can remove at any time. This project turns that into one standard, repeatable onboarding step.
+
+## Where it is used
+
+- Managed services providers onboarding new customers onto one operating model
+- Central IT teams that manage several tenants after acquisitions or across business units
+- Regulated customers (banking, finance, healthcare, legal, hospitality) who need access that is delegated, least-privilege and auditable
+- Partners who need to monitor and secure customer subscriptions without guest accounts
+
+## My work on this
+
+This folder is a generic rebuild of the delegation step. The real engagements it comes from covered more:
+
+- Planned the cloud architecture for 80+ customers and onboarded 50+ of them onto one managed platform
+- Onboarded each customer with the same pattern: Azure Lighthouse and GDAP delegation, standard landing zone, identity and network design, security baselines and monitoring
+- Automated tenant onboarding, GDAP consent and daily identity and device change reporting with PowerShell, Microsoft Graph, Logic Apps and Azure Automation
+- Built the deployments as code with Terraform, Bicep and Azure DevOps, which cut deployment time by about 60%, and reduced onboarding and admin effort by about 30%
+
+Not in this folder: the GDAP consent automation, the daily reporting and the landing zone. See project 04 for the landing zone.
+
 ## What it does
 
 - Defines one standard offer in code (`main.bicep`) that delegates a customer subscription to the provider tenant.

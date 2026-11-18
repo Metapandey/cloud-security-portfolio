@@ -4,6 +4,30 @@ A private data lake on Azure with bronze, silver and gold zones, Databricks for 
 
 All names, IDs and data here are placeholders or synthetic. Nothing comes from a real customer. The Terraform was not run through `terraform validate` or deployed, because Terraform is not installed in the environment that built it, and the PySpark notebook and SQL were not run against a live workspace. Treat all of it as a starting point and test it in a lab subscription first.
 
+## Overview
+
+Business data usually sits in many places: on-premises databases, files and SaaS tools. Reports built straight from those sources are slow, inconsistent and hard to secure. A lakehouse brings the data into one governed store, cleans it in stages and serves a trusted version to analysts. This project builds that platform with private networking and role-based access from the start.
+
+## Where it is used
+
+- Finance and banking teams that need consistent reporting from several source systems
+- Healthcare organisations that need analytics while keeping sensitive data controlled
+- Any company that wants to move from spreadsheets and one-off extracts to governed data in Power BI
+- Teams that need to know who can see which data, and to classify it
+
+## My work on this
+
+This folder is a generic rebuild. The platforms it comes from were built for finance and healthcare customers and the pattern was reused across 5+ customers:
+
+- Built ADLS Gen2 lakes with bronze, silver and gold zones, processed with Databricks
+- Built Azure Data Factory pipelines that pull from on-premises SQL, files and SaaS sources
+- Locked the platform down with private endpoints, RBAC and ACLs, and Key Vault
+- Classified data with Microsoft Purview
+- Served the gold layer through Synapse and SQL to Power BI
+- Deployed all of it as code so each new customer starts from the same pattern
+
+Not in this folder: the Data Factory pipelines, the Synapse workspace and the Purview setup. They are listed under Going further.
+
 ## What it builds
 
 - ADLS Gen2 storage with `bronze`, `silver` and `gold` containers, no public network access and no shared keys

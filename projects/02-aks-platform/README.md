@@ -4,6 +4,28 @@ A private AKS platform that several customers can share safely. The cluster sits
 
 All IDs, names and address ranges here are placeholders. Nothing comes from a real customer. The Terraform was not run through `terraform validate` or deployed in a test subscription, because Terraform is not installed in the environment that built it. Run `terraform init` and `terraform validate` first and expect small provider-version fixes.
 
+## Overview
+
+Teams that run many applications, or host applications for many customers, need a shared Kubernetes platform that is secure by default. A cluster per app is costly and hard to patch, and an open cluster lets one tenant affect another or send data anywhere. This project is a standard AKS platform: private by default, all traffic out through a firewall, access through Entra ID, and a clear boundary per customer.
+
+## Where it is used
+
+- Managed services providers hosting customer workloads on a shared platform
+- Regulated environments (banking, finance, healthcare) that need a private API server, controlled egress and auditable access
+- Internal platform teams offering Kubernetes to several product teams, with separate dev, test and prod
+
+## My work on this
+
+This folder is a generic rebuild. The platforms it comes from were designed and run for customer workloads, and the pattern was reused across 5+ customers:
+
+- Designed private AKS clusters in hub and spoke with Azure Firewall egress and private endpoints
+- Separated dev, test and prod, and isolated each customer in a namespace with Entra group RBAC
+- Delivered workloads with Helm, ingress, horizontal pod and cluster autoscaling and GitOps style delivery, and moved containerised workloads through Azure DevOps release pipelines with Azure Container Registry
+- Used Azure CNI, workload identity, Key Vault secrets, Defender for Containers and Azure Policy for security
+- Monitored with Container Insights, Prometheus and Grafana, and planned the version upgrades
+
+Not in this folder: Helm charts, the GitOps setup, the ingress controller and Prometheus and Grafana. They are listed under Going further.
+
 ## What it builds
 
 - A spoke virtual network with an AKS subnet, an NSG and a route table that sends `0.0.0.0/0` to the hub firewall
