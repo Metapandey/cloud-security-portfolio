@@ -1,0 +1,9 @@
+// Log Analytics. Writes to policy and Defender settings seen in the subscription activity log.
+// Needs the activity-to-law diagnostic setting from bicep/main.bicep.
+AzureActivity
+| where TimeGenerated > ago(7d)
+| where CategoryValue in ("Administrative", "Policy")
+| where OperationNameValue has_any ("MICROSOFT.AUTHORIZATION/POLICYASSIGNMENTS", "MICROSOFT.SECURITY/PRICINGS", "MICROSOFT.AUTHORIZATION/POLICYEXEMPTIONS")
+| where ActivityStatusValue == "Success"
+| project TimeGenerated, Caller, OperationNameValue, ResourceGroup, _ResourceId
+| order by TimeGenerated desc

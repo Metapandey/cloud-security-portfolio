@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2018-05-01/subscriptionDeploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": { "value": "westeurope" },
+    "prefix": { "value": "contoso" },
+    "deployFirewall": { "value": false },
+    "defenderPlans": {
+      "value": ["VirtualMachines", "StorageAccounts", "KeyVaults", "Arm"]
+    },
+    "logRetentionDays": { "value": 90 },
+    "tags": {
+      "value": {
+        "costCenter": "platform",
+        "environment": "prod"
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+// Azure Resource Graph. Run in Resource Graph Explorer or with az graph query.
+// Non-compliant resources by policy assignment and initiative reference.
+policyresources
+| where type == "microsoft.policyinsights/policystates"
+| where tostring(properties.complianceState) == "NonCompliant"
+| extend assignment = tostring(properties.policyAssignmentName),
+         reference = tostring(properties.policyDefinitionReferenceIds)
+| summarize nonCompliant = count() by assignment, reference
+| order by nonCompliant desc

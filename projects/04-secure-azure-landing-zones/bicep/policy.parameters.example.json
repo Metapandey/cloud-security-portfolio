@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-08-01/managementGroupDeploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "allowedLocations": { "value": ["westeurope", "northeurope"] },
+    "requiredTagName": { "value": "costCenter" },
+    "enforcementMode": { "value": "DoNotEnforce" },
+    "regulatoryInitiativeIds": {
+      "value": [
+        "/providers/Microsoft.Authorization/policySetDefinitions/00000000-0000-0000-0000-000000000000"
+      ]
+    }
+  }
+}

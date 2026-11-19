@@ -17,8 +17,8 @@ Status: done = published in this repo, next = in progress, todo = not started.
 | 01 | [Multi-tenant onboarding with Azure Lighthouse](projects/01-multi-tenant-onboarding-lighthouse) | done |
 | 02 | [AKS platform for customer workloads](projects/02-aks-platform) | done |
 | 03 | [Lakehouse data platform](projects/03-lakehouse-data-platform) | done |
-| 04 | Secure Azure landing zones | next |
-| 05 | Migration and disaster recovery programme | todo |
+| 04 | [Secure Azure landing zones](projects/04-secure-azure-landing-zones) | done |
+| 05 | Migration and disaster recovery programme | next |
 | 06 | Cross-cloud disaster recovery and migrations | todo |
 | 07 | Multi-cloud hybrid networking | todo |
 | 08 | Backup and disaster recovery | todo |
