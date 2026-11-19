@@ -1,0 +1,12 @@
+flowchart LR
+    WAF{{Azure Well-Architected Framework}}
+    WAF --> R[Reliability]
+    WAF --> S[Security]
+    WAF --> C[Cost Optimization]
+    WAF --> O[Operational Excellence]
+    WAF --> P[Performance Efficiency]
+    R --> R1[Tiered RTO and RPO<br/>Recovery plans<br/>Scheduled DR drills]
+    S --> S1[Private vault access<br/>Soft delete and immutability<br/>Isolated test networks]
+    C --> C1[Pay for replication by tier<br/>Right-size on arrival<br/>Retire source on schedule]
+    O --> O1[Runbooks per wave<br/>Health queries and alerts<br/>Hypercare and lessons]
+    P --> P1[Performance baseline<br/>Validate before cutover<br/>Resize after hypercare]

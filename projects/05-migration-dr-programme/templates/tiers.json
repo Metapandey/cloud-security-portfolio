@@ -1,0 +1,8 @@
+{
+  "tiers": [
+    { "tier": 1, "name": "Critical",  "rto_minutes": 60,   "rpo_minutes": 15,   "pattern": "Continuous replication, warm secondary region, tested failover each quarter" },
+    { "tier": 2, "name": "Important", "rto_minutes": 240,  "rpo_minutes": 60,   "pattern": "Continuous replication, failover tested twice a year" },
+    { "tier": 3, "name": "Standard",  "rto_minutes": 1440, "rpo_minutes": 1440, "pattern": "Daily backup and restore, failover tested once a year" }
+  ],
+  "note": "Example targets only. Agree real targets with each application owner."
+}

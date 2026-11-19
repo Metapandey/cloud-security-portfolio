@@ -1,0 +1,209 @@
+# 05. Migration and disaster recovery programme
+
+A way to move workloads into Azure in planned waves from on-premises, AWS, Google Cloud and private cloud, and to protect them once they are there. It covers assessment, dependency mapping, wave planning, replication and cutover, rollback, RTO and RPO targets, DR runbooks and tested failovers. The design is reviewed against the five pillars of the Azure Well-Architected Framework.
+
+All names, IDs and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Bicep and the PowerShell were not compiled or run, because the Bicep CLI, Azure CLI and PowerShell are not available in the environment that built them. The Python wave planner was run on the sample data, the JSON files were parsed, and the diagrams were rendered. The KQL table and column names depend on how vault diagnostics are configured, so check them in your workspace first.
+
+## Overview
+
+Most migrations go wrong in the same ways: nobody knew what an application depended on, everything was moved in one weekend, there was no way back, and disaster recovery was a document nobody had tested. This project turns the work into a programme. First find out what exists and how much downtime each application can take. Then group applications into waves so that nothing moves before what it depends on. Replicate, test in isolation, cut over with a written rollback, and prove recovery with scheduled drills.
+
+## Where it is used
+
+- Companies leaving a data centre or consolidating several cloud platforms into Azure
+- Regulated organisations (banking, finance, healthcare, legal) that must show recovery targets and test evidence
+- Managed services providers that run the same migration method for each new customer
+- Teams that need a credible DR plan for workloads that cannot run active-active
+
+## My work on this
+
+This folder is a generic rebuild. The real programmes covered:
+
+- Assessment and dependency mapping across the source estates
+- Wave planning and replication cutovers from on-premises, AWS, Google Cloud and private cloud, with Azure Site Recovery
+- Rollback plans for each cutover
+- RTO and RPO targets, DR runbooks and tested failovers
+
+Not in this folder: customer inventories, discovery tool output, the on-premises replication appliance setup, and application-specific cutover steps. See projects 06 for the AWS failover site and 08 for backup.
+
+## What it contains
+
+| Path | What it is |
+|---|---|
+| `templates/inventory.csv` | Synthetic server inventory with application, source, size, tier and owner |
+| `templates/dependencies.csv` | Synthetic application dependency list |
+| `templates/tiers.json` | Example RTO and RPO tiers with the protection pattern for each |
+| `scripts/wave_planner.py` | Builds migration waves from the two CSV files. Standard library only |
+| `templates/wave-plan.sample.csv` | Output of the planner on the sample data |
+| `bicep/recovery-vault.bicep` | Recovery Services vault with soft delete, no public access, an Azure to Azure replication policy and diagnostics |
+| `scripts/Get-ReplicationReport.ps1` | Read-only replication health report for a vault |
+| `queries/asr-health.kql` | Unhealthy replication and RPO breach queries |
+| `runbooks/` | Assessment, cutover, rollback and DR failover and failback runbooks |
+| `templates/dr-test-report.md` | Evidence template for each DR test |
+| `docs/well-architected-review.md` | Review sheet against the five Well-Architected pillars |
+| `docs/diagrams/` | Mermaid sources and rendered SVG for all diagrams below |
+
+## Architecture
+
+### Programme flow
+
+```mermaid
+flowchart LR
+    A[1. Assess] --> B[2. Design]
+    B --> C[3. Plan waves]
+    C --> D[4. Replicate]
+    D --> E[5. Test]
+    E --> F[6. Cut over]
+    F --> G[7. Operate]
+    G --> H[8. DR drills]
+    F -. rollback before point of no return .-> D
+    G -. next wave .-> C
+```
+
+A larger version with the work done at each step is in `docs/diagrams/01-programme-phases.svg`.
+
+### Target architecture
+
+```mermaid
+flowchart LR
+    subgraph SRC[Source estates]
+      OP[On-premises]
+      AWS[AWS]
+      GCP[Google Cloud]
+      PC[Private cloud]
+    end
+    VPN[Site to site VPN<br/>or ExpressRoute]
+    subgraph AZ[Azure landing zone]
+      HUB[Hub VNet]
+      SP[Spoke VNets<br/>app, data, private endpoints]
+      RSV[Recovery Services vault]
+      LAW[Log Analytics<br/>and Defender for Cloud]
+      HUB --- SP
+    end
+    SRC --> VPN --> HUB
+    SRC -. replication .-> RSV
+    RSV --> SP
+    RSV --> LAW
+    HUB --> LAW
+```
+
+The landing zone is the one built in project 04. See `docs/diagrams/02-target-architecture.svg`.
+
+### Cutover sequence
+
+See `docs/diagrams/03-cutover-sequence.svg`. It shows the stop of writes, the final sync, the failover, the network change, the smoke tests and the go or no go decision, with the rollback branch.
+
+### DR topology
+
+```mermaid
+flowchart LR
+    USERS([Users]) --> FD[Front Door or<br/>Traffic Manager]
+    subgraph PR[Primary region]
+      direction TB
+      W1[Web tier] --> A1[App tier] --> D1[Data tier]
+    end
+    subgraph SR[Secondary region]
+      direction TB
+      RP[Recovery plan]
+      D2[Data replica] --> A2[App replica] --> W2[Web replica]
+      RP --> D2
+    end
+    FD --> W1
+    FD -. repointed on failover .-> W2
+    PR == replication, tier 1 and 2 ==> RSV[(Recovery Services vault)]
+    RSV --> RP
+    PR -- daily backup, tier 3 --> BK[(Backup vault)]
+```
+
+Tier 1 and 2 applications replicate continuously and fail over with a recovery plan that starts the data tier first. Tier 3 applications use backup and restore. See `docs/diagrams/04-dr-topology.svg`.
+
+## Well-Architected alignment
+
+Every design choice maps to a pillar. The full review sheet with evidence is in `docs/well-architected-review.md`, and the pillar diagram is `docs/diagrams/05-waf-pillars.svg`.
+
+| Pillar | What this programme does |
+|---|---|
+| Reliability | RTO and RPO set per tier, dependency-ordered waves, ordered recovery plans, scheduled failover tests, tested rollback |
+| Security | Vault with soft delete and no public access, isolated test networks, recovered machines land under the landing zone policy baseline |
+| Cost Optimization | Continuous replication only for tiers 1 and 2, sizing from assessment data, source estate retired on a date |
+| Operational Excellence | One runbook per stage, infrastructure as code, health queries, lessons recorded after each wave and test |
+| Performance Efficiency | Baseline captured before the move, validation in the test failover, resize after hypercare |
+
+## Use
+
+### 1. Plan the waves
+
+```bash
+python3 scripts/wave_planner.py \
+  --inventory templates/inventory.csv \
+  --dependencies templates/dependencies.csv \
+  --max-servers 8 --pilot-apps 2 \
+  --out templates/wave-plan.sample.csv
+```
+
+Replace the sample CSV files with your own. The planner keeps every application in the same wave as, or a later wave than, the applications it depends on. Applications that depend on each other in a loop are moved together. A small pilot wave of low-criticality applications goes first.
+
+With the sample data the output is:
+
+```
+W0: 1 servers  FileShare
+W1: 8 servers  Identity, Intranet, Monitoring, Ticketing, CRM
+W2: 6 servers  Payroll, Ledger, Reporting
+```
+
+Treat the plan as a first draft. Review it with application owners, and move identity and other tier 1 services on their own change window.
+
+### 2. Deploy the vault
+
+```bash
+az group create -n rg-contoso-dr -l northeurope
+az deployment group create -g rg-contoso-dr \
+  --template-file bicep/recovery-vault.bicep \
+  --parameters @bicep/recovery-vault.parameters.json
+```
+
+Copy `bicep/recovery-vault.parameters.example.json` to `bicep/recovery-vault.parameters.json` and set the workspace ID first. The all-zero subscription ID in the example is a placeholder. The policy in the template is for Azure to Azure replication. On-premises, AWS and Google Cloud sources use a different provider and an appliance, so create those policies and appliances from the portal or the provider documentation.
+
+### 3. Run the programme
+
+Follow `runbooks/00-assessment.md`, then one copy of `runbooks/01-cutover.md` per wave, with `runbooks/02-rollback.md` agreed beforehand. After go-live schedule drills with `runbooks/03-dr-failover.md` and record each one in `templates/dr-test-report.md`.
+
+## Verify
+
+```bash
+pwsh scripts/Get-ReplicationReport.ps1 -VaultResourceGroup rg-contoso-dr -VaultName rsv-contoso-dr
+```
+
+Expected: a table of replicated machines, exit code 0 when every machine is healthy, and a warning with exit code 1 when any machine is not.
+
+Run `queries/asr-health.kql` in the workspace. The first query should return no rows when replication is healthy. The second returns machines whose recovery point is older than 15 minutes, the tier 1 target.
+
+## Design decisions
+
+| Decision | Reason |
+|---|---|
+| Tiers with fixed RTO and RPO | Different applications need different protection, and paying for the top tier everywhere wastes money. |
+| Dependencies drive the waves | Moving an application before what it calls, or what calls it, breaks it in ways that are hard to diagnose at 3 am. |
+| Pilot wave first | A low-risk application proves the network, the replication and the runbook before anything critical moves. |
+| Source machines kept off, not deleted | Rollback stays a power-on until the retention date. |
+| Test failovers in an isolated network | Tests can run any time without duplicate addresses or writes to production data. |
+| Vault in the DR region with no public access | Recovery data stays out of reach of an attacker on the internet, and a regional outage does not take the vault with it. |
+| Wave planner in plain Python | It runs anywhere, the logic is easy to read and review, and the input is a CSV that owners can edit. |
+
+## Checklist
+
+- [ ] Inventory complete, every server has an application, owner and tier
+- [ ] Dependencies confirmed by owners over a full business cycle
+- [ ] RTO and RPO agreed and signed per application
+- [ ] Landing zone and policy baseline in place
+- [ ] Wave plan reviewed and dated
+- [ ] Pilot wave cut over and lessons recorded
+- [ ] Rollback criteria and point of no return approved for each wave
+- [ ] Test failover passed and signed off before each cutover
+- [ ] First DR drill run, report filed, gaps assigned
+- [ ] Well-Architected review completed and gaps recorded as risks
+- [ ] Source machines retired on the agreed date
+
+## Going further
+
+Add automated test failovers on a schedule with an Automation runbook, alerts on RPO breach from the health query, cost reporting by wave, and a recovery plan per application group with pre and post scripts for DNS and smoke tests. For the AWS failover site and Terraform build see project 06.

@@ -1,0 +1,17 @@
+flowchart LR
+    USERS([Users]) --> FD[Front Door or<br/>Traffic Manager]
+    subgraph PR[Primary region]
+      direction TB
+      W1[Web tier] --> A1[App tier] --> D1[Data tier]
+    end
+    subgraph SR[Secondary region]
+      direction TB
+      RP[Recovery plan<br/>start order: data, app, web]
+      D2[Data tier replica] --> A2[App tier replica] --> W2[Web tier replica]
+      RP --> D2
+    end
+    FD --> W1
+    FD -. repointed on failover .-> W2
+    PR == continuous replication, tier 1 and 2 ==> RSV[(Recovery Services vault)]
+    RSV --> RP
+    PR -- daily backup, tier 3 --> BK[(Backup vault)]

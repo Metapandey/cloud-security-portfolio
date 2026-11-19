@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    participant Owner as Application owner
+    participant Eng as Migration engineer
+    participant Net as Network engineer
+    participant CM as Change manager
+    participant Src as Source machines
+    participant Tgt as Azure target
+    Eng->>Tgt: Confirm replication healthy for 24 hours
+    Eng->>Tgt: Test failover in isolated network
+    Owner->>CM: Sign off test results
+    CM->>Owner: Approve window and rollback criteria
+    Owner->>Src: Stop application, stop writes
+    Eng->>Src: Final sync, pick recovery point
+    Eng->>Tgt: Run failover
+    Net->>Tgt: Attach network, update DNS
+    Owner->>Tgt: Start application, smoke tests
+    alt Tests pass
+        CM->>Eng: Go
+        Eng->>Tgt: Commit, enable backup and monitoring
+        Eng->>Src: Keep powered off until retention date
+    else Tests fail before point of no return
+        CM->>Net: No go, revert DNS
+        Owner->>Src: Power on source, verify
+    end

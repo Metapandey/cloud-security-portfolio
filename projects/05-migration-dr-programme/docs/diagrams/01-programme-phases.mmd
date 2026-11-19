@@ -1,0 +1,10 @@
+flowchart LR
+    A[1. Assess<br/>inventory, dependencies,<br/>tier, readiness] --> B[2. Design<br/>landing zone, network,<br/>RTO and RPO per tier]
+    B --> C[3. Plan waves<br/>pilot first, dependencies<br/>before dependents]
+    C --> D[4. Replicate<br/>Site Recovery or<br/>other migration tooling]
+    D --> E[5. Test<br/>isolated test failover,<br/>owner sign-off]
+    E --> F[6. Cut over<br/>runbook, go or no go,<br/>rollback ready]
+    F --> G[7. Operate<br/>backup, monitoring,<br/>hypercare]
+    G --> H[8. DR drills<br/>scheduled failover<br/>and failback tests]
+    F -. rollback before<br/>point of no return .-> D
+    G -. next wave .-> C

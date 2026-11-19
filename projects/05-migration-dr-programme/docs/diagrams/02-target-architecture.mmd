@@ -1,0 +1,32 @@
+flowchart LR
+    subgraph SRC[Source estates]
+      OP[On-premises<br/>hypervisors]
+      AWS[AWS]
+      GCP[Google Cloud]
+      PC[Private cloud]
+    end
+    subgraph LINK[Connectivity]
+      VPN[Site to site VPN<br/>or ExpressRoute]
+    end
+    subgraph AZ[Azure landing zone, primary region]
+      direction TB
+      HUB[Hub VNet<br/>firewall, gateway]
+      subgraph SP[Spoke VNets]
+        APP[App subnets]
+        DATA[Data subnets]
+        PE[Private endpoints]
+      end
+      HUB --- SP
+      RSV1[Recovery Services vault<br/>replication and backup]
+      LAW[Log Analytics<br/>and Defender for Cloud]
+    end
+    OP --> VPN
+    AWS --> VPN
+    GCP --> VPN
+    PC --> VPN
+    VPN --> HUB
+    SRC -. replication traffic .-> RSV1
+    RSV1 --> APP
+    RSV1 --> DATA
+    RSV1 --> LAW
+    HUB --> LAW

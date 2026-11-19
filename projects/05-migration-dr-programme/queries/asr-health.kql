@@ -1,0 +1,18 @@
+// Log Analytics. Needs the vault diagnostic settings from bicep/recovery-vault.bicep
+// (resource specific tables). Table and column names can differ by vault configuration, so
+// check the schema in your workspace first.
+
+// 1) Replicated items that are not healthy, latest state per machine.
+ASRReplicatedItems
+| where TimeGenerated > ago(1d)
+| summarize arg_max(TimeGenerated, *) by Name
+| where ReplicationHealth_s != "Normal" or (isnotempty(FailoverHealth_s) and FailoverHealth_s != "Normal")
+| project TimeGenerated, Name, ReplicationHealth_s, FailoverHealth_s, ProtectionState_s, RPO_in_seconds_d
+
+// 2) Replication lag against a 15 minute RPO target (tier 1 in templates/tiers.json).
+ASRReplicatedItems
+| where TimeGenerated > ago(1d)
+| summarize arg_max(TimeGenerated, *) by Name
+| where RPO_in_seconds_d > 15 * 60
+| project Name, RPO_minutes = RPO_in_seconds_d / 60
+| order by RPO_minutes desc

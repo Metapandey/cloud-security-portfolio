@@ -1,0 +1,11 @@
+app,depends_on,protocol,port,note
+Payroll,Identity,Kerberos and LDAP,389,domain sign-in
+Ledger,Identity,Kerberos and LDAP,389,domain sign-in
+Ledger,Payroll,HTTPS,443,nightly journal feed
+CRM,Identity,SAML,443,single sign-on
+Reporting,Ledger,SQL,1433,read-only reporting feed
+Reporting,CRM,SQL,5432,read-only reporting feed
+Intranet,Identity,Kerberos and LDAP,389,domain sign-in
+Intranet,FileShare,SMB,445,document library
+Ticketing,Identity,SAML,443,single sign-on
+Monitoring,Identity,LDAP,389,directory lookups
