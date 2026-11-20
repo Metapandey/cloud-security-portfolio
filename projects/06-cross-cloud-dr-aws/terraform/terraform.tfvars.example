@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars and replace every placeholder. Never commit real values.
+aws_region            = "eu-west-1"
+name_prefix           = "contoso-dr"
+environment           = "dev"
+primary_site_cidr     = "10.10.0.0/16"
+primary_vpn_public_ip = "203.0.113.10"
+primary_public_ip     = "203.0.113.20"
+app_ami_id            = "ami-00000000000000000"
+route53_zone_id       = "Z0000000000000000000"
+record_name           = "app.example.com"
+acm_certificate_arn   = "arn:aws:acm:eu-west-1:000000000000:certificate/00000000-0000-0000-0000-000000000000"
