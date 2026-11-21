@@ -1,0 +1,9 @@
+// ExpressRoute circuit BGP availability and throughput per hour.
+// Needs circuit metrics sent to Log Analytics (see azure/main.bicep).
+AzureMetrics
+| where TimeGenerated > ago(24h)
+| where ResourceProvider == "MICROSOFT.NETWORK"
+| where ResourceId contains "EXPRESSROUTECIRCUITS"
+| where MetricName in ("BgpAvailability", "ArpAvailability", "BitsInPerSecond", "BitsOutPerSecond")
+| summarize Avg = avg(Average), Min = min(Minimum) by MetricName, bin(TimeGenerated, 1h), ResourceId
+| order by TimeGenerated desc

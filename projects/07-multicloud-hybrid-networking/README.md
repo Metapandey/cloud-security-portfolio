@@ -1,0 +1,203 @@
+# 07. Multi-cloud hybrid networking
+
+Private connectivity between Azure, AWS, Google Cloud and an on-premises site, with BGP route policy, firewall zones, central logging and tested failover. Azure uses ExpressRoute, AWS uses Direct Connect through a transit gateway, and Google Cloud uses Interconnect.
+
+All names, IDs, IP addresses and ASNs in this folder are placeholders or synthetic, and the link ranges come from documentation address blocks. Nothing here comes from a real customer. Terraform, the Bicep compiler and a router were not available in the environment that built it, so the Terraform, the Bicep and the router file were written and read through but not validated, planned, compiled or loaded. The Python address checker and the shell script were run (the checker against a good and a bad plan, the script against localhost). Test everything in a lab first and expect small provider fixes.
+
+## Overview
+
+Teams that run in more than one cloud still need the sites to talk privately, with predictable latency and no traffic over the public internet. The three providers each offer a private circuit service, but none of them passes routes to the others. This project shows the pieces that make a working design: an address plan with no overlaps, a circuit and gateway in each cloud, a router that joins them and controls routes with BGP, inspection zones, logs in one place, and a failover test that proves it.
+
+## Where it is used
+
+- Companies running workloads in Azure, AWS and Google Cloud that need private, low latency links between them
+- Banking and finance firms that must keep traffic off the internet and show a tested failover
+- Healthcare and legal firms that connect cloud workloads to an on-premises data centre or records system
+- Organisations moving between clouds that need both ends connected during the move
+
+## My work on this
+
+This folder is a generic rebuild. The real work, at an earlier employer, covered:
+
+- Extending ExpressRoute to AWS Direct Connect with a Transit Gateway, and to Google Cloud Interconnect
+- Designing BGP route policy and firewall zones for the connected clouds
+- Sending logs from the network to one central place
+- Testing failover before relying on the design
+
+Not in this folder: the colocation or exchange provider setup, the physical cross connects, the Azure Firewall deployment itself (only its subnet), forwarding of AWS and Google logs to a SIEM, and any real address plan. The router file is a policy example in FRRouting syntax, so adapt it to the router or virtual router service you use.
+
+## What it builds
+
+- An address plan and a Python checker that finds overlapping ranges before any circuit is ordered
+- Azure: hub VNet, ExpressRoute gateway, ExpressRoute circuit with private peering, optional gateway connection, diagnostics to Log Analytics (Bicep)
+- AWS: transit gateway with separate route tables, workload VPC, Direct Connect gateway and association with allowed prefixes, optional transit virtual interface, VPC flow logs (Terraform)
+- Google Cloud: VPC, subnet with flow logs, Cloud Router with custom advertised ranges, Partner Interconnect attachment, firewall rule limited to remote ranges (Terraform)
+- Router: BGP neighbours, prefix lists, local preference and prefix limits for the three clouds
+- KQL queries for circuit health, BGP down alerts, cross-cloud flows and failover timing
+- A reachability script, a failover test runbook and a cutover checklist
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph OnPrem[On-premises 10.0.0.0/16]
+      DC[Data centre]
+    end
+    subgraph Colo[Colocation facility]
+      R[Transit router<br/>BGP policy]
+    end
+    subgraph Azure[Azure hub 10.10.0.0/20]
+      ERGW[ExpressRoute gateway]
+      FW[Firewall subnet]
+      SP[Spokes]
+      ERGW --> FW --> SP
+    end
+    subgraph AWS[AWS 10.20.0.0/16]
+      DXGW[Direct Connect gateway]
+      TGW[Transit gateway]
+      VPC[Workload VPC]
+      DXGW --> TGW --> VPC
+    end
+    subgraph GCP[Google Cloud 10.30.0.0/16]
+      CR[Cloud Router]
+      GV[Workload VPC]
+      CR --> GV
+    end
+    DC --- R
+    R ---|ExpressRoute primary and secondary| ERGW
+    R ---|Direct Connect transit VIF| DXGW
+    R ---|Partner Interconnect| CR
+    Azure -.->|metrics and flow logs| LAW[(Central logs)]
+    AWS -.-> LAW
+    GCP -.-> LAW
+```
+
+## Failover behaviour
+
+```mermaid
+sequenceDiagram
+    participant A as Azure workload
+    participant P as Primary circuit
+    participant S as Secondary circuit
+    participant R as Transit router
+    A->>P: Traffic to on-premises and AWS
+    P--xR: Session drops
+    R->>R: Withdraw primary routes, local preference 100 now best
+    A->>S: Traffic continues over the secondary
+    R->>A: Alert from BGP availability query
+    P->>R: Session restored
+    R->>A: Traffic returns to primary (local preference 200)
+```
+
+## Deploy
+
+Check the plan first:
+
+```bash
+python3 scripts/validate-addressing.py plan/addressing.json
+```
+
+Azure:
+
+```bash
+az group create -n rg-hub-network -l westeurope
+az deployment group create -g rg-hub-network -f azure/main.bicep
+# After the provider reports the circuit as Provisioned:
+az deployment group create -g rg-hub-network -f azure/main.bicep -p deployConnection=true
+```
+
+Give the `circuitServiceKey` output to the connectivity provider.
+
+AWS:
+
+```bash
+cd aws
+cp terraform.tfvars.example terraform.tfvars
+terraform init && terraform validate && terraform plan -out tfplan && terraform apply tfplan
+```
+
+Leave `dx_connection_id` empty until the Direct Connect connection exists and you have accepted it. Pass the BGP key with `TF_VAR_vif_bgp_auth_key`.
+
+Google Cloud:
+
+```bash
+cd gcp
+terraform init && terraform validate && terraform plan -out tfplan && terraform apply tfplan
+terraform output pairing_key
+```
+
+Give the pairing key to the partner, then enable the attachment once the partner has completed it. Order two attachments in different availability domains for a redundant pair.
+
+Router: adapt `router/frr-transit.conf` to your device, load it on the secondary path first, then the primary.
+
+## Verify
+
+```bash
+# Azure: circuit state and route table
+az network express-route show -g rg-hub-network -n contoso-hub-er --query serviceProviderProvisioningState
+az network express-route list-route-tables -g rg-hub-network -n contoso-hub-er --path primary --peering-name AzurePrivatePeering
+
+# AWS: virtual interface and BGP state
+aws directconnect describe-virtual-interfaces --query 'virtualInterfaces[].[virtualInterfaceName,virtualInterfaceState,bgpPeers[0].bgpStatus]'
+
+# Google Cloud: attachment and router BGP state
+gcloud compute interconnects attachments describe hybrid-attachment-1 --region europe-west1 --format='value(state)'
+gcloud compute routers get-status hybrid-router --region europe-west1
+
+# Router: BGP summary and received routes
+vtysh -c 'show bgp summary'
+
+# Reachability from a test host in each cloud
+./scripts/check-reachability.sh targets.txt
+```
+
+`targets.txt` lists one `name ip port` per line. Then run `runbooks/failover-test.md` and record the results. The test is the proof of the design.
+
+## Folder contents
+
+| Path | What it is |
+|---|---|
+| `plan/addressing.json` | Synthetic address and ASN plan |
+| `scripts/validate-addressing.py` | Overlap checker, exit code 1 on overlap |
+| `scripts/check-reachability.sh` | Ping and TCP check against a target list |
+| `azure/main.bicep` | Hub, ExpressRoute gateway and circuit, diagnostics |
+| `aws/` | Transit gateway, Direct Connect gateway, workload VPC, flow logs |
+| `gcp/main.tf` | VPC, Cloud Router, Partner Interconnect attachment |
+| `router/frr-transit.conf` | BGP policy for the transit router |
+| `queries/` | KQL for circuit health, BGP alerts, flows and failover timing |
+| `docs/` | Address plan, BGP route policy, firewall zones and logging |
+| `runbooks/` | Failover test and cutover checklist |
+
+## Design decisions
+
+| Decision | Reason |
+|---|---|
+| A router joins the clouds | The cloud circuit services do not pass routes between each other, so something that sees all three must do it. |
+| Prefix lists in both directions | A leak or mistake in one cloud cannot change routing in the others. |
+| Two ExpressRoute links with a local preference | Predictable path in normal operation and automatic switch on failure. |
+| Separate transit gateway route tables | On-premises and workload routes stay apart and propagation is explicit. |
+| Different Amazon side ASNs for the transit gateway and Direct Connect gateway | They must differ, and it makes route tables easier to read. |
+| Connection and virtual interface are gated by a variable | They cannot be created until the provider has finished, and a failed apply would block the rest. |
+| Cloud Router uses custom advertised ranges | Only the intended subnet is advertised, not every range in the VPC. |
+| Keys passed as variables | No BGP key in code or state files committed to the repo. |
+| Flow logs and circuit metrics on from the start | Failover and asymmetric path problems are hard to see without them. |
+
+## Checklist
+
+- [ ] Address plan checked, with growth space, no overlaps
+- [ ] Redundant circuits in each cloud, ideally in different facilities
+- [ ] Prefix lists and maximum prefix limits reviewed
+- [ ] Firewall zones agreed and default deny in place
+- [ ] Logs from all three clouds reach the central workspace
+- [ ] BGP down alert tested and routed to on-call
+- [ ] Failover tests run, timed and recorded
+- [ ] Rollback written for every cutover
+
+## Going further
+
+- Add BFD for sub-second failure detection where the provider supports it.
+- Add Azure Route Server or a virtual WAN hub if you need route exchange with network virtual appliances.
+- Deploy the Azure Firewall with a policy, intrusion detection and TLS inspection (see project 41).
+- Add private DNS resolution across clouds with forwarders in the shared services zone.
+- Add a VPN backup path to each cloud for loss of the circuits.
+- Automate the failover tests on a schedule and write the results to a report.

@@ -1,0 +1,10 @@
+// Use during a failover test to see when the primary circuit dropped and when traffic moved.
+// Set the test window first.
+let start = datetime(2026-01-01T10:00:00Z);
+let finish = datetime(2026-01-01T11:00:00Z);
+AzureMetrics
+| where TimeGenerated between (start .. finish)
+| where ResourceId contains "EXPRESSROUTECIRCUITS"
+| where MetricName in ("BgpAvailability", "BitsInPerSecond")
+| summarize Value = avg(Average) by MetricName, bin(TimeGenerated, 1m), ResourceId
+| order by TimeGenerated asc

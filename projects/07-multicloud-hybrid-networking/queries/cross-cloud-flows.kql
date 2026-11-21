@@ -1,0 +1,11 @@
+// Azure NSG flow logs for traffic to or from the AWS and Google Cloud ranges.
+// Replace the ranges with your own. Needs traffic analytics or NSG flow logs in Log Analytics.
+let aws = "10.20.";
+let gcp = "10.30.";
+AzureNetworkAnalytics_CL
+| where TimeGenerated > ago(24h)
+| where SubType_s == "FlowLog"
+| where SrcIP_s startswith aws or DestIP_s startswith aws or SrcIP_s startswith gcp or DestIP_s startswith gcp
+| summarize Flows = sum(AllowedInFlows_d + AllowedOutFlows_d), Denied = sum(DeniedInFlows_d + DeniedOutFlows_d)
+    by SrcIP_s, DestIP_s, L4Protocol_s, DestPort_d
+| order by Denied desc, Flows desc

@@ -1,0 +1,5 @@
+aws_region          = "eu-west-1"
+environment         = "lab"
+dx_connection_id    = ""   # for example dxcon-xxxxxxxx once the connection is ordered and confirmed
+dx_allowed_prefixes = ["10.20.0.0/16"]
+# vif_bgp_auth_key is read from TF_VAR_vif_bgp_auth_key

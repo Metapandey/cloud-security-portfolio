@@ -1,0 +1,9 @@
+// Alert query: BGP availability below 100 percent for two consecutive 5 minute bins.
+AzureMetrics
+| where TimeGenerated > ago(30m)
+| where ResourceId contains "EXPRESSROUTECIRCUITS"
+| where MetricName == "BgpAvailability"
+| summarize Availability = min(Minimum) by ResourceId, bin(TimeGenerated, 5m)
+| where Availability < 100
+| summarize BadBins = count() by ResourceId
+| where BadBins >= 2

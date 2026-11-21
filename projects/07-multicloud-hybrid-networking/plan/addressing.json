@@ -1,0 +1,16 @@
+{
+  "description": "Synthetic address plan for the reference build. Replace with your own ranges.",
+  "sites": [
+    {"name": "onprem-datacentre", "asn": 65010, "cidrs": ["10.0.0.0/16"]},
+    {"name": "azure-hub", "asn": 12076, "cidrs": ["10.10.0.0/20"]},
+    {"name": "azure-spoke-prod", "asn": 12076, "cidrs": ["10.10.16.0/20"]},
+    {"name": "aws-workload", "asn": 64512, "cidrs": ["10.20.0.0/16"]},
+    {"name": "gcp-workload", "asn": 16550, "cidrs": ["10.30.0.0/16"]}
+  ],
+  "links": [
+    {"name": "er-primary", "cidr": "198.51.100.0/30"},
+    {"name": "er-secondary", "cidr": "198.51.100.4/30"},
+    {"name": "dx-transit-vif", "cidr": "198.51.100.8/30"},
+    {"name": "gcp-attachment-link", "cidr": "169.254.10.0/29"}
+  ]
+}

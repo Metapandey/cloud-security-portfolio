@@ -20,8 +20,8 @@ Status: done = published in this repo, next = in progress, todo = not started.
 | 04 | [Secure Azure landing zones](projects/04-secure-azure-landing-zones) | done |
 | 05 | [Migration and disaster recovery programme](projects/05-migration-dr-programme) | done |
 | 06 | [Cross-cloud disaster recovery and migrations](projects/06-cross-cloud-dr-aws) | done |
-| 07 | Multi-cloud hybrid networking | next |
-| 08 | Backup and disaster recovery | todo |
+| 07 | [Multi-cloud hybrid networking](projects/07-multicloud-hybrid-networking) | done |
+| 08 | Backup and disaster recovery | next |
 | 09 | Azure Virtual Desktop for 100+ users | todo |
 | 10 | Infrastructure as code automation | todo |
 | 11 | Terraform policy and drift control | todo |
