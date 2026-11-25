@@ -8,6 +8,17 @@ All names, IDs and data here are placeholders or synthetic. Nothing comes from a
 
 Business data usually sits in many places: on-premises databases, files and SaaS tools. Reports built straight from those sources are slow, inconsistent and hard to secure. A lakehouse brings the data into one governed store, cleans it in stages and serves a trusted version to analysts. This project builds that platform with private networking and role-based access from the start.
 
+### At a glance
+
+| | |
+|---|---|
+| **Scenario** | Reports pull straight from many source systems, so numbers do not match and nobody knows who can see what. |
+| **Use it when** | You need one governed store for analytics, with private networking, group-based access and a clean layer for Power BI. |
+| **Look elsewhere when** | Data volumes are small and one SQL database is enough, or the organisation has already standardised on Microsoft Fabric. |
+| **You get** | Terraform for a private lake, Key Vault, Data Factory and Databricks, a medallion notebook, an ACL script and a serving view. |
+| **Main tools** | ADLS Gen2, Databricks, Data Factory, Synapse serverless SQL, Key Vault, private endpoints, Terraform |
+| **Effort** | A day for the platform in a lab, then one source at a time. |
+
 ## Where it is used
 
 - Finance and banking teams that need consistent reporting from several source systems

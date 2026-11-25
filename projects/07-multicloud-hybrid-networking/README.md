@@ -8,6 +8,17 @@ All names, IDs, IP addresses and ASNs in this folder are placeholders or synthet
 
 Teams that run in more than one cloud still need the sites to talk privately, with predictable latency and no traffic over the public internet. The three providers each offer a private circuit service, but none of them passes routes to the others. This project shows the pieces that make a working design: an address plan with no overlaps, a circuit and gateway in each cloud, a router that joins them and controls routes with BGP, inspection zones, logs in one place, and a failover test that proves it.
 
+### At a glance
+
+| | |
+|---|---|
+| **Scenario** | Workloads in Azure, AWS and Google Cloud need to talk privately to each other and to on-premises. |
+| **Use it when** | You connect two or more clouds over private circuits and need routing that one mistake cannot break. |
+| **Look elsewhere when** | Traffic is light and VPN is enough, or one cloud only needs a few public APIs from another. |
+| **You get** | An address plan checker, Azure ExpressRoute in Bicep, AWS and Google Cloud in Terraform, a BGP router policy, KQL and failover runbooks. |
+| **Main tools** | ExpressRoute, AWS Direct Connect and Transit Gateway, Google Cloud Interconnect, BGP, Bicep, Terraform |
+| **Effort** | Weeks end to end because circuits take time to order. The address plan check runs in seconds. |
+
 ## Where it is used
 
 - Companies running workloads in Azure, AWS and Google Cloud that need private, low latency links between them

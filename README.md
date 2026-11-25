@@ -1,10 +1,57 @@
 # Cloud and Security Portfolio
 
-Reference builds for the cloud, identity, Microsoft 365, security, network and AI security work I do as a cloud solutions architect. Each folder under `projects/` is one project, built one at a time.
+Reference builds for the cloud, identity, Microsoft 365, security, network and AI security work I do as a cloud solutions architect. Each folder under `projects/` is one project. It explains the problem, when the pattern fits and when it does not, and gives working code, queries and runbooks to put it in place.
+
+## Who this is for
+
+- **Hiring managers and architects** who want to see how I approach a design: the trade-offs, the controls and how I prove it works.
+- **Engineers** who need a starting point for the same problem. Every project can be deployed in a lab subscription and adapted.
+- **Customers and auditors** who want to understand what a control does and what evidence it produces.
+
+## How each project is laid out
+
+Every project README follows the same order, so you can skim any of them in two minutes:
+
+| Section | What it answers |
+|---|---|
+| Overview and **At a glance** | What problem this solves, the scenario, when to use it, when to look elsewhere, what you get and how long it takes |
+| Where it is used | Real sectors and situations where the pattern applies |
+| My work on this | What I did on the real engagements, and what this folder leaves out |
+| What it builds | The resources, scripts and documents in the folder |
+| Architecture | Mermaid diagrams of the design and the key flow |
+| Deploy and Verify | Commands to stand it up and prove it works, with the expected output |
+| Design decisions | Why each choice was made, so you can change it with eyes open |
+| Checklist and Going further | What to confirm before production, and the next steps |
+
+## How to use a project
+
+1. Read **At a glance**. If the "Look elsewhere when" row describes your case, stop there and follow the pointer.
+2. Run the local checks first (Python scripts with the sample data). They run anywhere with Python 3 and show what the project expects as input.
+3. Replace every placeholder (all-zero GUIDs, `contoso` names, sample CSV and JSON) with your own values.
+4. Deploy to a lab subscription with the commands in **Deploy**, then run **Verify**.
+5. Work through the **Checklist** before anything goes near production.
+
+## Start from your problem
+
+| If you need to... | Start with |
+|---|---|
+| Manage many customer tenants securely | [01](projects/01-multi-tenant-onboarding-lighthouse), then [04](projects/04-secure-azure-landing-zones) |
+| Give a new subscription guardrails before workloads land | [04](projects/04-secure-azure-landing-zones) |
+| Host containers for several teams or customers | [02](projects/02-aks-platform) |
+| Build governed analytics on Azure | [03](projects/03-lakehouse-data-platform) |
+| Move servers to Azure in planned waves | [05](projects/05-migration-dr-programme) |
+| Recover in a second cloud | [06](projects/06-cross-cloud-dr-aws) |
+| Connect Azure, AWS, Google Cloud and on-premises privately | [07](projects/07-multicloud-hybrid-networking) |
+| Prove backups cover everything and restores work | [08](projects/08-backup-and-dr) |
+| Give 100+ users a secure desktop from any device | [09](projects/09-avd-100-users) |
+
+New projects are added to this table as they are published.
 
 ## About these builds
 
 Everything here is a generic reference implementation. It uses placeholder IDs, synthetic data and lab-style examples. It contains no client names, tenant IDs, IP ranges, screenshots or configuration taken from real engagements. Replace every placeholder before you deploy anything.
+
+Each README states what was validated. Python, JSON, YAML and shell scripts are checked or run where possible. Where a compiler or cloud CLI was not available in the build environment (Bicep, Terraform, PowerShell, KQL against a live workspace), the README says so, and the first step is to run `az bicep build`, `terraform validate` or the equivalent in your own environment.
 
 ## Projects
 

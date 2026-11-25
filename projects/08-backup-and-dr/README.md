@@ -8,6 +8,17 @@ All names, IDs and data in this folder are placeholders or synthetic. Nothing he
 
 Most backup failures are found during a restore, when it is too late. This project builds the parts that prevent that: a tier model that ties each asset to an RPO, an RTO and a retention period, a vault set up with soft delete and geo redundancy, backup policies generated from the tiers, a coverage check that finds assets nobody enrolled, log queries that show failures and stale backups, and runbooks and a record template so that every restore and failover test leaves proof.
 
+### At a glance
+
+| | |
+|---|---|
+| **Scenario** | Backups run, but nobody knows if everything is covered, how old the last good copy is, or how long a restore really takes. |
+| **Use it when** | You set up or audit backup and DR for servers, devices and Microsoft 365, or need restore evidence for an audit. |
+| **Look elsewhere when** | The workload needs near-zero data loss (design replication at the database layer), or everything is SaaS with its own recovery. |
+| **You get** | Retention tiers, a Recovery Services vault in Bicep, tag-based enrolment, a coverage report, KQL alerts and restore and failover runbooks. |
+| **Main tools** | Azure Backup, Azure Site Recovery, Datto BCDR, Microsoft 365 backup, Bicep, PowerShell, KQL, Python |
+| **Effort** | Half a day to deploy, then a restore test per tier on a schedule. |
+
 ## Where it is used
 
 - Banking and finance firms that must show auditors a tested recovery and defined retention

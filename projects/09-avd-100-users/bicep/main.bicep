@@ -10,7 +10,7 @@ param prefix string = 'contoso-avd'
 param maxSessionLimit int = 32
 
 @description('Premium file share size in GiB for FSLogix profiles.')
-param profileShareGiB int = 4500
+param profileShareGiB int = 1500
 
 @description('Object ID of the Azure Virtual Desktop service principal in your tenant, used for scaling plan power actions.')
 param avdServicePrincipalObjectId string = '00000000-0000-0000-0000-000000000000'
@@ -20,11 +20,18 @@ param logAnalyticsWorkspaceId string = '/subscriptions/00000000-0000-0000-0000-0
 @description('Time zone of the working day for the scaling plan.')
 param scalingTimeZone string = 'GMT Standard Time'
 
+@description('Subnet for the storage private endpoint. Leave empty for a lab: the share then stays reachable over the public endpoint with Kerberos auth only.')
+param privateEndpointSubnetId string = ''
+
+@description('Resource ID of the privatelink.file.core.windows.net DNS zone. Needed with a private endpoint.')
+param filePrivateDnsZoneId string = ''
+
 @description('Entra ID group object ID that may use the desktop.')
 param userGroupObjectId string = '00000000-0000-0000-0000-000000000000'
 
 var hostPoolName = '${prefix}-hp'
 var storageName = toLower(replace('${prefix}fsl', '-', ''))
+var usePrivateEndpoint = !empty(privateEndpointSubnetId)
 
 resource hostPool 'Microsoft.DesktopVirtualization/hostPools@2023-09-05' = {
   name: hostPoolName
@@ -129,7 +136,7 @@ resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' = {
     minimumTlsVersion: 'TLS1_2'
     allowBlobPublicAccess: false
     supportsHttpsTrafficOnly: true
-    publicNetworkAccess: 'Disabled'
+    publicNetworkAccess: usePrivateEndpoint ? 'Disabled' : 'Enabled'
     azureFilesIdentityBasedAuthentication: {
       directoryServiceOptions: 'AADKERB'
     }
@@ -150,6 +157,37 @@ resource profileShare 'Microsoft.Storage/storageAccounts/fileServices/shares@202
   properties: {
     shareQuota: profileShareGiB
     enabledProtocols: 'SMB'
+  }
+}
+
+// Production pattern: session hosts reach the profile share only through this private endpoint.
+resource filePe 'Microsoft.Network/privateEndpoints@2023-11-01' = if (usePrivateEndpoint) {
+  name: '${storageName}-file-pe'
+  location: location
+  properties: {
+    subnet: { id: privateEndpointSubnetId }
+    privateLinkServiceConnections: [
+      {
+        name: 'file'
+        properties: {
+          privateLinkServiceId: storage.id
+          groupIds: [ 'file' ]
+        }
+      }
+    ]
+  }
+}
+
+resource filePeDns 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2023-11-01' = if (usePrivateEndpoint && !empty(filePrivateDnsZoneId)) {
+  parent: filePe
+  name: 'default'
+  properties: {
+    privateDnsZoneConfigs: [
+      {
+        name: 'file'
+        properties: { privateDnsZoneId: filePrivateDnsZoneId }
+      }
+    ]
   }
 }
 

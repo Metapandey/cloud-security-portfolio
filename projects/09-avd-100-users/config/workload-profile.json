@@ -3,7 +3,7 @@
   "totalUsers": 120,
   "peakConcurrencyPct": 80,
   "workload": "medium",
-  "profileGiBPerUser": 30,
+  "profileGiBPerUser": 10,
   "profileGrowthPct": 25,
   "vmVcpu": 8,
   "vmMemoryGiB": 32,

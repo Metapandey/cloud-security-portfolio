@@ -8,6 +8,17 @@ All names, IDs and data in this folder are placeholders or synthetic. Nothing he
 
 A desktop service for 100 or more people fails in predictable ways: logons are slow because the profile share is throttled, the pool is too small at 9am and too large at midnight, or a Conditional Access rule locks people out on day one. This project covers those points with a sizing script, a Bicep deployment for the pool and the profile storage, FSLogix settings, a report-only Conditional Access policy, KQL for logon time and failures, and a go-live checklist that makes the pilot measurable.
 
+### At a glance
+
+| | |
+|---|---|
+| **Scenario** | 100 or more people need a secure desktop from any device, and the first week must not be slow logons and lockouts. |
+| **Use it when** | You move users off laptops with local data, give contractors controlled access, or need a desktop to reach a recovered application. |
+| **Look elsewhere when** | Users need full offline working or heavy graphics on every seat, or a few people only need one web app (publish the app instead). |
+| **You get** | A sizing script, Bicep for the host pool, scaling plan and profile share, FSLogix settings, a report-only Conditional Access policy, KQL and runbooks. |
+| **Main tools** | Azure Virtual Desktop, FSLogix, Azure Files, Intune, Conditional Access, Bicep, KQL |
+| **Effort** | A day to deploy, a week of pilot before go-live. |
+
 ## Where it is used
 
 - Firms with 100 to a few hundred staff who need a secure desktop for remote and contract workers without shipping laptops
@@ -24,13 +35,13 @@ This folder is a generic rebuild. The real work covered:
 - At an earlier employer, AVD for an enterprise client and for SAP and Tally disaster recovery
 - Host pool sizing and performance validation before go-live
 
-Not in this folder: the session host image and its build pipeline, the session host deployment itself (hosts join the pool with a registration token from your own process), the Intune policy exports, the network and private endpoint set up for the storage account, customer applications, and any real sizing data. The Conditional Access policy is a starting point for report-only use.
+Not in this folder: the session host image and its build pipeline, the session host deployment itself (hosts join the pool with a registration token from your own process), the Intune policy exports, the spoke network and private DNS zone (the Bicep adds the storage private endpoint when you pass a subnet), customer applications, and any real sizing data. The Conditional Access policy is a starting point for report-only use.
 
 ## What it builds
 
 - A host pool, desktop application group, workspace and role assignments in Bicep
 - A scaling plan with weekday ramp-up, peak, ramp-down and off-peak, with start VM on connect
-- A premium Azure Files share for FSLogix profiles, with Entra Kerberos authentication and share soft delete
+- A premium Azure Files share for FSLogix profiles, with Entra Kerberos authentication, share soft delete and an optional private endpoint that switches off public access
 - Diagnostics to Log Analytics for the pool and the workspace
 - A sizing script for session hosts and the profile share
 - An FSLogix configuration script and a folder redirections file
@@ -81,16 +92,18 @@ Size the pool and check the output:
 python3 scripts/size-host-pool.py config/workload-profile.json
 ```
 
-With the sample file it prints 96 peak concurrent users, 32 sessions per host, 3 hosts for load, 4 hosts with one spare, a 4500 GiB profile share, 7500 baseline IOPS and an estimated logon storm of 480 IOPS. Replace the sample numbers with pilot data. The users per vCPU values are planning starting points and the load test decides.
+With the sample file it prints 96 peak concurrent users, 32 sessions per host, 3 hosts for load, 4 hosts with one spare, a 1500 GiB profile share (10 GiB per user plus 25 percent growth), 4500 baseline IOPS and an estimated logon storm of 480 IOPS. Replace the sample numbers with pilot data. The users per vCPU values are planning starting points and the load test decides.
 
 Deploy the pool and storage:
 
 ```bash
 az group create -n rg-avd -l westeurope
-az deployment group create -g rg-avd -f bicep/main.bicep -p maxSessionLimit=32 profileShareGiB=4500
+az deployment group create -g rg-avd -f bicep/main.bicep \
+  -p maxSessionLimit=32 profileShareGiB=1500 \
+     privateEndpointSubnetId=<spoke-pe-subnet-id> filePrivateDnsZoneId=<privatelink-file-zone-id>
 ```
 
-Replace the placeholder object IDs and workspace ID first. Then:
+Replace the placeholder object IDs and workspace ID first. With a subnet passed, the storage account turns off public access and session hosts reach the share through the private endpoint. Without one (a quick lab), the share keeps its public endpoint and relies on Kerberos authentication only, which is not a production setting. Then:
 
 1. Build the session host image and add hosts to the pool with a registration token from your own process.
 2. Run `fslogix/Set-FslogixConfig.ps1 -WhatIf` on the image, then without `-WhatIf`, or push the same values from Intune.

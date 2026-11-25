@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "mspOfferName": { "value": "Contoso Managed Services: operations with just-in-time change access" },
+    "mspOfferDescription": { "value": "Standing read-only visibility, plus Contributor that engineers activate for up to 8 hours with MFA and approval." },
+    "managedByTenantId": { "value": "00000000-0000-0000-0000-000000000000" },
+    "authorizations": {
+      "value": [
+        {
+          "principalId": "11111111-1111-1111-1111-111111111111",
+          "principalIdDisplayName": "MSP Monitoring Readers",
+          "roleDefinitionId": "43d0d8ad-25c7-4714-9337-8ba259a9fe05"
+        },
+        {
+          "principalId": "22222222-2222-2222-2222-222222222222",
+          "principalIdDisplayName": "MSP Security Readers",
+          "roleDefinitionId": "39bc4728-0917-49c7-9d2c-d95423bc2eb4"
+        }
+      ]
+    },
+    "eligibleAuthorizations": {
+      "value": [
+        {
+          "principalId": "44444444-4444-4444-4444-444444444444",
+          "principalIdDisplayName": "MSP Engineers (eligible Contributor)",
+          "roleDefinitionId": "b24988ac-6180-42a0-ab88-20f7382dd24c",
+          "justInTimeAccessPolicy": {
+            "multiFactorAuthProvider": "Azure",
+            "maximumActivationDuration": "PT8H",
+            "managedByTenantApprovers": [
+              {
+                "principalId": "55555555-5555-5555-5555-555555555555",
+                "principalIdDisplayName": "MSP Change Approvers"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

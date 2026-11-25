@@ -8,6 +8,17 @@ All names, IDs, IP addresses and data in this folder are placeholders or synthet
 
 Running a disaster recovery site in a second cloud protects against the loss of a whole provider or region, and it avoids depending on the same control plane that just failed. The cost of copying a full production estate is high, so a common pattern is a pilot light: keep the data current and the plumbing ready, and keep compute switched off until it is needed. This project builds that pattern and the runbooks to use it.
 
+### At a glance
+
+| | |
+|---|---|
+| **Scenario** | A workload runs in Azure and the business wants recovery that does not depend on the same cloud. |
+| **Use it when** | A regulator or customer asks for a second provider, or you want a warm standby while moving between clouds. |
+| **Look elsewhere when** | A second Azure region meets the requirement (it is simpler, see project 08), or the RTO is minutes and needs active-active. |
+| **You get** | Terraform for an AWS pilot light site with VPN, load balancer, database replica and DNS failover, plus failover and failback runbooks. |
+| **Main tools** | AWS VPC, Auto Scaling, RDS PostgreSQL, Route 53, Site-to-Site VPN, Terraform |
+| **Effort** | A day to build in a lab. A failover test takes an afternoon. |
+
 ## Where it is used
 
 - Companies that run in Azure and want a second cloud as a recovery site, to lower risk or to satisfy a regulator

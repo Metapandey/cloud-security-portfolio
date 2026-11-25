@@ -8,6 +8,17 @@ All names, IDs and data in this folder are placeholders or synthetic. Nothing he
 
 Most migrations go wrong in the same ways: nobody knew what an application depended on, everything was moved in one weekend, there was no way back, and disaster recovery was a document nobody had tested. This project turns the work into a programme. First find out what exists and how much downtime each application can take. Then group applications into waves so that nothing moves before what it depends on. Replicate, test in isolation, cut over with a written rollback, and prove recovery with scheduled drills.
 
+### At a glance
+
+| | |
+|---|---|
+| **Scenario** | A data centre or another cloud has to move to Azure, and recovery after the move must be proven, not promised. |
+| **Use it when** | You plan a migration of more than a handful of servers, or need RTO and RPO targets with tested failover evidence. |
+| **Look elsewhere when** | You move one stateless app (redeploy it instead), or the workload must run active in two regions (design for that, not for recovery). |
+| **You get** | A wave planner that orders servers by dependency, a recovery vault in Bicep, replication health checks, runbooks and a DR test report template. |
+| **Main tools** | Azure Site Recovery, Bicep, PowerShell, KQL, Python |
+| **Effort** | Weeks for a real programme. The tools here give a first wave plan in minutes. |
+
 ## Where it is used
 
 - Companies leaving a data centre or consolidating several cloud platforms into Azure

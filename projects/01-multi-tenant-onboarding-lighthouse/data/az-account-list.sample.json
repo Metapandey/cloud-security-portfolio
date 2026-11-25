@@ -1,0 +1,30 @@
+[
+  {
+    "id": "aaaaaaaa-0000-0000-0000-000000000001",
+    "name": "Contoso Retail Production",
+    "state": "Enabled",
+    "tenantId": "bbbbbbbb-0000-0000-0000-000000000001",
+    "managedByTenants": [ { "tenantId": "00000000-0000-0000-0000-000000000000" } ]
+  },
+  {
+    "id": "aaaaaaaa-0000-0000-0000-000000000002",
+    "name": "Fabrikam Health Production",
+    "state": "Enabled",
+    "tenantId": "bbbbbbbb-0000-0000-0000-000000000002",
+    "managedByTenants": [ { "tenantId": "00000000-0000-0000-0000-000000000000" } ]
+  },
+  {
+    "id": "aaaaaaaa-0000-0000-0000-000000000004",
+    "name": "Tailspin Manufacturing Production",
+    "state": "Disabled",
+    "tenantId": "bbbbbbbb-0000-0000-0000-000000000004",
+    "managedByTenants": [ { "tenantId": "00000000-0000-0000-0000-000000000000" } ]
+  },
+  {
+    "id": "aaaaaaaa-0000-0000-0000-000000000099",
+    "name": "Unknown delegated subscription",
+    "state": "Enabled",
+    "tenantId": "bbbbbbbb-0000-0000-0000-000000000099",
+    "managedByTenants": [ { "tenantId": "00000000-0000-0000-0000-000000000000" } ]
+  }
+]

@@ -8,6 +8,17 @@ All IDs, names and address ranges here are placeholders. Nothing comes from a re
 
 Teams that run many applications, or host applications for many customers, need a shared Kubernetes platform that is secure by default. A cluster per app is costly and hard to patch, and an open cluster lets one tenant affect another or send data anywhere. This project is a standard AKS platform: private by default, all traffic out through a firewall, access through Entra ID, and a clear boundary per customer.
 
+### At a glance
+
+| | |
+|---|---|
+| **Scenario** | Several teams or customers need Kubernetes, and one cluster each is too costly and too hard to keep patched. |
+| **Use it when** | You host containerised apps for more than one team or customer and need private networking, controlled egress and Entra ID access. |
+| **Look elsewhere when** | You run one or two simple web apps (App Service or Container Apps is cheaper to run), or tenants need hard isolation (give them separate clusters). |
+| **You get** | Terraform for a spoke, a private AKS cluster and a registry, plus namespace manifests for onboarding a customer. |
+| **Main tools** | AKS, Azure CNI, Azure Firewall, Entra ID, workload identity, Defender for Containers, Terraform |
+| **Effort** | A day for the platform in a lab, under an hour per new customer namespace. |
+
 ## Where it is used
 
 - Managed services providers hosting customer workloads on a shared platform

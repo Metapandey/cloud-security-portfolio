@@ -10,7 +10,7 @@
 [CmdletBinding(SupportsShouldProcess)]
 param(
     [Parameter(Mandatory)] [string] $ProfileShare,
-    [int] $SizeInMBs = 30000
+    [int] $SizeInMBs = 10240
 )
 
 $ErrorActionPreference = 'Stop'

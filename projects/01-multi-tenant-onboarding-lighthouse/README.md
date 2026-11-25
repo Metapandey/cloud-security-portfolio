@@ -1,12 +1,23 @@
 # 01. Multi-tenant onboarding with Azure Lighthouse
 
-A repeatable way for a managed services provider to get delegated, least-privilege access to many customer tenants without sharing credentials or creating guest accounts.
+A repeatable way for a managed services provider to get delegated, least-privilege access to many customer tenants without sharing credentials or creating guest accounts. Standing access is read-only, and change access is just-in-time with MFA and approval.
 
-All IDs in this folder are placeholders. Nothing here comes from a real customer.
+All IDs and names in this folder are placeholders or synthetic, and the customer names are Microsoft sample names. Nothing here comes from a real customer. The Bicep compiler and the Azure CLI were not available in the environment that built it, so the Bicep was written and read through but not compiled or deployed. The Python delegation check was run against the sample data and the JSON files were parsed.
 
 ## Overview
 
-A managed services provider runs many customer tenants. Logging in to each one with separate accounts, or sharing admin credentials, does not scale and is hard to audit. Azure Lighthouse lets the provider manage customer subscriptions from its own tenant, with access that the customer approves, limits to specific roles and can remove at any time. This project turns that into one standard, repeatable onboarding step.
+A managed services provider runs many customer tenants. Logging in to each one with separate accounts, or sharing admin credentials, does not scale and is hard to audit. Azure Lighthouse lets the provider manage customer subscriptions from its own tenant, with access that the customer approves, limits to specific roles and can remove at any time. This project turns that into one standard onboarding step and a check that proves every customer is still onboarded correctly.
+
+### At a glance
+
+| | |
+|---|---|
+| **Scenario** | You manage Azure for several customers or business units and need one secure way in, without guest accounts or shared passwords. |
+| **Use it when** | You onboard a new customer, take over an acquired tenant, or replace per-tenant admin accounts with delegated access. |
+| **Look elsewhere when** | You need Microsoft 365 admin access (use GDAP in Partner Center) or you only manage one tenant (use PIM directly, see project 19). |
+| **You get** | A Lighthouse offer in Bicep, a read-only and a just-in-time parameter set, and a script that finds missing or unexpected delegations. |
+| **Main tools** | Azure Lighthouse, Entra ID groups, Bicep, Azure CLI, Python |
+| **Effort** | About an hour per customer once the provider groups exist. |
 
 ## Where it is used
 
@@ -26,23 +37,63 @@ This folder is a generic rebuild of the delegation step. The real engagements it
 
 Not in this folder: the GDAP consent automation, the daily reporting and the landing zone. See project 04 for the landing zone.
 
-## What it does
+## What it builds
 
-- Defines one standard offer in code (`main.bicep`) that delegates a customer subscription to the provider tenant.
-- Maps provider Entra groups to built-in roles, so access follows group membership and not individual users.
-- Starts with read-only roles (Monitoring Reader, Security Reader, Reader). Add higher roles per customer, with an approval and an expiry plan.
+- One standard offer in code (`main.bicep`) that delegates a customer subscription to the provider tenant.
+- Provider Entra groups mapped to built-in roles, so access follows group membership and not individual users.
+- Two parameter sets:
+  - `main.parameters.example.json`: read-only (Monitoring Reader, Security Reader, Reader). Start every customer here.
+  - `main.parameters.elevated.example.json`: read-only standing access, plus Contributor as an eligible role that an engineer activates for up to 8 hours with MFA and approval from a separate group.
+- `scripts/check-delegations.py`: compares the customer list with what the provider tenant can actually see.
 
 ## Architecture
 
-1. In the provider tenant, create the Entra groups that will receive access and note their object IDs.
-2. Copy `main.parameters.example.json` to `main.parameters.json` and fill in the provider tenant ID and group IDs.
-3. In the customer tenant, an owner of the subscription deploys the template.
-4. The customer sees the offer under Service providers, and the provider sees the subscription under My customers.
-5. Providers then manage the subscription from their own tenant, with Log Analytics, Azure Policy and Defender for Cloud reporting across all onboarded customers.
+```mermaid
+flowchart LR
+    subgraph Provider[Provider tenant]
+      G1[Monitoring Readers group]
+      G2[Security Readers group]
+      G3[Engineers group<br/>eligible Contributor]
+      AP[Change Approvers group]
+      OPS[Central monitoring,<br/>Defender and Policy views]
+    end
+    subgraph C1[Customer A tenant]
+      S1[Subscription]
+    end
+    subgraph C2[Customer B tenant]
+      S2[Subscription]
+    end
+    G1 -->|standing read| S1
+    G2 -->|standing read| S1
+    G1 -->|standing read| S2
+    G2 -->|standing read| S2
+    G3 -.->|activate with MFA<br/>and approval, max 8h| S2
+    AP -.->|approves| G3
+    S1 --> OPS
+    S2 --> OPS
+```
+
+## How onboarding works
+
+```mermaid
+sequenceDiagram
+    participant P as Provider
+    participant C as Customer owner
+    participant A as Azure
+    P->>P: Create groups, fill in parameter file
+    P->>C: Send template and the access it grants
+    C->>C: Approve the roles in writing
+    C->>A: Deploy main.bicep at subscription scope
+    A-->>C: Offer shown under Service providers
+    A-->>P: Subscription shown under My customers
+    P->>P: Run check-delegations.py, add to monitoring
+```
 
 ## Deploy
 
-Run as an Owner of the customer subscription:
+1. In the provider tenant, create the Entra groups and note their object IDs. Groups, not users, so joiners and leavers never need a customer change.
+2. Copy the read-only parameter file and fill in the provider tenant ID and group IDs. Use the elevated file only when the customer has agreed to just-in-time change access.
+3. An Owner of the customer subscription deploys it:
 
 ```bash
 az login --tenant <customer-tenant-id>
@@ -55,11 +106,31 @@ az deployment sub create \
 
 ## Verify
 
+In the customer tenant:
+
 ```bash
-az managedservices assignment list --include-definition true
+az managedservices assignment list --include-definition true \
+  --query "[].{offer:properties.registrationDefinition.properties.registrationDefinitionName,state:properties.provisioningState}"
 ```
 
-From the provider tenant, the customer subscription should now appear in the subscription list and in the Azure portal under My customers.
+In the provider tenant, check every expected customer at once:
+
+```bash
+az account list --all -o json > accounts.json
+python3 scripts/check-delegations.py data/expected-customers.csv accounts.json <provider-tenant-id>
+```
+
+With the sample files the check exits 1 and reports three findings: one customer missing, one subscription disabled and one delegated subscription that is not on the customer list. Two of four expected customers pass. Run it weekly. An unlisted delegation is as important as a missing one, because it means access exists that nobody is tracking.
+
+## Folder contents
+
+| Path | What it is |
+|---|---|
+| `main.bicep` | Lighthouse registration definition and assignment, with optional eligible roles |
+| `main.parameters.example.json` | Read-only offer |
+| `main.parameters.elevated.example.json` | Read-only plus just-in-time Contributor with approval |
+| `scripts/check-delegations.py` | Finds missing, disabled and unlisted delegations |
+| `data/` | Sample customer list and sample `az account list` output |
 
 ## Design decisions
 
@@ -67,17 +138,27 @@ From the provider tenant, the customer subscription should now appear in the sub
 |---|---|
 | Group-based authorizations | Joiners and leavers are handled in the provider tenant, with no change in the customer tenant. |
 | Read-only first | Customers approve the smallest access that lets you monitor. Elevated access is a separate, reviewed request. |
+| Change access is eligible, not standing | Nobody holds Contributor by default. Activation needs MFA, a time limit and an approver, and every activation is logged. |
+| Approvers are a different group from engineers | One person cannot both request and approve their own change access. |
 | Subscription scope | Lighthouse delegates subscriptions or resource groups, so the template targets the subscription to keep the standard consistent. |
 | Deterministic names with `guid()` | Re-running the template updates the same offer and does not create duplicates. |
+| A drift check from the provider side | The customer can remove the offer at any time, so the provider needs a regular check rather than an assumption. |
 
-## Onboarding checklist
+## Checklist
 
 - [ ] Customer approves the offer and its roles in writing
-- [ ] Provider groups exist and have an owner
-- [ ] Template deployed and assignment verified
+- [ ] Provider groups exist, each with a named owner
+- [ ] Engineers and approvers are separate groups
+- [ ] Template deployed and assignment verified in the customer tenant
+- [ ] Customer added to `expected-customers.csv` and the check passes
 - [ ] Monitoring and security reporting confirmed from the provider tenant
 - [ ] Access review scheduled for the provider groups
+- [ ] Offboarding step written: remove the assignment and the customer from the list
 
 ## Going further
 
-Wrap the deployment in a pipeline that reads a customer list, deploys the template for each one and records the result. That is the step that turns one onboarding into a repeatable process.
+- Wrap the deployment in a pipeline that reads the customer list, deploys the right offer for each one and records the result.
+- Publish the offer as a managed service offer in the marketplace if customers prefer to accept it there.
+- Add GDAP for Microsoft 365 access so the same groups cover both Azure and Microsoft 365.
+- Send the check output to a ticket queue or Teams channel so findings get an owner.
+- Deploy the landing zone (project 04) straight after onboarding.

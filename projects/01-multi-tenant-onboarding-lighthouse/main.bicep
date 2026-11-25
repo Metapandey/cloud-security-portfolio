@@ -14,6 +14,9 @@ param managedByTenantId string
 @description('Delegations: one object per group and role pair, using Entra group object IDs.')
 param authorizations array
 
+@description('Optional just-in-time roles that provider staff activate with MFA and approval. Leave empty for read-only offers.')
+param eligibleAuthorizations array = []
+
 resource registrationDefinition 'Microsoft.ManagedServices/registrationDefinitions@2022-10-01' = {
   name: guid(mspOfferName, managedByTenantId)
   properties: {
@@ -21,6 +24,7 @@ resource registrationDefinition 'Microsoft.ManagedServices/registrationDefinitio
     description: mspOfferDescription
     managedByTenantId: managedByTenantId
     authorizations: authorizations
+    eligibleAuthorizations: empty(eligibleAuthorizations) ? null : eligibleAuthorizations
   }
 }
 

@@ -1,0 +1,5 @@
+customer,subscription_id,offer
+Contoso Retail,aaaaaaaa-0000-0000-0000-000000000001,baseline
+Fabrikam Health,aaaaaaaa-0000-0000-0000-000000000002,elevated
+Northwind Legal,aaaaaaaa-0000-0000-0000-000000000003,baseline
+Tailspin Manufacturing,aaaaaaaa-0000-0000-0000-000000000004,baseline

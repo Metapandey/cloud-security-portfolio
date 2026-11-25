@@ -8,6 +8,17 @@ All IDs and names in this folder are placeholders. Nothing here comes from a rea
 
 A subscription with nothing around it is where most cloud security problems start: no structure for policy, no central logs, open networks, secrets in odd places and no way to show an auditor what is in place. A landing zone fixes this once, up front. It gives every workload a place to live that already has guardrails, logging and network boundaries, so teams do not each solve security on their own.
 
+### At a glance
+
+| | |
+|---|---|
+| **Scenario** | New subscriptions appear with no guardrails, no central logs and open networks, and an audit is coming. |
+| **Use it when** | You onboard a new customer or business unit to Azure, or need to show ISO 27001, HIPAA, GDPR or SOC 2 controls from day one. |
+| **Look elsewhere when** | You are building a single sandbox (use the Sandbox management group only), or a large enterprise needs the full Azure Landing Zone accelerator. |
+| **You get** | Bicep for management groups, a policy initiative, hub and spoke, logging, Defender for Cloud and Key Vault, plus Arc onboarding and check queries. |
+| **Main tools** | Management groups, Azure Policy, Log Analytics, Defender for Cloud, Key Vault, Azure Arc, Bicep |
+| **Effort** | Half a day to deploy, longer to agree the policy exemptions with the customer. |
+
 ## Where it is used
 
 - Managed services providers that onboard many customers onto one standard
