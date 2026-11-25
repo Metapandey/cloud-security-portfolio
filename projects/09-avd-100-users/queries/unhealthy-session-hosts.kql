@@ -1,0 +1,6 @@
+// Session hosts whose agent or health checks are failing.
+WVDAgentHealthStatus
+| where TimeGenerated > ago(1h)
+| summarize arg_max(TimeGenerated, *) by SessionHostName
+| where Status != "Available"
+| project SessionHostName, Status, LastHeartBeat, AgentVersion, SxSStackVersion

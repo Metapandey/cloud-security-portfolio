@@ -1,0 +1,7 @@
+// Peak concurrent sessions per hour. Compare with the sizing in scripts/size-host-pool.py.
+WVDConnections
+| where TimeGenerated > ago(14d)
+| where State == "Connected"
+| summarize Sessions = dcount(CorrelationId) by bin(TimeGenerated, 1h)
+| summarize PeakSessions = max(Sessions), AvgSessions = round(avg(Sessions), 1) by HourOfDay = hourofday(TimeGenerated)
+| order by HourOfDay asc

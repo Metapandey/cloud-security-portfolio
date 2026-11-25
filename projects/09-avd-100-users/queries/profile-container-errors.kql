@@ -1,0 +1,7 @@
+// FSLogix errors forwarded from the session hosts. Needs the Event log collected by the Azure Monitor agent.
+// Look for repeated errors from one host, which often point to a locked or unreachable profile disk.
+Event
+| where TimeGenerated > ago(24h)
+| where EventLog == "Microsoft-FSLogix-Apps/Admin" and EventLevelName in ("Error", "Warning")
+| summarize Count = count() by Computer, EventID, EventLevelName
+| order by Count desc

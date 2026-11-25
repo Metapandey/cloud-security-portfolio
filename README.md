@@ -22,8 +22,8 @@ Status: done = published in this repo, next = in progress, todo = not started.
 | 06 | [Cross-cloud disaster recovery and migrations](projects/06-cross-cloud-dr-aws) | done |
 | 07 | [Multi-cloud hybrid networking](projects/07-multicloud-hybrid-networking) | done |
 | 08 | [Backup and disaster recovery](projects/08-backup-and-dr) | done |
-| 09 | Azure Virtual Desktop for 100+ users | next |
-| 10 | Infrastructure as code automation | todo |
+| 09 | [Azure Virtual Desktop for 100+ users](projects/09-avd-100-users) | done |
+| 10 | Infrastructure as code automation | next |
 | 11 | Terraform policy and drift control | todo |
 | 12 | CI/CD and SRE platform | todo |
 | 13 | Cost and FinOps programme | todo |

@@ -1,0 +1,157 @@
+# 09. Azure Virtual Desktop for 100+ users
+
+A production Azure Virtual Desktop design for a few hundred users or fewer: pooled host pool, FSLogix profiles on Azure Files, Intune and Conditional Access, scaling plans for ramp-up, peak and off-peak, sizing and performance validation before go-live, and runbooks for day to day operation and disaster recovery.
+
+All names, IDs and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Bicep compiler and PowerShell were not available in the environment that built it, so the Bicep and the PowerShell script were written and read through but not compiled, linted or run. The sizing script was run, and the JSON files were parsed. The KQL was not run against a workspace, and some column names depend on the schema version, so check them with `getschema`. Test everything in a lab first and expect small API fixes.
+
+## Overview
+
+A desktop service for 100 or more people fails in predictable ways: logons are slow because the profile share is throttled, the pool is too small at 9am and too large at midnight, or a Conditional Access rule locks people out on day one. This project covers those points with a sizing script, a Bicep deployment for the pool and the profile storage, FSLogix settings, a report-only Conditional Access policy, KQL for logon time and failures, and a go-live checklist that makes the pilot measurable.
+
+## Where it is used
+
+- Firms with 100 to a few hundred staff who need a secure desktop for remote and contract workers without shipping laptops
+- Finance, banking and legal teams that must keep data off personal devices and show access controls to auditors
+- Healthcare and education sites with shared or rotating staff who need the same desktop from any device
+- Disaster recovery access to line of business systems, where the desktop is the way users reach the recovered application
+
+## My work on this
+
+This folder is a generic rebuild. The real work covered:
+
+- Production Azure Virtual Desktop for 100+ users, using FSLogix on Azure Files with Intune and Conditional Access
+- Scaling plans for ramp-up, peak and off-peak, and operating runbooks
+- At an earlier employer, AVD for an enterprise client and for SAP and Tally disaster recovery
+- Host pool sizing and performance validation before go-live
+
+Not in this folder: the session host image and its build pipeline, the session host deployment itself (hosts join the pool with a registration token from your own process), the Intune policy exports, the network and private endpoint set up for the storage account, customer applications, and any real sizing data. The Conditional Access policy is a starting point for report-only use.
+
+## What it builds
+
+- A host pool, desktop application group, workspace and role assignments in Bicep
+- A scaling plan with weekday ramp-up, peak, ramp-down and off-peak, with start VM on connect
+- A premium Azure Files share for FSLogix profiles, with Entra Kerberos authentication and share soft delete
+- Diagnostics to Log Analytics for the pool and the workspace
+- A sizing script for session hosts and the profile share
+- An FSLogix configuration script and a folder redirections file
+- A Conditional Access policy in Graph format, report-only, for the AVD and Windows Cloud Login apps
+- KQL for connection failures, logon duration, concurrent sessions, scaling decisions, host health and profile errors
+- Runbooks for go-live validation, operations and DR, and a validation record template
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[Users] --> CA{Conditional Access<br/>MFA and compliant device}
+    CA --> GW[AVD gateway and workspace]
+    GW --> HP
+    subgraph Spoke[Spoke virtual network]
+      subgraph HP[Pooled host pool]
+        S1[Session host 1]
+        S2[Session host 2]
+        S3[Session host n]
+      end
+      AF[(Azure Files premium<br/>FSLogix profiles)]
+      PE[Private endpoint]
+    end
+    S1 --> PE
+    S2 --> PE
+    S3 --> PE
+    PE --> AF
+    SP[Scaling plan<br/>ramp-up, peak, off-peak] -->|start and stop| HP
+    HP -->|Entra ID join and Intune| ENT[Entra ID and Intune]
+    HP -.->|diagnostics| LAW[(Log Analytics)]
+```
+
+## Daily scaling profile
+
+```mermaid
+flowchart LR
+    A[Off-peak<br/>minimum hosts] --> B[Ramp-up 07:00<br/>25 percent of hosts, breadth first]
+    B --> C[Peak 09:00<br/>depth first, start on demand]
+    C --> D[Ramp-down 17:30<br/>drain, stop at zero sessions]
+    D --> A
+```
+
+## Deploy
+
+Size the pool and check the output:
+
+```bash
+python3 scripts/size-host-pool.py config/workload-profile.json
+```
+
+With the sample file it prints 96 peak concurrent users, 32 sessions per host, 3 hosts for load, 4 hosts with one spare, a 4500 GiB profile share, 7500 baseline IOPS and an estimated logon storm of 480 IOPS. Replace the sample numbers with pilot data. The users per vCPU values are planning starting points and the load test decides.
+
+Deploy the pool and storage:
+
+```bash
+az group create -n rg-avd -l westeurope
+az deployment group create -g rg-avd -f bicep/main.bicep -p maxSessionLimit=32 profileShareGiB=4500
+```
+
+Replace the placeholder object IDs and workspace ID first. Then:
+
+1. Build the session host image and add hosts to the pool with a registration token from your own process.
+2. Run `fslogix/Set-FslogixConfig.ps1 -WhatIf` on the image, then without `-WhatIf`, or push the same values from Intune.
+3. Create the Conditional Access policy in report-only mode with Microsoft Graph, using the JSON file after replacing the group IDs.
+4. Run the pilot and `runbooks/go-live-validation.md`.
+
+## Verify
+
+```bash
+az desktopvirtualization hostpool show -g rg-avd -n contoso-avd-hp --query "{type:hostPoolType,limit:maxSessionLimit}"
+az desktopvirtualization scaling-plan show -g rg-avd -n contoso-avd-sp --query "schedules[0].name"
+az storage share-rm show --storage-account contosoavdfsl --name profiles --query quota
+```
+
+Then sign in as a pilot user, check a VHDX appears in the profile share, run the KQL in `queries/`, and fill in `templates/performance-validation-record.md`.
+
+## Folder contents
+
+| Path | What it is |
+|---|---|
+| `config/workload-profile.json` | Synthetic sizing input |
+| `scripts/size-host-pool.py` | Host count and profile share estimate |
+| `bicep/main.bicep` | Host pool, app group, workspace, scaling plan, profile storage, diagnostics |
+| `fslogix/` | Configuration script and redirections file |
+| `conditional-access/` | Report-only policy in Graph format |
+| `queries/` | KQL for failures, logon time, sessions, scaling, host health, profile errors |
+| `runbooks/` | Go-live validation, operations, DR for line of business apps |
+| `templates/` | Performance validation record |
+| `docs/intune-and-access.md` | Intune policy areas and the Conditional Access rollout steps |
+
+## Design decisions
+
+| Decision | Reason |
+|---|---|
+| Pooled hosts with depth first at peak | Fewer hosts stay on, and the scaling plan stops empty ones. Breadth first during ramp-up spreads the morning logon load. |
+| Premium Azure Files for profiles | Logon time depends on profile disk latency, and premium shares give steady IOPS. |
+| Entra ID joined hosts with Entra Kerberos for the share | No domain controllers are needed for the desktop service. |
+| Start VM on connect plus a scaling plan | Hosts start for the first user of the day and power down without manual work. |
+| Redirections file for caches | Keeps the profile disk small and logon fast. |
+| Conditional Access starts in report-only | The sign in logs show who would be blocked before anyone is locked out. A break glass group is excluded. |
+| Unmanaged devices get a browser only policy | Personal devices stay useful without allowing data to land on them. |
+| Share size tied to user count and growth | A full or throttled share is the most common cause of slow logons. |
+| Performance validation is a gate | Go-live depends on measured logon time and load results, not on a feeling. |
+
+## Checklist
+
+- [ ] Sizing done from pilot data, not only the sample numbers
+- [ ] Profile share sized with growth and checked against logon storm IOPS
+- [ ] Private endpoint and DNS in place for the storage account
+- [ ] Break glass group excluded from the Conditional Access policy
+- [ ] Policy ran in report-only for a week and the results were reviewed
+- [ ] Scaling plan checked against real arrival times
+- [ ] Load test run, including one host down
+- [ ] Image update and host replacement runbook rehearsed
+- [ ] DR test done for the line of business application desktop
+
+## Going further
+
+- Add session host deployment in code with a custom image and a registration token stored in a vault.
+- Add RDP Shortpath and measure the effect on latency.
+- Add Defender for Endpoint onboarding to the image (see project 32).
+- Add network segmentation and egress controls for the host subnets (see project 43).
+- Add cost reports per host pool using tags (see project 13).
+- Add a second region host pool with a replicated profile share for regional outages.

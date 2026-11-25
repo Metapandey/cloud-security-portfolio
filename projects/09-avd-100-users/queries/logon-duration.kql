@@ -1,0 +1,13 @@
+// Time from connection start to session ready, per user per day. Use it during pilots and after image changes.
+// Needs Connection logs on the host pool. A result over 60 seconds is worth investigating.
+WVDConnections
+| where TimeGenerated > ago(7d)
+| where State in ("Started", "Connected")
+| summarize StartTime = minif(TimeGenerated, State == "Started"),
+            ConnectedTime = minif(TimeGenerated, State == "Connected")
+    by CorrelationId, UserName, SessionHostName
+| where isnotnull(StartTime) and isnotnull(ConnectedTime)
+| extend LogonSeconds = datetime_diff('second', ConnectedTime, StartTime)
+| summarize P50 = percentile(LogonSeconds, 50), P95 = percentile(LogonSeconds, 95), Logons = count()
+    by bin(StartTime, 1d)
+| order by StartTime asc

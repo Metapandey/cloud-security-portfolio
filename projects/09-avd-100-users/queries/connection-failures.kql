@@ -1,0 +1,6 @@
+// Failed connection attempts in the last 24 hours, by error code and user.
+WVDErrors
+| where TimeGenerated > ago(24h)
+| where ServiceError == true or isnotempty(CodeSymbolic)
+| summarize Failures = count(), Users = dcount(UserName) by CodeSymbolic, Source
+| order by Failures desc

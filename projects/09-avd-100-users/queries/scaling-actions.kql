@@ -1,0 +1,7 @@
+// Column names differ between schema versions. Check them with getschema before relying on this query.
+// What the scaling plan decided in the last 24 hours. Check that hosts start before ramp-up load arrives.
+WVDAutoscaleEvaluationPooled
+| where TimeGenerated > ago(24h)
+| project TimeGenerated, HostPoolName = _ResourceId, ScalingPlanSchedule = ScalingPlanScheduleName,
+    ScalingPhase = ScalingEvaluationStartTime, ActiveSessionHosts, TotalSessionHosts, ActionType = ResultType
+| order by TimeGenerated desc

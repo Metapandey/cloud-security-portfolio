@@ -1,0 +1,31 @@
+{
+  "_comment": "Microsoft Graph body for POST /identity/conditionalAccess/policies. Starts in report-only. Replace the placeholder GUIDs. Check the policy in the What If tool and the sign-in logs before enforcing.",
+  "displayName": "CA-AVD-Require-MFA-and-compliant-device (report-only)",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "clientAppTypes": [ "all" ],
+    "applications": {
+      "includeApplications": [
+        "9cdead84-a844-4324-93f2-b2e6bb768d07",
+        "270efc09-cd0d-444b-a71f-39af4910ec45"
+      ]
+    },
+    "users": {
+      "includeGroups": [ "00000000-0000-0000-0000-000000000001" ],
+      "excludeGroups": [ "00000000-0000-0000-0000-000000000002" ]
+    }
+  },
+  "grantControls": {
+    "operator": "AND",
+    "builtInControls": [ "mfa", "compliantDevice" ]
+  },
+  "sessionControls": {
+    "signInFrequency": {
+      "isEnabled": true,
+      "type": "hours",
+      "value": 12,
+      "authenticationType": "primaryAndSecondaryAuthentication",
+      "frequencyInterval": "timeBased"
+    }
+  }
+}

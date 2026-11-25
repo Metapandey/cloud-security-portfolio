@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Keeps caches out of the profile container so it stays small and logon stays fast.
+     Copy to a path set by the RedirXMLSourceFolder value, then test with a pilot user. -->
+<FrxProfileFolderRedirection ExcludeCommonFolders="0">
+  <Excludes>
+    <Exclude Copy="0">AppData\Local\Temp</Exclude>
+    <Exclude Copy="0">AppData\Local\Microsoft\Teams\Cache</Exclude>
+    <Exclude Copy="0">AppData\Local\Microsoft\Edge\User Data\Default\Cache</Exclude>
+    <Exclude Copy="0">AppData\Local\Google\Chrome\User Data\Default\Cache</Exclude>
+    <Exclude Copy="0">AppData\Local\CrashDumps</Exclude>
+  </Excludes>
+</FrxProfileFolderRedirection>
