@@ -1,0 +1,8 @@
+// Items whose protection is stopped or whose latest state is not Protected.
+// Pair with the inventory check in scripts/backup-coverage.py to find assets that were never enrolled.
+CoreAzureBackup
+| where TimeGenerated > ago(2d)
+| where OperationName == "BackupItem"
+| summarize arg_max(TimeGenerated, *) by BackupItemUniqueId
+| where State != "Protected"
+| project BackupItemFriendlyName, BackupItemType, State, TimeGenerated

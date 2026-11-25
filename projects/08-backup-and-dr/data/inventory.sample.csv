@@ -1,0 +1,13 @@
+asset,type,tier,owner,environment
+contoso-sql-01,azure-vm,gold,data-team,prod
+contoso-app-01,azure-vm,silver,app-team,prod
+contoso-app-02,azure-vm,silver,app-team,prod
+contoso-file-01,azure-vm,silver,it-ops,prod
+contoso-dev-01,azure-vm,bronze,app-team,dev
+contoso-dc-01,azure-vm,gold,it-ops,prod
+contoso-laptop-fleet,remote-devices,silver,it-ops,prod
+contoso-m365-mail,m365,m365,it-ops,prod
+contoso-m365-sharepoint,m365,m365,it-ops,prod
+contoso-m365-onedrive,m365,m365,it-ops,prod
+contoso-m365-teams,m365,m365,it-ops,prod
+contoso-legacy-erp,onprem-server,gold,finance-it,prod

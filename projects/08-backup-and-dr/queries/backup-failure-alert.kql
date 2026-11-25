@@ -1,0 +1,7 @@
+// Alert rule query: two or more failed backup jobs for one item in 24 hours.
+// Evaluate every hour, threshold greater than 0 results, route to the on-call action group.
+AddonAzureBackupJobs
+| where TimeGenerated > ago(24h)
+| where JobOperation == "Backup" and JobStatus == "Failed"
+| summarize Failures = count() by BackupItemUniqueId, JobFailureCode
+| where Failures >= 2

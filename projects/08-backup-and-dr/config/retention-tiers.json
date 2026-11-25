@@ -1,0 +1,49 @@
+{
+  "_comment": "Synthetic retention tiers for a generic customer. Tune every number to the customer's own RPO, RTO, legal and cost needs.",
+  "tiers": [
+    {
+      "name": "gold",
+      "description": "Business critical servers and databases",
+      "backupFrequencyHours": 4,
+      "rpoHours": 4,
+      "rtoHours": 4,
+      "dailyDays": 30,
+      "weeklyWeeks": 12,
+      "monthlyMonths": 12,
+      "drReplication": true
+    },
+    {
+      "name": "silver",
+      "description": "Important line of business servers",
+      "backupFrequencyHours": 24,
+      "rpoHours": 24,
+      "rtoHours": 12,
+      "dailyDays": 14,
+      "weeklyWeeks": 8,
+      "monthlyMonths": 6,
+      "drReplication": true
+    },
+    {
+      "name": "bronze",
+      "description": "Test, development and low impact servers",
+      "backupFrequencyHours": 24,
+      "rpoHours": 48,
+      "rtoHours": 72,
+      "dailyDays": 7,
+      "weeklyWeeks": 4,
+      "monthlyMonths": 0,
+      "drReplication": false
+    },
+    {
+      "name": "m365",
+      "description": "Exchange Online, SharePoint, OneDrive and Teams data in a third party backup",
+      "backupFrequencyHours": 8,
+      "rpoHours": 8,
+      "rtoHours": 24,
+      "dailyDays": 90,
+      "weeklyWeeks": 52,
+      "monthlyMonths": 36,
+      "drReplication": false
+    }
+  ]
+}

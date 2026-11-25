@@ -1,0 +1,9 @@
+// Backup items with no successful backup inside the window set below (hours).
+let rpoHours = 26;
+AddonAzureBackupJobs
+| where TimeGenerated > ago(14d)
+| where JobOperation == "Backup" and JobStatus == "Completed"
+| summarize LastGood = max(JobStartDateTime) by BackupItemUniqueId
+| where LastGood < ago(rpoHours * 1h)
+| extend HoursSinceGood = datetime_diff('hour', now(), LastGood)
+| order by HoursSinceGood desc

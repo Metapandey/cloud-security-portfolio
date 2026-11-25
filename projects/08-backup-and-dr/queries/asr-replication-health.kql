@@ -1,0 +1,7 @@
+// Latest replication health and recovery point age of Site Recovery items.
+ASRReplicatedItems
+| where TimeGenerated > ago(1d)
+| summarize arg_max(TimeGenerated, *) by Name
+| project Name, ReplicationHealth, FailoverHealth, RPOInSeconds,
+    RpoMinutes = round(todouble(RPOInSeconds) / 60, 1), ProtectionState
+| order by RPOInSeconds desc

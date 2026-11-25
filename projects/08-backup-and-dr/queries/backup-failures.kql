@@ -1,0 +1,8 @@
+// Failed backup jobs in the last 7 days, grouped by item and failure code.
+// Needs the vault diagnostic setting to send logs to this workspace (resource specific tables).
+AddonAzureBackupJobs
+| where TimeGenerated > ago(7d)
+| where JobOperation == "Backup" and JobStatus == "Failed"
+| summarize Failures = count(), LastFailure = max(TimeGenerated)
+    by BackupItemUniqueId, JobFailureCode
+| order by Failures desc
