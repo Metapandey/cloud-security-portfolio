@@ -68,13 +68,29 @@ jobs:
           terraform_wrapper: false
 
       - name: terraform fmt
-        run: terraform fmt -check -recursive -diff
+        run: |
+          files=$(terraform fmt -check -recursive -list=true || true)
+          [ -z "$files" ] && exit 0
+          for f in $files; do
+            d=$(terraform fmt -diff -check "$f" 2>&1 | head -40 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')
+            echo "::error file=${{ matrix.path }}/$f,title=terraform fmt::$d"
+          done
+          exit 3
 
       - name: terraform init (no backend)
         run: terraform init -backend=false -input=false -no-color
 
       - name: terraform validate
-        run: terraform validate -no-color
+        run: |
+          if ! terraform validate -no-color > validate.txt 2>&1; then
+            cat validate.txt
+            echo "::error title=terraform validate ${{ matrix.id }}::$(sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g' validate.txt | head -c 3000)"
+            exit 1
+          fi
+          cat validate.txt
+          if grep -q "Warning" validate.txt; then
+            echo "::warning title=terraform validate ${{ matrix.id }}::$(sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g' validate.txt | head -c 3000)"
+          fi
 
       - uses: terraform-linters/setup-tflint@v4
         with:
@@ -132,7 +148,7 @@ jobs:
           python3 - <<'PY'
           import glob, yaml
           for f in glob.glob("**/*.y*ml", recursive=True):
-              yaml.safe_load(open(f))
+              list(yaml.safe_load_all(open(f)))
           PY
           find . -name '*.py' -not -path './.git/*' -print0 | xargs -0 -n1 python3 -m py_compile
           find . -name '*.sh' -not -path './.git/*' -print0 | xargs -0 -n1 bash -n
