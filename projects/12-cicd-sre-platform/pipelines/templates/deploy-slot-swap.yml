@@ -1,0 +1,70 @@
+# Shared deploy template: deploy to the staging slot, smoke test, swap, and swap back if the check after swap fails.
+parameters:
+  - name: environment
+    type: string
+  - name: appName
+    type: string
+  - name: resourceGroup
+    type: string
+  - name: image
+    type: string
+  - name: serviceConnection
+    type: string
+  - name: healthPath
+    type: string
+    default: /healthz
+
+jobs:
+  - deployment: Deploy
+    environment: ${{ parameters.environment }}
+    pool:
+      vmImage: ubuntu-latest
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+            - task: AzureCLI@2
+              displayName: Deploy to staging slot and smoke test
+              inputs:
+                azureSubscription: ${{ parameters.serviceConnection }}
+                scriptType: bash
+                scriptLocation: inlineScript
+                inlineScript: |
+                  set -euo pipefail
+                  az webapp config container set -g ${{ parameters.resourceGroup }} -n ${{ parameters.appName }} \
+                    --slot staging --container-image-name ${{ parameters.image }}
+                  host=$(az webapp show -g ${{ parameters.resourceGroup }} -n ${{ parameters.appName }} --slot staging --query defaultHostName -o tsv)
+                  for i in $(seq 1 20); do
+                    code=$(curl -s -o /dev/null -w '%{http_code}' "https://$host${{ parameters.healthPath }}" || true)
+                    [ "$code" = "200" ] && { echo "Staging healthy"; exit 0; }
+                    sleep 15
+                  done
+                  echo "Staging slot did not become healthy"; exit 1
+
+            - task: AzureCLI@2
+              displayName: Swap to production
+              inputs:
+                azureSubscription: ${{ parameters.serviceConnection }}
+                scriptType: bash
+                scriptLocation: inlineScript
+                inlineScript: |
+                  az webapp deployment slot swap -g ${{ parameters.resourceGroup }} -n ${{ parameters.appName }} \
+                    --slot staging --target-slot production
+
+            - task: AzureCLI@2
+              displayName: Check production, swap back on failure
+              inputs:
+                azureSubscription: ${{ parameters.serviceConnection }}
+                scriptType: bash
+                scriptLocation: inlineScript
+                inlineScript: |
+                  host=$(az webapp show -g ${{ parameters.resourceGroup }} -n ${{ parameters.appName }} --query defaultHostName -o tsv)
+                  for i in $(seq 1 10); do
+                    code=$(curl -s -o /dev/null -w '%{http_code}' "https://$host${{ parameters.healthPath }}" || true)
+                    [ "$code" = "200" ] && { echo "Production healthy"; exit 0; }
+                    sleep 10
+                  done
+                  echo "Production unhealthy after swap, swapping back"
+                  az webapp deployment slot swap -g ${{ parameters.resourceGroup }} -n ${{ parameters.appName }} \
+                    --slot staging --target-slot production
+                  exit 1

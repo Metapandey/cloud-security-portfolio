@@ -1,0 +1,8 @@
+// Error budget left for the availability SLO over the 28 day window.
+let objective = 0.999;
+AppRequests
+| where TimeGenerated > ago(28d)
+| where AppRoleName == "checkout-api"
+| summarize Total = sum(ItemCount), Bad = sumif(ItemCount, toint(ResultCode) >= 500)
+| extend Attained = 1.0 - todouble(Bad) / Total
+| extend BudgetLeftPct = round(100.0 * (1.0 - (todouble(Bad) / Total) / (1.0 - objective)), 1)

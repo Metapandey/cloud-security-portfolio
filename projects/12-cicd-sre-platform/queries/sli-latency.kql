@@ -1,0 +1,8 @@
+// Latency SLI: share of requests answered in under 400 ms, plus p95 for context.
+AppRequests
+| where TimeGenerated > ago(28d)
+| where AppRoleName == "checkout-api"
+| summarize Total = sum(ItemCount), Slow = sumif(ItemCount, DurationMs >= 400), P95 = percentile(DurationMs, 95)
+    by bin(TimeGenerated, 1h)
+| extend UnderThresholdPct = round(100.0 * (Total - Slow) / Total, 3)
+| order by TimeGenerated asc

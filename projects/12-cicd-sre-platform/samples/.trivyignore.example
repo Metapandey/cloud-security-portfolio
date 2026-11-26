@@ -1,0 +1,3 @@
+# CVE ID, then reason, owner and expiry on the comment line above it.
+# No fix available upstream, not reachable in our use of the library. Owner: payments-team. Expires 2027-01-31.
+CVE-0000-00000

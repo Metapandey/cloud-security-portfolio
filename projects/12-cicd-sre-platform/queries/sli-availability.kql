@@ -1,0 +1,8 @@
+// Availability SLI per hour over the SLO window: share of requests without a 5xx.
+// Table: AppRequests (workspace-based Application Insights).
+AppRequests
+| where TimeGenerated > ago(28d)
+| where AppRoleName == "checkout-api"
+| summarize Total = sum(ItemCount), Bad = sumif(ItemCount, toint(ResultCode) >= 500) by bin(TimeGenerated, 1h)
+| extend AvailabilityPct = round(100.0 * (Total - Bad) / Total, 3)
+| order by TimeGenerated asc

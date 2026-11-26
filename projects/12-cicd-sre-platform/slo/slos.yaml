@@ -1,0 +1,27 @@
+# Service level objectives for one example service. Synthetic targets.
+service: checkout-api
+owner: payments-team
+window_days: 28
+
+slis:
+  - name: availability
+    description: Share of requests that did not fail with a server error (5xx)
+    good: total - errors_5xx
+    objective: 99.9
+  - name: latency
+    description: Share of requests answered in under 400 ms
+    good: total - slow_over_400ms
+    objective: 99.0
+
+# Multi-window burn rate alerts. A burn rate of 1 uses the whole budget in exactly one window.
+alerts:
+  - name: fast-burn
+    long_window_hours: 1
+    short_window_hours: 0.0833   # 5 minutes, checked by the KQL alert, not by the hourly report
+    burn_rate: 14.4              # 2 percent of a 28 day budget in one hour
+    action: page
+  - name: slow-burn
+    long_window_hours: 6
+    short_window_hours: 0.5
+    burn_rate: 6                 # 5 percent of the budget in six hours
+    action: ticket

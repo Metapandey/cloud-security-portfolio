@@ -1,0 +1,84 @@
+# Shared build template: unit tests, SAST, dependency scan, container build, container scan, push.
+# Any finding at or above failOnSeverity fails the build. Results are published as SARIF for review.
+parameters:
+  - name: imageName
+    type: string
+  - name: acrName
+    type: string
+  - name: serviceConnection
+    type: string
+  - name: failOnSeverity
+    type: string
+    default: HIGH
+    values: [ CRITICAL, HIGH, MEDIUM ]
+
+jobs:
+  - job: BuildAndScan
+    pool:
+      vmImage: ubuntu-latest
+    variables:
+      trivyVersion: 0.56.2
+    steps:
+      - checkout: self
+
+      - bash: |
+          set -euo pipefail
+          python3 -m pip install -q -r requirements.txt pytest
+          python3 -m pytest -q --junitxml=test-results.xml
+        displayName: Unit tests
+
+      - task: PublishTestResults@2
+        condition: always()
+        inputs:
+          testResultsFiles: test-results.xml
+
+      - bash: |
+          set -euo pipefail
+          python3 -m pip install -q semgrep
+          semgrep scan --config p/default --sarif --output sast.sarif --error --severity ERROR
+        displayName: SAST (Semgrep)
+
+      - bash: |
+          set -euo pipefail
+          curl -sSL "https://github.com/aquasecurity/trivy/releases/download/v$(trivyVersion)/trivy_$(trivyVersion)_Linux-64bit.tar.gz" | tar xz trivy
+          sev="${{ parameters.failOnSeverity }}"
+          [ "$sev" = "MEDIUM" ] && sev="MEDIUM,HIGH,CRITICAL"
+          [ "$sev" = "HIGH" ] && sev="HIGH,CRITICAL"
+          echo "##vso[task.setvariable variable=sevList]$sev"
+          ./trivy fs --scanners vuln,secret --severity "$sev" --exit-code 1 --ignorefile .trivyignore \
+            --format sarif --output deps.sarif .
+        displayName: Dependency and secret scan (Trivy)
+
+      - task: AzureCLI@2
+        displayName: Build image
+        inputs:
+          azureSubscription: ${{ parameters.serviceConnection }}
+          scriptType: bash
+          scriptLocation: inlineScript
+          inlineScript: |
+            set -euo pipefail
+            docker build -t ${{ parameters.acrName }}.azurecr.io/${{ parameters.imageName }}:$(Build.BuildId) .
+
+      - bash: |
+          set -euo pipefail
+          ./trivy image --severity "$(sevList)" --exit-code 1 --ignore-unfixed --ignorefile .trivyignore \
+            --format sarif --output image.sarif \
+            ${{ parameters.acrName }}.azurecr.io/${{ parameters.imageName }}:$(Build.BuildId)
+        displayName: Container image scan (Trivy)
+
+      - task: AzureCLI@2
+        displayName: Push image (main branch only)
+        condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+        inputs:
+          azureSubscription: ${{ parameters.serviceConnection }}
+          scriptType: bash
+          scriptLocation: inlineScript
+          inlineScript: |
+            set -euo pipefail
+            az acr login -n ${{ parameters.acrName }}
+            docker push ${{ parameters.acrName }}.azurecr.io/${{ parameters.imageName }}:$(Build.BuildId)
+
+      - publish: $(System.DefaultWorkingDirectory)
+        artifact: CodeAnalysisLogs
+        condition: always()
+        displayName: Publish SARIF results

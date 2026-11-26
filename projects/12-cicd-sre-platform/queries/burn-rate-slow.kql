@@ -1,0 +1,17 @@
+// Slow burn alert (ticket): burn rate over 6 in BOTH the last 6 hours and the last 30 minutes.
+// The short window stops the alert as soon as the problem is fixed. Returns a row only when it should fire.
+let objective = 0.999;
+let budget = 1.0 - objective;
+let threshold = 6.0;
+let burn = (window: timespan) {
+    AppRequests
+    | where TimeGenerated > ago(window)
+    | where AppRoleName == "checkout-api"
+    | summarize Total = sum(ItemCount), Bad = sumif(ItemCount, toint(ResultCode) >= 500)
+    | extend BurnRate = iff(Total == 0, 0.0, (todouble(Bad) / Total) / budget)
+    | project BurnRate
+};
+let longBurn = toscalar(burn(6h));
+let shortBurn = toscalar(burn(30m));
+print LongWindowBurn = round(longBurn, 1), ShortWindowBurn = round(shortBurn, 1)
+| where LongWindowBurn > threshold and ShortWindowBurn > threshold

@@ -1,0 +1,49 @@
+# Application pipeline built only from shared templates.
+# Build and scan on every PR, deploy to dev on main, deploy to prod through an approved environment with a slot swap.
+trigger:
+  branches:
+    include: [ main ]
+
+pr:
+  branches:
+    include: [ main ]
+
+variables:
+  serviceConnection: sc-app-federated   # workload identity federation, placeholder
+  acrName: acrcontososhared
+  imageName: checkout-api
+  appName: app-contoso-checkout
+
+stages:
+  - stage: Build
+    jobs:
+      - template: templates/build-and-scan.yml
+        parameters:
+          imageName: $(imageName)
+          acrName: $(acrName)
+          serviceConnection: $(serviceConnection)
+          failOnSeverity: HIGH
+
+  - stage: Dev
+    dependsOn: Build
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - template: templates/deploy-slot-swap.yml
+        parameters:
+          environment: checkout-dev
+          appName: $(appName)-dev
+          resourceGroup: rg-contoso-dev-app
+          image: $(acrName).azurecr.io/$(imageName):$(Build.BuildId)
+          serviceConnection: $(serviceConnection)
+
+  - stage: Prod
+    dependsOn: Dev
+    condition: succeeded()
+    jobs:
+      - template: templates/deploy-slot-swap.yml
+        parameters:
+          environment: checkout-prod     # Approvals and business hours checks live on this environment
+          appName: $(appName)-prod
+          resourceGroup: rg-contoso-prod-app
+          image: $(acrName).azurecr.io/$(imageName):$(Build.BuildId)
+          serviceConnection: $(serviceConnection)
