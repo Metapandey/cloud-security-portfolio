@@ -1,0 +1,236 @@
+# Plan or apply one stack on demand.
+# Plan: OIDC login, remote state, plan, policy gate (project 11), plan saved as an artifact.
+# Apply: only the saved plan, only after a reviewer approves the "production" environment.
+#
+# One-time set up (see docs/terraform-workflow.md):
+#   Repository variables: AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID,
+#                         TFSTATE_RESOURCE_GROUP, TFSTATE_STORAGE_ACCOUNT,
+#                         AWS_ROLE_ARN, AWS_REGION (AWS stacks), GCP_WIF_PROVIDER, GCP_SERVICE_ACCOUNT (GCP stacks)
+#   Secrets:   TFVARS_<STACK_ID> holding the real terraform.tfvars content for that stack
+#   Environments: "plan" (no reviewers) and "production" (required reviewers)
+name: terraform-deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      stack:
+        description: Stack to plan or apply
+        required: true
+        type: choice
+        options:
+          - P01_LIGHTHOUSE
+          - P02_AKS
+          - P03_LAKEHOUSE
+          - P04_LANDING_ZONE
+          - P05_SITE_RECOVERY
+          - P06_AWS_DR_SITE
+          - P07_AWS_TRANSIT
+          - P07_AZURE_EXPRESSROUTE
+          - P07_GCP_INTERCONNECT
+          - P08_BACKUP
+          - P09_AVD
+          - P10_CUSTOMER_BASELINE
+          - P12_SLO_ALERTS
+      action:
+        description: plan only, or plan then apply after approval
+        required: true
+        type: choice
+        default: plan
+        options: [ plan, apply ]
+      destroy:
+        description: Plan a destroy instead (still needs approval to apply)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: terraform-${{ inputs.stack }}
+  cancel-in-progress: false
+
+env:
+  TF_VERSION: 1.9.8
+  TF_IN_AUTOMATION: "true"
+  ARM_USE_OIDC: "true"
+  ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+  ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+  ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    environment: plan
+    outputs:
+      path: ${{ steps.stack.outputs.path }}
+      cloud: ${{ steps.stack.outputs.cloud }}
+      changes: ${{ steps.plan.outputs.changes }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve stack
+        id: stack
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/tf_stacks.py one "${{ inputs.stack }}" > stack.json
+          echo "path=$(python3 -c 'import json; print(json.load(open("stack.json"))["include"][0]["path"])')" >> "$GITHUB_OUTPUT"
+          echo "cloud=$(python3 -c 'import json; print(json.load(open("stack.json"))["include"][0]["cloud"])')" >> "$GITHUB_OUTPUT"
+
+      - name: Check set up
+        run: |
+          missing=""
+          for v in AZURE_CLIENT_ID AZURE_TENANT_ID AZURE_SUBSCRIPTION_ID TFSTATE_RESOURCE_GROUP TFSTATE_STORAGE_ACCOUNT; do
+            [ -n "$(eval echo \${$v:-})" ] || missing="$missing $v"
+          done
+          if [ -n "$missing" ]; then echo "Missing repository variables:$missing. See docs/terraform-workflow.md"; exit 1; fi
+          if [ -z "$TFVARS" ]; then echo "Secret TFVARS_${{ inputs.stack }} is not set. Add the stack's real tfvars as that secret."; exit 1; fi
+        env:
+          AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+          AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          TFSTATE_RESOURCE_GROUP: ${{ vars.TFSTATE_RESOURCE_GROUP }}
+          TFSTATE_STORAGE_ACCOUNT: ${{ vars.TFSTATE_STORAGE_ACCOUNT }}
+          TFVARS: ${{ secrets[format('TFVARS_{0}', inputs.stack)] }}
+
+      # State always lives in Azure storage, so the Azure login runs for every stack.
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        if: steps.stack.outputs.cloud == 'aws'
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - uses: google-github-actions/auth@v2
+        if: steps.stack.outputs.cloud == 'gcp'
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+
+      - name: Write backend and variables
+        working-directory: ${{ steps.stack.outputs.path }}
+        run: |
+          set -euo pipefail
+          printf 'terraform {\n  backend "azurerm" {}\n}\n' > backend_override.tf
+          printf '%s\n' "$TFVARS" > ci.auto.tfvars
+        env:
+          TFVARS: ${{ secrets[format('TFVARS_{0}', inputs.stack)] }}
+
+      - name: terraform init
+        working-directory: ${{ steps.stack.outputs.path }}
+        run: |
+          terraform init -input=false -no-color \
+            -backend-config="resource_group_name=${{ vars.TFSTATE_RESOURCE_GROUP }}" \
+            -backend-config="storage_account_name=${{ vars.TFSTATE_STORAGE_ACCOUNT }}" \
+            -backend-config="container_name=tfstate" \
+            -backend-config="key=${{ inputs.stack }}.tfstate" \
+            -backend-config="use_oidc=true" \
+            -backend-config="use_azuread_auth=true"
+
+      - name: terraform plan
+        id: plan
+        working-directory: ${{ steps.stack.outputs.path }}
+        run: |
+          set +e
+          terraform plan -input=false -no-color -lock-timeout=5m -detailed-exitcode \
+            ${{ inputs.destroy && '-destroy' || '' }} -out tfplan > plan.txt
+          code=$?
+          set -e
+          cat plan.txt
+          [ $code -eq 1 ] && exit 1
+          echo "changes=$([ $code -eq 2 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          terraform show -json tfplan > tfplan.json
+
+      - name: Policy gate (project 11 rules)
+        working-directory: ${{ steps.stack.outputs.path }}
+        run: |
+          set +e
+          python3 "$GITHUB_WORKSPACE/projects/11-terraform-policy-drift/scripts/check_plan.py" tfplan.json \
+            --exceptions "$GITHUB_WORKSPACE/projects/11-terraform-policy-drift/policy/exceptions.json" --markdown > policy.md
+          status=$?
+          cat policy.md
+          exit $status
+
+      - name: Summary
+        if: always()
+        working-directory: ${{ steps.stack.outputs.path }}
+        run: |
+          {
+            echo "### ${{ inputs.stack }}: ${{ inputs.destroy && 'destroy ' || '' }}plan"
+            echo '```'; grep -E "^Plan:|No changes" plan.txt 2>/dev/null || echo "plan did not finish"; echo '```'
+            echo "#### Policy"; cat policy.md 2>/dev/null || echo "not run"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # The plan file can hold sensitive values, so it is kept for one day only.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tfplan-${{ inputs.stack }}
+          path: |
+            ${{ steps.stack.outputs.path }}/tfplan
+            ${{ steps.stack.outputs.path }}/tfplan.json
+            ${{ steps.stack.outputs.path }}/plan.txt
+          retention-days: 1
+
+  apply:
+    needs: plan
+    if: inputs.action == 'apply' && needs.plan.outputs.changes == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        if: needs.plan.outputs.cloud == 'aws'
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - uses: google-github-actions/auth@v2
+        if: needs.plan.outputs.cloud == 'gcp'
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: tfplan-${{ inputs.stack }}
+          path: ${{ needs.plan.outputs.path }}
+
+      - name: Apply the reviewed plan
+        working-directory: ${{ needs.plan.outputs.path }}
+        run: |
+          set -euo pipefail
+          printf 'terraform {\n  backend "azurerm" {}\n}\n' > backend_override.tf
+          printf '%s\n' "$TFVARS" > ci.auto.tfvars
+          terraform init -input=false -no-color \
+            -backend-config="resource_group_name=${{ vars.TFSTATE_RESOURCE_GROUP }}" \
+            -backend-config="storage_account_name=${{ vars.TFSTATE_STORAGE_ACCOUNT }}" \
+            -backend-config="container_name=tfstate" \
+            -backend-config="key=${{ inputs.stack }}.tfstate" \
+            -backend-config="use_oidc=true" \
+            -backend-config="use_azuread_auth=true"
+          # A saved plan refuses to apply if state changed after it was made.
+          terraform apply -input=false -no-color tfplan
+        env:
+          TFVARS: ${{ secrets[format('TFVARS_{0}', inputs.stack)] }}

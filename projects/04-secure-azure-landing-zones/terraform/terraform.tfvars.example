@@ -1,0 +1,6 @@
+platform_subscription_id = "00000000-0000-0000-0000-000000000000"
+prefix                   = "contoso"
+root_display_name        = "Contoso"
+deploy_management_groups = true
+policy_enforce           = false
+deploy_firewall          = false

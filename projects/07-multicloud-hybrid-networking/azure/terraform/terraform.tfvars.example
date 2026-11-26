@@ -1,0 +1,6 @@
+subscription_id       = "00000000-0000-0000-0000-000000000000"
+prefix                = "contoso-hub"
+service_provider_name = "Example Provider"
+peering_location      = "Example Location"
+bandwidth_in_mbps     = 1000
+deploy_connection     = false

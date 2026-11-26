@@ -1,0 +1,165 @@
+# Validates every Terraform stack a change touches. No cloud credentials needed.
+# Blocking: terraform fmt, init (no backend) and validate.
+# Reported: TFLint and Checkov findings go to the job summary and a SARIF artifact.
+name: terraform-ci
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terraform-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TF_VERSION: 1.9.8
+  TF_IN_AUTOMATION: "true"
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+      count: ${{ steps.pick.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pick stacks
+        id: pick
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD > changed.txt
+            out=$(python3 .github/scripts/tf_stacks.py changed changed.txt)
+          elif [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" > changed.txt
+            out=$(python3 .github/scripts/tf_stacks.py changed changed.txt)
+          else
+            out=$(python3 .github/scripts/tf_stacks.py all)
+          fi
+          echo "matrix=$(echo "$out" | python3 -c 'import json,sys; print(json.dumps({"include": json.load(sys.stdin)["include"]}))')" >> "$GITHUB_OUTPUT"
+          echo "count=$(echo "$out" | python3 -c 'import json,sys; print(json.load(sys.stdin)["count"])')" >> "$GITHUB_OUTPUT"
+          echo "$out" | python3 -c 'import json,sys; [print(s["id"], s["path"]) for s in json.load(sys.stdin)["include"]]'
+
+  validate:
+    needs: discover
+    if: needs.discover.outputs.count != '0'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.discover.outputs.matrix) }}
+    name: validate ${{ matrix.id }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.path }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+
+      - name: terraform fmt
+        run: terraform fmt -check -recursive -diff
+
+      - name: terraform init (no backend)
+        run: terraform init -backend=false -input=false -no-color
+
+      - name: terraform validate
+        run: terraform validate -no-color
+
+      - uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: v0.53.0
+
+      - name: TFLint (reported)
+        continue-on-error: true
+        run: |
+          tflint --init --config "$GITHUB_WORKSPACE/.tflint.hcl"
+          tflint --config "$GITHUB_WORKSPACE/.tflint.hcl" --format compact | tee tflint.txt
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Checkov (reported)
+        continue-on-error: true
+        run: |
+          pip install -q checkov
+          checkov -d . --framework terraform --quiet --compact --soft-fail \
+            --output cli --output sarif --output-file-path console,checkov.sarif | tee checkov.txt
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### ${{ matrix.id }} (${{ matrix.cloud }})"
+            echo "fmt, init and validate passed if this job is green."
+            echo
+            echo "<details><summary>TFLint</summary>"; echo; echo '```'; cat tflint.txt 2>/dev/null || echo "not run"; echo '```'; echo "</details>"
+            echo "<details><summary>Checkov failed checks</summary>"; echo; echo '```'; grep -E "^Check:|FAILED" checkov.txt 2>/dev/null | head -80 || echo "not run"; echo '```'; echo "</details>"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scan-${{ matrix.id }}
+          path: |
+            ${{ matrix.path }}/checkov.sarif
+            ${{ matrix.path }}/tflint.txt
+          if-no-files-found: ignore
+          retention-days: 14
+
+  repo-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stack registry is complete
+        run: python3 .github/scripts/tf_stacks.py all > /dev/null
+
+      - name: JSON, YAML and Python syntax
+        run: |
+          set -euo pipefail
+          pip install -q pyyaml
+          find . -name '*.json' -not -path './.git/*' -print0 | xargs -0 -n1 python3 -m json.tool > /dev/null
+          python3 - <<'PY'
+          import glob, yaml
+          for f in glob.glob("**/*.y*ml", recursive=True):
+              yaml.safe_load(open(f))
+          PY
+          find . -name '*.py' -not -path './.git/*' -print0 | xargs -0 -n1 python3 -m py_compile
+          find . -name '*.sh' -not -path './.git/*' -print0 | xargs -0 -n1 bash -n
+
+      - name: Policy checker against its own samples
+        working-directory: projects/11-terraform-policy-drift
+        run: |
+          python3 scripts/check_plan.py samples/plan-good.json --exceptions policy/exceptions.json --today 2026-11-27
+          if python3 scripts/check_plan.py samples/plan-bad.json --exceptions policy/exceptions.json --today 2026-11-27; then
+            echo "bad plan should have been blocked"; exit 1
+          fi
+
+      - name: Writing rules (no long dashes)
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          bad = []
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if d != ".git"]
+              for f in files:
+                  p = os.path.join(root, f)
+                  try:
+                      text = open(p, encoding="utf-8").read()
+                  except (UnicodeDecodeError, OSError):
+                      continue
+                  if "\u2013" in text or "\u2014" in text:
+                      bad.append(p)
+          print("\n".join(bad))
+          sys.exit(1 if bad else 0)
+          PY

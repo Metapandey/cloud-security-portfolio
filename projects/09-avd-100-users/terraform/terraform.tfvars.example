@@ -1,0 +1,9 @@
+subscription_id       = "00000000-0000-0000-0000-000000000000"
+prefix                = "contoso-avd"
+max_sessions_per_host = 32
+profile_share_gib     = 1500
+user_group_object_id  = "00000000-0000-0000-0000-000000000000"
+
+# Production: pass the private endpoint subnet and DNS zone, which turns off public access to the share.
+# private_endpoint_subnet_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-network/providers/Microsoft.Network/virtualNetworks/vnet-avd/subnets/snet-pe"
+# file_private_dns_zone_id   = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dns/providers/Microsoft.Network/privateDnsZones/privatelink.file.core.windows.net"

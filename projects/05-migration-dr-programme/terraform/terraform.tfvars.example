@@ -1,0 +1,15 @@
+subscription_id = "00000000-0000-0000-0000-000000000000"
+prefix          = "contoso"
+source_location = "westeurope"
+target_location = "northeurope"
+
+# Wave one: add VMs here once the vault, policy and mappings exist.
+replicated_vms = {
+  # "vm-app-01" = {
+  #   vm_id              = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-app/providers/Microsoft.Compute/virtualMachines/vm-app-01"
+  #   os_disk_id         = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-app/providers/Microsoft.Compute/disks/vm-app-01-os"
+  #   os_disk_type       = "Premium_LRS"
+  #   nic_id             = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-app/providers/Microsoft.Network/networkInterfaces/vm-app-01-nic"
+  #   target_subnet_name = "snet-app"
+  # }
+}

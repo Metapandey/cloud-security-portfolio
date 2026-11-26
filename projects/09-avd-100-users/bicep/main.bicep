@@ -203,7 +203,7 @@ resource hpDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
       { category: 'Connection', enabled: true }
       { category: 'HostRegistration', enabled: true }
       { category: 'AgentHealthStatus', enabled: true }
-      { category: 'Autoscale', enabled: true }
+      { category: 'AutoscaleEvaluationPooled', enabled: true }
     ]
   }
 }

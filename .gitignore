@@ -1,0 +1,10 @@
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+tfplan
+tfplan.json
+ci.auto.tfvars
+backend_override.tf
+terraform.tfvars
+__pycache__/

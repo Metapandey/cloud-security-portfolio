@@ -1,0 +1,18 @@
+{
+  "_comment": "Every Terraform root module in the repo. id is used for workflow inputs and for the TFVARS_<id> secret. drift true adds the stack to the weekly drift check once it is deployed.",
+  "stacks": [
+    { "id": "P01_LIGHTHOUSE",          "path": "projects/01-multi-tenant-onboarding-lighthouse/terraform",   "cloud": "azure", "drift": false },
+    { "id": "P02_AKS",                 "path": "projects/02-aks-platform/terraform",                          "cloud": "azure", "drift": false },
+    { "id": "P03_LAKEHOUSE",           "path": "projects/03-lakehouse-data-platform/terraform",               "cloud": "azure", "drift": false },
+    { "id": "P04_LANDING_ZONE",        "path": "projects/04-secure-azure-landing-zones/terraform",            "cloud": "azure", "drift": false },
+    { "id": "P05_SITE_RECOVERY",       "path": "projects/05-migration-dr-programme/terraform",                "cloud": "azure", "drift": false },
+    { "id": "P06_AWS_DR_SITE",         "path": "projects/06-cross-cloud-dr-aws/terraform",                    "cloud": "aws",   "drift": false },
+    { "id": "P07_AWS_TRANSIT",         "path": "projects/07-multicloud-hybrid-networking/aws",                "cloud": "aws",   "drift": false },
+    { "id": "P07_AZURE_EXPRESSROUTE",  "path": "projects/07-multicloud-hybrid-networking/azure/terraform",    "cloud": "azure", "drift": false },
+    { "id": "P07_GCP_INTERCONNECT",    "path": "projects/07-multicloud-hybrid-networking/gcp",                "cloud": "gcp",   "drift": false },
+    { "id": "P08_BACKUP",              "path": "projects/08-backup-and-dr/terraform",                         "cloud": "azure", "drift": false },
+    { "id": "P09_AVD",                 "path": "projects/09-avd-100-users/terraform",                         "cloud": "azure", "drift": false },
+    { "id": "P10_CUSTOMER_BASELINE",   "path": "projects/10-iac-automation/terraform/stacks/customer-baseline", "cloud": "azure", "drift": false },
+    { "id": "P12_SLO_ALERTS",          "path": "projects/12-cicd-sre-platform/terraform",                     "cloud": "azure", "drift": false }
+  ]
+}

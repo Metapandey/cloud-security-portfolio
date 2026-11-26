@@ -1,0 +1,3 @@
+subscription_id            = "00000000-0000-0000-0000-000000000000"
+log_analytics_workspace_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-monitor/providers/Microsoft.OperationalInsights/workspaces/law-contoso"
+# paging_webhook_url comes from TF_VAR_paging_webhook_url (a pipeline secret), never from this file.

@@ -1,0 +1,7 @@
+subscription_id = "00000000-0000-0000-0000-000000000000"
+vault_name      = "rsv-contoso-backup"
+storage_mode    = "GeoRedundant"
+
+protected_vms = {
+  # "contoso-sql-01" = { vm_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-app/providers/Microsoft.Compute/virtualMachines/contoso-sql-01", tier = "gold" }
+}

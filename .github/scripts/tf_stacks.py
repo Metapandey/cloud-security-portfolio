@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Pick Terraform stacks for a workflow run and print a GitHub Actions matrix.
+
+Usage:
+  tf_stacks.py all                      every stack
+  tf_stacks.py changed <files.txt>      stacks whose project folder has a changed file
+  tf_stacks.py drift                    stacks with drift enabled
+  tf_stacks.py one <STACK_ID>           a single stack
+
+Prints JSON: {"include": [...], "count": N}. A change under .github/ or to
+.tflint.hcl selects every stack, because it can affect all of them.
+Also checks the registry: unique IDs, valid secret-style IDs, paths that exist
+and contain .tf files, and Terraform root folders that are missing from it.
+"""
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+REGISTRY = os.path.join(ROOT, ".github", "terraform-stacks.json")
+
+
+def load():
+    stacks = json.load(open(REGISTRY, encoding="utf-8"))["stacks"]
+    problems = []
+    ids = [s["id"] for s in stacks]
+    if len(ids) != len(set(ids)):
+        problems.append("duplicate stack IDs")
+    for s in stacks:
+        if not re.fullmatch(r"[A-Z0-9_]+", s["id"]):
+            problems.append(f"{s['id']}: IDs must be upper case letters, digits and underscores")
+        full = os.path.join(ROOT, s["path"])
+        if not os.path.isdir(full) or not any(f.endswith(".tf") for f in os.listdir(full)):
+            problems.append(f"{s['id']}: {s['path']} has no .tf files")
+        if s["cloud"] not in ("azure", "aws", "gcp"):
+            problems.append(f"{s['id']}: unknown cloud {s['cloud']}")
+    known = {os.path.normpath(s["path"]) for s in stacks}
+    for dirpath, _, files in os.walk(os.path.join(ROOT, "projects")):
+        rel = os.path.normpath(os.path.relpath(dirpath, ROOT))
+        if "/modules/" in rel + "/" or "/.terraform" in rel:
+            continue
+        if any(f.endswith(".tf") for f in files) and rel not in known:
+            problems.append(f"{rel} has .tf files but is not in the registry")
+    if problems:
+        for p in problems:
+            print("PROBLEM:", p, file=sys.stderr)
+        sys.exit(1)
+    return stacks
+
+
+def project_of(path):
+    parts = path.split("/")
+    return "/".join(parts[:2]) if parts[0] == "projects" and len(parts) > 1 else None
+
+
+def main():
+    if len(sys.argv) < 2:
+        print(__doc__)
+        return 2
+    stacks = load()
+    mode = sys.argv[1]
+    if mode == "all":
+        chosen = stacks
+    elif mode == "drift":
+        chosen = [s for s in stacks if s.get("drift")]
+    elif mode == "one":
+        chosen = [s for s in stacks if s["id"] == sys.argv[2]]
+        if not chosen:
+            print(f"unknown stack {sys.argv[2]}", file=sys.stderr)
+            return 1
+    elif mode == "changed":
+        files = [l.strip() for l in open(sys.argv[2], encoding="utf-8") if l.strip()]
+        if any(f.startswith(".github/") or f == ".tflint.hcl" for f in files):
+            chosen = stacks
+        else:
+            projects = {project_of(f) for f in files} - {None}
+            chosen = [s for s in stacks if project_of(s["path"]) in projects]
+    else:
+        print(__doc__)
+        return 2
+    print(json.dumps({"include": chosen, "count": len(chosen)}))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

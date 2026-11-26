@@ -1,0 +1,110 @@
+# Weekly drift check for deployed stacks (those with "drift": true in .github/terraform-stacks.json).
+# Read only: a refresh-only plan, ranked by project 11's drift report, raised as an issue. Never applies.
+name: terraform-drift
+
+on:
+  schedule:
+    - cron: "23 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  issues: write
+
+env:
+  TF_VERSION: 1.9.8
+  TF_IN_AUTOMATION: "true"
+  ARM_USE_OIDC: "true"
+  ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+  ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+  ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+      count: ${{ steps.pick.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pick
+        run: |
+          out=$(python3 .github/scripts/tf_stacks.py drift)
+          echo "matrix=$(echo "$out" | python3 -c 'import json,sys; print(json.dumps({"include": json.load(sys.stdin)["include"]}))')" >> "$GITHUB_OUTPUT"
+          echo "count=$(echo "$out" | python3 -c 'import json,sys; print(json.load(sys.stdin)["count"])')" >> "$GITHUB_OUTPUT"
+
+  drift:
+    needs: discover
+    if: needs.discover.outputs.count != '0'
+    runs-on: ubuntu-latest
+    environment: plan
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.discover.outputs.matrix) }}
+    name: drift ${{ matrix.id }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.path }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        if: matrix.cloud == 'aws'
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - uses: google-github-actions/auth@v2
+        if: matrix.cloud == 'gcp'
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+
+      - name: Refresh-only plan
+        run: |
+          set -euo pipefail
+          printf 'terraform {\n  backend "azurerm" {}\n}\n' > backend_override.tf
+          printf '%s\n' "$TFVARS" > ci.auto.tfvars
+          terraform init -input=false -no-color \
+            -backend-config="resource_group_name=${{ vars.TFSTATE_RESOURCE_GROUP }}" \
+            -backend-config="storage_account_name=${{ vars.TFSTATE_STORAGE_ACCOUNT }}" \
+            -backend-config="container_name=tfstate" \
+            -backend-config="key=${{ matrix.id }}.tfstate" \
+            -backend-config="use_oidc=true" \
+            -backend-config="use_azuread_auth=true"
+          terraform plan -refresh-only -input=false -no-color -lock=false -out drift.tfplan
+          terraform show -json drift.tfplan > drift.json
+        env:
+          TFVARS: ${{ secrets[format('TFVARS_{0}', matrix.id)] }}
+
+      - name: Drift report
+        id: report
+        run: |
+          set +e
+          python3 "$GITHUB_WORKSPACE/projects/11-terraform-policy-drift/scripts/drift_report.py" drift.json --markdown > drift.md
+          echo "exit=$?" >> "$GITHUB_OUTPUT"
+          cat drift.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open an issue
+        if: steps.report.outputs.exit == '2'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('${{ matrix.path }}/drift.md', 'utf8');
+            await github.rest.issues.create({ ...context.repo,
+              title: `Drift found: ${{ matrix.id }}`,
+              labels: ['drift'],
+              body: 'Changes made outside Terraform. Decide adopt or revert for each row (projects/11-terraform-policy-drift/docs/drift-triage.md). Fix through a pull request and the deploy workflow, never by hand.\n\n' + body });
