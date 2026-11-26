@@ -1,0 +1,128 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "description": "Data Factory with a managed identity, managed virtual network, auto-resolve integration runtime in that network, a Key Vault linked service and a sample copy pipeline. Generic reference, not deployed."
+  },
+  "parameters": {
+    "factoryName": { "type": "string" },
+    "location": { "type": "string", "defaultValue": "[resourceGroup().location]" },
+    "keyVaultUri": { "type": "string", "metadata": { "description": "https://<vault>.vault.azure.net/" } },
+    "storageAccountUrl": { "type": "string", "metadata": { "description": "https://<account>.dfs.core.windows.net/" } },
+    "environment": { "type": "string", "allowedValues": [ "dev", "test", "prod" ] }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.DataFactory/factories",
+      "apiVersion": "2018-06-01",
+      "name": "[parameters('factoryName')]",
+      "location": "[parameters('location')]",
+      "identity": { "type": "SystemAssigned" },
+      "properties": {
+        "publicNetworkAccess": "[if(equals(parameters('environment'), 'prod'), 'Disabled', 'Enabled')]"
+      },
+      "tags": { "environment": "[parameters('environment')]", "managed-by": "arm" }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/managedVirtualNetworks",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(parameters('factoryName'), '/default')]",
+      "dependsOn": [ "[resourceId('Microsoft.DataFactory/factories', parameters('factoryName'))]" ],
+      "properties": {}
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/integrationRuntimes",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(parameters('factoryName'), '/ir-managed-vnet')]",
+      "dependsOn": [ "[resourceId('Microsoft.DataFactory/factories/managedVirtualNetworks', parameters('factoryName'), 'default')]" ],
+      "properties": {
+        "type": "Managed",
+        "managedVirtualNetwork": { "type": "ManagedVirtualNetworkReference", "referenceName": "default" },
+        "typeProperties": {
+          "computeProperties": { "location": "AutoResolve" }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/linkedservices",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(parameters('factoryName'), '/ls_keyvault')]",
+      "dependsOn": [ "[resourceId('Microsoft.DataFactory/factories', parameters('factoryName'))]" ],
+      "properties": {
+        "type": "AzureKeyVault",
+        "typeProperties": { "baseUrl": "[parameters('keyVaultUri')]" }
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/linkedservices",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(parameters('factoryName'), '/ls_lake')]",
+      "dependsOn": [ "[resourceId('Microsoft.DataFactory/factories/integrationRuntimes', parameters('factoryName'), 'ir-managed-vnet')]" ],
+      "properties": {
+        "type": "AzureBlobFS",
+        "connectVia": { "referenceName": "ir-managed-vnet", "type": "IntegrationRuntimeReference" },
+        "typeProperties": { "url": "[parameters('storageAccountUrl')]" }
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(parameters('factoryName'), '/ds_landing_csv')]",
+      "dependsOn": [ "[resourceId('Microsoft.DataFactory/factories/linkedservices', parameters('factoryName'), 'ls_lake')]" ],
+      "properties": {
+        "type": "DelimitedText",
+        "linkedServiceName": { "referenceName": "ls_lake", "type": "LinkedServiceReference" },
+        "typeProperties": {
+          "location": { "type": "AzureBlobFSLocation", "fileSystem": "landing" },
+          "columnDelimiter": ",",
+          "firstRowAsHeader": true
+        }
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(parameters('factoryName'), '/ds_bronze_csv')]",
+      "dependsOn": [ "[resourceId('Microsoft.DataFactory/factories/linkedservices', parameters('factoryName'), 'ls_lake')]" ],
+      "properties": {
+        "type": "DelimitedText",
+        "linkedServiceName": { "referenceName": "ls_lake", "type": "LinkedServiceReference" },
+        "typeProperties": {
+          "location": { "type": "AzureBlobFSLocation", "fileSystem": "bronze" },
+          "columnDelimiter": ",",
+          "firstRowAsHeader": true
+        }
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/pipelines",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(parameters('factoryName'), '/pl_landing_to_bronze')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories/datasets', parameters('factoryName'), 'ds_landing_csv')]",
+        "[resourceId('Microsoft.DataFactory/factories/datasets', parameters('factoryName'), 'ds_bronze_csv')]"
+      ],
+      "properties": {
+        "activities": [
+          {
+            "name": "CopyLandingToBronze",
+            "type": "Copy",
+            "policy": { "timeout": "0.02:00:00", "retry": 2, "retryIntervalInSeconds": 60 },
+            "inputs": [ { "referenceName": "ds_landing_csv", "type": "DatasetReference" } ],
+            "outputs": [ { "referenceName": "ds_bronze_csv", "type": "DatasetReference" } ],
+            "typeProperties": {
+              "source": { "type": "DelimitedTextSource", "storeSettings": { "type": "AzureBlobFSReadSettings", "recursive": true, "wildcardFileName": "*.csv" } },
+              "sink": { "type": "DelimitedTextSink", "storeSettings": { "type": "AzureBlobFSWriteSettings" }, "formatSettings": { "type": "DelimitedTextWriteSettings", "fileExtension": ".csv" } }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "outputs": {
+    "factoryPrincipalId": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.DataFactory/factories', parameters('factoryName')), '2018-06-01', 'Full').identity.principalId]"
+    }
+  }
+}

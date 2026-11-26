@@ -1,0 +1,36 @@
+parameters:
+  - name: root
+    type: string
+  - name: tfVersion
+    type: string
+
+jobs:
+  - job: Validate
+    steps:
+      - bash: |
+          set -euo pipefail
+          curl -sSLo tf.zip "https://releases.hashicorp.com/terraform/${{ parameters.tfVersion }}/terraform_${{ parameters.tfVersion }}_linux_amd64.zip"
+          unzip -oq tf.zip -d "$HOME/bin" && echo "##vso[task.prependpath]$HOME/bin"
+        displayName: Install Terraform
+
+      - bash: |
+          set -euo pipefail
+          terraform fmt -check -recursive terraform
+          cd terraform/stacks/customer-baseline
+          terraform init -backend=false -input=false
+          terraform validate
+        displayName: Terraform format and validate
+        workingDirectory: ${{ parameters.root }}
+
+      - bash: |
+          set -euo pipefail
+          az bicep build --file bicep/main.bicep --stdout > /dev/null
+        displayName: Bicep build and lint (bicepconfig.json rules)
+        workingDirectory: ${{ parameters.root }}
+
+      - bash: |
+          set -euo pipefail
+          python3 -c "import json; json.load(open('arm/data-factory/azuredeploy.json'))"
+          python3 scripts/new_customer.py data/customers.csv terraform/customers pipelines/customers.json --check
+        displayName: ARM syntax and customer list checks
+        workingDirectory: ${{ parameters.root }}

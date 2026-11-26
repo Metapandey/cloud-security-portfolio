@@ -1,0 +1,75 @@
+# Multi-customer Terraform pipeline for Azure DevOps.
+# Validate everything on every PR, plan every customer environment, apply saved plans after approval.
+# Service connection uses workload identity federation, so no client secret is stored anywhere.
+trigger:
+  branches:
+    include: [ main ]
+  paths:
+    include: [ projects/10-iac-automation/* ]
+
+pr:
+  branches:
+    include: [ main ]
+
+variables:
+  root: projects/10-iac-automation
+  serviceConnection: sc-iac-federated   # placeholder name
+  tfVersion: 1.9.8
+
+stages:
+  - stage: Validate
+    jobs:
+      - template: templates/validate.yml
+        parameters:
+          root: $(root)
+          tfVersion: $(tfVersion)
+
+  - stage: Prepare
+    dependsOn: Validate
+    jobs:
+      - job: Matrix
+        steps:
+          - bash: |
+              set -euo pipefail
+              python3 scripts/new_customer.py data/customers.csv terraform/customers pipelines/customers.json --check
+              echo "##vso[task.setvariable variable=matrix;isOutput=true]$(python3 -c 'import json;print(json.dumps(json.load(open("pipelines/customers.json"))))')"
+            name: set
+            workingDirectory: $(root)
+
+  - stage: Plan
+    dependsOn: Prepare
+    jobs:
+      - job: Plan
+        strategy:
+          matrix: $[ stageDependencies.Prepare.Matrix.outputs['set.matrix'] ]
+          maxParallel: 4
+        steps:
+          - template: templates/terraform-plan.yml
+            parameters:
+              root: $(root)
+              customer: $(customer)
+              serviceConnection: $(serviceConnection)
+
+  # Apply runs only from main, after a named approver signs off on the environment.
+  - stage: Apply
+    dependsOn: [ Prepare, Plan ]
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: Approve
+        environment: iac-customers     # add an Approvals check on this environment
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - script: echo "Approved for apply"
+      - job: Apply
+        dependsOn: Approve
+        strategy:
+          matrix: $[ stageDependencies.Prepare.Matrix.outputs['set.matrix'] ]
+          maxParallel: 2
+        steps:
+          - template: templates/terraform-apply.yml
+            parameters:
+              root: $(root)
+              customer: $(customer)
+              serviceConnection: $(serviceConnection)

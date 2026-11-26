@@ -1,0 +1,184 @@
+# 10. Infrastructure as code automation
+
+Reusable Terraform, Bicep and ARM templates with a pipeline that validates every change, plans it for every customer environment and applies the reviewed plan after approval. A small script turns a customer list into variable files, so onboarding a new customer is one line in a CSV file and a pull request.
+
+All names, IDs, address ranges and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. Terraform, the Bicep compiler and the Azure CLI were not available in the environment that built it, so the Terraform, Bicep and ARM template were written and read through but not validated, planned or deployed. The customer script was run on the sample list and on a deliberately broken list, the JSON files were parsed and the pipeline YAML was parsed. The pipeline itself has not run. Run `terraform validate` and `az bicep build` first and expect small fixes.
+
+## Overview
+
+Hand-built environments drift apart. Each customer ends up slightly different, nobody can say what changed, and building a new one takes days. Infrastructure as code fixes that only if the code is reusable and the path to production is controlled. This project shows the parts that make it work at scale: modules with secure defaults that callers cannot switch off, one stack used for every customer, variable files generated from a single list, and a pipeline that plans every customer on every change and applies exactly what was reviewed.
+
+### At a glance
+
+| | |
+|---|---|
+| **Scenario** | You deploy the same Azure baseline for many customers or business units, and manual builds are slow and inconsistent. |
+| **Use it when** | You onboard customers often, need every environment to look the same, or need an audit trail of who changed what. |
+| **Look elsewhere when** | You need policy gates on pull requests and drift alerts (add project 11 on top), or you build one environment once (a single Bicep file is enough). |
+| **You get** | Two Terraform modules and a customer stack, a Bicep Key Vault module with lint rules, an ARM Data Factory template, an Azure DevOps pipeline with templates, and a customer onboarding script. |
+| **Main tools** | Terraform, Bicep, ARM, Azure DevOps Pipelines, workload identity federation, Python |
+| **Effort** | A day to wire the pipeline in a lab. After that a new customer is a CSV row and a pull request. |
+
+## Where it is used
+
+- Managed services providers that onboard new customers onto the same baseline every month
+- Banking, finance and healthcare teams that must show every change was reviewed before it reached production
+- Platform teams that give product teams a self-service, pre-approved starting point
+- Data teams that need Data Factory promoted from dev to prod the same way every time
+
+## My work on this
+
+This folder is a generic rebuild. The real work covered:
+
+- Reusable Terraform, Bicep and ARM templates deployed through pipelines
+- ARM based Azure Data Factory deployment
+- Reusing the same code for multi-tenant customer onboarding
+- Deployment time fell by 60%
+
+Not in this folder: the real module library, customer variable files, the state storage set up, the Azure DevOps service connections and environments, and any pipeline run history. The Data Factory template is a small worked example, not a customer pipeline.
+
+## What it builds
+
+- `terraform/modules/spoke-network`: a spoke VNet, subnets from a map, one NSG per subnet and optional hub peering
+- `terraform/modules/secure-storage`: a storage account with TLS 1.2, no shared keys, no public blobs, versioning, soft delete, firewall default deny and diagnostics
+- `terraform/stacks/customer-baseline`: one stack that every customer uses, with name, tag and input validation
+- `terraform/customers/*.tfvars`: one generated file per customer environment, plus the shared backend config
+- `bicep/modules/keyvault.bicep`: a Key Vault with RBAC, purge protection and audit logs, called from `bicep/main.bicep`, with analyser rules raised to errors in `bicepconfig.json`
+- `arm/data-factory/`: Data Factory with a managed identity, managed virtual network, Key Vault and lake linked services, datasets and a copy pipeline, with dev and prod parameter files
+- `pipelines/`: validate, plan every customer in parallel, then apply saved plans after approval
+- `scripts/new_customer.py`: validates the customer list and writes the variable files and pipeline matrix
+
+## Architecture
+
+```mermaid
+flowchart LR
+    CSV[data/customers.csv] --> GEN[new_customer.py]
+    GEN --> TFV[customers/*.tfvars]
+    GEN --> MX[pipelines/customers.json]
+    subgraph Code[Repository]
+      MOD[Modules<br/>spoke-network, secure-storage]
+      STACK[customer-baseline stack]
+      BIC[Bicep Key Vault module]
+      ARM[ARM Data Factory]
+      MOD --> STACK
+    end
+    subgraph ADO[Azure DevOps pipeline]
+      V[Validate] --> P[Plan per customer] --> A{Approval} --> AP[Apply saved plan]
+    end
+    TFV --> P
+    MX --> P
+    STACK --> P
+    AP -->|OIDC, no secrets| SUBS[Customer subscriptions]
+    P --> STATE[(Remote state<br/>one key per customer)]
+    AP --> STATE
+```
+
+## How a change reaches production
+
+```mermaid
+sequenceDiagram
+    participant E as Engineer
+    participant R as Pull request
+    participant P as Pipeline
+    participant A as Approver
+    participant Z as Azure
+    E->>R: Change a module or add a customer row
+    R->>P: Validate (fmt, validate, bicep lint, list checks)
+    P->>R: Plan for every customer, plans attached as artifacts
+    R->>R: Reviewer reads the plans, merges
+    P->>P: Main branch: plan again and save
+    P->>A: Waiting for approval on iac-customers
+    A->>P: Approve
+    P->>Z: Apply the exact saved plan per customer
+```
+
+## Use
+
+Generate the customer files and check the list:
+
+```bash
+python3 scripts/new_customer.py data/customers.csv terraform/customers pipelines/customers.json
+```
+
+With the sample list it prints the four subnets carved for each of the four customer environments, for example `contoso-prod: snet-app 10.50.0.0/24, snet-data 10.50.1.0/24, snet-pe 10.50.2.0/25, snet-mgmt 10.50.2.128/26`, then `4 customer environments written`. Add `--check` to validate without writing.
+
+A broken list stops the run. For a row with an upper case code, an unknown environment, a /23 that overlaps another customer and a duplicate row, it exits 1 and names each problem by line number.
+
+Plan one customer locally:
+
+```bash
+cd terraform/stacks/customer-baseline
+terraform init -backend-config=../../customers/backend.hcl -backend-config="key=contoso-prod.tfstate"
+terraform plan -var-file=../../customers/contoso-prod.tfvars -out tfplan
+```
+
+Deploy the Bicep and ARM examples:
+
+```bash
+az deployment group create -g rg-contoso-prod-workload -f bicep/main.bicep -p customerCode=contoso environment=prod
+az deployment group create -g rg-contoso-prod-data -f arm/data-factory/azuredeploy.json -p @arm/data-factory/parameters.prod.json
+```
+
+Pipeline set up in Azure DevOps:
+
+1. Create a service connection with workload identity federation named `sc-iac-federated` and give it rights on the customer subscriptions (or delegate them with project 01).
+2. Create the environment `iac-customers` and add an Approvals check with the change approvers group.
+3. Create the pipeline from `pipelines/azure-pipelines.yml` and add it as build validation on the main branch.
+
+## Verify
+
+```bash
+terraform fmt -check -recursive terraform
+(cd terraform/stacks/customer-baseline && terraform init -backend=false && terraform validate)
+az bicep build --file bicep/main.bicep
+az deployment group what-if -g rg-contoso-prod-data -f arm/data-factory/azuredeploy.json -p @arm/data-factory/parameters.prod.json
+```
+
+After a pipeline run, each customer has a `plan-<customer>-<env>` artifact with `tfplan.json`. That file is the input for the policy checks in project 11.
+
+## Folder contents
+
+| Path | What it is |
+|---|---|
+| `terraform/modules/` | Spoke network and secure storage modules |
+| `terraform/stacks/customer-baseline/` | The one stack every customer uses |
+| `terraform/customers/` | Generated variable files and backend config |
+| `bicep/` | Key Vault module, example caller, analyser rules |
+| `arm/data-factory/` | Data Factory template with dev and prod parameters |
+| `pipelines/` | Main pipeline, validate, plan and apply templates, generated matrix |
+| `scripts/new_customer.py` | Customer list checker and file generator |
+| `data/customers.csv` | Synthetic customer list |
+| `docs/module-standards.md` | Module, naming, tagging and tool choice rules |
+
+## Design decisions
+
+| Decision | Reason |
+|---|---|
+| Security settings are fixed inside modules | A caller cannot turn off TLS, soft delete or purge protection by passing a variable. |
+| One stack, many variable files | Every customer runs the same code, so a fix reaches all of them and differences are visible in one file. |
+| Variable files generated from one list | Address overlaps and naming mistakes are caught before Terraform runs, and onboarding is a one line change. |
+| One state file per customer environment | A failed apply or a lock affects one customer, not all of them. |
+| Plan every customer on every change | A module change that breaks one customer shows up in review, not in production. |
+| Apply the saved plan, not a new one | What gets applied is exactly what the approver read. A stale plan fails instead of doing something new. |
+| Workload identity federation | No client secret exists to leak or rotate. |
+| Public network access stays on by default for storage and vault | A lab plan works end to end. Production variable files turn it off once private endpoints exist. |
+| ARM kept for Data Factory | Data Factory publishing produces ARM, so the template follows the service. New resources are written in Bicep. |
+
+## Checklist
+
+- [ ] State storage has versioning, soft delete and no shared key access
+- [ ] Service connection uses federation and has only the rights it needs
+- [ ] Approvals check on the apply environment, with approvers who are not the authors
+- [ ] Pipeline set as build validation on main, direct pushes blocked
+- [ ] `terraform fmt`, `validate` and Bicep lint pass in the pipeline
+- [ ] Every customer environment has a plan artifact on every run
+- [ ] Provider and Terraform versions pinned
+- [ ] Production variable files turn off public network access once private endpoints exist
+
+## Going further
+
+- Add policy checks on the plan JSON and nightly drift detection (project 11).
+- Add security scanning and SLO alerting to the pipeline (project 12).
+- Move modules to their own repository with tagged releases.
+- Add a private endpoint module and switch the production defaults to private only.
+- Publish Data Factory from its Git integration and deploy the generated ARM with the same approval flow.

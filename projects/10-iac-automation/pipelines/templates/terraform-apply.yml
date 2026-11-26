@@ -1,0 +1,28 @@
+parameters:
+  - name: root
+    type: string
+  - name: customer
+    type: string
+  - name: serviceConnection
+    type: string
+
+steps:
+  - download: current
+    artifact: plan-${{ parameters.customer }}
+
+  - task: AzureCLI@2
+    displayName: Apply saved plan for ${{ parameters.customer }}
+    inputs:
+      azureSubscription: ${{ parameters.serviceConnection }}
+      scriptType: bash
+      addSpnToEnvironment: true
+      workingDirectory: ${{ parameters.root }}/terraform/stacks/customer-baseline
+      scriptLocation: inlineScript
+      inlineScript: |
+        set -euo pipefail
+        export ARM_USE_OIDC=true ARM_OIDC_TOKEN="$idToken" ARM_CLIENT_ID="$servicePrincipalId" ARM_TENANT_ID="$tenantId"
+        terraform init -input=false \
+          -backend-config=../../customers/backend.hcl \
+          -backend-config="key=${{ parameters.customer }}.tfstate"
+        # Apply exactly the plan that was reviewed. If state moved since, Terraform refuses the stale plan.
+        terraform apply -input=false "$(Pipeline.Workspace)/plan-${{ parameters.customer }}/tfplan"

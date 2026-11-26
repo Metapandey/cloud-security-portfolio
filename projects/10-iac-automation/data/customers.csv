@@ -1,0 +1,5 @@
+customer_code,environment,subscription_id,address_space,owner,cost_centre
+contoso,prod,00000000-0000-0000-0000-00000000c001,10.50.0.0/22,platform-team,CC-1001
+contoso,dev,00000000-0000-0000-0000-00000000c002,10.50.4.0/22,platform-team,CC-1001
+fabrikam,prod,00000000-0000-0000-0000-00000000f001,10.51.0.0/22,fabrikam-it,CC-2001
+northwnd,prod,00000000-0000-0000-0000-00000000a001,10.52.0.0/22,northwind-it,CC-3001

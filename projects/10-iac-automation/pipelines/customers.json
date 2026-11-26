@@ -1,0 +1,18 @@
+{
+  "contoso_prod": {
+    "customer": "contoso-prod",
+    "environment": "prod"
+  },
+  "contoso_dev": {
+    "customer": "contoso-dev",
+    "environment": "dev"
+  },
+  "fabrikam_prod": {
+    "customer": "fabrikam-prod",
+    "environment": "prod"
+  },
+  "northwnd_prod": {
+    "customer": "northwnd-prod",
+    "environment": "prod"
+  }
+}
