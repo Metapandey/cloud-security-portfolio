@@ -2,7 +2,7 @@
 
 A shared delivery and reliability platform for application teams: pipeline templates with security scans and approvals, branch policies that make the pipeline mandatory, slot-swap deployments with automatic rollback, SLOs with error budgets, burn rate alerts that page only when users are hurt, and the on-call, runbook and RCA practice around them.
 
-All names, IDs, addresses and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The SLO report was run against the synthetic request data, the shell script passed `bash -n`, and the YAML was parsed. The Bicep compiler, the Azure CLI and a Log Analytics workspace were not available in the environment that built it, so the Bicep was not compiled, the KQL was not run, and the pipelines have not run. The pipeline expects an application repository with a `Dockerfile`, `requirements.txt` and tests, which are not part of this folder.
+All names, IDs, addresses and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The SLO report was run against the synthetic request data, the shell script passed `bash -n`, and the YAML was parsed. The Bicep compiler, the Azure CLI and a Log Analytics workspace were not available in the environment that built it, so the Bicep was not compiled, the KQL was not run, and the pipelines have not run. The pipeline expects an application repository with a `Dockerfile`, `requirements.txt` and tests, which are not part of this folder. The Terraform version in `terraform/` passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but has not been planned or applied.
 
 ## Overview
 
@@ -113,6 +113,20 @@ Apply branch policies and create the pipeline:
 3. Create a staging slot on each App Service.
 4. Set the SLO targets for the service in `slo/slos.yaml` and in the `objective` line of the KQL files.
 
+### Deploy with Terraform
+
+Same action groups and burn rate alerts as the Bicep, reading the same KQL files. Pass the paging webhook as `TF_VAR_paging_webhook_url`, never in a file.
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars   # fill in real values, never commit this file
+terraform init
+terraform plan -out tfplan
+terraform apply tfplan
+```
+
+Through GitHub Actions: run the `terraform-deploy` workflow with stack `P12_SLO_ALERTS`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
+
 ## Verify
 
 The SLO report on the sample data prints 672 hours ending `2026-11-26T23:00:00Z` and:
@@ -142,6 +156,7 @@ Then open a pull request with a known vulnerable package and confirm the depende
 
 | Path | What it is |
 |---|---|
+| `terraform/` | Terraform for the action groups and burn rate alerts |
 | `pipelines/azure-pipelines.yml` | Service pipeline built from templates |
 | `pipelines/templates/` | Build and scan, slot-swap deploy |
 | `scripts/set-branch-policies.sh` | Branch policies for main |

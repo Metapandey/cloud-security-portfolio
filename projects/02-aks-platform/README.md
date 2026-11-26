@@ -2,7 +2,7 @@
 
 A private AKS platform that several customers can share safely. The cluster sits in a spoke, all egress goes through a hub firewall, each customer gets an isolated namespace, and access runs through Entra ID.
 
-All IDs, names and address ranges here are placeholders. Nothing comes from a real customer. The Terraform was not run through `terraform validate` or deployed in a test subscription, because Terraform is not installed in the environment that built it. Run `terraform init` and `terraform validate` first and expect small provider-version fixes.
+All IDs, names and address ranges here are placeholders. Nothing comes from a real customer. The Terraform passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but it has not been planned or applied against a real subscription.
 
 ## Overview
 
@@ -111,6 +111,20 @@ az identity federated-credential create \
 ```
 
 5. Put the identity client ID into the service account annotation, then deploy workloads.
+
+### Run it through the shared Terraform workflow
+
+This project is Terraform first, so the steps above already use it.
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars   # fill in real values, never commit this file
+terraform init
+terraform plan -out tfplan
+terraform apply tfplan
+```
+
+Through GitHub Actions: run the `terraform-deploy` workflow with stack `P02_AKS`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
 
 ## Verify
 

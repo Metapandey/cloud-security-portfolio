@@ -9,7 +9,6 @@ resource "azurerm_recovery_services_vault" "dr" {
   resource_group_name           = azurerm_resource_group.dr.name
   location                      = var.target_location
   sku                           = "Standard"
-  soft_delete_enabled           = true
   public_network_access_enabled = false
   immutability                  = "Unlocked"
   tags                          = var.tags

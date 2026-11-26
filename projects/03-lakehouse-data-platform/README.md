@@ -2,7 +2,7 @@
 
 A private data lake on Azure with bronze, silver and gold zones, Databricks for processing, Data Factory for ingestion and a SQL serving layer for Power BI.
 
-All names, IDs and data here are placeholders or synthetic. Nothing comes from a real customer. The Terraform was not run through `terraform validate` or deployed, because Terraform is not installed in the environment that built it, and the PySpark notebook and SQL were not run against a live workspace. Treat all of it as a starting point and test it in a lab subscription first.
+All names, IDs and data here are placeholders or synthetic. Nothing comes from a real customer. The Terraform passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but it has not been planned or applied against a real subscription. The PySpark notebook and SQL were not run against a live workspace. Treat all of it as a starting point and test it in a lab subscription first.
 
 ## Overview
 
@@ -99,6 +99,20 @@ Prerequisites: a virtual network with a subnet for private endpoints, two Entra 
 3. **Folder access:** where groups need different folders in gold, run `scripts/set-acls.sh <account> <folder> <group-id>`.
 4. **Serving layer:** run `sql/serving_views.sql` on a Synapse serverless database after replacing the account name, then connect Power BI to the `serving` schema.
 5. **Purview:** register the storage account as a source in Microsoft Purview and schedule a scan so data is classified. This step is done in Purview and is not in the Terraform.
+
+### Run it through the shared Terraform workflow
+
+This project is Terraform first, so the steps above already use it.
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars   # fill in real values, never commit this file
+terraform init
+terraform plan -out tfplan
+terraform apply tfplan
+```
+
+Through GitHub Actions: run the `terraform-deploy` workflow with stack `P03_LAKEHOUSE`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
 
 ## Verify
 

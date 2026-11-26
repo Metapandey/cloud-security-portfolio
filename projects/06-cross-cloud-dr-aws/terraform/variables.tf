@@ -70,7 +70,7 @@ variable "app_port" {
 variable "app_max_instances" {
   description = "Upper limit for the auto scaling group during a failover."
   type        = number
-  default = 4
+  default     = 4
 }
 
 variable "health_check_path" {

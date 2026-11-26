@@ -2,7 +2,7 @@
 
 Private connectivity between Azure, AWS, Google Cloud and an on-premises site, with BGP route policy, firewall zones, central logging and tested failover. Azure uses ExpressRoute, AWS uses Direct Connect through a transit gateway, and Google Cloud uses Interconnect.
 
-All names, IDs, IP addresses and ASNs in this folder are placeholders or synthetic, and the link ranges come from documentation address blocks. Nothing here comes from a real customer. Terraform, the Bicep compiler and a router were not available in the environment that built it, so the Terraform, the Bicep and the router file were written and read through but not validated, planned, compiled or loaded. The Python address checker and the shell script were run (the checker against a good and a bad plan, the script against localhost). Test everything in a lab first and expect small provider fixes.
+All names, IDs, IP addresses and ASNs in this folder are placeholders or synthetic, and the link ranges come from documentation address blocks. Nothing here comes from a real customer. The AWS, Google Cloud and Azure Terraform pass `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow, but have not been planned or applied. The Bicep compiler and a router were not available, so the Bicep and the router file were read through but not compiled or loaded. The Python address checker and the shell script were run (the checker against a good and a bad plan, the script against localhost). Test everything in a lab first and expect small provider fixes.
 
 ## Overview
 
@@ -141,6 +141,20 @@ Give the pairing key to the partner, then enable the attachment once the partner
 
 Router: adapt `router/frr-transit.conf` to your device, load it on the secondary path first, then the primary.
 
+### Deploy with Terraform
+
+The Azure side is now also in Terraform, next to the AWS (`P07_AWS_TRANSIT`) and Google Cloud (`P07_GCP_INTERCONNECT`) stacks, so all three clouds go through the same workflow. Keep `deploy_connection = false` until the provider reports the circuit as Provisioned. The circuit service key is a sensitive output: `terraform output -raw circuit_service_key`.
+
+```bash
+cd azure/terraform
+cp terraform.tfvars.example terraform.tfvars   # fill in real values, never commit this file
+terraform init
+terraform plan -out tfplan
+terraform apply tfplan
+```
+
+Through GitHub Actions: run the `terraform-deploy` workflow with stack `P07_AZURE_EXPRESSROUTE`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
+
 ## Verify
 
 ```bash
@@ -168,6 +182,7 @@ vtysh -c 'show bgp summary'
 
 | Path | What it is |
 |---|---|
+| `azure/terraform/` | Terraform version of the Azure hub, ExpressRoute gateway and circuit |
 | `plan/addressing.json` | Synthetic address and ASN plan |
 | `scripts/validate-addressing.py` | Overlap checker, exit code 1 on overlap |
 | `scripts/check-reachability.sh` | Ping and TCP check against a target list |

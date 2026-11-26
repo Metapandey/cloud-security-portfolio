@@ -2,7 +2,7 @@
 
 A way to move workloads into Azure in planned waves from on-premises, AWS, Google Cloud and private cloud, and to protect them once they are there. It covers assessment, dependency mapping, wave planning, replication and cutover, rollback, RTO and RPO targets, DR runbooks and tested failovers. The design is reviewed against the five pillars of the Azure Well-Architected Framework.
 
-All names, IDs and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Bicep and the PowerShell were not compiled or run, because the Bicep CLI, Azure CLI and PowerShell are not available in the environment that built them. The Python wave planner was run on the sample data, the JSON files were parsed, and the diagrams were rendered. The KQL table and column names depend on how vault diagnostics are configured, so check them in your workspace first.
+All names, IDs and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Bicep and the PowerShell were not compiled or run, because the Bicep CLI, Azure CLI and PowerShell are not available in the environment that built them. The Python wave planner was run on the sample data, the JSON files were parsed, and the diagrams were rendered. The KQL table and column names depend on how vault diagnostics are configured, so check them in your workspace first. The Terraform version in `terraform/` passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but has not been planned or applied.
 
 ## Overview
 
@@ -41,6 +41,7 @@ Not in this folder: customer inventories, discovery tool output, the on-premises
 
 | Path | What it is |
 |---|---|
+| `terraform/` | Terraform for the vault, replication policy, fabrics, mappings and protected VMs |
 | `templates/inventory.csv` | Synthetic server inventory with application, source, size, tier and owner |
 | `templates/dependencies.csv` | Synthetic application dependency list |
 | `templates/tiers.json` | Example RTO and RPO tiers with the protection pattern for each |
@@ -178,6 +179,20 @@ Copy `bicep/recovery-vault.parameters.example.json` to `bicep/recovery-vault.par
 ### 3. Run the programme
 
 Follow `runbooks/00-assessment.md`, then one copy of `runbooks/01-cutover.md` per wave, with `runbooks/02-rollback.md` agreed beforehand. After go-live schedule drills with `runbooks/03-dr-failover.md` and record each one in `templates/dr-test-report.md`.
+
+### Deploy with Terraform
+
+Goes further than the Bicep: besides the vault and replication policy it creates the source and target fabrics, protection containers, the container mapping, an optional network mapping and the cache storage account, and protects any VMs listed in `replicated_vms`. Apply it once with an empty list (wave zero), then add VMs wave by wave.
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars   # fill in real values, never commit this file
+terraform init
+terraform plan -out tfplan
+terraform apply tfplan
+```
+
+Through GitHub Actions: run the `terraform-deploy` workflow with stack `P05_SITE_RECOVERY`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
 
 ## Verify
 

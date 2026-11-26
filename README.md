@@ -31,6 +31,18 @@ Every project README follows the same order, so you can skim any of them in two 
 4. Deploy to a lab subscription with the commands in **Deploy**, then run **Verify**.
 5. Work through the **Checklist** before anything goes near production.
 
+## Terraform workflow
+
+Every project that deploys infrastructure has a Terraform root module (13 stacks across Azure, AWS and Google Cloud), and one set of GitHub Actions workflows covers them all:
+
+| Workflow | What it does |
+|---|---|
+| `terraform-ci` | On every pull request and push: `terraform fmt`, `init` and `validate` for each stack a change touches, TFLint and Checkov reports, and repo checks |
+| `terraform-deploy` | Run by hand for one stack: OIDC login, remote state, plan, policy gate from project 11, then apply of the saved plan after a reviewer approves |
+| `terraform-drift` | Weekly refresh-only plan for deployed stacks, ranked by risk and raised as an issue, never fixed automatically |
+
+Set up, stack list and design decisions: [docs/terraform-workflow.md](docs/terraform-workflow.md).
+
 ## Start from your problem
 
 | If you need to... | Start with |
@@ -54,7 +66,7 @@ New projects are added to this table as they are published.
 
 Everything here is a generic reference implementation. It uses placeholder IDs, synthetic data and lab-style examples. It contains no client names, tenant IDs, IP ranges, screenshots or configuration taken from real engagements. Replace every placeholder before you deploy anything.
 
-Each README states what was validated. Python, JSON, YAML and shell scripts are checked or run where possible. Where a compiler or cloud CLI was not available in the build environment (Bicep, Terraform, PowerShell, KQL against a live workspace), the README says so, and the first step is to run `az bicep build`, `terraform validate` or the equivalent in your own environment.
+Each README states what was validated. Python, JSON, YAML and shell scripts are checked or run where possible, and every Terraform stack passes `terraform fmt` and `terraform validate` in CI. Nothing has been planned or applied against a real subscription. Where a compiler or cloud CLI was not available in the build environment (Bicep, PowerShell, KQL against a live workspace), the README says so, and the first step is to run `az bicep build` or the equivalent in your own environment.
 
 ## Projects
 

@@ -188,7 +188,7 @@ resource "azurerm_role_assignment" "engineers" {
 
 # Analysts read the gold zone only. Scoped to that one container.
 resource "azurerm_role_assignment" "analysts_gold" {
-  scope                = azurerm_storage_container.zone["gold"].resource_manager_id
+  scope                = azurerm_storage_container.zone["gold"].id
   role_definition_name = "Storage Blob Data Reader"
   principal_id         = var.analyst_group_id
 }

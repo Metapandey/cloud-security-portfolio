@@ -2,7 +2,7 @@
 
 A standard Azure landing zone that you can deploy again and again: management groups, a hub and spoke network, central logging, a policy baseline mapped to common compliance frameworks, Key Vault, Defender for Cloud and Azure Arc onboarding.
 
-All IDs and names in this folder are placeholders. Nothing here comes from a real customer. The Bicep was not compiled and nothing was deployed, because the Bicep CLI and the Azure CLI are not installed in the environment that built it. The JSON files and shell scripts were checked with `python json` and `bash -n`. Run `az bicep build` on each file first and expect small API-version or syntax fixes. `cidrSubnet()` needs a recent Bicep version.
+All IDs and names in this folder are placeholders. Nothing here comes from a real customer. The Bicep was not compiled and nothing was deployed, because the Bicep CLI and the Azure CLI are not installed in the environment that built it. The JSON files and shell scripts were checked with `python json` and `bash -n`. Run `az bicep build` on each file first and expect small API-version or syntax fixes. `cidrSubnet()` needs a recent Bicep version. The Terraform version in `terraform/` passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but has not been planned or applied.
 
 ## Overview
 
@@ -89,6 +89,20 @@ export PREFIX=contoso
 The script deploys the management groups, moves the platform subscription under `<prefix>-management`, deploys the policy baseline in report-only mode, then deploys the platform subscription. To onboard a server outside Azure, run `scripts/arc-onboard.sh` on it with the service principal values in the environment.
 
 Key Vault purge protection is on, so a deleted vault name stays reserved for 90 days. Pick names with that in mind in a lab.
+
+### Deploy with Terraform
+
+Covers the same scope as the three Bicep files in one stack: management groups and the policy baseline (set `deploy_management_groups = false` if you lack tenant level rights), hub and spoke with optional firewall, central logging, Key Vault with a private endpoint, Defender plans and the activity log export.
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars   # fill in real values, never commit this file
+terraform init
+terraform plan -out tfplan
+terraform apply tfplan
+```
+
+Through GitHub Actions: run the `terraform-deploy` workflow with stack `P04_LANDING_ZONE`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
 
 ## Verify
 

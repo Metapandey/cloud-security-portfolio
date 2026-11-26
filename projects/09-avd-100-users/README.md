@@ -2,7 +2,7 @@
 
 A production Azure Virtual Desktop design for a few hundred users or fewer: pooled host pool, FSLogix profiles on Azure Files, Intune and Conditional Access, scaling plans for ramp-up, peak and off-peak, sizing and performance validation before go-live, and runbooks for day to day operation and disaster recovery.
 
-All names, IDs and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Bicep compiler and PowerShell were not available in the environment that built it, so the Bicep and the PowerShell script were written and read through but not compiled, linted or run. The sizing script was run, and the JSON files were parsed. The KQL was not run against a workspace, and some column names depend on the schema version, so check them with `getschema`. Test everything in a lab first and expect small API fixes.
+All names, IDs and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Bicep compiler and PowerShell were not available in the environment that built it, so the Bicep and the PowerShell script were written and read through but not compiled, linted or run. The sizing script was run, and the JSON files were parsed. The KQL was not run against a workspace, and some column names depend on the schema version, so check them with `getschema`. Test everything in a lab first and expect small API fixes. The Terraform version in `terraform/` passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but has not been planned or applied.
 
 ## Overview
 
@@ -110,6 +110,20 @@ Replace the placeholder object IDs and workspace ID first. With a subnet passed,
 3. Create the Conditional Access policy in report-only mode with Microsoft Graph, using the JSON file after replacing the group IDs.
 4. Run the pilot and `runbooks/go-live-validation.md`.
 
+### Deploy with Terraform
+
+Same host pool, scaling plan, profile share and diagnostics as the Bicep. It looks up the Azure Virtual Desktop service principal with the `azuread` provider, so the identity running it needs to read service principals in Entra ID.
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars   # fill in real values, never commit this file
+terraform init
+terraform plan -out tfplan
+terraform apply tfplan
+```
+
+Through GitHub Actions: run the `terraform-deploy` workflow with stack `P09_AVD`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
+
 ## Verify
 
 ```bash
@@ -124,6 +138,7 @@ Then sign in as a pilot user, check a VHDX appears in the profile share, run the
 
 | Path | What it is |
 |---|---|
+| `terraform/` | Terraform for the host pool, scaling plan, profile share and diagnostics |
 | `config/workload-profile.json` | Synthetic sizing input |
 | `scripts/size-host-pool.py` | Host count and profile share estimate |
 | `bicep/main.bicep` | Host pool, app group, workspace, scaling plan, profile storage, diagnostics |

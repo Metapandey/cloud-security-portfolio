@@ -2,7 +2,7 @@
 
 A disaster recovery site in AWS for a workload that runs in Azure. The site is a pilot light: the network, load balancer, database and server image are always there, and the application servers start only when you fail over. It also shows how DNS moves users and how data stays in sync across the two clouds.
 
-All names, IDs, IP addresses and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Terraform was parsed for syntax but not run through `terraform validate`, `plan` or `apply`, because Terraform and AWS credentials are not available in the environment that built it. The scripts passed a shell syntax check and were not run. The runbook SQL was not run against a database. Test everything in a lab account first and expect small provider fixes.
+All names, IDs, IP addresses and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Terraform passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but it has not been planned or applied against a real AWS account. The scripts passed a shell syntax check and were not run. The runbook SQL was not run against a database. Test everything in a lab account first and expect small provider fixes.
 
 ## Overview
 
@@ -99,6 +99,20 @@ Prerequisites: an AWS account and region, a hosted zone in Route 53, an ACM cert
 2. Reboot the database once so the logical replication setting applies.
 3. On the primary database, create a publication. On the AWS database, create a subscription to it over the VPN. Wait for the initial copy to finish.
 4. Test the load balancer by scaling up a single server for a short time, then scaling back to zero.
+
+### Run it through the shared Terraform workflow
+
+This project is Terraform first, so the steps above already use it. The shared workflow keeps its state in Azure Storage and logs in to AWS with OIDC.
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars   # fill in real values, never commit this file
+terraform init
+terraform plan -out tfplan
+terraform apply tfplan
+```
+
+Through GitHub Actions: run the `terraform-deploy` workflow with stack `P06_AWS_DR_SITE`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
 
 ## Verify
 

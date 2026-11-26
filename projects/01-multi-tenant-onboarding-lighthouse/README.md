@@ -2,7 +2,7 @@
 
 A repeatable way for a managed services provider to get delegated, least-privilege access to many customer tenants without sharing credentials or creating guest accounts. Standing access is read-only, and change access is just-in-time with MFA and approval.
 
-All IDs and names in this folder are placeholders or synthetic, and the customer names are Microsoft sample names. Nothing here comes from a real customer. The Bicep compiler and the Azure CLI were not available in the environment that built it, so the Bicep was written and read through but not compiled or deployed. The Python delegation check was run against the sample data and the JSON files were parsed.
+All IDs and names in this folder are placeholders or synthetic, and the customer names are Microsoft sample names. Nothing here comes from a real customer. The Bicep compiler and the Azure CLI were not available in the environment that built it, so the Bicep was written and read through but not compiled or deployed. The Python delegation check was run against the sample data and the JSON files were parsed. The Terraform version in `terraform/` passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but has not been planned or applied.
 
 ## Overview
 
@@ -104,6 +104,20 @@ az deployment sub create \
   --parameters @main.parameters.json
 ```
 
+### Deploy with Terraform
+
+Same offer as the Bicep: standing read-only roles plus optional just-in-time Contributor. Run it as an Owner of the customer subscription.
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars   # fill in real values, never commit this file
+terraform init
+terraform plan -out tfplan
+terraform apply tfplan
+```
+
+Through GitHub Actions: run the `terraform-deploy` workflow with stack `P01_LIGHTHOUSE`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
+
 ## Verify
 
 In the customer tenant:
@@ -126,6 +140,7 @@ With the sample files the check exits 1 and reports three findings: one customer
 
 | Path | What it is |
 |---|---|
+| `terraform/` | Terraform version of the Lighthouse offer, with optional just-in-time roles |
 | `main.bicep` | Lighthouse registration definition and assignment, with optional eligible roles |
 | `main.parameters.example.json` | Read-only offer |
 | `main.parameters.elevated.example.json` | Read-only plus just-in-time Contributor with approval |

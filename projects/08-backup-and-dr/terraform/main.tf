@@ -11,7 +11,6 @@ resource "azurerm_recovery_services_vault" "this" {
   sku                          = "Standard"
   storage_mode_type            = var.storage_mode
   cross_region_restore_enabled = var.storage_mode == "GeoRedundant"
-  soft_delete_enabled          = true
   immutability                 = "Unlocked"
   tags                         = var.tags
 

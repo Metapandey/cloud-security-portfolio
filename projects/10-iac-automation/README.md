@@ -2,7 +2,7 @@
 
 Reusable Terraform, Bicep and ARM templates with a pipeline that validates every change, plans it for every customer environment and applies the reviewed plan after approval. A small script turns a customer list into variable files, so onboarding a new customer is one line in a CSV file and a pull request.
 
-All names, IDs, address ranges and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. Terraform, the Bicep compiler and the Azure CLI were not available in the environment that built it, so the Terraform, Bicep and ARM template were written and read through but not validated, planned or deployed. The customer script was run on the sample list and on a deliberately broken list, the JSON files were parsed and the pipeline YAML was parsed. The pipeline itself has not run. Run `terraform validate` and `az bicep build` first and expect small fixes.
+All names, IDs, address ranges and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Terraform stack and modules pass `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow but have not been planned or deployed. The Bicep compiler and the Azure CLI were not available, so the Bicep and ARM template were read through but not compiled or deployed. The customer script was run on the sample list and on a deliberately broken list, the JSON files were parsed and the pipeline YAML was parsed. The pipeline itself has not run. Run `terraform validate` and `az bicep build` first and expect small fixes.
 
 ## Overview
 
@@ -124,6 +124,19 @@ Pipeline set up in Azure DevOps:
 1. Create a service connection with workload identity federation named `sc-iac-federated` and give it rights on the customer subscriptions (or delegate them with project 01).
 2. Create the environment `iac-customers` and add an Approvals check with the change approvers group.
 3. Create the pipeline from `pipelines/azure-pipelines.yml` and add it as build validation on the main branch.
+
+### Deploy with Terraform
+
+The Azure DevOps pipeline in this folder and the GitHub Actions workflow at the repository root do the same job. Use whichever platform you run.
+
+```bash
+cd terraform/stacks/customer-baseline
+terraform init -backend-config=../../customers/backend.hcl -backend-config="key=contoso-prod.tfstate"
+terraform plan -var-file=../../customers/contoso-prod.tfvars -out tfplan
+terraform apply tfplan
+```
+
+Through GitHub Actions: run the `terraform-deploy` workflow with stack `P10_CUSTOMER_BASELINE`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
 
 ## Verify
 

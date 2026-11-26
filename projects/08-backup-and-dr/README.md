@@ -2,7 +2,7 @@
 
 Backup and recovery for servers, remote devices and Microsoft 365 data, with retention tiers, replication to a second region, and restore and failover tests that produce evidence. The tooling covers Azure Backup, Azure Site Recovery and a Datto style backup appliance.
 
-All names, IDs and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Bicep compiler, PowerShell and the Azure CLI were not available in the environment that built it, so the Bicep and both PowerShell scripts were written and read through but not compiled, linted or run. The two Python tools were run against the sample data, and the JSON files were parsed. Test everything in a lab first and expect small API fixes.
+All names, IDs and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Bicep compiler, PowerShell and the Azure CLI were not available in the environment that built it, so the Bicep and both PowerShell scripts were written and read through but not compiled, linted or run. The two Python tools were run against the sample data, and the JSON files were parsed. Test everything in a lab first and expect small API fixes. The Terraform version in `terraform/` passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but has not been planned or applied.
 
 ## Overview
 
@@ -116,6 +116,20 @@ az deployment group create -g rg-backup -f bicep/main.bicep -p bicep/main.parame
 
 Set the redundancy before the first item is protected, because it cannot be changed after that. Replace the placeholder workspace ID first. Set up Site Recovery replication for gold and silver servers in the portal or with your own automation, then follow `runbooks/failover-test.md`.
 
+### Deploy with Terraform
+
+Same vault and tier policies as the Bicep, plus enrolment: list VMs and their tier in `protected_vms` instead of running the tagging script. Soft delete is always on for new vaults, so it is not a setting.
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars   # fill in real values, never commit this file
+terraform init
+terraform plan -out tfplan
+terraform apply tfplan
+```
+
+Through GitHub Actions: run the `terraform-deploy` workflow with stack `P08_BACKUP`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
+
 ## Verify
 
 ```bash
@@ -130,6 +144,7 @@ Then run the KQL in `queries/` in the Log Analytics workspace, run a restore tes
 
 | Path | What it is |
 |---|---|
+| `terraform/` | Terraform for the vault, tier policies and VM enrolment |
 | `config/retention-tiers.json` | Synthetic tiers with RPO, RTO and retention |
 | `data/` | Sample inventory and protected list |
 | `scripts/validate-retention.py` | Tier checker, exit code 1 on contradictions |
