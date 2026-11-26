@@ -1,0 +1,58 @@
+# Copy to .github/workflows/. Runs every night, detects drift per customer and opens an issue.
+# It never applies anything. A person decides whether to adopt or revert each item.
+name: terraform-drift
+
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  id-token: write
+  issues: write
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        customer: [ contoso-prod, contoso-dev, fabrikam-prod ]
+    env:
+      ARM_USE_OIDC: "true"
+      ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+          terraform_wrapper: false
+
+      - name: Refresh-only plan
+        working-directory: terraform/stacks/customer-baseline
+        run: |
+          terraform init -input=false -backend-config=../../customers/backend.hcl -backend-config="key=${{ matrix.customer }}.tfstate"
+          terraform plan -refresh-only -input=false -lock=false \
+            -var-file=../../customers/${{ matrix.customer }}.tfvars -out drift.tfplan
+          terraform show -json drift.tfplan > "$GITHUB_WORKSPACE/drift.json"
+
+      - name: Drift report
+        id: report
+        run: |
+          set +e
+          python3 policy-tools/scripts/drift_report.py drift.json --markdown > drift.md
+          echo "exit=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Open an issue for the owners
+        if: steps.report.outputs.exit == '2'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = require('fs').readFileSync('drift.md', 'utf8');
+            await github.rest.issues.create({ ...context.repo,
+              title: `Drift found: ${{ matrix.customer }}`,
+              labels: ['drift', 'needs-review'],
+              body: 'Changes made outside Terraform. Fill in the decision column, then fix in code or revert through a reviewed pull request. Do not run apply from this issue.\n\n' + body });

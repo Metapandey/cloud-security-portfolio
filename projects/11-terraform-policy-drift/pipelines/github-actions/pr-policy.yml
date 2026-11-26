@@ -1,0 +1,68 @@
+# Copy to .github/workflows/ in the infrastructure repository.
+# Runs on every pull request: plan, check the plan against policy, post the result, block the merge on findings.
+name: terraform-policy
+
+on:
+  pull_request:
+    paths: [ "terraform/**" ]
+
+permissions:
+  contents: read
+  id-token: write        # OIDC login to Azure, no client secret
+  pull-requests: write   # post the findings table
+
+jobs:
+  plan-and-check:
+    runs-on: ubuntu-latest
+    env:
+      ARM_USE_OIDC: "true"
+      ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+    defaults:
+      run:
+        working-directory: terraform/stacks/customer-baseline
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+          terraform_wrapper: false
+
+      - name: Plan
+        run: |
+          terraform init -input=false -backend-config=../../customers/backend.hcl -backend-config="key=contoso-prod.tfstate"
+          terraform plan -input=false -lock=false -var-file=../../customers/contoso-prod.tfvars -out tfplan
+          terraform show -json tfplan > "$GITHUB_WORKSPACE/tfplan.json"
+
+      - name: Policy check (Python)
+        id: check
+        working-directory: ${{ github.workspace }}
+        run: |
+          set +e
+          python3 policy-tools/scripts/check_plan.py tfplan.json \
+            --exceptions policy-tools/policy/exceptions.json --markdown > findings.md
+          echo "exit=$?" >> "$GITHUB_OUTPUT"
+          cat findings.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Policy check (Rego, optional second engine)
+        working-directory: ${{ github.workspace }}
+        run: |
+          curl -sSL -o conftest.tar.gz https://github.com/open-policy-agent/conftest/releases/download/v0.56.0/conftest_0.56.0_Linux_x86_64.tar.gz
+          tar xzf conftest.tar.gz conftest
+          ./conftest test tfplan.json -p policy-tools/policy/rego --all-namespaces || true
+
+      - name: Comment on the pull request
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = require('fs').readFileSync('findings.md', 'utf8');
+            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number,
+              body: '### Terraform policy check\n\n' + body });
+
+      - name: Block merge on findings
+        if: steps.check.outputs.exit != '0'
+        run: |
+          echo "Policy findings block this change. Fix them or add an approved exception."
+          exit 1

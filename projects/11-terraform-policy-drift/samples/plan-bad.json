@@ -1,0 +1,142 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "resource_changes": [
+    {
+      "address": "module.storage.azurerm_storage_account.this",
+      "type": "azurerm_storage_account",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "name": "stcontosoproddata"
+        },
+        "after": {
+          "name": "stcontosoproddata",
+          "https_traffic_only_enabled": false,
+          "min_tls_version": "TLS1_0",
+          "allow_nested_items_to_be_public": true,
+          "public_network_access_enabled": true,
+          "tags": {
+            "owner": "platform-team",
+            "environment": "prod",
+            "cost-centre": "CC-1001"
+          }
+        }
+      }
+    },
+    {
+      "address": "azurerm_network_security_rule.vendor_rdp",
+      "type": "azurerm_network_security_rule",
+      "name": "vendor_rdp",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "vendor-rdp",
+          "direction": "Inbound",
+          "access": "Allow",
+          "protocol": "Tcp",
+          "source_address_prefix": "Internet",
+          "destination_port_range": "3389"
+        }
+      }
+    },
+    {
+      "address": "azurerm_network_security_group.app",
+      "type": "azurerm_network_security_group",
+      "name": "app",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {},
+        "after": {
+          "name": "nsg-app",
+          "tags": {
+            "owner": "platform-team",
+            "environment": "prod",
+            "cost-centre": "CC-1001"
+          },
+          "security_rule": [
+            {
+              "name": "debug-ssh",
+              "direction": "Inbound",
+              "access": "Allow",
+              "source_address_prefix": "*",
+              "destination_port_range": "20-25"
+            },
+            {
+              "name": "https",
+              "direction": "Inbound",
+              "access": "Allow",
+              "source_address_prefix": "*",
+              "destination_port_range": "443"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "type": "azurerm_key_vault",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "kv-contoso-prod-0000a",
+          "purge_protection_enabled": false,
+          "tags": {
+            "owner": "platform-team",
+            "environment": "prod",
+            "cost-centre": "CC-1001"
+          }
+        }
+      }
+    },
+    {
+      "address": "azurerm_resource_group.legacy_import",
+      "type": "azurerm_resource_group",
+      "name": "legacy_import",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {},
+        "after": {
+          "name": "rg-legacy",
+          "tags": {
+            "owner": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_account.archive",
+      "type": "azurerm_storage_account",
+      "name": "archive",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "name": "stcontosoarchive"
+        },
+        "after": null
+      }
+    }
+  ]
+}

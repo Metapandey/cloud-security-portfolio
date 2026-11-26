@@ -1,0 +1,103 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "resource_drift": [
+    {
+      "address": "module.storage.azurerm_storage_account.this",
+      "type": "azurerm_storage_account",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "public_network_access_enabled": false,
+          "min_tls_version": "TLS1_2",
+          "tags": {
+            "owner": "platform-team",
+            "environment": "prod",
+            "cost-centre": "CC-1001"
+          }
+        },
+        "after": {
+          "public_network_access_enabled": true,
+          "min_tls_version": "TLS1_2",
+          "tags": {
+            "owner": "platform-team",
+            "environment": "prod",
+            "cost-centre": "CC-1001"
+          }
+        }
+      }
+    },
+    {
+      "address": "module.network.azurerm_network_security_group.this[\"snet-app\"]",
+      "type": "azurerm_network_security_group",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "security_rule": [],
+          "tags": {
+            "owner": "platform-team",
+            "environment": "prod",
+            "cost-centre": "CC-1001"
+          }
+        },
+        "after": {
+          "security_rule": [
+            {
+              "name": "temp-allow-all",
+              "direction": "Inbound",
+              "access": "Allow",
+              "source_address_prefix": "*",
+              "destination_port_range": "*"
+            }
+          ],
+          "tags": {
+            "owner": "platform-team",
+            "environment": "prod",
+            "cost-centre": "CC-1001"
+          }
+        }
+      }
+    },
+    {
+      "address": "azurerm_resource_group.workload",
+      "type": "azurerm_resource_group",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "tags": {
+            "owner": "platform-team",
+            "environment": "prod",
+            "cost-centre": "CC-1001"
+          }
+        },
+        "after": {
+          "tags": {
+            "owner": "platform-team",
+            "environment": "prod",
+            "cost-centre": "CC-1001",
+            "project": "migration-wave-2"
+          }
+        }
+      }
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "type": "azurerm_key_vault",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "name": "kv-contoso-prod-0000a"
+        },
+        "after": null
+      }
+    }
+  ]
+}

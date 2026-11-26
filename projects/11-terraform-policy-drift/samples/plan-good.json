@@ -1,0 +1,92 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "resource_changes": [
+    {
+      "address": "azurerm_resource_group.workload",
+      "type": "azurerm_resource_group",
+      "name": "workload",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "rg-contoso-prod-workload",
+          "location": "westeurope",
+          "tags": {
+            "owner": "platform-team",
+            "environment": "prod",
+            "cost-centre": "CC-1001"
+          }
+        }
+      }
+    },
+    {
+      "address": "module.storage.azurerm_storage_account.this",
+      "type": "azurerm_storage_account",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "stcontosoproddata",
+          "https_traffic_only_enabled": true,
+          "min_tls_version": "TLS1_2",
+          "allow_nested_items_to_be_public": false,
+          "public_network_access_enabled": false,
+          "tags": {
+            "owner": "platform-team",
+            "environment": "prod",
+            "cost-centre": "CC-1001"
+          }
+        }
+      }
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "type": "azurerm_key_vault",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "kv-contoso-prod-0000a",
+          "purge_protection_enabled": true,
+          "tags": {
+            "owner": "platform-team",
+            "environment": "prod",
+            "cost-centre": "CC-1001"
+          }
+        }
+      }
+    },
+    {
+      "address": "azurerm_network_security_rule.bastion_in",
+      "type": "azurerm_network_security_rule",
+      "name": "bastion_in",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "allow-bastion-rdp",
+          "direction": "Inbound",
+          "access": "Allow",
+          "protocol": "Tcp",
+          "source_address_prefix": "10.10.1.0/26",
+          "destination_port_range": "3389"
+        }
+      }
+    }
+  ]
+}

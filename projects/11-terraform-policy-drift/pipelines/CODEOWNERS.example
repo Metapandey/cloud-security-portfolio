@@ -1,0 +1,5 @@
+# Copy to .github/CODEOWNERS. Policy and exception changes need a security owner.
+/policy/                    @contoso/security-owners
+/policy/exceptions.json     @contoso/security-owners
+/terraform/modules/         @contoso/platform-owners
+/terraform/customers/       @contoso/platform-owners

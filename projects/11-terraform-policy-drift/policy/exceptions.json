@@ -1,0 +1,18 @@
+{
+  "exceptions": [
+    {
+      "rule": "AZ-TAG-001",
+      "address": "azurerm_resource_group.legacy_import",
+      "reason": "Imported legacy group, tags added after owner is confirmed",
+      "approved_by": "security-owners",
+      "expires": "2026-12-31"
+    },
+    {
+      "rule": "AZ-NSG-001",
+      "address": "azurerm_network_security_rule.vendor_rdp",
+      "reason": "Short vendor support window, replaced by Bastion",
+      "approved_by": "security-owners",
+      "expires": "2026-10-01"
+    }
+  ]
+}
