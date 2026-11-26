@@ -44,6 +44,9 @@ Every project README follows the same order, so you can skim any of them in two 
 | Connect Azure, AWS, Google Cloud and on-premises privately | [07](projects/07-multicloud-hybrid-networking) |
 | Prove backups cover everything and restores work | [08](projects/08-backup-and-dr) |
 | Give 100+ users a secure desktop from any device | [09](projects/09-avd-100-users) |
+| Deploy the same baseline for many customers from code | [10](projects/10-iac-automation) |
+| Stop insecure Terraform changes and catch portal drift | [11](projects/11-terraform-policy-drift), on top of [10](projects/10-iac-automation) |
+| Ship applications safely and page only when users are hurt | [12](projects/12-cicd-sre-platform) |
 
 New projects are added to this table as they are published.
 
@@ -55,7 +58,7 @@ Each README states what was validated. Python, JSON, YAML and shell scripts are 
 
 ## Projects
 
-Status: done = published in this repo, next = in progress, todo = not started.
+Status: done = published in this repo, next = in progress, todo = not started, later = planned but not yet scheduled.
 
 ### Cloud architecture, platforms and delivery
 
@@ -70,10 +73,10 @@ Status: done = published in this repo, next = in progress, todo = not started.
 | 07 | [Multi-cloud hybrid networking](projects/07-multicloud-hybrid-networking) | done |
 | 08 | [Backup and disaster recovery](projects/08-backup-and-dr) | done |
 | 09 | [Azure Virtual Desktop for 100+ users](projects/09-avd-100-users) | done |
-| 10 | Infrastructure as code automation | next |
-| 11 | Terraform policy and drift control | todo |
-| 12 | CI/CD and SRE platform | todo |
-| 13 | Cost and FinOps programme | todo |
+| 10 | [Infrastructure as code automation](projects/10-iac-automation) | done |
+| 11 | [Terraform policy and drift control](projects/11-terraform-policy-drift) | done |
+| 12 | [CI/CD and SRE platform](projects/12-cicd-sre-platform) | done |
+| 13 | Cost and FinOps programme | next |
 | 14 | Domain controller migration | todo |
 | 15 | Legacy platform modernisation | todo |
 | 16 | Google Cloud security | todo |
@@ -138,3 +141,18 @@ Status: done = published in this repo, next = in progress, todo = not started.
 | 50 | Azure OpenAI and AI Foundry applications | todo |
 | 51 | RAG and agent applications | todo |
 | 52 | Permission-aware MCP search agent (generic pattern) | todo |
+
+### Planned additions: hands-on Azure builds
+
+Smaller end-to-end builds of popular cloud portfolio projects, done the Azure way. They are lab builds, not client engagements, so their READMEs will say so instead of a "My work on this" list from real projects.
+
+| # | Project | Azure services | Status |
+|---|---|---|---|
+| 53 | Three-tier web app with containers, Terraform and CI/CD | VNet, Application Gateway, Container Apps, Azure Database for PostgreSQL, GitHub Actions | later |
+| 54 | Cloud security misconfiguration detector | Activity Log, Event Grid, Azure Functions or Logic Apps, email with an `az` rollback command when an NSG opens port 22 | later |
+| 55 | Serverless checkout fraud and anomaly detector | API Management, Azure Functions, Cosmos DB, Azure OpenAI | later |
+| 56 | Cost and unused resource scanner | Timer-triggered Azure Function, Resource Graph for unattached disks and idle public IPs, Cost Management | later |
+| 57 | VNet and RBAC troubleshooting lab with write-up | Broken network and permission scenarios, Network Watcher, root cause summaries | later |
+| 58 | Static resume website | Storage static website, Front Door, custom domain and HTTPS | later |
+| 59 | WordPress on a VM, or a basic PDF chatbot | Starter builds, kept as a baseline to compare the larger projects against | later |
+
