@@ -1,0 +1,8 @@
+subscription_id   = "00000000-0000-0000-0000-000000000000"
+monthly_budget    = 5000
+budget_start_date = "2026-12-01T00:00:00Z"
+contact_emails    = ["finops@contoso.example"]
+# Per resource group budgets, only for groups that already exist:
+# resource_group_budgets = { "rg-contoso-prod" = 3000 }
+# Change to "Deny" once scripts/tag_compliance.py passes:
+tag_policy_effect = "Audit"

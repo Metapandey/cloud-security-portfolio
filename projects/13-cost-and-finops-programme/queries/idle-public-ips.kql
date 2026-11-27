@@ -1,0 +1,6 @@
+// Azure Resource Graph. Public IP addresses that are not attached to anything.
+resources
+| where type =~ 'microsoft.network/publicipaddresses'
+| where isnull(properties.ipConfiguration) and isnull(properties.natGateway) and isnull(properties.linkedPublicIPAddress)
+| project name, resourceGroup, subscriptionId, sku = tostring(sku.name), allocation = tostring(properties.publicIPAllocationMethod),
+          owner = tostring(tags['owner'])

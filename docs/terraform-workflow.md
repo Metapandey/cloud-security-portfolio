@@ -19,6 +19,7 @@ Every project that deploys infrastructure has a Terraform root module, and one s
 | P09_AVD | 09 Azure Virtual Desktop | `projects/09-avd-100-users/terraform` | Azure |
 | P10_CUSTOMER_BASELINE | 10 IaC automation | `projects/10-iac-automation/terraform/stacks/customer-baseline` | Azure |
 | P12_SLO_ALERTS | 12 CI/CD and SRE | `projects/12-cicd-sre-platform/terraform` | Azure |
+| P13_FINOPS | 13 Cost and FinOps | `projects/13-cost-and-finops-programme/terraform` | Azure |
 
 Project 11 has no stack of its own. Its policy checker and drift report are the gates inside the workflows.
 

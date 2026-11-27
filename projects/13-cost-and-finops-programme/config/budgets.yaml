@@ -1,0 +1,12 @@
+# Monthly budgets per customer, in the same currency as the cost export. Synthetic values.
+currency: USD
+warn_at_forecast_pct: 90
+customers:
+  contoso-bank: 28000
+  contoso-health: 17000
+  contoso-hospitality: 11500
+anomaly:
+  baseline_days: 14
+  check_last_days: 7
+  sigma: 3
+  min_increase: 40

@@ -1,0 +1,10 @@
+// Azure Resource Graph. Managed disks that no VM uses.
+// Snapshot before deleting. Skip disks younger than 14 days: a rebuild may be under way.
+resources
+| where type =~ 'microsoft.compute/disks'
+| where isempty(managedBy) and properties.diskState =~ 'Unattached'
+| extend ageDays = datetime_diff('day', now(), todatetime(properties.timeCreated))
+| where ageDays >= 14
+| project name, resourceGroup, subscriptionId, sku = tostring(sku.name), sizeGb = toint(properties.diskSizeGB), ageDays,
+          owner = tostring(tags['owner']), costCentre = tostring(tags['cost_centre'])
+| order by sizeGb desc

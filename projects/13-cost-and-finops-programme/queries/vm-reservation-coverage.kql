@@ -1,0 +1,10 @@
+// Azure Resource Graph. Running production VMs grouped by size and region.
+// Use it to build the candidate list for a reservation. Resource Graph does not know how many hours
+// each VM ran, so confirm steady use in Cost Management before you buy (see runbooks/reservation-decision.md).
+resources
+| where type =~ 'microsoft.compute/virtualmachines'
+| where tostring(tags['environment']) =~ 'prod'
+| extend size = tostring(properties.hardwareProfile.vmSize), power = tostring(properties.extended.instanceView.powerState.code)
+| where power =~ 'PowerState/running'
+| summarize vms = count() by size, location
+| order by vms desc

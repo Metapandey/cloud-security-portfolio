@@ -33,7 +33,7 @@ Every project README follows the same order, so you can skim any of them in two 
 
 ## Terraform workflow
 
-Every project that deploys infrastructure has a Terraform root module (13 stacks across Azure, AWS and Google Cloud), and one set of GitHub Actions workflows covers them all:
+Every project that deploys infrastructure has a Terraform root module (14 stacks across Azure, AWS and Google Cloud), and one set of GitHub Actions workflows covers them all:
 
 | Workflow | What it does |
 |---|---|
@@ -59,6 +59,7 @@ Set up, stack list and design decisions: [docs/terraform-workflow.md](docs/terra
 | Deploy the same baseline for many customers from code | [10](projects/10-iac-automation) |
 | Stop insecure Terraform changes and catch portal drift | [11](projects/11-terraform-policy-drift), on top of [10](projects/10-iac-automation) |
 | Ship applications safely and page only when users are hurt | [12](projects/12-cicd-sre-platform) |
+| Find out why the cloud bill keeps growing and cut it for every customer | [13](projects/13-cost-and-finops-programme) |
 
 New projects are added to this table as they are published.
 
@@ -88,8 +89,8 @@ Status: done = published in this repo, next = in progress, todo = not started, l
 | 10 | [Infrastructure as code automation](projects/10-iac-automation) | done |
 | 11 | [Terraform policy and drift control](projects/11-terraform-policy-drift) | done |
 | 12 | [CI/CD and SRE platform](projects/12-cicd-sre-platform) | done |
-| 13 | Cost and FinOps programme | next |
-| 14 | Domain controller migration | todo |
+| 13 | [Cost and FinOps programme](projects/13-cost-and-finops-programme) | done |
+| 14 | Domain controller migration | next |
 | 15 | Legacy platform modernisation | todo |
 | 16 | Google Cloud security | todo |
 

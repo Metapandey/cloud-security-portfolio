@@ -1,0 +1,8 @@
+// Azure Resource Graph. Snapshots older than 90 days. Check the retention policy before deleting.
+resources
+| where type =~ 'microsoft.compute/snapshots'
+| extend created = todatetime(properties.timeCreated)
+| where created < ago(90d)
+| project name, resourceGroup, subscriptionId, sizeGb = toint(properties.diskSizeGB), created,
+          owner = tostring(tags['owner'])
+| order by created asc

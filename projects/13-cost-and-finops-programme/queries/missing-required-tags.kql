@@ -1,0 +1,13 @@
+// Azure Resource Graph. Resources missing any of the required tags in config/tagging-standard.json.
+resources
+| where type !startswith 'microsoft.resources/'
+| extend missing = pack_array(
+    iff(isempty(tostring(tags['customer'])), 'customer', ''),
+    iff(isempty(tostring(tags['environment'])), 'environment', ''),
+    iff(isempty(tostring(tags['owner'])), 'owner', ''),
+    iff(isempty(tostring(tags['cost_centre'])), 'cost_centre', ''),
+    iff(isempty(tostring(tags['application'])), 'application', ''))
+| mv-apply m = missing on (where m != '' | summarize missingTags = make_list(m))
+| where array_length(missingTags) > 0
+| project name, type, resourceGroup, subscriptionId, missingTags
+| order by array_length(missingTags) desc

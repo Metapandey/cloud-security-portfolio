@@ -13,6 +13,7 @@
     { "id": "P08_BACKUP",              "path": "projects/08-backup-and-dr/terraform",                         "cloud": "azure", "drift": false },
     { "id": "P09_AVD",                 "path": "projects/09-avd-100-users/terraform",                         "cloud": "azure", "drift": false },
     { "id": "P10_CUSTOMER_BASELINE",   "path": "projects/10-iac-automation/terraform/stacks/customer-baseline", "cloud": "azure", "drift": false },
-    { "id": "P12_SLO_ALERTS",          "path": "projects/12-cicd-sre-platform/terraform",                     "cloud": "azure", "drift": false }
+    { "id": "P12_SLO_ALERTS",          "path": "projects/12-cicd-sre-platform/terraform",                     "cloud": "azure", "drift": false },
+    { "id": "P13_FINOPS",              "path": "projects/13-cost-and-finops-programme/terraform",             "cloud": "azure", "drift": false }
   ]
 }

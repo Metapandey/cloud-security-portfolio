@@ -1,0 +1,8 @@
+// Azure Resource Graph. VMs that are stopped from inside the guest but not deallocated.
+// They still bill for compute. Deallocate them or delete them.
+resources
+| where type =~ 'microsoft.compute/virtualmachines'
+| extend power = tostring(properties.extended.instanceView.powerState.code)
+| where power =~ 'PowerState/stopped'
+| project name, resourceGroup, subscriptionId, size = tostring(properties.hardwareProfile.vmSize),
+          owner = tostring(tags['owner']), environment = tostring(tags['environment'])

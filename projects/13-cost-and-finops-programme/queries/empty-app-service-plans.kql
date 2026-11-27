@@ -1,0 +1,5 @@
+// Azure Resource Graph. App Service plans with no apps on them. A plan bills even when empty.
+resources
+| where type =~ 'microsoft.web/serverfarms'
+| where toint(properties.numberOfSites) == 0
+| project name, resourceGroup, subscriptionId, sku = tostring(sku.name), owner = tostring(tags['owner'])

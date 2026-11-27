@@ -1,0 +1,17 @@
+{
+  "_comment": "Illustrative monthly pay-as-you-go prices for a Linux VM running 24x7, in a generic currency. Replace with your own price sheet or the Azure Retail Prices API before you trust any saving.",
+  "windows_licence_per_vcpu_month": 35,
+  "sizes": {
+    "Standard_B2s":    { "family": "B", "vcpu": 2,  "memory_gb": 4,   "month": 30 },
+    "Standard_B2ms":   { "family": "B", "vcpu": 2,  "memory_gb": 8,   "month": 60 },
+    "Standard_B4ms":   { "family": "B", "vcpu": 4,  "memory_gb": 16,  "month": 120 },
+    "Standard_D2s_v5": { "family": "D", "vcpu": 2,  "memory_gb": 8,   "month": 70 },
+    "Standard_D4s_v5": { "family": "D", "vcpu": 4,  "memory_gb": 16,  "month": 140 },
+    "Standard_D8s_v5": { "family": "D", "vcpu": 8,  "memory_gb": 32,  "month": 280 },
+    "Standard_D16s_v5": { "family": "D", "vcpu": 16, "memory_gb": 64,  "month": 560 },
+    "Standard_E2s_v5": { "family": "E", "vcpu": 2,  "memory_gb": 16,  "month": 91 },
+    "Standard_E4s_v5": { "family": "E", "vcpu": 4,  "memory_gb": 32,  "month": 183 },
+    "Standard_E8s_v5": { "family": "E", "vcpu": 8,  "memory_gb": 64,  "month": 366 },
+    "Standard_E16s_v5": { "family": "E", "vcpu": 16, "memory_gb": 128, "month": 732 }
+  }
+}

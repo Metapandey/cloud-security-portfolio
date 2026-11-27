@@ -1,0 +1,11 @@
+{
+  "min_compliance_pct": 95,
+  "required_tags": ["customer", "environment", "owner", "cost_centre", "application"],
+  "allowed_values": {
+    "environment": ["prod", "test", "dev", "shared"]
+  },
+  "patterns": {
+    "owner": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$",
+    "cost_centre": "^CC-[0-9]{4}$"
+  }
+}
