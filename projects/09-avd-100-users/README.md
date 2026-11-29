@@ -1,5 +1,8 @@
 # 09. Azure Virtual Desktop for 100+ users
 
+<!-- banner -->
+<p align="center"><img src="images/banner.svg" alt="Project 09: Azure Virtual Desktop for 100+ users. A secure desktop for 100+ users without slow logons or day one lockouts" width="100%"></p>
+
 A production Azure Virtual Desktop design for a few hundred users or fewer: pooled host pool, FSLogix profiles on Azure Files, Intune and Conditional Access, scaling plans for ramp-up, peak and off-peak, sizing and performance validation before go-live, and runbooks for day to day operation and disaster recovery.
 
 All names, IDs and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Bicep compiler and PowerShell were not available in the environment that built it, so the Bicep and the PowerShell script were written and read through but not compiled, linted or run. The sizing script was run, and the JSON files were parsed. The KQL was not run against a workspace, and some column names depend on the schema version, so check them with `getschema`. Test everything in a lab first and expect small API fixes. The Terraform version in `terraform/` passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but has not been planned or applied.
@@ -123,6 +126,60 @@ terraform apply tfplan
 ```
 
 Through GitHub Actions: run the `terraform-deploy` workflow with stack `P09_AVD`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
+
+<!-- rollout:start -->
+### Real-world rollout, step by step
+
+<p align="center"><img src="images/roadmap.svg" alt="Real-world rollout for project 09: Size from real data, Deploy pool and storage, Prepare hosts and access, Run a measured pilot, Enforce and go live, Operate and test DR" width="100%"></p>
+
+#### Step 1. Size from real data
+
+Replace the sample numbers in `config/workload-profile.json` with data from the customer's own pilot users: user count, peak concurrency, workload, profile size and logon rate. The script gives host count with a spare, profile share size and IOPS. The users per vCPU values are starting points and the load test decides.
+
+```bash
+python3 scripts/size-host-pool.py config/workload-profile.json
+```
+
+**Done when:** host count and share size come from pilot data and the share covers the logon storm IOPS.
+
+#### Step 2. Deploy pool and storage
+
+Replace the placeholder object IDs and workspace ID, then deploy `bicep/main.bicep` (or `terraform/`) with the sized values. Pass the private endpoint subnet and DNS zone so the storage account turns off public access, which is the production setting.
+
+```bash
+az group create -n rg-avd -l westeurope
+az deployment group create -g rg-avd -f bicep/main.bicep \
+  -p maxSessionLimit=32 profileShareGiB=1500 \
+     privateEndpointSubnetId=<spoke-pe-subnet-id> filePrivateDnsZoneId=<privatelink-file-zone-id>
+```
+
+**Done when:** the Verify commands show the pool type, session limit, scaling schedule and share quota.
+
+#### Step 3. Prepare hosts and access
+
+Build the session host image and add hosts with a registration token from your own process. Run `fslogix/Set-FslogixConfig.ps1 -WhatIf` on the image, then without it, or push the same values from Intune. Create `conditional-access/avd-require-mfa-compliant.json` in report-only mode with Microsoft Graph after replacing the group IDs, keeping the break glass group excluded. `docs/intune-and-access.md` lists the Intune policy areas.
+
+**Done when:** a pilot user signs in and a VHDX appears in the profile share.
+
+#### Step 4. Run a measured pilot
+
+Follow `runbooks/go-live-validation.md`: 10 percent of users across every role for at least a working week. Measure logon P50 and P95 with `queries/logon-duration.kql`, host CPU and profile share throttling, then run a logon storm load test, including one with a host switched off. Record results in `templates/performance-validation-record.md`.
+
+**Done when:** every check is inside target, or each miss is accepted in writing by the owner.
+
+#### Step 5. Enforce and go live
+
+After a week in report-only, review the sign-in logs for users who would have been blocked. Add the browser only policy for unmanaged devices, then switch to enforced for a pilot group and then everyone. Production infrastructure changes go through the `terraform-deploy` workflow with stack `P09_AVD`, which applies only after a reviewer approves. Keep the previous access method for at least two weeks as rollback.
+
+**Done when:** Conditional Access is enforced for all users and support runbooks are with the service desk.
+
+#### Step 6. Operate and test DR
+
+Use `runbooks/operations.md`: check `queries/unhealthy-session-hosts.kql`, `queries/connection-failures.kql` and `queries/scaling-actions.kql` daily, and follow the image update and host replacement steps monthly or on a critical patch. Run the twice-yearly test in `runbooks/dr-for-line-of-business-apps.md` and compare times with the tier RTO.
+
+**Done when:** daily checks are clean or ticketed and a DR test is recorded against the RTO.
+
+<!-- rollout:end -->
 
 ## Verify
 

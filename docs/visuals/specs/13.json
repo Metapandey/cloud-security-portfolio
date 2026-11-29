@@ -1,0 +1,46 @@
+{
+  "id": "13",
+  "folder": "13-cost-and-finops-programme",
+  "title": "Cost and FinOps programme",
+  "tagline": "Make every Azure cost owned, then turn savings into changes on the bill",
+  "tools": [
+    "Cost Management",
+    "Azure Policy",
+    "Resource Graph",
+    "Bicep",
+    "PowerShell",
+    "Python"
+  ],
+  "steps": [
+    {
+      "title": "Baseline cost and tags",
+      "summary": "Export cost and inventory, measure tag compliance",
+      "body": "Export daily cost from Cost Management and an inventory joined with CPU and memory peaks from Azure Monitor, in the same columns as `data/cost-daily.sample.csv` and `data/resources.sample.csv`. Agree the required tags with each customer using `docs/tagging-standard.md`, then measure the gap.\n\n```bash\npip install pyyaml\npython3 scripts/tag_compliance.py data/resources.sample.csv config/tagging-standard.json\n```\n\n**Done when:** you know the compliance percentage and the monthly cost of untagged resources for each customer."
+    },
+    {
+      "title": "Adapt config and prices",
+      "summary": "Load your price sheet, rules and customer budgets",
+      "body": "Replace the illustrative prices in `config/vm-sizes.json` with your own price sheet before any saving is quoted. Set thresholds in `config/finops-rules.yaml`, customer budgets and anomaly settings in `config/budgets.yaml`, and allowed values in `config/tagging-standard.json`. Fill `terraform/terraform.tfvars.example` as `terraform.tfvars` if you deploy with Terraform, and never commit it.\n\n**Done when:** the reports run on real exports with your prices and budgets."
+    },
+    {
+      "title": "Deploy budgets in Audit",
+      "summary": "Budgets, forecast alerts and tag policy in a lab",
+      "body": "Deploy budgets and the tag policy to a lab subscription. The policy starts in `Audit`, so nothing existing or new is blocked. Send alerts to a monitored shared mailbox.\n\n```bash\naz deployment sub create -l westeurope -f bicep/budgets.bicep \\\n  -p amount=5000 contactEmails='[\"finops@contoso.example\"]'\naz deployment sub create -l westeurope -f bicep/tag-policy.bicep\n```\n\n**Done when:** `az consumption budget list` shows the budget and a resource created without the `owner` tag is reported as non-compliant."
+    },
+    {
+      "title": "Backfill and right-size",
+      "summary": "Fill missing tags, rank savings, list orphans",
+      "body": "Preview the tag backfill, which copies missing tags from the resource group and never overwrites. Then rank savings and run the Resource Graph queries in `queries/` for orphaned disks, idle IPs, old snapshots and empty plans. Nothing is changed by these reports.\n\n```powershell\n./scripts/Set-TagsFromResourceGroup.ps1 -SubscriptionId 00000000-0000-0000-0000-000000000000 -WhatIf\n```\n\n```bash\npython3 scripts/rightsizing.py data/resources.sample.csv config/vm-sizes.json config/finops-rules.yaml --csv savings.csv\n```\n\n**Done when:** `savings.csv` lists ranked changes, each with a service owner to approve it."
+    },
+    {
+      "title": "Roll out and enforce",
+      "summary": "Budgets on every subscription, then switch tags to Deny",
+      "body": "Deploy budget and forecast alerts to every subscription, through Bicep or the `terraform-deploy` workflow with stack `P13_FINOPS`, which applies only after a reviewer approves. Switch the tag policy `effect` to `Deny` once the backlog is cleared. Every resize, delete and reservation is approved by the service owner and logged, and reservations follow `runbooks/reservation-decision.md`.\n\n**Done when:** every subscription has budget alerts and the tag policy is scheduled or set to Deny."
+    },
+    {
+      "title": "Run the monthly review",
+      "summary": "Report per customer, count savings verified on bill",
+      "body": "Each month run the reports with `runbooks/monthly-finops-review.md`, fill `templates/customer-cost-report.md` for each customer, and handle spikes with `runbooks/anomaly-response.md`.\n\n```bash\npython3 scripts/cost_report.py data/cost-daily.sample.csv config/budgets.yaml\n```\n\n**Done when:** each customer gets a monthly report and every saving is tracked to \"verified on bill\"."
+    }
+  ]
+}

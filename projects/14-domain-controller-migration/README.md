@@ -1,5 +1,8 @@
 # 14. Domain controller migration
 
+<!-- banner -->
+<p align="center"><img src="images/banner.svg" alt="Project 14: Domain controller migration. Replace old domain controllers with Server 2022 and 2025 without an outage" width="100%"></p>
+
 A safe, repeatable way to replace old Active Directory domain controllers (Windows Server 2008 and 2012 era) with Windows Server 2022 and 2025, without an outage: readiness checks, SYSVOL migration, role and service moves, a rollback for every stage, and a record of what happened.
 
 All names, IDs, addresses and data in this folder are placeholders or synthetic (Contoso, addresses from the 192.0.2.0/24 documentation range). Nothing here comes from a real customer. The three Python checks were run on the sample data, all four Python files were compiled with `py_compile`, and the JSON was parsed. PowerShell, the Azure CLI, Terraform and Bicep were not available in the environment that built it, so the three PowerShell scripts and the KQL queries were written and read through but not compiled, linted or run. Test everything in a lab forest first and expect small fixes. Nothing here has been run against a real directory.
@@ -125,11 +128,77 @@ To use it on a real (lab first) forest, in an elevated PowerShell session on a m
 Then run `dc_readiness.py` on that file with your own `config/target.json`, and follow `runbooks/01-prepare.md` to `runbooks/04-decommission.md`. The role transfer and the DNS client change both support a dry run:
 
 ```powershell
-./scripts/Move-FsmoRoles.ps1 -TargetFile ../config/target.json -WhatIf
+./scripts/Move-FsmoRoles.ps1 -TargetFile config/target.json -WhatIf
 ./scripts/Update-DnsClientServers.ps1 -OldAddress 192.0.2.11 -NewAddress 192.0.2.21 -WhatIf
 ```
 
 The last argument of the Python commands fixes the clock so the output repeats. Use the current UTC time in real use.
+
+<!-- rollout:start -->
+### Real-world rollout, step by step
+
+<p align="center"><img src="images/roadmap.svg" alt="Real-world rollout for project 14: Inventory and readiness, Prepare and back up, Migrate SYSVOL to DFSR, Promote and move roles, Verify and hold rollback, Decommission old DCs" width="100%"></p>
+
+#### Step 1. Inventory and readiness
+
+Set the domain, target OS, planned DCs and FSMO plan in `config/target.json`. Export the forest read only from a management server with RSAT and run the readiness check, using the current UTC time as the last argument. Follow `runbooks/01-prepare.md`.
+
+```powershell
+./scripts/Get-DcInventory.ps1 -OutFile dc-inventory.csv
+```
+
+```bash
+python3 scripts/dc_readiness.py dc-inventory.csv config/target.json <now>
+```
+
+**Done when:** every DC is in the readiness report and the FSMO plan is printed.
+
+#### Step 2. Prepare and back up
+
+Fill a copy of `data/dependencies.sample.csv` from DHCP options, static DNS, app configs, firewall rules and the KQL in `queries/`, then run `scripts/dependency_report.py`. Check forest health with `docs/command-reference.md`, take system state, GPO and DHCP backups and prove one restore in a lab. Agree the rollback window and `templates/change-plan.md` with the owners.
+
+**Done when:** zero blockers, an owner on every dependency row and an approved change record.
+
+#### Step 3. Migrate SYSVOL to DFSR
+
+If SYSVOL still uses FRS, follow `runbooks/02-sysvol-frs-to-dfsr.md` on the PDC emulator, waiting for every DC to reach each state before the next. The last step cannot be rolled back without a restore.
+
+```text
+dfsrmig /setglobalstate 1
+dfsrmig /setglobalstate 2
+dfsrmig /setglobalstate 3
+```
+
+**Done when:** `dfsrmig /getglobalstate` returns `Eliminated` and `dc_readiness.py` no longer reports the FRS blocker.
+
+#### Step 4. Promote and move roles
+
+Follow `runbooks/03-cutover.md`: promote the new DCs as global catalog and DNS servers, then transfer the five roles with a dry run first. It transfers, never seizes. Move DNS clients the same way, then DHCP, time and Group Policy, one thing at a time.
+
+```powershell
+./scripts/Move-FsmoRoles.ps1 -TargetFile config/target.json -WhatIf
+./scripts/Update-DnsClientServers.ps1 -OldAddress 192.0.2.11 -NewAddress 192.0.2.21 -WhatIf
+```
+
+**Done when:** `netdom query fsmo` shows all five roles on the planned DCs.
+
+#### Step 5. Verify and hold rollback
+
+Run the post-cutover check on a fresh inventory and the health commands in `docs/command-reference.md`, keeping the output in `templates/cutover-record.md`. Run the KQL in `queries/` each day of the rollback window and close each dependency with its owner. Rehearse the rollback rows in `runbooks/05-rollback.md` and record the time.
+
+```bash
+python3 scripts/post_cutover_check.py dc-inventory.csv config/target.json <now>
+```
+
+**Done when:** zero blockers and authentication traffic on the old DCs near zero for at least one week.
+
+#### Step 6. Decommission old DCs
+
+After the rollback window, follow `runbooks/04-decommission.md`: final system state backup, a scream test where risk allows, then demote with `Uninstall-ADDSDomainController`, not by deleting the VM. Remove the old DC from backup, monitoring, firewall, DNS and DHCP settings. Plan any functional level change as its own change.
+
+**Done when:** old DCs are demoted cleanly, metadata is checked and the cutover record is filed.
+
+<!-- rollout:end -->
 
 ## Verify
 

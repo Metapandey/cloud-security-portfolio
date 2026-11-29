@@ -1,0 +1,46 @@
+{
+  "id": "06",
+  "folder": "06-cross-cloud-dr-aws",
+  "title": "Cross-cloud disaster recovery and migrations (Azure to AWS)",
+  "tagline": "Recover an Azure workload in AWS without depending on the same cloud",
+  "tools": [
+    "Terraform",
+    "AWS VPC",
+    "RDS PostgreSQL",
+    "Route 53",
+    "Site-to-Site VPN",
+    "Auto Scaling"
+  ],
+  "steps": [
+    {
+      "title": "Agree targets and scope",
+      "summary": "Set RTO and data loss targets with the application owner",
+      "body": "Start with the application owner: agree the recovery time and data loss targets, and confirm a pilot light fits (hours to recover, not minutes). Get the DR region and AWS account approved and access controlled, and check there is no address overlap between the VPC, Azure and on-premises. Pick the replication method that fits the real database engine, since the PostgreSQL logical replication here is a worked example. Use the Checklist in `README.md` as the agenda.\n\n**Done when:** targets, DR account and a non-overlapping address range are written down and signed off by the owner."
+    },
+    {
+      "title": "Fill in the variables",
+      "summary": "Copy tfvars and add the zone, certificate, AMI and VPN IP",
+      "body": "Gather the prerequisites: a Route 53 hosted zone, an ACM certificate for the application name, an AMI built from the same pipeline as the primary, and the public IP of the Azure VPN gateway. Copy `terraform/terraform.tfvars.example` and fill in real values, never committing the result.\n\n```bash\ncd terraform\ncp terraform.tfvars.example terraform.tfvars   # fill in real values\n```\n\n**Done when:** `terraform validate` passes with the real variable file."
+    },
+    {
+      "title": "Build the lab site",
+      "summary": "Apply the pilot light site and connect the VPN and replication",
+      "body": "Deploy into a lab account first. Then configure the Azure end of the VPN with the tunnel addresses and keys from `terraform output`, reboot the database once so logical replication applies, and create the publication on the primary and the subscription on the AWS database.\n\n```bash\nterraform init\nterraform plan -out tfplan\nterraform apply tfplan\nterraform output -raw vpn_tunnel1_preshared_key\n```\n\n**Done when:** the tunnels are up and the initial database copy has finished."
+    },
+    {
+      "title": "Verify the plumbing",
+      "summary": "Check VPN, replication, a zero-size app tier and DNS",
+      "body": "Run the Verify checks from `README.md`. The VPN status comes from the AWS CLI, replication state from `pg_stat_subscription` on the AWS database, and `scripts/dr-site.sh` confirms the app tier is at zero with healthy plumbing. Briefly scale one server up to test the load balancer, then back down.\n\n```bash\naws ec2 describe-vpn-connections --query 'VpnConnections[0].VgwTelemetry[].Status'\n./scripts/dr-site.sh status <asg-name> <target-group-arn>\ndig +short app.example.com\n```\n\n**Done when:** VPN is up, `latest_end_time` is current, the group is at zero and DNS answers with the primary."
+    },
+    {
+      "title": "Promote through review",
+      "summary": "Run the terraform-deploy workflow with reviewer approval",
+      "body": "For the production account, run the `terraform-deploy` GitHub Actions workflow with stack `P06_AWS_DR_SITE`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules and applies the saved plan only after a reviewer approves. Add the alerts the Checklist asks for: tunnel down and replication lag above the agreed data loss window.\n\n**Done when:** the approved plan is applied in production and both alerts fire in a test."
+    },
+    {
+      "title": "Drill and report",
+      "summary": "Run failover and failback drills and record the evidence",
+      "body": "Run a full drill with `runbooks/failover.md`, which covers the decision, recording replication state, promoting the database, fixing sequences, scaling the app tier and moving DNS. Return with `runbooks/failback.md` and record times, data loss and findings in `runbooks/dr-test-report.md`. Repeat at least twice a year.\n\n```bash\n./scripts/dr-site.sh up <asg-name> 2\n./scripts/dr-site.sh down <asg-name>\n```\n\n**Done when:** a signed DR test report shows measured recovery time and data loss against the agreed targets."
+    }
+  ]
+}

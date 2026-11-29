@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="350" viewBox="0 0 1280 350" role="img" aria-labelledby="t d" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+<title id="t">How to use a project</title>
+<desc id="d">Five steps from reading a project to running it in production</desc>
+
+<defs>
+  <linearGradient id="bgu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1120"/><stop offset="1" stop-color="#122340"/></linearGradient>
+  <linearGradient id="acu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+  <radialGradient id="glowu" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#38bdf8" stop-opacity="0.35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+  <pattern id="gridu" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/></pattern>
+</defs>
+<rect width="1280" height="350" rx="22" fill="url(#bgu)"/><rect width="1280" height="350" rx="22" fill="url(#gridu)"/>
+<text x="64" y="66" font-size="30" font-weight="700" fill="#f2f6fc">How to use any project in this repo</text>
+<rect x="64" y="104" width="216" height="210" rx="16" fill="#0d1a31" stroke="#24395e"/>
+<circle cx="104" cy="144" r="20" fill="url(#acu)"/><text x="104" y="151" font-size="20" font-weight="800" fill="#0a1120" text-anchor="middle">1</text>
+<text x="86" y="200" font-size="19" font-weight="700" fill="#f2f6fc">Read At a glance</text>
+<text x="86" y="230" font-size="16" fill="#a9b7cf">Check the scenario and</text>
+<text x="86" y="254" font-size="16" fill="#a9b7cf">the Look elsewhere row</text>
+<text x="86" y="278" font-size="16" fill="#a9b7cf">first</text>
+<path d="M282 144 H301" stroke="url(#acu)" stroke-width="3"/><path d="M293 137 L301 144 L293 151" stroke="#8b5cf6" stroke-width="3" fill="none"/>
+<rect x="305" y="104" width="216" height="210" rx="16" fill="#0d1a31" stroke="#24395e"/>
+<circle cx="345" cy="144" r="20" fill="url(#acu)"/><text x="345" y="151" font-size="20" font-weight="800" fill="#0a1120" text-anchor="middle">2</text>
+<text x="327" y="200" font-size="19" font-weight="700" fill="#f2f6fc">Run local checks</text>
+<text x="327" y="230" font-size="16" fill="#a9b7cf">Python and shell tools</text>
+<text x="327" y="254" font-size="16" fill="#a9b7cf">run on sample data, no</text>
+<text x="327" y="278" font-size="16" fill="#a9b7cf">cloud needed</text>
+<path d="M523 144 H542" stroke="url(#acu)" stroke-width="3"/><path d="M534 137 L542 144 L534 151" stroke="#8b5cf6" stroke-width="3" fill="none"/>
+<rect x="546" y="104" width="216" height="210" rx="16" fill="#0d1a31" stroke="#24395e"/>
+<circle cx="586" cy="144" r="20" fill="url(#acu)"/><text x="586" y="151" font-size="20" font-weight="800" fill="#0a1120" text-anchor="middle">3</text>
+<text x="568" y="200" font-size="19" font-weight="700" fill="#f2f6fc">Add your values</text>
+<text x="568" y="230" font-size="16" fill="#a9b7cf">Replace the zero</text>
+<text x="568" y="254" font-size="16" fill="#a9b7cf">GUIDs, Contoso names</text>
+<text x="568" y="278" font-size="16" fill="#a9b7cf">and sample files</text>
+<path d="M764 144 H783" stroke="url(#acu)" stroke-width="3"/><path d="M775 137 L783 144 L775 151" stroke="#8b5cf6" stroke-width="3" fill="none"/>
+<rect x="787" y="104" width="216" height="210" rx="16" fill="#0d1a31" stroke="#24395e"/>
+<circle cx="827" cy="144" r="20" fill="url(#acu)"/><text x="827" y="151" font-size="20" font-weight="800" fill="#0a1120" text-anchor="middle">4</text>
+<text x="809" y="200" font-size="19" font-weight="700" fill="#f2f6fc">Deploy to a lab</text>
+<text x="809" y="230" font-size="16" fill="#a9b7cf">Use the Deploy</text>
+<text x="809" y="254" font-size="16" fill="#a9b7cf">commands, then prove</text>
+<text x="809" y="278" font-size="16" fill="#a9b7cf">it with Verify</text>
+<path d="M1005 144 H1024" stroke="url(#acu)" stroke-width="3"/><path d="M1016 137 L1024 144 L1016 151" stroke="#8b5cf6" stroke-width="3" fill="none"/>
+<rect x="1028" y="104" width="216" height="210" rx="16" fill="#0d1a31" stroke="#24395e"/>
+<circle cx="1068" cy="144" r="20" fill="url(#acu)"/><text x="1068" y="151" font-size="20" font-weight="800" fill="#0a1120" text-anchor="middle">5</text>
+<text x="1050" y="200" font-size="19" font-weight="700" fill="#f2f6fc">Go to production</text>
+<text x="1050" y="230" font-size="16" fill="#a9b7cf">Work the Checklist,</text>
+<text x="1050" y="254" font-size="16" fill="#a9b7cf">get approval, roll out</text>
+<text x="1050" y="278" font-size="16" fill="#a9b7cf">in stages</text>
+</svg>

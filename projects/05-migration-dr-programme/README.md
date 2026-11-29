@@ -1,5 +1,8 @@
 # 05. Migration and disaster recovery programme
 
+<!-- banner -->
+<p align="center"><img src="images/banner.svg" alt="Project 05: Migration and disaster recovery programme. Move workloads to Azure in planned waves and prove recovery with drills" width="100%"></p>
+
 A way to move workloads into Azure in planned waves from on-premises, AWS, Google Cloud and private cloud, and to protect them once they are there. It covers assessment, dependency mapping, wave planning, replication and cutover, rollback, RTO and RPO targets, DR runbooks and tested failovers. The design is reviewed against the five pillars of the Azure Well-Architected Framework.
 
 All names, IDs and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Bicep and the PowerShell were not compiled or run, because the Bicep CLI, Azure CLI and PowerShell are not available in the environment that built them. The Python wave planner was run on the sample data, the JSON files were parsed, and the diagrams were rendered. The KQL table and column names depend on how vault diagnostics are configured, so check them in your workspace first. The Terraform version in `terraform/` passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but has not been planned or applied.
@@ -193,6 +196,68 @@ terraform apply tfplan
 ```
 
 Through GitHub Actions: run the `terraform-deploy` workflow with stack `P05_SITE_RECOVERY`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
+
+<!-- rollout:start -->
+### Real-world rollout, step by step
+
+<p align="center"><img src="images/roadmap.svg" alt="Real-world rollout for project 05: Assess the estate, Plan the waves, Deploy the vault, Test the pilot wave, Cut over wave by wave, Prove recovery" width="100%"></p>
+
+#### Step 1. Assess the estate
+
+Follow `runbooks/00-assessment.md`. Export servers into `templates/inventory.csv` with an application and owner for each row, list what each application calls and what calls it in `templates/dependencies.csv` using flow data from a full business cycle, and agree a tier per application from `templates/tiers.json`. Confirm the target landing zone and policy baseline exist (project 04).
+
+**Done when:** every server has an application, owner and tier, and owners have confirmed every dependency.
+
+#### Step 2. Plan the waves
+
+Run the planner on your own CSV files. It keeps every application in the same wave as, or a later wave than, what it depends on, and puts a small pilot wave of low-criticality applications first. Treat the output as a draft and review it with application owners. Move identity and other tier 1 services in their own change window.
+
+```bash
+python3 scripts/wave_planner.py \
+  --inventory templates/inventory.csv \
+  --dependencies templates/dependencies.csv \
+  --max-servers 8 --pilot-apps 2 \
+  --out templates/wave-plan.sample.csv
+```
+
+**Done when:** the wave plan is reviewed with owners and dated.
+
+#### Step 3. Deploy the vault
+
+Copy `bicep/recovery-vault.parameters.example.json` to `bicep/recovery-vault.parameters.json` and set the workspace ID. The template's policy is for Azure to Azure replication. On-premises, AWS and Google Cloud sources need a different provider and an appliance, set up from the portal or provider documentation. With Terraform, apply once with an empty `replicated_vms` list, then add VMs wave by wave.
+
+```bash
+az group create -n rg-contoso-dr -l northeurope
+az deployment group create -g rg-contoso-dr \
+  --template-file bicep/recovery-vault.bicep \
+  --parameters @bicep/recovery-vault.parameters.json
+```
+
+**Done when:** the vault exists with soft delete on, no public access and diagnostics going to the workspace.
+
+#### Step 4. Test the pilot wave
+
+Replicate the pilot wave and check health with the read-only report, then run `queries/asr-health.kql` in the workspace (check the table and column names against your diagnostics first). Run a test failover into an isolated network so there are no duplicate addresses or writes to production data.
+
+```bash
+pwsh scripts/Get-ReplicationReport.ps1 -VaultResourceGroup rg-contoso-dr -VaultName rsv-contoso-dr
+```
+
+**Done when:** the report exits 0, the first query returns no rows and the test failover is signed off.
+
+#### Step 5. Cut over wave by wave
+
+Use one copy of `runbooks/01-cutover.md` per wave, with `runbooks/02-rollback.md` agreed before the window. State the point of no return in the change record and get the decision maker to accept it. Keep source machines off, not deleted, so rollback stays a power-on. For Terraform changes, run the `terraform-deploy` workflow with stack `P05_SITE_RECOVERY`, which applies only after a reviewer approves the plan.
+
+**Done when:** the pilot wave is live, lessons are recorded and each later wave has approved rollback criteria before it starts.
+
+#### Step 6. Prove recovery
+
+After go-live, schedule drills with `runbooks/03-dr-failover.md` and record each one in `templates/dr-test-report.md` against the RTO and RPO targets. Use the second query in `queries/asr-health.kql` to find machines whose recovery point is older than 15 minutes, the tier 1 target. Complete `docs/well-architected-review.md` and record gaps as risks. Retire source machines on the agreed date.
+
+**Done when:** the first DR drill report is filed, gaps are assigned and the source machines have a retirement date.
+
+<!-- rollout:end -->
 
 ## Verify
 

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="t d" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+<title id="t">Cloud and Security Portfolio</title>
+<desc id="d">15 of 52 reference builds published</desc>
+
+<defs>
+  <linearGradient id="bgh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1120"/><stop offset="1" stop-color="#122340"/></linearGradient>
+  <linearGradient id="ach" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+  <radialGradient id="glowh" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#38bdf8" stop-opacity="0.35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+  <pattern id="gridh" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/></pattern>
+</defs>
+<rect width="1280" height="420" rx="24" fill="url(#bgh)"/><rect width="1280" height="420" rx="24" fill="url(#gridh)"/>
+<circle cx="1060" cy="120" r="320" fill="url(#glowh)"/>
+<rect x="0" y="0" width="1280" height="6" fill="url(#ach)"/>
+<text x="64" y="80" font-size="17" font-weight="700" letter-spacing="3" fill="#38bdf8">AYUSH PANDEY   ·   CLOUD AND SECURITY TECHNICAL LEAD</text>
+<text x="62" y="152" font-size="62" font-weight="800" fill="#f2f6fc">Cloud and Security Portfolio</text>
+<text x="64" y="204" font-size="24" fill="#a9b7cf">Reference builds for real problems in Azure, identity, Microsoft 365,</text>
+<text x="64" y="238" font-size="24" fill="#a9b7cf">security operations, networking and AI security, with code you can run.</text>
+<rect x="64" y="288" width="168" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.55"/><text x="148" y="312" font-size="17" fill="#f2f6fc" text-anchor="middle">Cloud platforms</text>
+<rect x="242" y="288" width="103" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.55"/><text x="293" y="312" font-size="17" fill="#f2f6fc" text-anchor="middle">Identity</text>
+<rect x="355" y="288" width="149" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.55"/><text x="430" y="312" font-size="17" fill="#f2f6fc" text-anchor="middle">Microsoft 365</text>
+<rect x="514" y="288" width="204" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.55"/><text x="617" y="312" font-size="17" fill="#f2f6fc" text-anchor="middle">Security operations</text>
+<rect x="729" y="288" width="94" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.55"/><text x="776" y="312" font-size="17" fill="#f2f6fc" text-anchor="middle">Network</text>
+<rect x="833" y="288" width="131" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.55"/><text x="899" y="312" font-size="17" fill="#f2f6fc" text-anchor="middle">AI security</text>
+<rect x="64" y="360" width="760" height="12" rx="6" fill="#ffffff" fill-opacity="0.08"/>
+<rect x="64" y="360" width="219" height="12" rx="6" fill="url(#ach)"/>
+<text x="848" y="372" font-size="20" font-weight="700" fill="#f2f6fc">15 of 52 published</text>
+<g transform="translate(1020 60)" opacity="0.9"><path d="M110 0 L210 36 V118 C210 178 166 222 110 242 C54 222 10 178 10 118 V36 Z" fill="none" stroke="url(#ach)" stroke-width="5"/><path d="M110 30 L182 56 V118 C182 160 152 192 110 208 C68 192 38 160 38 118 V56 Z" fill="#ffffff" fill-opacity="0.04" stroke="#24395e" stroke-width="2"/><path d="M72 120 L100 148 L152 92" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

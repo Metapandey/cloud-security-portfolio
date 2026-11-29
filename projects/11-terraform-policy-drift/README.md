@@ -1,5 +1,8 @@
 # 11. Terraform policy and drift control
 
+<!-- banner -->
+<p align="center"><img src="images/banner.svg" alt="Project 11: Terraform policy and drift control. Block insecure Terraform changes on pull requests and catch portal drift" width="100%"></p>
+
 Policy checks that read every Terraform plan on a pull request and block insecure changes before they merge, plus a nightly drift check that finds changes made outside Terraform and asks a person to decide what to do. Nothing is ever fixed automatically.
 
 All names, IDs and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Python policy checker and drift report were run against the sample plans in `samples/`, and the JSON and workflow YAML were parsed. Terraform and Open Policy Agent (conftest) were not available in the environment that built it, so the Rego policies were written and read through but not run, and the workflows have not run. The Rego policies do not read the exceptions file. Use the Python checker as the gate if you need exceptions.
@@ -117,6 +120,60 @@ conftest test tfplan.json -p policy/rego --all-namespaces
 ```
 
 In a pipeline: copy this folder into the infrastructure repository as `policy-tools/`, copy the two workflows to `.github/workflows/`, and set the Azure client, tenant and subscription IDs as repository variables for OIDC login. Make the `terraform-policy` check required in the branch protection rule.
+
+<!-- rollout:start -->
+### Real-world rollout, step by step
+
+<p align="center"><img src="images/roadmap.svg" alt="Real-world rollout for project 11: Assess the pipeline, Adapt rules and owners, Test against samples, Pilot on one stack, Enforce in production, Triage drift nightly" width="100%"></p>
+
+#### Step 1. Assess the pipeline
+
+List every Terraform repository, stack and customer state file, and check how changes reach production today: pull requests, direct pushes or portal edits. Read `policy/rules.md` and compare the eight rules with the customer's own standards for storage, NSGs, Key Vault, tags and stateful deletes. Note who should own policy and exceptions.
+
+**Done when:** you have a list of state files, a named security owner group and a decision on which rules apply as written.
+
+#### Step 2. Adapt rules and owners
+
+Copy this folder into the infrastructure repository as `policy-tools/` and replace the example entries in `policy/exceptions.json` with real ones, each tied to one rule, one resource address and an expiry date. Copy `pipelines/CODEOWNERS.example` to `.github/CODEOWNERS` with the real team names, and change the stack path, backend config and tfvars file in `pipelines/github-actions/pr-policy.yml` and `nightly-drift.yml`. The Rego policies do not read the exceptions file, so keep the Python checker as the gate if you use exceptions.
+
+**Done when:** every exception has a reason, an approver and an expiry date, and CODEOWNERS covers `policy/` and the exceptions file.
+
+#### Step 3. Test against samples
+
+Before touching a real pipeline, run the tools on the synthetic plans, then on a plan from a lab stack. Any rule change must be tested against the good and bad samples again.
+
+```bash
+python3 scripts/check_plan.py samples/plan-good.json --exceptions policy/exceptions.json --today 2026-11-27
+python3 scripts/check_plan.py samples/plan-bad.json --exceptions policy/exceptions.json --today 2026-11-27
+python3 scripts/drift_report.py samples/drift-refresh-only.json
+```
+
+**Done when:** the good plan exits 0, the bad plan exits 1 with 8 blocking findings, and the drift sample exits 2 with three HIGH items and one LOW.
+
+#### Step 4. Pilot on one stack
+
+Copy the two workflows from `pipelines/github-actions/` to `.github/workflows/` and set the Azure client, tenant and subscription IDs as repository variables for OIDC login, so no client secret is stored. Open a pull request with a known bad change on a lab stack and check a local plan the same way the pipeline does.
+
+```bash
+terraform plan -out tfplan && terraform show -json tfplan > tfplan.json
+python3 scripts/check_plan.py tfplan.json --exceptions policy/exceptions.json
+```
+
+**Done when:** the bad pull request shows the findings table as a comment and the `terraform-policy` check fails.
+
+#### Step 5. Enforce in production
+
+Make the `terraform-policy` check required in the branch protection rule on main and block direct pushes. Extend the nightly drift job to every customer state file. Back up the most important checks with Azure Policy deny rules, because resources changed outside Terraform never reach the plan.
+
+**Done when:** a pull request cannot merge with a blocking finding, and the nightly drift job runs for every customer state file.
+
+#### Step 6. Triage drift nightly
+
+Work each drift issue with `docs/drift-triage.md`: HIGH items the same working day, MEDIUM within the week, LOW at the next tag clean up. Check the Activity Log for who made the change, then adopt it in code or revert it by applying reviewed code, both through a pull request with the policy check. Nothing is fixed automatically, and a change that weakens security with no approved reason is treated as an incident.
+
+**Done when:** every drift issue has an owner and a target date by risk, and the next nightly run is clean.
+
+<!-- rollout:end -->
 
 ## Verify
 

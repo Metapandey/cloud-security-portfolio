@@ -1,5 +1,8 @@
 # 15. Legacy platform modernisation
 
+<!-- banner -->
+<p align="center"><img src="images/banner.svg" alt="Project 15: Legacy platform modernisation. Move old SQL, file, Linux and hosted workloads with checks and a rollback" width="100%"></p>
+
 A repeatable way to move the old things nobody wants to touch onto supported platforms: SQL Server 2014 databases to SQL Server 2022, file servers to Azure Files, an Azure workload to a private cloud built as hub and spoke, and old Linux servers to AlmaLinux. Each move has a readiness check, a runbook, a cutover plan and a rollback.
 
 All names, IDs, addresses and data in this folder are placeholders or synthetic (Contoso style names, addresses from the 192.0.2.0/24 documentation range and obvious dummy values). Nothing here comes from a real customer. The four Python checks were run on the sample data and all Python files were compiled with `py_compile`. The shell preflight passed `bash -n` and was run on the sample files. The Bicep, the T-SQL and the KQL were not compiled or run, because the Bicep compiler, SQL Server, Log Analytics, the Azure CLI and PowerShell were not available in the environment that built it. Test everything in a lab first and expect small fixes.
@@ -125,6 +128,65 @@ az deployment group create -g rg-files -f bicep/azure-files.bicep -p bicep/main.
 ```
 
 Replace the placeholder workspace ID first. With a subnet passed, public access is turned off and SMB uses Kerberos only. Without one (a lab), the account keeps its public endpoint, which is not a production setting.
+
+<!-- rollout:start -->
+### Real-world rollout, step by step
+
+<p align="center"><img src="images/roadmap.svg" alt="Real-world rollout for project 15: Assess every workstream, Clear blockers and plan, Build targets in a lab, Rehearse and go or no-go, Cut over by wave, Watch, then decommission" width="100%"></p>
+
+#### Step 1. Assess every workstream
+
+Follow `runbooks/01-assess.md`. Run `sql/00-inventory.sql` on the old SQL instance and copy the results into the CSV layout, export client connections the same way, and run `scripts/almalinux-preflight.sh` on each Linux host with no options. Then run the checkers on the exports.
+
+```bash
+python3 scripts/sql_readiness.py data/sql-databases.sample.csv config/sql-target.json
+python3 scripts/connection_inventory.py data/connections.sample.csv config/sql-target.json
+python3 scripts/fileshare_check.py data/shares.sample.csv config/files-target.json
+```
+
+**Done when:** each workstream has an inventory and a checker report with blockers and warnings.
+
+#### Step 2. Clear blockers and plan
+
+Clear the blockers and give every warning an owner and a date. Change clients to supported drivers and the DNS alias before the move. Group the work into waves, critical systems last, and write each wave in the layout of `data/cutover-plan.sample.json`.
+
+```bash
+python3 scripts/cutover_plan.py data/cutover-plan.sample.json
+```
+
+**Done when:** zero blockers and each plan shows an owner, a check and a rollback per step, the window fit and the point of no return.
+
+#### Step 3. Build targets in a lab
+
+Build the new SQL Server 2022 instance side by side (`runbooks/02-sql-2014-to-2022.md`), the hub and one spoke for the private cloud move (`runbooks/05-private-cloud-cutover.md`), and the file share from Bicep after replacing the placeholder workspace ID. Without a subnet the account keeps its public endpoint, which is a lab setting only.
+
+```bash
+az group create -n rg-files -l westeurope
+az deployment group create -g rg-files -f bicep/azure-files.bicep -p bicep/main.parameters.example.json \
+  -p privateEndpointSubnetId=<pe-subnet-id> filePrivateDnsZoneId=<privatelink-file-zone-id>
+```
+
+**Done when:** targets exist and the hub path is tested with the firewall rules you plan to keep.
+
+#### Step 4. Rehearse and go or no-go
+
+Run a test cutover per workstream: restore with `sql/01-backup-restore.sql` and compare with `sql/03-compare.sql` on both instances, copy shares per `runbooks/03-file-servers-to-azure-files.md`, and test Linux on a clone per `runbooks/06-almalinux.md`. Update the plan JSON with the measured times, rehearse the rollback and record go or no-go in `templates/migration-record.md`.
+
+**Done when:** the rollback is rehearsed and timed, and the approval is recorded.
+
+#### Step 5. Cut over by wave
+
+Run each window step by step from the plan and the workstream runbook: final sync or log restore, then switch the alias, DNS or routes. Run `sql/02-post-restore.sql` and keep the old compatibility level. Restore SFTP flows and the VPN path with `runbooks/04-sftp-and-vpn.md`. If the owner smoke test fails, roll back by step while the old system is still alive.
+
+**Done when:** every step has its verification recorded in `templates/migration-record.md`.
+
+#### Step 6. Watch, then decommission
+
+Use the KQL in `queries/` on the first days after each cutover: Azure Files errors and callers, SQL login failures and Linux service errors. Keep the old systems and Linux snapshots through the rollback window, which should be at least two weeks. Decommission only after it ends, since that is the named point of no return.
+
+**Done when:** the rollback window has ended with no open issues and the old system is removed.
+
+<!-- rollout:end -->
 
 ## Verify
 

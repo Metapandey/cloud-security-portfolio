@@ -1,0 +1,46 @@
+{
+  "id": "04",
+  "folder": "04-secure-azure-landing-zones",
+  "title": "Secure Azure landing zones",
+  "tagline": "Guardrails, logging and network boundaries in place before workloads land",
+  "tools": [
+    "Azure Policy",
+    "Defender for Cloud",
+    "Log Analytics",
+    "Key Vault",
+    "Azure Arc",
+    "Bicep"
+  ],
+  "steps": [
+    {
+      "title": "Agree the design inputs",
+      "summary": "Prefix, regions, address ranges and frameworks",
+      "body": "Work through `docs/onboarding-standard.md` with the customer: prefix, region and allowed regions, address spaces (checked for overlap with on-premises and other spokes), firewall on or off, log retention and the frameworks in scope. Use `docs/compliance-mapping.md` to show which control themes the baseline covers and record any gaps in a risk register.\n\n**Done when:** every input in the onboarding standard has an agreed value and the frameworks in scope are listed."
+    },
+    {
+      "title": "Fill in the parameters",
+      "summary": "Copy the example files and replace every placeholder",
+      "body": "Copy `bicep/main.parameters.example.json` to `bicep/main.parameters.json` and `bicep/policy.parameters.example.json` to `bicep/policy.parameters.json`. Replace the all-zero initiative ID in `regulatoryInitiativeIds` with real built-in initiative IDs, or set it to `[]`. The Bicep was not compiled, so run `az bicep build` on each file and confirm the allowed locations, required tag and secure transfer policy IDs with `az policy definition show --name <guid>`.\n\n**Done when:** every Bicep file builds and the parameter files have no placeholders left."
+    },
+    {
+      "title": "Deploy in report-only",
+      "summary": "Management groups, policy and platform in a lab",
+      "body": "Deploy to a lab tenant first. `scripts/deploy.sh` deploys the management groups, moves the platform subscription under `<prefix>-management`, deploys the policy baseline in report-only mode, then deploys the platform subscription. Step 1 needs tenant root management group access. Purge protection keeps a deleted vault name reserved for 90 days, so pick lab names with care.\n\n```bash\nexport PLATFORM_SUB=<platform-subscription-id>\nexport PREFIX=contoso\n./scripts/deploy.sh\n```\n\n**Done when:** all four deployment steps finish without errors."
+    },
+    {
+      "title": "Verify the baseline",
+      "summary": "Run verify.sh and the Resource Graph queries",
+      "body": "Run the read-only checks and save the output. Then run `queries/policy-compliance.arg.kql` and `queries/untagged-resources.arg.kql` in Resource Graph.\n\n```bash\n./scripts/verify.sh\n```\n\n**Done when:** the management group tree matches the design, `lz-baseline` and any `reg-*` assignments show `DoNotEnforce`, the four Defender plans are Standard and the vault reports purge protection on, public access disabled and RBAC on."
+    },
+    {
+      "title": "Enforce in production",
+      "summary": "Review a full scan, record exemptions, then enforce",
+      "body": "Deploy to production in report-only mode and wait for one full compliance scan (about 24 hours). Review non-compliant resources with `queries/policy-compliance.arg.kql`, fix them or record an exemption with an owner and an expiry date, then switch `enforcementMode` to `Default`. With Terraform, run the `terraform-deploy` workflow with stack `P04_LANDING_ZONE`, which applies only after a reviewer approves the plan.\n\n**Done when:** every exemption has an owner and an expiry date and enforcement is switched on."
+    },
+    {
+      "title": "Operate and prove it",
+      "summary": "Arc onboarding, change queries and monthly reviews",
+      "body": "Onboard servers outside Azure with `scripts/arc-onboard.sh`, run on each server with the service principal values in the environment. Use `queries/activity-log-changes.kql` to show recent changes to policy and Defender settings, and attach the `verify.sh` output to the onboarding record as evidence. Review exemptions monthly: an exemption with no expiry date is a gap.\n\n**Done when:** the `verify.sh` output is on the onboarding record and a monthly exemption review is scheduled."
+    }
+  ]
+}

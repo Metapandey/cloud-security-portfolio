@@ -1,0 +1,46 @@
+{
+  "id": "03",
+  "folder": "03-lakehouse-data-platform",
+  "title": "Lakehouse data platform",
+  "tagline": "One private, governed data lake that feeds trusted data to Power BI",
+  "tools": [
+    "ADLS Gen2",
+    "Databricks",
+    "Data Factory",
+    "Synapse SQL",
+    "Key Vault",
+    "Terraform"
+  ],
+  "steps": [
+    {
+      "title": "Map sources and owners",
+      "summary": "List sources, owners, groups and the quality rules",
+      "body": "List the source systems (on-premises SQL, files, SaaS tools) and a data owner for each. Agree the quality rules for silver and the retention and backup settings for each zone with those owners. Create two Entra groups, engineers and analysts, each with an owner, and a subnet for private endpoints.\n\n**Done when:** every source has an owner, quality rules are written down and both Entra groups exist."
+    },
+    {
+      "title": "Deploy the lab platform",
+      "summary": "Private lake, Key Vault, Data Factory and Databricks",
+      "body": "Fill in `terraform/terraform.tfvars` from the example and deploy to a lab subscription first. Run it from somewhere that can reach the lake over the private network, for example a pipeline agent inside the network. Shared keys are off, so every call uses Entra ID.\n\n```bash\ncd terraform\ncp terraform.tfvars.example terraform.tfvars   # fill in real values\nterraform init\nterraform validate\nterraform plan -out tfplan\nterraform apply tfplan\n```\n\n**Done when:** the apply completes and the lake and Key Vault are reachable only through their private endpoints."
+    },
+    {
+      "title": "Run the pilot notebook",
+      "summary": "Set up Unity Catalog and test the medallion flow",
+      "body": "In Databricks, create a storage credential from the `databricks_access_connector_id` output, then external locations for `bronze`, `silver` and `gold`. Import `databricks/medallion_pipeline.py`, set the `storage_account` widget and run it. The synthetic rows include a duplicate, a bad quantity and a bad date, so you can see the quality rules work before real data arrives.\n\n**Done when:** the quarantine table holds two rows and `daily_sales` shows EMEA on 2026-01-05 with 2 orders and APAC on 2026-01-06 with 1 order."
+    },
+    {
+      "title": "Verify private access",
+      "summary": "No public path, private DNS and gold-only analysts",
+      "body": "Prove the network and access model. Use `scripts/set-acls.sh <account> <folder> <group-id>` where groups need different folders in gold.\n\n```bash\ncurl -I https://<storage-account>.dfs.core.windows.net/        # should fail from outside the network\nnslookup <storage-account>.dfs.core.windows.net               # private IP inside the network\naz storage fs file list -f gold   --account-name <account> --auth-mode login   # as an analyst: works\naz storage fs file list -f silver --account-name <account> --auth-mode login   # as an analyst: denied\n```\n\n**Done when:** the public call fails, the name resolves to a private IP and an analyst can read gold but not silver."
+    },
+    {
+      "title": "Serve gold to Power BI",
+      "summary": "Publish SQL views and classify data in Purview",
+      "body": "Replace the account name in `sql/serving_views.sql`, run it on a Synapse serverless database and connect Power BI to the `serving` schema, so reports never touch the lake directly. Register the storage account as a source in Microsoft Purview and schedule a scan. Purview is set up in the portal, not in this Terraform.\n\n**Done when:** a Power BI report reads from the `serving` schema and the first Purview scan has run with its classifications reviewed."
+    },
+    {
+      "title": "Promote to production",
+      "summary": "Approved deploy, then one source at a time",
+      "body": "Run the `terraform-deploy` workflow with stack `P03_LAKEHOUSE` through GitHub Actions. It plans with OIDC and remote state, checks the plan against the project 11 policy rules and applies the saved plan only after a reviewer approves. Then bring sources in one at a time, each with its own Data Factory pipeline (not included in this folder) and agreed quality rules.\n\n**Done when:** production runs from an approved plan, the checklist in the README is complete and the first real source reaches gold."
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 # 01. Multi-tenant onboarding with Azure Lighthouse
 
+<!-- banner -->
+<p align="center"><img src="images/banner.svg" alt="Project 01: Multi-tenant onboarding with Azure Lighthouse. Delegated, least-privilege access to many tenants without shared logins" width="100%"></p>
+
 A repeatable way for a managed services provider to get delegated, least-privilege access to many customer tenants without sharing credentials or creating guest accounts. Standing access is read-only, and change access is just-in-time with MFA and approval.
 
 All IDs and names in this folder are placeholders or synthetic, and the customer names are Microsoft sample names. Nothing here comes from a real customer. The Bicep compiler and the Azure CLI were not available in the environment that built it, so the Bicep was written and read through but not compiled or deployed. The Python delegation check was run against the sample data and the JSON files were parsed. The Terraform version in `terraform/` passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but has not been planned or applied.
@@ -117,6 +120,65 @@ terraform apply tfplan
 ```
 
 Through GitHub Actions: run the `terraform-deploy` workflow with stack `P01_LIGHTHOUSE`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
+
+<!-- rollout:start -->
+### Real-world rollout, step by step
+
+<p align="center"><img src="images/roadmap.svg" alt="Real-world rollout for project 01: Assess the tenants, Prepare provider groups, Deploy to a lab tenant, Verify the delegation, Roll out per customer, Operate the access" width="100%"></p>
+
+#### Step 1. Assess the tenants
+
+List every customer subscription you will manage and record it in a copy of `data/expected-customers.csv`, with the offer each one gets (`baseline` or `elevated`). Send the customer owner the template and the access it grants, and get the roles approved in writing. Start every customer on the read-only offer; just-in-time change access is a separate, reviewed request.
+
+**Done when:** every customer has a row in the CSV and a written approval of the roles.
+
+#### Step 2. Prepare provider groups
+
+In the provider tenant, create the Entra groups (monitoring readers, security readers, engineers, change approvers), give each a named owner and note the object IDs. Engineers and approvers must be separate groups so nobody approves their own access. Copy `main.parameters.example.json` to `main.parameters.json` and fill in the provider tenant ID and group IDs. Use `main.parameters.elevated.example.json` only where the customer agreed to just-in-time Contributor. For Terraform, fill in `terraform/terraform.tfvars` from the example and never commit it.
+
+**Done when:** the groups exist with owners and the parameter file has no placeholders left.
+
+#### Step 3. Deploy to a lab tenant
+
+Prove the offer in a lab or test subscription before any customer sees it. The Bicep in this folder was written but not compiled, so expect small fixes on the first run. An Owner of the subscription deploys it:
+
+```bash
+az login --tenant <customer-tenant-id>
+az account set --subscription <customer-subscription-id>
+az deployment sub create \
+  --location westeurope \
+  --template-file main.bicep \
+  --parameters @main.parameters.json
+```
+
+**Done when:** the offer shows under Service providers in the lab tenant and the subscription shows under My customers in the provider tenant.
+
+#### Step 4. Verify the delegation
+
+In the customer tenant, confirm the assignment and its state. Then, from the provider tenant, compare what you can actually see with the customer list using `scripts/check-delegations.py`. It exits 1 on any missing, disabled or unlisted delegation.
+
+```bash
+az managedservices assignment list --include-definition true \
+  --query "[].{offer:properties.registrationDefinition.properties.registrationDefinitionName,state:properties.provisioningState}"
+az account list --all -o json > accounts.json
+python3 scripts/check-delegations.py data/expected-customers.csv accounts.json <provider-tenant-id>
+```
+
+**Done when:** the assignment is listed as succeeded and the check exits 0 for the lab customer.
+
+#### Step 5. Roll out per customer
+
+Onboard real customers one at a time, each with its approved offer. Through GitHub Actions, run the `terraform-deploy` workflow with stack `P01_LIGHTHOUSE`: it plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. Re-running is safe because names come from `guid()`, so the same offer is updated, not duplicated. See `docs/terraform-workflow.md` at the repository root.
+
+**Done when:** each customer is in `expected-customers.csv`, the check passes and monitoring and security reporting are confirmed from the provider tenant.
+
+#### Step 6. Operate the access
+
+Run `scripts/check-delegations.py` weekly. An unlisted delegation matters as much as a missing one, because it is access nobody is tracking. Schedule access reviews for the provider groups, since group membership is what grants access. Write the offboarding step: remove the assignment and the customer from the list.
+
+**Done when:** the weekly check is scheduled, an access review is booked for each provider group and the offboarding step is written down.
+
+<!-- rollout:end -->
 
 ## Verify
 

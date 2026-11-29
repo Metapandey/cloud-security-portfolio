@@ -1,5 +1,8 @@
 # 12. CI/CD and SRE platform
 
+<!-- banner -->
+<p align="center"><img src="images/banner.svg" alt="Project 12: CI/CD and SRE platform. Shared pipelines with scan gates, and alerts that page only when users hurt" width="100%"></p>
+
 A shared delivery and reliability platform for application teams: pipeline templates with security scans and approvals, branch policies that make the pipeline mandatory, slot-swap deployments with automatic rollback, SLOs with error budgets, burn rate alerts that page only when users are hurt, and the on-call, runbook and RCA practice around them.
 
 All names, IDs, addresses and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The SLO report was run against the synthetic request data, the shell script passed `bash -n`, and the YAML was parsed. The Bicep compiler, the Azure CLI and a Log Analytics workspace were not available in the environment that built it, so the Bicep was not compiled, the KQL was not run, and the pipelines have not run. The pipeline expects an application repository with a `Dockerfile`, `requirements.txt` and tests, which are not part of this folder. The Terraform version in `terraform/` passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but has not been planned or applied.
@@ -126,6 +129,67 @@ terraform apply tfplan
 ```
 
 Through GitHub Actions: run the `terraform-deploy` workflow with stack `P12_SLO_ALERTS`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
+
+<!-- rollout:start -->
+### Real-world rollout, step by step
+
+<p align="center"><img src="images/roadmap.svg" alt="Real-world rollout for project 12: Assess delivery today, Set SLOs and policy, Wire one pilot service, Deploy burn rate alerts, Verify the gates, Roll out and operate" width="100%"></p>
+
+#### Step 1. Assess delivery today
+
+List each service, its owner, how it ships today and which scans and approvals it has. Check what pages the on-call rota now and how often, using the rules in `runbooks/on-call.md` as the target. Agree SLIs and SLO targets with each service owner, since the platform alerts on user impact, not on CPU.
+
+**Done when:** every service in scope has an owner, agreed SLIs and agreed SLO targets.
+
+#### Step 2. Set SLOs and policy
+
+Set the service targets in `slo/slos.yaml` and in the `objective` line of the KQL files in `queries/`. Read `docs/scanning-policy.md` to agree what blocks and how exceptions work, using `samples/.trivyignore.example` as the pattern. Check the maths on the sample data first.
+
+```bash
+pip install pyyaml
+python3 scripts/slo_report.py slo/slos.yaml data/requests-hourly.csv
+```
+
+**Done when:** the sample report shows availability attained 99.966% with the fast burn alert firing, and the real targets are written into the YAML and KQL.
+
+#### Step 3. Wire one pilot service
+
+Copy `pipelines/` into the application repository and create the pipeline from `azure-pipelines.yml`. Create the `checkout-dev` and `checkout-prod` environments and a staging slot on each App Service, then apply the branch policies.
+
+```bash
+./scripts/set-branch-policies.sh https://dev.azure.com/contoso Platform checkout-api <build-definition-id>
+```
+
+**Done when:** the pilot pipeline runs tests, Semgrep and Trivy scans, and deploys to dev through the staging slot swap.
+
+#### Step 4. Deploy burn rate alerts
+
+Deploy the action groups and the two burn rate alerts from `bicep/monitoring.bicep`, or the same resources from `terraform/`. Pass the paging webhook at deploy time and never commit it.
+
+```bash
+az deployment group create -g rg-contoso-monitor -f bicep/monitoring.bicep \
+  -p pagingWebhookUrl='<webhook-from-paging-tool>'
+```
+
+**Done when:** `az monitor scheduled-query list -g rg-contoso-monitor` shows both alerts enabled, and a synthetic failure pages for fast burn and tickets for slow burn.
+
+#### Step 5. Verify the gates
+
+Open a pull request with a known vulnerable package and confirm the dependency scan fails the build and the pull request cannot be completed. Check that the policies are on main and that `checkout-prod` has an Approvals check with approvers who are not the authors.
+
+```bash
+az repos policy list --repository-id <repo-id> --branch main --query "[].type.displayName"
+```
+
+**Done when:** the vulnerable pull request is blocked and a prod deploy waits for approval.
+
+#### Step 6. Roll out and operate
+
+Move each next service onto the shared templates; it needs only its SLO targets. Link `runbooks/high-error-rate.md` from every alert description and run the rota with `runbooks/on-call.md`. Every incident over 30 minutes of customer impact gets an RCA within five working days using `templates/rca-template.md` (see `samples/rca-example.md`).
+
+**Done when:** every service pipeline extends the templates, and a monthly review covers pages, false pages, scan findings and exceptions.
+
+<!-- rollout:end -->
 
 ## Verify
 

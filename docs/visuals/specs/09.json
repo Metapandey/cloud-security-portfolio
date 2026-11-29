@@ -1,0 +1,46 @@
+{
+  "id": "09",
+  "folder": "09-avd-100-users",
+  "title": "Azure Virtual Desktop for 100+ users",
+  "tagline": "A secure desktop for 100+ users without slow logons or day one lockouts",
+  "tools": [
+    "AVD",
+    "FSLogix",
+    "Azure Files",
+    "Intune",
+    "Conditional Access",
+    "Bicep"
+  ],
+  "steps": [
+    {
+      "title": "Size from real data",
+      "summary": "Estimate hosts, profile share size and logon storm IOPS",
+      "body": "Replace the sample numbers in `config/workload-profile.json` with data from the customer's own pilot users: user count, peak concurrency, workload, profile size and logon rate. The script gives host count with a spare, profile share size and IOPS. The users per vCPU values are starting points and the load test decides.\n\n```bash\npython3 scripts/size-host-pool.py config/workload-profile.json\n```\n\n**Done when:** host count and share size come from pilot data and the share covers the logon storm IOPS."
+    },
+    {
+      "title": "Deploy pool and storage",
+      "summary": "Deploy the host pool, scaling plan and private profile share",
+      "body": "Replace the placeholder object IDs and workspace ID, then deploy `bicep/main.bicep` (or `terraform/`) with the sized values. Pass the private endpoint subnet and DNS zone so the storage account turns off public access, which is the production setting.\n\n```bash\naz group create -n rg-avd -l westeurope\naz deployment group create -g rg-avd -f bicep/main.bicep \\\n  -p maxSessionLimit=32 profileShareGiB=1500 \\\n     privateEndpointSubnetId=<spoke-pe-subnet-id> filePrivateDnsZoneId=<privatelink-file-zone-id>\n```\n\n**Done when:** the Verify commands show the pool type, session limit, scaling schedule and share quota."
+    },
+    {
+      "title": "Prepare hosts and access",
+      "summary": "Apply FSLogix settings and Conditional Access in report-only",
+      "body": "Build the session host image and add hosts with a registration token from your own process. Run `fslogix/Set-FslogixConfig.ps1 -WhatIf` on the image, then without it, or push the same values from Intune. Create `conditional-access/avd-require-mfa-compliant.json` in report-only mode with Microsoft Graph after replacing the group IDs, keeping the break glass group excluded. `docs/intune-and-access.md` lists the Intune policy areas.\n\n**Done when:** a pilot user signs in and a VHDX appears in the profile share."
+    },
+    {
+      "title": "Run a measured pilot",
+      "summary": "Pilot for a week and check logon time, load and one host down",
+      "body": "Follow `runbooks/go-live-validation.md`: 10 percent of users across every role for at least a working week. Measure logon P50 and P95 with `queries/logon-duration.kql`, host CPU and profile share throttling, then run a logon storm load test, including one with a host switched off. Record results in `templates/performance-validation-record.md`.\n\n**Done when:** every check is inside target, or each miss is accepted in writing by the owner."
+    },
+    {
+      "title": "Enforce and go live",
+      "summary": "Review report-only results, enforce for pilot, then everyone",
+      "body": "After a week in report-only, review the sign-in logs for users who would have been blocked. Add the browser only policy for unmanaged devices, then switch to enforced for a pilot group and then everyone. Production infrastructure changes go through the `terraform-deploy` workflow with stack `P09_AVD`, which applies only after a reviewer approves. Keep the previous access method for at least two weeks as rollback.\n\n**Done when:** Conditional Access is enforced for all users and support runbooks are with the service desk."
+    },
+    {
+      "title": "Operate and test DR",
+      "summary": "Daily health queries, monthly image updates, DR twice a year",
+      "body": "Use `runbooks/operations.md`: check `queries/unhealthy-session-hosts.kql`, `queries/connection-failures.kql` and `queries/scaling-actions.kql` daily, and follow the image update and host replacement steps monthly or on a critical patch. Run the twice-yearly test in `runbooks/dr-for-line-of-business-apps.md` and compare times with the tier RTO.\n\n**Done when:** daily checks are clean or ticketed and a DR test is recorded against the RTO."
+    }
+  ]
+}

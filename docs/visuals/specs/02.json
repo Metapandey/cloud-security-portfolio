@@ -1,0 +1,46 @@
+{
+  "id": "02",
+  "folder": "02-aks-platform",
+  "title": "AKS platform for customer workloads",
+  "tagline": "One private, shared AKS cluster with isolated namespaces per customer",
+  "tools": [
+    "AKS",
+    "Azure Firewall",
+    "Entra ID",
+    "Workload identity",
+    "Terraform",
+    "kubectl"
+  ],
+  "steps": [
+    {
+      "title": "Check the prerequisites",
+      "summary": "Hub firewall, admin group and a private path to the API",
+      "body": "The cluster depends on things outside this folder. Confirm there is a hub with a firewall that has an application rule set for the AKS required endpoints, an Entra group for cluster admins with an owner, and a way to reach the private API server (a jump host, VPN or pipeline agent inside the network). Agree whether any tenant needs hard isolation: namespaces are a soft boundary, so those tenants get their own cluster.\n\n**Done when:** the firewall rules, admin group and private access path exist and have been tested."
+    },
+    {
+      "title": "Set the environment",
+      "summary": "One tfvars file and one state per dev, test and prod",
+      "body": "Run one copy of the Terraform stack per environment (`dev`, `test`, `prod`) with its own variables and state, so a bad change stays in one environment. Copy `terraform/terraform.tfvars.example` to `terraform/terraform.tfvars` for each environment, set the environment name, hub VNet ID, firewall private IP and admin group IDs, and never commit it. Create the hub side of the VNet peering.\n\n**Done when:** each environment has its own reviewed tfvars file and state backend, with no placeholders left."
+    },
+    {
+      "title": "Deploy the dev cluster",
+      "summary": "Build the spoke, private cluster and registry in dev",
+      "body": "Deploy dev first. The stack builds the spoke, the private cluster with Azure CNI and network policy, Entra ID sign-in with local accounts off, workload identity, Defender for Containers, Container Insights and the registry.\n\n```bash\ncd terraform\ncp terraform.tfvars.example terraform.tfvars   # fill in real values\nterraform init\nterraform validate\nterraform plan -out tfplan\nterraform apply tfplan\n```\n\n**Done when:** the apply completes and `kubectl get nodes` lists the system and user pools."
+    },
+    {
+      "title": "Onboard a pilot tenant",
+      "summary": "Create one customer namespace, RBAC and identity",
+      "body": "Copy `k8s/tenant-namespace.yaml`, replace `contoso` with the customer short name and apply it. Give the customer's Entra group the Azure Kubernetes Service RBAC Writer role on that namespace only, create a federated credential for the namespace service account, put the identity client ID into the service account annotation and deploy `k8s/sample-app.yaml` as a test workload.\n\n```bash\nkubectl apply -f tenant-namespace.yaml\naz role assignment create \\\n  --assignee-object-id <entra-group-object-id> \\\n  --assignee-principal-type Group \\\n  --role \"Azure Kubernetes Service RBAC Writer\" \\\n  --scope \"$(az aks show -g <rg> -n <cluster> --query id -o tsv)/namespaces/<customer>\"\n```\n\n**Done when:** the namespace, quota and network policies are applied and the sample app runs with workload identity."
+    },
+    {
+      "title": "Verify the isolation",
+      "summary": "Prove RBAC, network policy and egress control",
+      "body": "Sign in as a customer user and check that access stops at the namespace boundary and that default-deny blocks outbound traffic.\n\n```bash\naz aks get-credentials -g <rg> -n <cluster>\nkubectl get networkpolicy -n contoso\nkubectl auth can-i create pods -n contoso                 # as a customer user: yes\nkubectl auth can-i create pods -n another-customer        # as a customer user: no\nkubectl run test --rm -it --image=busybox -n contoso -- wget -qO- https://example.com   # blocked by default-deny\n```\n\n**Done when:** every check returns the expected result and Defender for Containers and Container Insights show data."
+    },
+    {
+      "title": "Promote and operate",
+      "summary": "Approved applies to test and prod, upgrades in order",
+      "body": "Promote the same stack and manifests from dev to test to prod. Through GitHub Actions, run the `terraform-deploy` workflow with stack `P02_AKS`: it plans with OIDC and remote state, checks the plan against the project 11 policy rules and applies only after a reviewer approves. Patch upgrades land automatically. Minor upgrades follow the agreed upgrade runbook, dev then test then prod.\n\n**Done when:** prod runs from an approved plan and the upgrade runbook is agreed with the platform owner."
+    }
+  ]
+}

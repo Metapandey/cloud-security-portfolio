@@ -1,5 +1,8 @@
 # 02. AKS platform for customer workloads
 
+<!-- banner -->
+<p align="center"><img src="images/banner.svg" alt="Project 02: AKS platform for customer workloads. One private, shared AKS cluster with isolated namespaces per customer" width="100%"></p>
+
 A private AKS platform that several customers can share safely. The cluster sits in a spoke, all egress goes through a hub firewall, each customer gets an isolated namespace, and access runs through Entra ID.
 
 All IDs, names and address ranges here are placeholders. Nothing comes from a real customer. The Terraform passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but it has not been planned or applied against a real subscription.
@@ -125,6 +128,75 @@ terraform apply tfplan
 ```
 
 Through GitHub Actions: run the `terraform-deploy` workflow with stack `P02_AKS`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
+
+<!-- rollout:start -->
+### Real-world rollout, step by step
+
+<p align="center"><img src="images/roadmap.svg" alt="Real-world rollout for project 02: Check the prerequisites, Set the environment, Deploy the dev cluster, Onboard a pilot tenant, Verify the isolation, Promote and operate" width="100%"></p>
+
+#### Step 1. Check the prerequisites
+
+The cluster depends on things outside this folder. Confirm there is a hub with a firewall that has an application rule set for the AKS required endpoints, an Entra group for cluster admins with an owner, and a way to reach the private API server (a jump host, VPN or pipeline agent inside the network). Agree whether any tenant needs hard isolation: namespaces are a soft boundary, so those tenants get their own cluster.
+
+**Done when:** the firewall rules, admin group and private access path exist and have been tested.
+
+#### Step 2. Set the environment
+
+Run one copy of the Terraform stack per environment (`dev`, `test`, `prod`) with its own variables and state, so a bad change stays in one environment. Copy `terraform/terraform.tfvars.example` to `terraform/terraform.tfvars` for each environment, set the environment name, hub VNet ID, firewall private IP and admin group IDs, and never commit it. Create the hub side of the VNet peering.
+
+**Done when:** each environment has its own reviewed tfvars file and state backend, with no placeholders left.
+
+#### Step 3. Deploy the dev cluster
+
+Deploy dev first. The stack builds the spoke, the private cluster with Azure CNI and network policy, Entra ID sign-in with local accounts off, workload identity, Defender for Containers, Container Insights and the registry.
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars   # fill in real values
+terraform init
+terraform validate
+terraform plan -out tfplan
+terraform apply tfplan
+```
+
+**Done when:** the apply completes and `kubectl get nodes` lists the system and user pools.
+
+#### Step 4. Onboard a pilot tenant
+
+Copy `k8s/tenant-namespace.yaml`, replace `contoso` with the customer short name and apply it. Give the customer's Entra group the Azure Kubernetes Service RBAC Writer role on that namespace only, create a federated credential for the namespace service account, put the identity client ID into the service account annotation and deploy `k8s/sample-app.yaml` as a test workload.
+
+```bash
+kubectl apply -f tenant-namespace.yaml
+az role assignment create \
+  --assignee-object-id <entra-group-object-id> \
+  --assignee-principal-type Group \
+  --role "Azure Kubernetes Service RBAC Writer" \
+  --scope "$(az aks show -g <rg> -n <cluster> --query id -o tsv)/namespaces/<customer>"
+```
+
+**Done when:** the namespace, quota and network policies are applied and the sample app runs with workload identity.
+
+#### Step 5. Verify the isolation
+
+Sign in as a customer user and check that access stops at the namespace boundary and that default-deny blocks outbound traffic.
+
+```bash
+az aks get-credentials -g <rg> -n <cluster>
+kubectl get networkpolicy -n contoso
+kubectl auth can-i create pods -n contoso                 # as a customer user: yes
+kubectl auth can-i create pods -n another-customer        # as a customer user: no
+kubectl run test --rm -it --image=busybox -n contoso -- wget -qO- https://example.com   # blocked by default-deny
+```
+
+**Done when:** every check returns the expected result and Defender for Containers and Container Insights show data.
+
+#### Step 6. Promote and operate
+
+Promote the same stack and manifests from dev to test to prod. Through GitHub Actions, run the `terraform-deploy` workflow with stack `P02_AKS`: it plans with OIDC and remote state, checks the plan against the project 11 policy rules and applies only after a reviewer approves. Patch upgrades land automatically. Minor upgrades follow the agreed upgrade runbook, dev then test then prod.
+
+**Done when:** prod runs from an approved plan and the upgrade runbook is agreed with the platform owner.
+
+<!-- rollout:end -->
 
 ## Verify
 

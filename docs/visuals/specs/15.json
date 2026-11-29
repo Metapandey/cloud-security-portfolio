@@ -1,0 +1,46 @@
+{
+  "id": "15",
+  "folder": "15-legacy-platform-modernisation",
+  "title": "Legacy platform modernisation",
+  "tagline": "Move old SQL, file, Linux and hosted workloads with checks and a rollback",
+  "tools": [
+    "SQL Server 2022",
+    "Azure Files",
+    "Bicep",
+    "T-SQL",
+    "Python",
+    "AlmaLinux"
+  ],
+  "steps": [
+    {
+      "title": "Assess every workstream",
+      "summary": "Inventory SQL, clients, shares and Linux, list blockers",
+      "body": "Follow `runbooks/01-assess.md`. Run `sql/00-inventory.sql` on the old SQL instance and copy the results into the CSV layout, export client connections the same way, and run `scripts/almalinux-preflight.sh` on each Linux host with no options. Then run the checkers on the exports.\n\n```bash\npython3 scripts/sql_readiness.py data/sql-databases.sample.csv config/sql-target.json\npython3 scripts/connection_inventory.py data/connections.sample.csv config/sql-target.json\npython3 scripts/fileshare_check.py data/shares.sample.csv config/files-target.json\n```\n\n**Done when:** each workstream has an inventory and a checker report with blockers and warnings."
+    },
+    {
+      "title": "Clear blockers and plan",
+      "summary": "Owners on every row, cutover plan JSON that passes",
+      "body": "Clear the blockers and give every warning an owner and a date. Change clients to supported drivers and the DNS alias before the move. Group the work into waves, critical systems last, and write each wave in the layout of `data/cutover-plan.sample.json`.\n\n```bash\npython3 scripts/cutover_plan.py data/cutover-plan.sample.json\n```\n\n**Done when:** zero blockers and each plan shows an owner, a check and a rollback per step, the window fit and the point of no return."
+    },
+    {
+      "title": "Build targets in a lab",
+      "summary": "New SQL instance, Azure Files and hub and spoke",
+      "body": "Build the new SQL Server 2022 instance side by side (`runbooks/02-sql-2014-to-2022.md`), the hub and one spoke for the private cloud move (`runbooks/05-private-cloud-cutover.md`), and the file share from Bicep after replacing the placeholder workspace ID. Without a subnet the account keeps its public endpoint, which is a lab setting only.\n\n```bash\naz group create -n rg-files -l westeurope\naz deployment group create -g rg-files -f bicep/azure-files.bicep -p bicep/main.parameters.example.json \\\n  -p privateEndpointSubnetId=<pe-subnet-id> filePrivateDnsZoneId=<privatelink-file-zone-id>\n```\n\n**Done when:** targets exist and the hub path is tested with the firewall rules you plan to keep."
+    },
+    {
+      "title": "Rehearse and go or no-go",
+      "summary": "Test cutover, time the rollback, record the decision",
+      "body": "Run a test cutover per workstream: restore with `sql/01-backup-restore.sql` and compare with `sql/03-compare.sql` on both instances, copy shares per `runbooks/03-file-servers-to-azure-files.md`, and test Linux on a clone per `runbooks/06-almalinux.md`. Update the plan JSON with the measured times, rehearse the rollback and record go or no-go in `templates/migration-record.md`.\n\n**Done when:** the rollback is rehearsed and timed, and the approval is recorded."
+    },
+    {
+      "title": "Cut over by wave",
+      "summary": "Final sync, switch alias, DNS or routes, owner tests",
+      "body": "Run each window step by step from the plan and the workstream runbook: final sync or log restore, then switch the alias, DNS or routes. Run `sql/02-post-restore.sql` and keep the old compatibility level. Restore SFTP flows and the VPN path with `runbooks/04-sftp-and-vpn.md`. If the owner smoke test fails, roll back by step while the old system is still alive.\n\n**Done when:** every step has its verification recorded in `templates/migration-record.md`."
+    },
+    {
+      "title": "Watch, then decommission",
+      "summary": "KQL checks in the rollback window, then retire old",
+      "body": "Use the KQL in `queries/` on the first days after each cutover: Azure Files errors and callers, SQL login failures and Linux service errors. Keep the old systems and Linux snapshots through the rollback window, which should be at least two weeks. Decommission only after it ends, since that is the named point of no return.\n\n**Done when:** the rollback window has ended with no open issues and the old system is removed."
+    }
+  ]
+}

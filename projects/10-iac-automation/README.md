@@ -1,5 +1,8 @@
 # 10. Infrastructure as code automation
 
+<!-- banner -->
+<p align="center"><img src="images/banner.svg" alt="Project 10: Infrastructure as code automation. Onboard each customer on the same reviewed baseline with one CSV row" width="100%"></p>
+
 Reusable Terraform, Bicep and ARM templates with a pipeline that validates every change, plans it for every customer environment and applies the reviewed plan after approval. A small script turns a customer list into variable files, so onboarding a new customer is one line in a CSV file and a pull request.
 
 All names, IDs, address ranges and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Terraform stack and modules pass `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow but have not been planned or deployed. The Bicep compiler and the Azure CLI were not available, so the Bicep and ARM template were read through but not compiled or deployed. The customer script was run on the sample list and on a deliberately broken list, the JSON files were parsed and the pipeline YAML was parsed. The pipeline itself has not run. Run `terraform validate` and `az bicep build` first and expect small fixes.
@@ -137,6 +140,66 @@ terraform apply tfplan
 ```
 
 Through GitHub Actions: run the `terraform-deploy` workflow with stack `P10_CUSTOMER_BASELINE`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
+
+<!-- rollout:start -->
+### Real-world rollout, step by step
+
+<p align="center"><img src="images/roadmap.svg" alt="Real-world rollout for project 10: Map the baseline, Build the customer list, Plan one customer, Validate all templates, Wire the gated pipeline, Onboard and audit" width="100%"></p>
+
+#### Step 1. Map the baseline
+
+Compare the current hand-built environments and agree one baseline: the spoke network, secure storage and Key Vault that every customer gets. Read `docs/module-standards.md` for the module, naming, tagging and tool choice rules, and keep security settings fixed inside `terraform/modules/` so callers cannot switch them off.
+
+**Done when:** the baseline and module standards are agreed with the platform owner.
+
+#### Step 2. Build the customer list
+
+Put each real customer environment in `data/customers.csv` with its code, environment, subscription and address space. The script checks for bad codes, unknown environments, overlaps and duplicates, then writes the variable files and pipeline matrix. Add `--check` to validate without writing.
+
+```bash
+python3 scripts/new_customer.py data/customers.csv terraform/customers pipelines/customers.json
+```
+
+**Done when:** the script writes every environment and exits 0.
+
+#### Step 3. Plan one customer
+
+Point `terraform/customers/backend.hcl` at state storage with versioning, soft delete and no shared key access. Plan one lab customer locally from `terraform/stacks/customer-baseline`, with one state file per customer environment.
+
+```bash
+cd terraform/stacks/customer-baseline
+terraform init -backend-config=../../customers/backend.hcl -backend-config="key=contoso-prod.tfstate"
+terraform plan -var-file=../../customers/contoso-prod.tfvars -out tfplan
+```
+
+**Done when:** the plan shows only the expected baseline resources.
+
+#### Step 4. Validate all templates
+
+Run the Verify checks from `README.md` across Terraform, Bicep and the ARM Data Factory template before wiring the pipeline. `bicep/bicepconfig.json` raises analyser rules to errors.
+
+```bash
+terraform fmt -check -recursive terraform
+(cd terraform/stacks/customer-baseline && terraform init -backend=false && terraform validate)
+az bicep build --file bicep/main.bicep
+az deployment group what-if -g rg-contoso-prod-data -f arm/data-factory/azuredeploy.json -p @arm/data-factory/parameters.prod.json
+```
+
+**Done when:** all four checks pass with no errors.
+
+#### Step 5. Wire the gated pipeline
+
+In Azure DevOps, create the `sc-iac-federated` service connection with workload identity federation and only the rights it needs. Create the `iac-customers` environment with an Approvals check whose approvers are not the authors. Create the pipeline from `pipelines/azure-pipelines.yml`, set it as build validation on main and block direct pushes. The `terraform-deploy` GitHub Actions workflow with stack `P10_CUSTOMER_BASELINE` does the same job.
+
+**Done when:** a pull request gets a plan for every customer and apply waits for approval.
+
+#### Step 6. Onboard and audit
+
+Onboard a new customer by adding a CSV row, regenerating the files and opening a pull request. Reviewers read the plans, and the pipeline applies the exact saved plan after approval. Keep the `plan-<customer>-<env>` artifacts with `tfplan.json` as the audit trail and as input to the policy checks in project 11. Turn off public network access in production variable files once private endpoints exist.
+
+**Done when:** a new customer reaches production through one reviewed pull request with its plan artifact kept.
+
+<!-- rollout:end -->
 
 ## Verify
 

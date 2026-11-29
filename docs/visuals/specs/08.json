@@ -1,0 +1,46 @@
+{
+  "id": "08",
+  "folder": "08-backup-and-dr",
+  "title": "Backup and disaster recovery",
+  "tagline": "Prove every asset is backed up and can be restored inside its target",
+  "tools": [
+    "Azure Backup",
+    "Azure Site Recovery",
+    "Bicep",
+    "PowerShell",
+    "KQL",
+    "Python"
+  ],
+  "steps": [
+    {
+      "title": "Tier every asset",
+      "summary": "Give each asset an owner, RPO, RTO and retention tier",
+      "body": "Agree tiers with the business, replacing the example numbers in `config/retention-tiers.json` with real RPO, RTO, legal and cost needs, and give every asset an owner and a tier. `docs/retention-tiers.md` explains each layer. Check the tier file for contradictions.\n\n```bash\npython3 scripts/validate-retention.py config/retention-tiers.json\n```\n\n**Done when:** the checker prints OK and every asset in the inventory has an owner and a tier."
+    },
+    {
+      "title": "Find the coverage gaps",
+      "summary": "Compare the inventory with what is actually protected",
+      "body": "Export the real inventory and protected list in the format of `data/inventory.sample.csv` and `data/protected.sample.csv`, then run the coverage report. It flags missing protection, tier mismatches, stale backups and old restore tests, and exits 1 on any finding.\n\n```bash\npython3 scripts/backup-coverage.py data/inventory.sample.csv data/protected.sample.csv \\\n  config/retention-tiers.json 2026-11-25T00:30:00Z\n```\n\n**Done when:** every finding in the first report has an owner and a fix date."
+    },
+    {
+      "title": "Deploy the vault",
+      "summary": "Create the vault with redundancy, soft delete and tier policies",
+      "body": "Replace the placeholder workspace ID, then deploy the vault from `bicep/main.bicep` or `terraform/`. Set the storage redundancy before the first item is protected, because it cannot be changed after that. Keep backup admin roles separate from server admin roles.\n\n```bash\naz group create -n rg-backup -l westeurope\naz deployment group create -g rg-backup -f bicep/main.bicep -p bicep/main.parameters.example.json\n```\n\n**Done when:** the vault shows Succeeded and lists one policy per tier."
+    },
+    {
+      "title": "Enrol VMs by tag",
+      "summary": "Dry run tag-based enrolment, then protect the VMs",
+      "body": "Tag VMs with `backup-tier` and run `scripts/Enable-VmBackupByTag.ps1` with `-WhatIf` first, so untagged VMs are listed rather than skipped silently. With Terraform, list VMs in `protected_vms` instead. Production applies go through the `terraform-deploy` workflow with stack `P08_BACKUP`, which applies only after a reviewer approves. Set up Site Recovery for gold and silver servers.\n\n```powershell\n./scripts/Enable-VmBackupByTag.ps1 -VaultResourceGroup rg-backup -VaultName rsv-contoso-backup -WhatIf\n./scripts/Enable-VmBackupByTag.ps1 -VaultResourceGroup rg-backup -VaultName rsv-contoso-backup\n```\n\n**Done when:** `az backup item list` shows every tagged VM as protected."
+    },
+    {
+      "title": "Test restores",
+      "summary": "Restore to scratch, time it and record the measured RTO",
+      "body": "Run `runbooks/restore-test.md` per tier into an isolated network, never over the source. `scripts/Start-RestoreTest.ps1` restores disks of the latest point to a scratch account. Run `runbooks/failover-test.md` for Site Recovery, `runbooks/m365-backup-restore.md` for a real Microsoft 365 item and `runbooks/datto-bcdr-notes.md` for the appliance. Record each test in `templates/restore-test-record.md`.\n\n**Done when:** each tier has a recorded test with a measured RTO compared with its target."
+    },
+    {
+      "title": "Run it as a control",
+      "summary": "Alert on failures and rerun coverage weekly for audit evidence",
+      "body": "Deploy the KQL in `queries/` to Log Analytics: `backup-failure-alert.kql` routed to on-call, plus `backup-failures.kql`, `unprotected-or-stopped.kql`, `rpo-breach.kql` and `asr-replication-health.kql`. Run the coverage report weekly, assign gaps, keep restore tests on the tier schedule and adjust tiers where measured results miss the target.\n\n**Done when:** a test failure reaches on-call and the weekly coverage report has no unassigned findings."
+    }
+  ]
+}

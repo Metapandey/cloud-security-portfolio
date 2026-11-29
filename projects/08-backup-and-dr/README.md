@@ -1,5 +1,8 @@
 # 08. Backup and disaster recovery
 
+<!-- banner -->
+<p align="center"><img src="images/banner.svg" alt="Project 08: Backup and disaster recovery. Prove every asset is backed up and can be restored inside its target" width="100%"></p>
+
 Backup and recovery for servers, remote devices and Microsoft 365 data, with retention tiers, replication to a second region, and restore and failover tests that produce evidence. The tooling covers Azure Backup, Azure Site Recovery and a Datto style backup appliance.
 
 All names, IDs and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Bicep compiler, PowerShell and the Azure CLI were not available in the environment that built it, so the Bicep and both PowerShell scripts were written and read through but not compiled, linted or run. The two Python tools were run against the sample data, and the JSON files were parsed. Test everything in a lab first and expect small API fixes. The Terraform version in `terraform/` passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but has not been planned or applied.
@@ -129,6 +132,68 @@ terraform apply tfplan
 ```
 
 Through GitHub Actions: run the `terraform-deploy` workflow with stack `P08_BACKUP`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
+
+<!-- rollout:start -->
+### Real-world rollout, step by step
+
+<p align="center"><img src="images/roadmap.svg" alt="Real-world rollout for project 08: Tier every asset, Find the coverage gaps, Deploy the vault, Enrol VMs by tag, Test restores, Run it as a control" width="100%"></p>
+
+#### Step 1. Tier every asset
+
+Agree tiers with the business, replacing the example numbers in `config/retention-tiers.json` with real RPO, RTO, legal and cost needs, and give every asset an owner and a tier. `docs/retention-tiers.md` explains each layer. Check the tier file for contradictions.
+
+```bash
+python3 scripts/validate-retention.py config/retention-tiers.json
+```
+
+**Done when:** the checker prints OK and every asset in the inventory has an owner and a tier.
+
+#### Step 2. Find the coverage gaps
+
+Export the real inventory and protected list in the format of `data/inventory.sample.csv` and `data/protected.sample.csv`, then run the coverage report. It flags missing protection, tier mismatches, stale backups and old restore tests, and exits 1 on any finding.
+
+```bash
+python3 scripts/backup-coverage.py data/inventory.sample.csv data/protected.sample.csv \
+  config/retention-tiers.json 2026-11-25T00:30:00Z
+```
+
+**Done when:** every finding in the first report has an owner and a fix date.
+
+#### Step 3. Deploy the vault
+
+Replace the placeholder workspace ID, then deploy the vault from `bicep/main.bicep` or `terraform/`. Set the storage redundancy before the first item is protected, because it cannot be changed after that. Keep backup admin roles separate from server admin roles.
+
+```bash
+az group create -n rg-backup -l westeurope
+az deployment group create -g rg-backup -f bicep/main.bicep -p bicep/main.parameters.example.json
+```
+
+**Done when:** the vault shows Succeeded and lists one policy per tier.
+
+#### Step 4. Enrol VMs by tag
+
+Tag VMs with `backup-tier` and run `scripts/Enable-VmBackupByTag.ps1` with `-WhatIf` first, so untagged VMs are listed rather than skipped silently. With Terraform, list VMs in `protected_vms` instead. Production applies go through the `terraform-deploy` workflow with stack `P08_BACKUP`, which applies only after a reviewer approves. Set up Site Recovery for gold and silver servers.
+
+```powershell
+./scripts/Enable-VmBackupByTag.ps1 -VaultResourceGroup rg-backup -VaultName rsv-contoso-backup -WhatIf
+./scripts/Enable-VmBackupByTag.ps1 -VaultResourceGroup rg-backup -VaultName rsv-contoso-backup
+```
+
+**Done when:** `az backup item list` shows every tagged VM as protected.
+
+#### Step 5. Test restores
+
+Run `runbooks/restore-test.md` per tier into an isolated network, never over the source. `scripts/Start-RestoreTest.ps1` restores disks of the latest point to a scratch account. Run `runbooks/failover-test.md` for Site Recovery, `runbooks/m365-backup-restore.md` for a real Microsoft 365 item and `runbooks/datto-bcdr-notes.md` for the appliance. Record each test in `templates/restore-test-record.md`.
+
+**Done when:** each tier has a recorded test with a measured RTO compared with its target.
+
+#### Step 6. Run it as a control
+
+Deploy the KQL in `queries/` to Log Analytics: `backup-failure-alert.kql` routed to on-call, plus `backup-failures.kql`, `unprotected-or-stopped.kql`, `rpo-breach.kql` and `asr-replication-health.kql`. Run the coverage report weekly, assign gaps, keep restore tests on the tier schedule and adjust tiers where measured results miss the target.
+
+**Done when:** a test failure reaches on-call and the weekly coverage report has no unassigned findings.
+
+<!-- rollout:end -->
 
 ## Verify
 

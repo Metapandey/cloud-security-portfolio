@@ -1,0 +1,46 @@
+{
+  "id": "07",
+  "folder": "07-multicloud-hybrid-networking",
+  "title": "Multi-cloud hybrid networking",
+  "tagline": "Private, tested links between Azure, AWS, Google Cloud and on-premises",
+  "tools": [
+    "ExpressRoute",
+    "AWS Direct Connect",
+    "Google Interconnect",
+    "BGP",
+    "Bicep",
+    "Terraform"
+  ],
+  "steps": [
+    {
+      "title": "Check the address plan",
+      "summary": "Find overlapping ranges before any circuit is ordered",
+      "body": "Collect the real ranges and ASNs for every cloud and on-premises site, with growth space, and put them in the format of `plan/addressing.json`. Run the checker before ordering anything, because an overlap found after the circuits are live is expensive to fix. `docs/addressing-and-asn-plan.md` explains the plan.\n\n```bash\npython3 scripts/validate-addressing.py plan/addressing.json\n```\n\n**Done when:** the checker exits 0 on the real plan."
+    },
+    {
+      "title": "Agree routing and zones",
+      "summary": "Sign off BGP policy, prefix limits and firewall zones",
+      "body": "Review `docs/bgp-route-policy.md` and `docs/firewall-zones.md` with the network and security owners. Agree prefix lists in both directions, maximum prefix limits, local preference for the primary and secondary ExpressRoute links, and default deny between zones. Adapt `router/frr-transit.conf` to the real router or virtual router service.\n\n**Done when:** the route policy, prefix limits and firewall zones are approved in writing."
+    },
+    {
+      "title": "Build gateways and order",
+      "summary": "Deploy each cloud side and hand keys to the providers",
+      "body": "Deploy the Azure hub and circuit from `azure/terraform/` (or `azure/main.bicep`) with `deploy_connection = false`, then the AWS side from `aws/` and Google Cloud from `gcp/`. Give the circuit service key and the pairing key to the providers. Leave `dx_connection_id` empty until the Direct Connect connection exists, and pass the BGP key with `TF_VAR_vif_bgp_auth_key`.\n\n```bash\ncd azure/terraform\nterraform init\nterraform plan -out tfplan\nterraform apply tfplan\nterraform output -raw circuit_service_key\n```\n\n**Done when:** every provider reports the circuit or attachment as provisioned."
+    },
+    {
+      "title": "Bring up BGP and verify",
+      "summary": "Load the router policy and confirm sessions and reachability",
+      "body": "Enable the gated connections, then load the router policy on the secondary path first and the primary second. Run the Verify checks from `README.md` for each cloud and the router, and test reachability from a host in each cloud with a `targets.txt` of `name ip port` lines.\n\n```bash\naz network express-route show -g rg-hub-network -n contoso-hub-er --query serviceProviderProvisioningState\nvtysh -c 'show bgp summary'\n./scripts/check-reachability.sh targets.txt\n```\n\n**Done when:** all BGP sessions are up, received prefixes match the plan and every target answers."
+    },
+    {
+      "title": "Prove failover, cut over",
+      "summary": "Run timed failover tests, then move traffic with a rollback",
+      "body": "Run the four tests in `runbooks/failover-test.md` and record the loss in seconds for each. Then move workloads with `runbooks/cutover-checklist.md`, which keeps the old path up and has a written rollback. Production changes to the Azure stack go through the `terraform-deploy` workflow with stack `P07_AZURE_EXPRESSROUTE`, which applies only after a reviewer approves.\n\n**Done when:** every failover test meets its agreed loss target and each cutover has a tested rollback."
+    },
+    {
+      "title": "Monitor the links",
+      "summary": "Alert on BGP drops and watch circuits and flows centrally",
+      "body": "Send logs from all three clouds to the central workspace and deploy the KQL in `queries/`: `bgp-down-alert.kql` routed to on-call, `er-circuit-health.kql`, `cross-cloud-flows.kql` and `failover-timeline.kql` to time each event. Re-run the failover tests on a schedule and log findings with owners and dates.\n\n**Done when:** a test BGP drop raises an alert to on-call and the failover timeline query shows it."
+    }
+  ]
+}

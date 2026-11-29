@@ -1,0 +1,46 @@
+{
+  "id": "05",
+  "folder": "05-migration-dr-programme",
+  "title": "Migration and disaster recovery programme",
+  "tagline": "Move workloads to Azure in planned waves and prove recovery with drills",
+  "tools": [
+    "Azure Site Recovery",
+    "Bicep",
+    "Terraform",
+    "PowerShell",
+    "KQL",
+    "Python"
+  ],
+  "steps": [
+    {
+      "title": "Assess the estate",
+      "summary": "Inventory, dependencies and a tier for every app",
+      "body": "Follow `runbooks/00-assessment.md`. Export servers into `templates/inventory.csv` with an application and owner for each row, list what each application calls and what calls it in `templates/dependencies.csv` using flow data from a full business cycle, and agree a tier per application from `templates/tiers.json`. Confirm the target landing zone and policy baseline exist (project 04).\n\n**Done when:** every server has an application, owner and tier, and owners have confirmed every dependency."
+    },
+    {
+      "title": "Plan the waves",
+      "summary": "Order apps by dependency, pilot wave first",
+      "body": "Run the planner on your own CSV files. It keeps every application in the same wave as, or a later wave than, what it depends on, and puts a small pilot wave of low-criticality applications first. Treat the output as a draft and review it with application owners. Move identity and other tier 1 services in their own change window.\n\n```bash\npython3 scripts/wave_planner.py \\\n  --inventory templates/inventory.csv \\\n  --dependencies templates/dependencies.csv \\\n  --max-servers 8 --pilot-apps 2 \\\n  --out templates/wave-plan.sample.csv\n```\n\n**Done when:** the wave plan is reviewed with owners and dated."
+    },
+    {
+      "title": "Deploy the vault",
+      "summary": "Recovery vault in the DR region, no public access",
+      "body": "Copy `bicep/recovery-vault.parameters.example.json` to `bicep/recovery-vault.parameters.json` and set the workspace ID. The template's policy is for Azure to Azure replication. On-premises, AWS and Google Cloud sources need a different provider and an appliance, set up from the portal or provider documentation. With Terraform, apply once with an empty `replicated_vms` list, then add VMs wave by wave.\n\n```bash\naz group create -n rg-contoso-dr -l northeurope\naz deployment group create -g rg-contoso-dr \\\n  --template-file bicep/recovery-vault.bicep \\\n  --parameters @bicep/recovery-vault.parameters.json\n```\n\n**Done when:** the vault exists with soft delete on, no public access and diagnostics going to the workspace."
+    },
+    {
+      "title": "Test the pilot wave",
+      "summary": "Check replication health, then a test failover",
+      "body": "Replicate the pilot wave and check health with the read-only report, then run `queries/asr-health.kql` in the workspace (check the table and column names against your diagnostics first). Run a test failover into an isolated network so there are no duplicate addresses or writes to production data.\n\n```bash\npwsh scripts/Get-ReplicationReport.ps1 -VaultResourceGroup rg-contoso-dr -VaultName rsv-contoso-dr\n```\n\n**Done when:** the report exits 0, the first query returns no rows and the test failover is signed off."
+    },
+    {
+      "title": "Cut over wave by wave",
+      "summary": "Run the cutover runbook with an agreed rollback",
+      "body": "Use one copy of `runbooks/01-cutover.md` per wave, with `runbooks/02-rollback.md` agreed before the window. State the point of no return in the change record and get the decision maker to accept it. Keep source machines off, not deleted, so rollback stays a power-on. For Terraform changes, run the `terraform-deploy` workflow with stack `P05_SITE_RECOVERY`, which applies only after a reviewer approves the plan.\n\n**Done when:** the pilot wave is live, lessons are recorded and each later wave has approved rollback criteria before it starts."
+    },
+    {
+      "title": "Prove recovery",
+      "summary": "Scheduled DR drills with a signed test report",
+      "body": "After go-live, schedule drills with `runbooks/03-dr-failover.md` and record each one in `templates/dr-test-report.md` against the RTO and RPO targets. Use the second query in `queries/asr-health.kql` to find machines whose recovery point is older than 15 minutes, the tier 1 target. Complete `docs/well-architected-review.md` and record gaps as risks. Retire source machines on the agreed date.\n\n**Done when:** the first DR drill report is filed, gaps are assigned and the source machines have a retirement date."
+    }
+  ]
+}

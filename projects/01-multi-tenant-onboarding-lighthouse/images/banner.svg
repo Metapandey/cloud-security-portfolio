@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-labelledby="t d" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+<title id="t">Project 01: Multi-tenant onboarding with Azure Lighthouse</title>
+<desc id="d">Delegated, least-privilege access to many tenants without shared logins</desc>
+
+<defs>
+  <linearGradient id="bgb01" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1120"/><stop offset="1" stop-color="#122340"/></linearGradient>
+  <linearGradient id="acb01" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
+  <radialGradient id="glowb01" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#38bdf8" stop-opacity="0.35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+  <pattern id="gridb01" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/></pattern>
+</defs>
+<rect width="1280" height="380" rx="22" fill="url(#bgb01)"/>
+<rect width="1280" height="380" rx="22" fill="url(#gridb01)"/>
+<circle cx="1110" cy="90" r="260" fill="url(#glowb01)"/>
+<rect x="0" y="0" width="1280" height="6" fill="url(#acb01)"/>
+<text x="64" y="66" font-size="16" font-weight="700" letter-spacing="2.5" fill="#38bdf8">PROJECT 01 OF 52   ·   CLOUD PLATFORMS</text>
+<text x="62" y="128" font-size="44" font-weight="700" fill="#f2f6fc">Multi-tenant onboarding</text>
+<text x="62" y="180" font-size="44" font-weight="700" fill="#f2f6fc">with Azure Lighthouse</text>
+<text x="64" y="236" font-size="22" fill="#a9b7cf">Delegated, least-privilege access to many tenants without</text>
+<text x="64" y="267" font-size="22" fill="#a9b7cf">shared logins</text>
+<rect x="64" y="304" width="177" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.55"/><text x="152" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Azure Lighthouse</text>
+<rect x="251" y="304" width="168" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.55"/><text x="335" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Entra ID groups</text>
+<rect x="429" y="304" width="76" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.55"/><text x="467" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Bicep</text>
+<rect x="514" y="304" width="113" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.55"/><text x="571" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Terraform</text>
+<rect x="637" y="304" width="113" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.55"/><text x="693" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Azure CLI</text>
+<rect x="760" y="304" width="85" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.55"/><text x="802" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Python</text>
+<rect x="950" y="42" width="270" height="296" rx="18" fill="#000000" fill-opacity="0.28" stroke="#24395e"/>
+<text x="972" y="128" font-size="92" font-weight="800" fill="url(#acb01)">01</text>
+<text x="974" y="176" font-size="28" font-weight="700" fill="#f2f6fc">1</text><text x="1026" y="174" font-size="18" fill="#a9b7cf">script</text>
+<text x="974" y="210" font-size="28" font-weight="700" fill="#f2f6fc">5</text><text x="1026" y="208" font-size="18" fill="#a9b7cf">IaC files</text>
+<text x="974" y="320" font-size="15" fill="#6b7c99">12 files, synthetic data only</text>
+</svg>

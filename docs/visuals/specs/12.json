@@ -1,0 +1,46 @@
+{
+  "id": "12",
+  "folder": "12-cicd-sre-platform",
+  "title": "CI/CD and SRE platform",
+  "tagline": "Shared pipelines with scan gates, and alerts that page only when users hurt",
+  "tools": [
+    "Azure DevOps",
+    "Semgrep",
+    "Trivy",
+    "App Service slots",
+    "Azure Monitor",
+    "Bicep"
+  ],
+  "steps": [
+    {
+      "title": "Assess delivery today",
+      "summary": "Find services, pipelines, gaps in scans and on-call noise",
+      "body": "List each service, its owner, how it ships today and which scans and approvals it has. Check what pages the on-call rota now and how often, using the rules in `runbooks/on-call.md` as the target. Agree SLIs and SLO targets with each service owner, since the platform alerts on user impact, not on CPU.\n\n**Done when:** every service in scope has an owner, agreed SLIs and agreed SLO targets."
+    },
+    {
+      "title": "Set SLOs and policy",
+      "summary": "Fill SLO targets, scan severity and alert settings",
+      "body": "Set the service targets in `slo/slos.yaml` and in the `objective` line of the KQL files in `queries/`. Read `docs/scanning-policy.md` to agree what blocks and how exceptions work, using `samples/.trivyignore.example` as the pattern. Check the maths on the sample data first.\n\n```bash\npip install pyyaml\npython3 scripts/slo_report.py slo/slos.yaml data/requests-hourly.csv\n```\n\n**Done when:** the sample report shows availability attained 99.966% with the fast burn alert firing, and the real targets are written into the YAML and KQL."
+    },
+    {
+      "title": "Wire one pilot service",
+      "summary": "Pipeline, branch policy and staging slot on one service",
+      "body": "Copy `pipelines/` into the application repository and create the pipeline from `azure-pipelines.yml`. Create the `checkout-dev` and `checkout-prod` environments and a staging slot on each App Service, then apply the branch policies.\n\n```bash\n./scripts/set-branch-policies.sh https://dev.azure.com/contoso Platform checkout-api <build-definition-id>\n```\n\n**Done when:** the pilot pipeline runs tests, Semgrep and Trivy scans, and deploys to dev through the staging slot swap."
+    },
+    {
+      "title": "Deploy burn rate alerts",
+      "summary": "Action groups and fast and slow burn alerts via Bicep",
+      "body": "Deploy the action groups and the two burn rate alerts from `bicep/monitoring.bicep`, or the same resources from `terraform/`. Pass the paging webhook at deploy time and never commit it.\n\n```bash\naz deployment group create -g rg-contoso-monitor -f bicep/monitoring.bicep \\\n  -p pagingWebhookUrl='<webhook-from-paging-tool>'\n```\n\n**Done when:** `az monitor scheduled-query list -g rg-contoso-monitor` shows both alerts enabled, and a synthetic failure pages for fast burn and tickets for slow burn."
+    },
+    {
+      "title": "Verify the gates",
+      "summary": "Prove a vulnerable package cannot reach production",
+      "body": "Open a pull request with a known vulnerable package and confirm the dependency scan fails the build and the pull request cannot be completed. Check that the policies are on main and that `checkout-prod` has an Approvals check with approvers who are not the authors.\n\n```bash\naz repos policy list --repository-id <repo-id> --branch main --query \"[].type.displayName\"\n```\n\n**Done when:** the vulnerable pull request is blocked and a prod deploy waits for approval."
+    },
+    {
+      "title": "Roll out and operate",
+      "summary": "Reuse templates per service, run on-call and RCAs",
+      "body": "Move each next service onto the shared templates; it needs only its SLO targets. Link `runbooks/high-error-rate.md` from every alert description and run the rota with `runbooks/on-call.md`. Every incident over 30 minutes of customer impact gets an RCA within five working days using `templates/rca-template.md` (see `samples/rca-example.md`).\n\n**Done when:** every service pipeline extends the templates, and a monthly review covers pages, false pages, scan findings and exceptions."
+    }
+  ]
+}

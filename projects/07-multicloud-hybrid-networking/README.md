@@ -1,5 +1,8 @@
 # 07. Multi-cloud hybrid networking
 
+<!-- banner -->
+<p align="center"><img src="images/banner.svg" alt="Project 07: Multi-cloud hybrid networking. Private, tested links between Azure, AWS, Google Cloud and on-premises" width="100%"></p>
+
 Private connectivity between Azure, AWS, Google Cloud and an on-premises site, with BGP route policy, firewall zones, central logging and tested failover. Azure uses ExpressRoute, AWS uses Direct Connect through a transit gateway, and Google Cloud uses Interconnect.
 
 All names, IDs, IP addresses and ASNs in this folder are placeholders or synthetic, and the link ranges come from documentation address blocks. Nothing here comes from a real customer. The AWS, Google Cloud and Azure Terraform pass `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow, but have not been planned or applied. The Bicep compiler and a router were not available, so the Bicep and the router file were read through but not compiled or loaded. The Python address checker and the shell script were run (the checker against a good and a bad plan, the script against localhost). Test everything in a lab first and expect small provider fixes.
@@ -154,6 +157,67 @@ terraform apply tfplan
 ```
 
 Through GitHub Actions: run the `terraform-deploy` workflow with stack `P07_AZURE_EXPRESSROUTE`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
+
+<!-- rollout:start -->
+### Real-world rollout, step by step
+
+<p align="center"><img src="images/roadmap.svg" alt="Real-world rollout for project 07: Check the address plan, Agree routing and zones, Build gateways and order, Bring up BGP and verify, Prove failover, cut over, Monitor the links" width="100%"></p>
+
+#### Step 1. Check the address plan
+
+Collect the real ranges and ASNs for every cloud and on-premises site, with growth space, and put them in the format of `plan/addressing.json`. Run the checker before ordering anything, because an overlap found after the circuits are live is expensive to fix. `docs/addressing-and-asn-plan.md` explains the plan.
+
+```bash
+python3 scripts/validate-addressing.py plan/addressing.json
+```
+
+**Done when:** the checker exits 0 on the real plan.
+
+#### Step 2. Agree routing and zones
+
+Review `docs/bgp-route-policy.md` and `docs/firewall-zones.md` with the network and security owners. Agree prefix lists in both directions, maximum prefix limits, local preference for the primary and secondary ExpressRoute links, and default deny between zones. Adapt `router/frr-transit.conf` to the real router or virtual router service.
+
+**Done when:** the route policy, prefix limits and firewall zones are approved in writing.
+
+#### Step 3. Build gateways and order
+
+Deploy the Azure hub and circuit from `azure/terraform/` (or `azure/main.bicep`) with `deploy_connection = false`, then the AWS side from `aws/` and Google Cloud from `gcp/`. Give the circuit service key and the pairing key to the providers. Leave `dx_connection_id` empty until the Direct Connect connection exists, and pass the BGP key with `TF_VAR_vif_bgp_auth_key`.
+
+```bash
+cd azure/terraform
+terraform init
+terraform plan -out tfplan
+terraform apply tfplan
+terraform output -raw circuit_service_key
+```
+
+**Done when:** every provider reports the circuit or attachment as provisioned.
+
+#### Step 4. Bring up BGP and verify
+
+Enable the gated connections, then load the router policy on the secondary path first and the primary second. Run the Verify checks from `README.md` for each cloud and the router, and test reachability from a host in each cloud with a `targets.txt` of `name ip port` lines.
+
+```bash
+az network express-route show -g rg-hub-network -n contoso-hub-er --query serviceProviderProvisioningState
+vtysh -c 'show bgp summary'
+./scripts/check-reachability.sh targets.txt
+```
+
+**Done when:** all BGP sessions are up, received prefixes match the plan and every target answers.
+
+#### Step 5. Prove failover, cut over
+
+Run the four tests in `runbooks/failover-test.md` and record the loss in seconds for each. Then move workloads with `runbooks/cutover-checklist.md`, which keeps the old path up and has a written rollback. Production changes to the Azure stack go through the `terraform-deploy` workflow with stack `P07_AZURE_EXPRESSROUTE`, which applies only after a reviewer approves.
+
+**Done when:** every failover test meets its agreed loss target and each cutover has a tested rollback.
+
+#### Step 6. Monitor the links
+
+Send logs from all three clouds to the central workspace and deploy the KQL in `queries/`: `bgp-down-alert.kql` routed to on-call, `er-circuit-health.kql`, `cross-cloud-flows.kql` and `failover-timeline.kql` to time each event. Re-run the failover tests on a schedule and log findings with owners and dates.
+
+**Done when:** a test BGP drop raises an alert to on-call and the failover timeline query shows it.
+
+<!-- rollout:end -->
 
 ## Verify
 

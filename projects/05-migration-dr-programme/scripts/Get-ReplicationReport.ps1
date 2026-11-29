@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  X.
+  Report Site Recovery replication health for every protected item in a vault.
 .DESCRIPTION
   Read-only. Needs the Az.Accounts and Az.RecoveryServices modules and Reader on the vault.
   Not run against a live vault when this file was written.

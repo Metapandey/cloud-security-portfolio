@@ -1,5 +1,8 @@
 # 03. Lakehouse data platform
 
+<!-- banner -->
+<p align="center"><img src="images/banner.svg" alt="Project 03: Lakehouse data platform. One private, governed data lake that feeds trusted data to Power BI" width="100%"></p>
+
 A private data lake on Azure with bronze, silver and gold zones, Databricks for processing, Data Factory for ingestion and a SQL serving layer for Power BI.
 
 All names, IDs and data here are placeholders or synthetic. Nothing comes from a real customer. The Terraform passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but it has not been planned or applied against a real subscription. The PySpark notebook and SQL were not run against a live workspace. Treat all of it as a starting point and test it in a lab subscription first.
@@ -113,6 +116,65 @@ terraform apply tfplan
 ```
 
 Through GitHub Actions: run the `terraform-deploy` workflow with stack `P03_LAKEHOUSE`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
+
+<!-- rollout:start -->
+### Real-world rollout, step by step
+
+<p align="center"><img src="images/roadmap.svg" alt="Real-world rollout for project 03: Map sources and owners, Deploy the lab platform, Run the pilot notebook, Verify private access, Serve gold to Power BI, Promote to production" width="100%"></p>
+
+#### Step 1. Map sources and owners
+
+List the source systems (on-premises SQL, files, SaaS tools) and a data owner for each. Agree the quality rules for silver and the retention and backup settings for each zone with those owners. Create two Entra groups, engineers and analysts, each with an owner, and a subnet for private endpoints.
+
+**Done when:** every source has an owner, quality rules are written down and both Entra groups exist.
+
+#### Step 2. Deploy the lab platform
+
+Fill in `terraform/terraform.tfvars` from the example and deploy to a lab subscription first. Run it from somewhere that can reach the lake over the private network, for example a pipeline agent inside the network. Shared keys are off, so every call uses Entra ID.
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars   # fill in real values
+terraform init
+terraform validate
+terraform plan -out tfplan
+terraform apply tfplan
+```
+
+**Done when:** the apply completes and the lake and Key Vault are reachable only through their private endpoints.
+
+#### Step 3. Run the pilot notebook
+
+In Databricks, create a storage credential from the `databricks_access_connector_id` output, then external locations for `bronze`, `silver` and `gold`. Import `databricks/medallion_pipeline.py`, set the `storage_account` widget and run it. The synthetic rows include a duplicate, a bad quantity and a bad date, so you can see the quality rules work before real data arrives.
+
+**Done when:** the quarantine table holds two rows and `daily_sales` shows EMEA on 2026-01-05 with 2 orders and APAC on 2026-01-06 with 1 order.
+
+#### Step 4. Verify private access
+
+Prove the network and access model. Use `scripts/set-acls.sh <account> <folder> <group-id>` where groups need different folders in gold.
+
+```bash
+curl -I https://<storage-account>.dfs.core.windows.net/        # should fail from outside the network
+nslookup <storage-account>.dfs.core.windows.net               # private IP inside the network
+az storage fs file list -f gold   --account-name <account> --auth-mode login   # as an analyst: works
+az storage fs file list -f silver --account-name <account> --auth-mode login   # as an analyst: denied
+```
+
+**Done when:** the public call fails, the name resolves to a private IP and an analyst can read gold but not silver.
+
+#### Step 5. Serve gold to Power BI
+
+Replace the account name in `sql/serving_views.sql`, run it on a Synapse serverless database and connect Power BI to the `serving` schema, so reports never touch the lake directly. Register the storage account as a source in Microsoft Purview and schedule a scan. Purview is set up in the portal, not in this Terraform.
+
+**Done when:** a Power BI report reads from the `serving` schema and the first Purview scan has run with its classifications reviewed.
+
+#### Step 6. Promote to production
+
+Run the `terraform-deploy` workflow with stack `P03_LAKEHOUSE` through GitHub Actions. It plans with OIDC and remote state, checks the plan against the project 11 policy rules and applies the saved plan only after a reviewer approves. Then bring sources in one at a time, each with its own Data Factory pipeline (not included in this folder) and agreed quality rules.
+
+**Done when:** production runs from an approved plan, the checklist in the README is complete and the first real source reaches gold.
+
+<!-- rollout:end -->
 
 ## Verify
 

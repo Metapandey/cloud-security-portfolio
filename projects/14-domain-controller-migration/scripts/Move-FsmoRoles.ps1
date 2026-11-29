@@ -8,7 +8,7 @@
 #>
 [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'High')]
 param(
-  [string]$TargetFile = "..\config\target.json"
+  [string]$TargetFile = (Join-Path $PSScriptRoot "..\config\target.json")
 )
 Import-Module ActiveDirectory -ErrorAction Stop
 $target = Get-Content -Raw -Path $TargetFile | ConvertFrom-Json

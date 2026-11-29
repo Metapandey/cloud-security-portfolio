@@ -1,0 +1,45 @@
+{
+  "id": "10",
+  "folder": "10-iac-automation",
+  "title": "Infrastructure as code automation",
+  "tagline": "Onboard each customer on the same reviewed baseline with one CSV row",
+  "tools": [
+    "Terraform",
+    "Bicep",
+    "ARM templates",
+    "Azure DevOps",
+    "Python"
+  ],
+  "steps": [
+    {
+      "title": "Map the baseline",
+      "summary": "Agree what every environment gets and the module rules",
+      "body": "Compare the current hand-built environments and agree one baseline: the spoke network, secure storage and Key Vault that every customer gets. Read `docs/module-standards.md` for the module, naming, tagging and tool choice rules, and keep security settings fixed inside `terraform/modules/` so callers cannot switch them off.\n\n**Done when:** the baseline and module standards are agreed with the platform owner."
+    },
+    {
+      "title": "Build the customer list",
+      "summary": "Turn the customer CSV into tfvars and a pipeline matrix",
+      "body": "Put each real customer environment in `data/customers.csv` with its code, environment, subscription and address space. The script checks for bad codes, unknown environments, overlaps and duplicates, then writes the variable files and pipeline matrix. Add `--check` to validate without writing.\n\n```bash\npython3 scripts/new_customer.py data/customers.csv terraform/customers pipelines/customers.json\n```\n\n**Done when:** the script writes every environment and exits 0."
+    },
+    {
+      "title": "Plan one customer",
+      "summary": "Init with that customer's state key and plan in a lab",
+      "body": "Point `terraform/customers/backend.hcl` at state storage with versioning, soft delete and no shared key access. Plan one lab customer locally from `terraform/stacks/customer-baseline`, with one state file per customer environment.\n\n```bash\ncd terraform/stacks/customer-baseline\nterraform init -backend-config=../../customers/backend.hcl -backend-config=\"key=contoso-prod.tfstate\"\nterraform plan -var-file=../../customers/contoso-prod.tfvars -out tfplan\n```\n\n**Done when:** the plan shows only the expected baseline resources."
+    },
+    {
+      "title": "Validate all templates",
+      "summary": "Run fmt, validate, Bicep build and ARM what-if checks",
+      "body": "Run the Verify checks from `README.md` across Terraform, Bicep and the ARM Data Factory template before wiring the pipeline. `bicep/bicepconfig.json` raises analyser rules to errors.\n\n```bash\nterraform fmt -check -recursive terraform\n(cd terraform/stacks/customer-baseline && terraform init -backend=false && terraform validate)\naz bicep build --file bicep/main.bicep\naz deployment group what-if -g rg-contoso-prod-data -f arm/data-factory/azuredeploy.json -p @arm/data-factory/parameters.prod.json\n```\n\n**Done when:** all four checks pass with no errors."
+    },
+    {
+      "title": "Wire the gated pipeline",
+      "summary": "Federated connection, approvals check and build validation",
+      "body": "In Azure DevOps, create the `sc-iac-federated` service connection with workload identity federation and only the rights it needs. Create the `iac-customers` environment with an Approvals check whose approvers are not the authors. Create the pipeline from `pipelines/azure-pipelines.yml`, set it as build validation on main and block direct pushes. The `terraform-deploy` GitHub Actions workflow with stack `P10_CUSTOMER_BASELINE` does the same job.\n\n**Done when:** a pull request gets a plan for every customer and apply waits for approval."
+    },
+    {
+      "title": "Onboard and audit",
+      "summary": "Add customers by pull request and keep the plan artifacts",
+      "body": "Onboard a new customer by adding a CSV row, regenerating the files and opening a pull request. Reviewers read the plans, and the pipeline applies the exact saved plan after approval. Keep the `plan-<customer>-<env>` artifacts with `tfplan.json` as the audit trail and as input to the policy checks in project 11. Turn off public network access in production variable files once private endpoints exist.\n\n**Done when:** a new customer reaches production through one reviewed pull request with its plan artifact kept."
+    }
+  ]
+}

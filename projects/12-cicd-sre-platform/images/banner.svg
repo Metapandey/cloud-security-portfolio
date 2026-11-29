@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-labelledby="t d" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+<title id="t">Project 12: CI/CD and SRE platform</title>
+<desc id="d">Shared pipelines with scan gates, and alerts that page only when users hurt</desc>
+
+<defs>
+  <linearGradient id="bgb12" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1120"/><stop offset="1" stop-color="#122340"/></linearGradient>
+  <linearGradient id="acb12" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
+  <radialGradient id="glowb12" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#38bdf8" stop-opacity="0.35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+  <pattern id="gridb12" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/></pattern>
+</defs>
+<rect width="1280" height="380" rx="22" fill="url(#bgb12)"/>
+<rect width="1280" height="380" rx="22" fill="url(#gridb12)"/>
+<circle cx="1110" cy="90" r="260" fill="url(#glowb12)"/>
+<rect x="0" y="0" width="1280" height="6" fill="url(#acb12)"/>
+<text x="64" y="66" font-size="16" font-weight="700" letter-spacing="2.5" fill="#38bdf8">PROJECT 12 OF 52   ·   CLOUD PLATFORMS</text>
+<text x="62" y="134" font-size="50" font-weight="700" fill="#f2f6fc">CI/CD and SRE platform</text>
+<text x="64" y="196" font-size="22" fill="#a9b7cf">Shared pipelines with scan gates, and alerts that page only</text>
+<text x="64" y="227" font-size="22" fill="#a9b7cf">when users hurt</text>
+<rect x="64" y="304" width="140" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.55"/><text x="134" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Azure DevOps</text>
+<rect x="214" y="304" width="94" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.55"/><text x="261" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Semgrep</text>
+<rect x="318" y="304" width="76" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.55"/><text x="356" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Trivy</text>
+<rect x="404" y="304" width="186" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.55"/><text x="497" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">App Service slots</text>
+<rect x="600" y="304" width="149" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.55"/><text x="675" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Azure Monitor</text>
+<rect x="760" y="304" width="76" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.55"/><text x="798" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Bicep</text>
+<rect x="950" y="42" width="270" height="296" rx="18" fill="#000000" fill-opacity="0.28" stroke="#24395e"/>
+<text x="972" y="128" font-size="92" font-weight="800" fill="url(#acb12)">12</text>
+<text x="974" y="176" font-size="28" font-weight="700" fill="#f2f6fc">2</text><text x="1026" y="174" font-size="18" fill="#a9b7cf">scripts</text>
+<text x="974" y="210" font-size="28" font-weight="700" fill="#f2f6fc">5</text><text x="1026" y="208" font-size="18" fill="#a9b7cf">IaC files</text>
+<text x="974" y="244" font-size="28" font-weight="700" fill="#f2f6fc">5</text><text x="1026" y="242" font-size="18" fill="#a9b7cf">queries and policies</text>
+<text x="974" y="278" font-size="28" font-weight="700" fill="#f2f6fc">5</text><text x="1026" y="276" font-size="18" fill="#a9b7cf">runbooks and docs</text>
+<text x="974" y="320" font-size="15" fill="#6b7c99">24 files, synthetic data only</text>
+</svg>

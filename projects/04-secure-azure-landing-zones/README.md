@@ -1,5 +1,8 @@
 # 04. Secure Azure landing zones
 
+<!-- banner -->
+<p align="center"><img src="images/banner.svg" alt="Project 04: Secure Azure landing zones. Guardrails, logging and network boundaries in place before workloads land" width="100%"></p>
+
 A standard Azure landing zone that you can deploy again and again: management groups, a hub and spoke network, central logging, a policy baseline mapped to common compliance frameworks, Key Vault, Defender for Cloud and Azure Arc onboarding.
 
 All IDs and names in this folder are placeholders. Nothing here comes from a real customer. The Bicep was not compiled and nothing was deployed, because the Bicep CLI and the Azure CLI are not installed in the environment that built it. The JSON files and shell scripts were checked with `python json` and `bash -n`. Run `az bicep build` on each file first and expect small API-version or syntax fixes. `cidrSubnet()` needs a recent Bicep version. The Terraform version in `terraform/` passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but has not been planned or applied.
@@ -103,6 +106,59 @@ terraform apply tfplan
 ```
 
 Through GitHub Actions: run the `terraform-deploy` workflow with stack `P04_LANDING_ZONE`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
+
+<!-- rollout:start -->
+### Real-world rollout, step by step
+
+<p align="center"><img src="images/roadmap.svg" alt="Real-world rollout for project 04: Agree the design inputs, Fill in the parameters, Deploy in report-only, Verify the baseline, Enforce in production, Operate and prove it" width="100%"></p>
+
+#### Step 1. Agree the design inputs
+
+Work through `docs/onboarding-standard.md` with the customer: prefix, region and allowed regions, address spaces (checked for overlap with on-premises and other spokes), firewall on or off, log retention and the frameworks in scope. Use `docs/compliance-mapping.md` to show which control themes the baseline covers and record any gaps in a risk register.
+
+**Done when:** every input in the onboarding standard has an agreed value and the frameworks in scope are listed.
+
+#### Step 2. Fill in the parameters
+
+Copy `bicep/main.parameters.example.json` to `bicep/main.parameters.json` and `bicep/policy.parameters.example.json` to `bicep/policy.parameters.json`. Replace the all-zero initiative ID in `regulatoryInitiativeIds` with real built-in initiative IDs, or set it to `[]`. The Bicep was not compiled, so run `az bicep build` on each file and confirm the allowed locations, required tag and secure transfer policy IDs with `az policy definition show --name <guid>`.
+
+**Done when:** every Bicep file builds and the parameter files have no placeholders left.
+
+#### Step 3. Deploy in report-only
+
+Deploy to a lab tenant first. `scripts/deploy.sh` deploys the management groups, moves the platform subscription under `<prefix>-management`, deploys the policy baseline in report-only mode, then deploys the platform subscription. Step 1 needs tenant root management group access. Purge protection keeps a deleted vault name reserved for 90 days, so pick lab names with care.
+
+```bash
+export PLATFORM_SUB=<platform-subscription-id>
+export PREFIX=contoso
+./scripts/deploy.sh
+```
+
+**Done when:** all four deployment steps finish without errors.
+
+#### Step 4. Verify the baseline
+
+Run the read-only checks and save the output. Then run `queries/policy-compliance.arg.kql` and `queries/untagged-resources.arg.kql` in Resource Graph.
+
+```bash
+./scripts/verify.sh
+```
+
+**Done when:** the management group tree matches the design, `lz-baseline` and any `reg-*` assignments show `DoNotEnforce`, the four Defender plans are Standard and the vault reports purge protection on, public access disabled and RBAC on.
+
+#### Step 5. Enforce in production
+
+Deploy to production in report-only mode and wait for one full compliance scan (about 24 hours). Review non-compliant resources with `queries/policy-compliance.arg.kql`, fix them or record an exemption with an owner and an expiry date, then switch `enforcementMode` to `Default`. With Terraform, run the `terraform-deploy` workflow with stack `P04_LANDING_ZONE`, which applies only after a reviewer approves the plan.
+
+**Done when:** every exemption has an owner and an expiry date and enforcement is switched on.
+
+#### Step 6. Operate and prove it
+
+Onboard servers outside Azure with `scripts/arc-onboard.sh`, run on each server with the service principal values in the environment. Use `queries/activity-log-changes.kql` to show recent changes to policy and Defender settings, and attach the `verify.sh` output to the onboarding record as evidence. Review exemptions monthly: an exemption with no expiry date is a gap.
+
+**Done when:** the `verify.sh` output is on the onboarding record and a monthly exemption review is scheduled.
+
+<!-- rollout:end -->
 
 ## Verify
 

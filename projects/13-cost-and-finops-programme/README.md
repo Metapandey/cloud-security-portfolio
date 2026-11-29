@@ -1,5 +1,8 @@
 # 13. Cost and FinOps programme
 
+<!-- banner -->
+<p align="center"><img src="images/banner.svg" alt="Project 13: Cost and FinOps programme. Make every Azure cost owned, then turn savings into changes on the bill" width="100%"></p>
+
 A repeatable way to keep cloud spend under control across many customers: a tagging standard that makes every cost attributable, budgets and forecast alerts, a right-sizing and clean-up engine, a rule for when to buy reservations, and a monthly review that turns findings into savings that show up on the bill.
 
 All names, IDs, addresses and data in this folder are placeholders or synthetic. Nothing here comes from a real customer, and the prices are illustrative, not a price sheet. The three Python reports were run on the synthetic data, the JSON and YAML files were parsed and the scripts compiled with `py_compile`. The Bicep compiler, Terraform, PowerShell, the Azure CLI and Resource Graph were not available in the environment that built it, so the Bicep and PowerShell were not compiled or run, the Terraform was not formatted or validated locally, and the Resource Graph queries were not run. The repository CI runs `terraform fmt` and `terraform validate` on the stack. Nothing has been planned or applied against a subscription.
@@ -132,6 +135,72 @@ terraform apply tfplan
 ```
 
 Through GitHub Actions: run the `terraform-deploy` workflow with stack `P13_FINOPS`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. See `docs/terraform-workflow.md` at the repository root.
+
+<!-- rollout:start -->
+### Real-world rollout, step by step
+
+<p align="center"><img src="images/roadmap.svg" alt="Real-world rollout for project 13: Baseline cost and tags, Adapt config and prices, Deploy budgets in Audit, Backfill and right-size, Roll out and enforce, Run the monthly review" width="100%"></p>
+
+#### Step 1. Baseline cost and tags
+
+Export daily cost from Cost Management and an inventory joined with CPU and memory peaks from Azure Monitor, in the same columns as `data/cost-daily.sample.csv` and `data/resources.sample.csv`. Agree the required tags with each customer using `docs/tagging-standard.md`, then measure the gap.
+
+```bash
+pip install pyyaml
+python3 scripts/tag_compliance.py data/resources.sample.csv config/tagging-standard.json
+```
+
+**Done when:** you know the compliance percentage and the monthly cost of untagged resources for each customer.
+
+#### Step 2. Adapt config and prices
+
+Replace the illustrative prices in `config/vm-sizes.json` with your own price sheet before any saving is quoted. Set thresholds in `config/finops-rules.yaml`, customer budgets and anomaly settings in `config/budgets.yaml`, and allowed values in `config/tagging-standard.json`. Fill `terraform/terraform.tfvars.example` as `terraform.tfvars` if you deploy with Terraform, and never commit it.
+
+**Done when:** the reports run on real exports with your prices and budgets.
+
+#### Step 3. Deploy budgets in Audit
+
+Deploy budgets and the tag policy to a lab subscription. The policy starts in `Audit`, so nothing existing or new is blocked. Send alerts to a monitored shared mailbox.
+
+```bash
+az deployment sub create -l westeurope -f bicep/budgets.bicep \
+  -p amount=5000 contactEmails='["finops@contoso.example"]'
+az deployment sub create -l westeurope -f bicep/tag-policy.bicep
+```
+
+**Done when:** `az consumption budget list` shows the budget and a resource created without the `owner` tag is reported as non-compliant.
+
+#### Step 4. Backfill and right-size
+
+Preview the tag backfill, which copies missing tags from the resource group and never overwrites. Then rank savings and run the Resource Graph queries in `queries/` for orphaned disks, idle IPs, old snapshots and empty plans. Nothing is changed by these reports.
+
+```powershell
+./scripts/Set-TagsFromResourceGroup.ps1 -SubscriptionId 00000000-0000-0000-0000-000000000000 -WhatIf
+```
+
+```bash
+python3 scripts/rightsizing.py data/resources.sample.csv config/vm-sizes.json config/finops-rules.yaml --csv savings.csv
+```
+
+**Done when:** `savings.csv` lists ranked changes, each with a service owner to approve it.
+
+#### Step 5. Roll out and enforce
+
+Deploy budget and forecast alerts to every subscription, through Bicep or the `terraform-deploy` workflow with stack `P13_FINOPS`, which applies only after a reviewer approves. Switch the tag policy `effect` to `Deny` once the backlog is cleared. Every resize, delete and reservation is approved by the service owner and logged, and reservations follow `runbooks/reservation-decision.md`.
+
+**Done when:** every subscription has budget alerts and the tag policy is scheduled or set to Deny.
+
+#### Step 6. Run the monthly review
+
+Each month run the reports with `runbooks/monthly-finops-review.md`, fill `templates/customer-cost-report.md` for each customer, and handle spikes with `runbooks/anomaly-response.md`.
+
+```bash
+python3 scripts/cost_report.py data/cost-daily.sample.csv config/budgets.yaml
+```
+
+**Done when:** each customer gets a monthly report and every saving is tracked to "verified on bill".
+
+<!-- rollout:end -->
 
 ## Verify
 

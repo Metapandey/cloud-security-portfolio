@@ -1,0 +1,46 @@
+{
+  "id": "14",
+  "folder": "14-domain-controller-migration",
+  "title": "Domain controller migration",
+  "tagline": "Replace old domain controllers with Server 2022 and 2025 without an outage",
+  "tools": [
+    "Active Directory",
+    "DFSR",
+    "PowerShell",
+    "KQL",
+    "Python",
+    "repadmin"
+  ],
+  "steps": [
+    {
+      "title": "Inventory and readiness",
+      "summary": "Export DCs, check against the target, list blockers",
+      "body": "Set the domain, target OS, planned DCs and FSMO plan in `config/target.json`. Export the forest read only from a management server with RSAT and run the readiness check, using the current UTC time as the last argument. Follow `runbooks/01-prepare.md`.\n\n```powershell\n./scripts/Get-DcInventory.ps1 -OutFile dc-inventory.csv\n```\n\n```bash\npython3 scripts/dc_readiness.py dc-inventory.csv config/target.json <now>\n```\n\n**Done when:** every DC is in the readiness report and the FSMO plan is printed."
+    },
+    {
+      "title": "Prepare and back up",
+      "summary": "Owners on dependencies, proven backups, approved change",
+      "body": "Fill a copy of `data/dependencies.sample.csv` from DHCP options, static DNS, app configs, firewall rules and the KQL in `queries/`, then run `scripts/dependency_report.py`. Check forest health with `docs/command-reference.md`, take system state, GPO and DHCP backups and prove one restore in a lab. Agree the rollback window and `templates/change-plan.md` with the owners.\n\n**Done when:** zero blockers, an owner on every dependency row and an approved change record."
+    },
+    {
+      "title": "Migrate SYSVOL to DFSR",
+      "summary": "Prepared, Redirected, then Eliminated with checks",
+      "body": "If SYSVOL still uses FRS, follow `runbooks/02-sysvol-frs-to-dfsr.md` on the PDC emulator, waiting for every DC to reach each state before the next. The last step cannot be rolled back without a restore.\n\n```text\ndfsrmig /setglobalstate 1\ndfsrmig /setglobalstate 2\ndfsrmig /setglobalstate 3\n```\n\n**Done when:** `dfsrmig /getglobalstate` returns `Eliminated` and `dc_readiness.py` no longer reports the FRS blocker."
+    },
+    {
+      "title": "Promote and move roles",
+      "summary": "New DCs, FSMO transfer, then DNS, DHCP and GPO",
+      "body": "Follow `runbooks/03-cutover.md`: promote the new DCs as global catalog and DNS servers, then transfer the five roles with a dry run first. It transfers, never seizes. Move DNS clients the same way, then DHCP, time and Group Policy, one thing at a time.\n\n```powershell\n./scripts/Move-FsmoRoles.ps1 -TargetFile config/target.json -WhatIf\n./scripts/Update-DnsClientServers.ps1 -OldAddress 192.0.2.11 -NewAddress 192.0.2.21 -WhatIf\n```\n\n**Done when:** `netdom query fsmo` shows all five roles on the planned DCs."
+    },
+    {
+      "title": "Verify and hold rollback",
+      "summary": "Prove roles moved, watch old DC traffic fall to zero",
+      "body": "Run the post-cutover check on a fresh inventory and the health commands in `docs/command-reference.md`, keeping the output in `templates/cutover-record.md`. Run the KQL in `queries/` each day of the rollback window and close each dependency with its owner. Rehearse the rollback rows in `runbooks/05-rollback.md` and record the time.\n\n```bash\npython3 scripts/post_cutover_check.py dc-inventory.csv config/target.json <now>\n```\n\n**Done when:** zero blockers and authentication traffic on the old DCs near zero for at least one week."
+    },
+    {
+      "title": "Decommission old DCs",
+      "summary": "Scream test, clean demotion, close the record",
+      "body": "After the rollback window, follow `runbooks/04-decommission.md`: final system state backup, a scream test where risk allows, then demote with `Uninstall-ADDSDomainController`, not by deleting the VM. Remove the old DC from backup, monitoring, firewall, DNS and DHCP settings. Plan any functional level change as its own change.\n\n**Done when:** old DCs are demoted cleanly, metadata is checked and the cutover record is filed."
+    }
+  ]
+}

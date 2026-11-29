@@ -1,5 +1,8 @@
 # 06. Cross-cloud disaster recovery and migrations (Azure to AWS)
 
+<!-- banner -->
+<p align="center"><img src="images/banner.svg" alt="Project 06: Cross-cloud disaster recovery and migrations (Azure to AWS). Recover an Azure workload in AWS without depending on the same cloud" width="100%"></p>
+
 A disaster recovery site in AWS for a workload that runs in Azure. The site is a pilot light: the network, load balancer, database and server image are always there, and the application servers start only when you fail over. It also shows how DNS moves users and how data stays in sync across the two clouds.
 
 All names, IDs, IP addresses and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Terraform passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but it has not been planned or applied against a real AWS account. The scripts passed a shell syntax check and were not run. The runbook SQL was not run against a database. Test everything in a lab account first and expect small provider fixes.
@@ -113,6 +116,72 @@ terraform apply tfplan
 ```
 
 Through GitHub Actions: run the `terraform-deploy` workflow with stack `P06_AWS_DR_SITE`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
+
+<!-- rollout:start -->
+### Real-world rollout, step by step
+
+<p align="center"><img src="images/roadmap.svg" alt="Real-world rollout for project 06: Agree targets and scope, Fill in the variables, Build the lab site, Verify the plumbing, Promote through review, Drill and report" width="100%"></p>
+
+#### Step 1. Agree targets and scope
+
+Start with the application owner: agree the recovery time and data loss targets, and confirm a pilot light fits (hours to recover, not minutes). Get the DR region and AWS account approved and access controlled, and check there is no address overlap between the VPC, Azure and on-premises. Pick the replication method that fits the real database engine, since the PostgreSQL logical replication here is a worked example. Use the Checklist in `README.md` as the agenda.
+
+**Done when:** targets, DR account and a non-overlapping address range are written down and signed off by the owner.
+
+#### Step 2. Fill in the variables
+
+Gather the prerequisites: a Route 53 hosted zone, an ACM certificate for the application name, an AMI built from the same pipeline as the primary, and the public IP of the Azure VPN gateway. Copy `terraform/terraform.tfvars.example` and fill in real values, never committing the result.
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars   # fill in real values
+```
+
+**Done when:** `terraform validate` passes with the real variable file.
+
+#### Step 3. Build the lab site
+
+Deploy into a lab account first. Then configure the Azure end of the VPN with the tunnel addresses and keys from `terraform output`, reboot the database once so logical replication applies, and create the publication on the primary and the subscription on the AWS database.
+
+```bash
+terraform init
+terraform plan -out tfplan
+terraform apply tfplan
+terraform output -raw vpn_tunnel1_preshared_key
+```
+
+**Done when:** the tunnels are up and the initial database copy has finished.
+
+#### Step 4. Verify the plumbing
+
+Run the Verify checks from `README.md`. The VPN status comes from the AWS CLI, replication state from `pg_stat_subscription` on the AWS database, and `scripts/dr-site.sh` confirms the app tier is at zero with healthy plumbing. Briefly scale one server up to test the load balancer, then back down.
+
+```bash
+aws ec2 describe-vpn-connections --query 'VpnConnections[0].VgwTelemetry[].Status'
+./scripts/dr-site.sh status <asg-name> <target-group-arn>
+dig +short app.example.com
+```
+
+**Done when:** VPN is up, `latest_end_time` is current, the group is at zero and DNS answers with the primary.
+
+#### Step 5. Promote through review
+
+For the production account, run the `terraform-deploy` GitHub Actions workflow with stack `P06_AWS_DR_SITE`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules and applies the saved plan only after a reviewer approves. Add the alerts the Checklist asks for: tunnel down and replication lag above the agreed data loss window.
+
+**Done when:** the approved plan is applied in production and both alerts fire in a test.
+
+#### Step 6. Drill and report
+
+Run a full drill with `runbooks/failover.md`, which covers the decision, recording replication state, promoting the database, fixing sequences, scaling the app tier and moving DNS. Return with `runbooks/failback.md` and record times, data loss and findings in `runbooks/dr-test-report.md`. Repeat at least twice a year.
+
+```bash
+./scripts/dr-site.sh up <asg-name> 2
+./scripts/dr-site.sh down <asg-name>
+```
+
+**Done when:** a signed DR test report shows measured recovery time and data loss against the agreed targets.
+
+<!-- rollout:end -->
 
 ## Verify
 

@@ -1,0 +1,45 @@
+{
+  "id": "11",
+  "folder": "11-terraform-policy-drift",
+  "title": "Terraform policy and drift control",
+  "tagline": "Block insecure Terraform changes on pull requests and catch portal drift",
+  "tools": [
+    "Terraform",
+    "Python",
+    "OPA conftest",
+    "GitHub Actions",
+    "OIDC to Azure"
+  ],
+  "steps": [
+    {
+      "title": "Assess the pipeline",
+      "summary": "Map repos, state files and who can change production",
+      "body": "List every Terraform repository, stack and customer state file, and check how changes reach production today: pull requests, direct pushes or portal edits. Read `policy/rules.md` and compare the eight rules with the customer's own standards for storage, NSGs, Key Vault, tags and stateful deletes. Note who should own policy and exceptions.\n\n**Done when:** you have a list of state files, a named security owner group and a decision on which rules apply as written."
+    },
+    {
+      "title": "Adapt rules and owners",
+      "summary": "Set exceptions, CODEOWNERS and workflow paths for the repo",
+      "body": "Copy this folder into the infrastructure repository as `policy-tools/` and replace the example entries in `policy/exceptions.json` with real ones, each tied to one rule, one resource address and an expiry date. Copy `pipelines/CODEOWNERS.example` to `.github/CODEOWNERS` with the real team names, and change the stack path, backend config and tfvars file in `pipelines/github-actions/pr-policy.yml` and `nightly-drift.yml`. The Rego policies do not read the exceptions file, so keep the Python checker as the gate if you use exceptions.\n\n**Done when:** every exception has a reason, an approver and an expiry date, and CODEOWNERS covers `policy/` and the exceptions file."
+    },
+    {
+      "title": "Test against samples",
+      "summary": "Run the checker and drift report on the sample plans",
+      "body": "Before touching a real pipeline, run the tools on the synthetic plans, then on a plan from a lab stack. Any rule change must be tested against the good and bad samples again.\n\n```bash\npython3 scripts/check_plan.py samples/plan-good.json --exceptions policy/exceptions.json --today 2026-11-27\npython3 scripts/check_plan.py samples/plan-bad.json --exceptions policy/exceptions.json --today 2026-11-27\npython3 scripts/drift_report.py samples/drift-refresh-only.json\n```\n\n**Done when:** the good plan exits 0, the bad plan exits 1 with 8 blocking findings, and the drift sample exits 2 with three HIGH items and one LOW."
+    },
+    {
+      "title": "Pilot on one stack",
+      "summary": "Run the PR gate and nightly drift job on a lab stack",
+      "body": "Copy the two workflows from `pipelines/github-actions/` to `.github/workflows/` and set the Azure client, tenant and subscription IDs as repository variables for OIDC login, so no client secret is stored. Open a pull request with a known bad change on a lab stack and check a local plan the same way the pipeline does.\n\n```bash\nterraform plan -out tfplan && terraform show -json tfplan > tfplan.json\npython3 scripts/check_plan.py tfplan.json --exceptions policy/exceptions.json\n```\n\n**Done when:** the bad pull request shows the findings table as a comment and the `terraform-policy` check fails."
+    },
+    {
+      "title": "Enforce in production",
+      "summary": "Make the policy check required and block direct pushes",
+      "body": "Make the `terraform-policy` check required in the branch protection rule on main and block direct pushes. Extend the nightly drift job to every customer state file. Back up the most important checks with Azure Policy deny rules, because resources changed outside Terraform never reach the plan.\n\n**Done when:** a pull request cannot merge with a blocking finding, and the nightly drift job runs for every customer state file."
+    },
+    {
+      "title": "Triage drift nightly",
+      "summary": "Adopt or revert each drift item through a pull request",
+      "body": "Work each drift issue with `docs/drift-triage.md`: HIGH items the same working day, MEDIUM within the week, LOW at the next tag clean up. Check the Activity Log for who made the change, then adopt it in code or revert it by applying reviewed code, both through a pull request with the policy check. Nothing is fixed automatically, and a change that weakens security with no approved reason is treated as an incident.\n\n**Done when:** every drift issue has an owner and a target date by risk, and the next nightly run is clean."
+    }
+  ]
+}

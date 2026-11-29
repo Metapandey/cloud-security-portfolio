@@ -1,5 +1,7 @@
 # Cloud and Security Portfolio
 
+<p align="center"><img src="docs/images/hero.svg" alt="Cloud and Security Portfolio: reference builds for Azure, identity, Microsoft 365, security operations, networking and AI security" width="100%"></p>
+
 Reference builds for the cloud, identity, Microsoft 365, security, network and AI security work I do as a cloud solutions architect. Each folder under `projects/` is one project. It explains the problem, when the pattern fits and when it does not, and gives working code, queries and runbooks to put it in place.
 
 ## Who this is for
@@ -20,10 +22,13 @@ Every project README follows the same order, so you can skim any of them in two 
 | What it builds | The resources, scripts and documents in the folder |
 | Architecture | Mermaid diagrams of the design and the key flow |
 | Deploy and Verify | Commands to stand it up and prove it works, with the expected output |
+| Real-world rollout | A step-by-step picture of taking the project from this repo to production, with the command and a "done when" check for each step |
 | Design decisions | Why each choice was made, so you can change it with eyes open |
 | Checklist and Going further | What to confirm before production, and the next steps |
 
 ## How to use a project
+
+<p align="center"><img src="docs/images/how-to-use.svg" alt="How to use any project: read At a glance, run the local checks, add your values, deploy to a lab, go to production" width="100%"></p>
 
 1. Read **At a glance**. If the "Look elsewhere when" row describes your case, stop there and follow the pointer.
 2. Run the local checks first (Python scripts with the sample data). They run anywhere with Python 3 and show what the project expects as input.
@@ -67,11 +72,15 @@ New projects are added to this table as they are published.
 
 ## About these builds
 
+The images in this repo are generated SVG files, not screenshots. `python3 docs/visuals/build_visuals.py --readmes` rebuilds them from `docs/visuals/specs/` and the status table, and refreshes each project's real-world rollout section.
+
 Everything here is a generic reference implementation. It uses placeholder IDs, synthetic data and lab-style examples. It contains no client names, tenant IDs, IP ranges, screenshots or configuration taken from real engagements. Replace every placeholder before you deploy anything.
 
 Each README states what was validated. Python, JSON, YAML and shell scripts are checked or run where possible, and every Terraform stack passes `terraform fmt` and `terraform validate` in CI. Nothing has been planned or applied against a real subscription. Where a compiler or cloud CLI was not available in the build environment (Bicep, PowerShell, KQL against a live workspace), the README says so, and the first step is to run `az bicep build` or the equivalent in your own environment.
 
 ## Projects
+
+<p align="center"><img src="docs/images/portfolio-map.svg" alt="Portfolio map of all 52 projects by domain, showing which are published" width="100%"></p>
 
 Status: done = published in this repo, next = in progress, todo = not started, later = planned but not yet scheduled.
 
