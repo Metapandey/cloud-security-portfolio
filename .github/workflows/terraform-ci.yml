@@ -38,7 +38,9 @@ jobs:
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD > changed.txt
             out=$(python3 .github/scripts/tf_stacks.py changed changed.txt)
-          elif [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+          # After a force push the old "before" commit is gone, so fall back to checking every stack.
+          elif [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ] \
+               && git cat-file -e "${{ github.event.before }}^{commit}" 2>/dev/null; then
             git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" > changed.txt
             out=$(python3 .github/scripts/tf_stacks.py changed changed.txt)
           else
