@@ -1,0 +1,10 @@
+// Is traffic still landing on the old DCs? Run daily during the migration. The goal is a falling line.
+// Needs Security events from the domain controllers in a Log Analytics workspace.
+// 4768 = Kerberos TGT request, 4769 = service ticket, 4776 = NTLM validation, 4624 = logon.
+let oldDcs = dynamic(["DC-OLD01.contoso.local", "DC-OLD02.contoso.local", "DC-OLD03.contoso.local"]);
+SecurityEvent
+| where TimeGenerated > ago(14d)
+| where EventID in (4768, 4769, 4776, 4624)
+| where Computer in~ (oldDcs)
+| summarize Events = count() by Computer, Day = bin(TimeGenerated, 1d)
+| order by Day asc, Computer asc

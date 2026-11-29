@@ -1,0 +1,9 @@
+// Applications that still bind to LDAP without signing or over a clear text channel.
+// The message text names the client address and the account. Event 2889 is logged by the Directory Service when LDAP server signing diagnostics are raised
+// (set "16 LDAP Interface Events" to 2 on the DC first). Newer DC builds are stricter by default,
+// so find these clients before they move to a new DC and stop working.
+Event
+| where TimeGenerated > ago(7d)
+| where EventLog == "Directory Service" and EventID == 2889
+| project TimeGenerated, Computer, RenderedDescription
+| order by TimeGenerated desc

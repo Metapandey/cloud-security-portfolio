@@ -1,0 +1,4 @@
+name,site,ip,os,global_catalog,fsmo_roles,sysvol_repl,dns_server,dhcp_server,other_roles,repl_failures,last_repl_success
+DC-OLD01,HQ,192.0.2.11,Windows Server 2008 R2,yes,Schema master;Domain naming master,FRS,yes,no,,0,2026-11-28T22:10:00Z
+DC-OLD02,HQ,192.0.2.12,Windows Server 2012,yes,PDC emulator;RID master;Infrastructure master,FRS,yes,yes,,0,2026-11-29T00:05:00Z
+DC-OLD03,Branch1,192.0.2.13,Windows Server 2012 R2,no,,FRS,yes,no,Print server,3,2026-11-26T04:40:00Z

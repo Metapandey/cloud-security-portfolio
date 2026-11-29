@@ -1,0 +1,23 @@
+{
+  "domain": "contoso.local",
+  "min_os_year": 2022,
+  "max_hours_since_replication": 24,
+  "sites": [
+    { "name": "HQ", "min_dcs": 2 },
+    { "name": "Branch1", "min_dcs": 1 }
+  ],
+  "planned_dcs": [
+    { "name": "DC-NEW01", "site": "HQ", "os": "Windows Server 2025", "global_catalog": true, "dns": true },
+    { "name": "DC-NEW02", "site": "HQ", "os": "Windows Server 2022", "global_catalog": true, "dns": true },
+    { "name": "DC-NEW03", "site": "Branch1", "os": "Windows Server 2022", "global_catalog": true, "dns": true }
+  ],
+  "fsmo_targets": {
+    "Schema master": "DC-NEW01",
+    "Domain naming master": "DC-NEW01",
+    "PDC emulator": "DC-NEW01",
+    "RID master": "DC-NEW02",
+    "Infrastructure master": "DC-NEW02"
+  },
+  "dhcp_target": "SRV-DHCP01",
+  "notes": "Synthetic example. Replace names, sites and targets with your own. Verify the minimum functional level for each target OS in Microsoft documentation before the first promotion."
+}

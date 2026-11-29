@@ -1,0 +1,9 @@
+item,type,references,owner,change_needed
+Directory sync server,application,DC-OLD01,Identity team,Point at the new domain name or let it locate a DC; check service account LDAP bind
+Line of business app A,application,DC-OLD02,App team A,Replace the hard coded LDAP server name with the domain name
+Network appliance LDAP,appliance,192.0.2.11,Network team,Change LDAP server to a new DC and import the new LDAPS certificate chain
+DHCP scope option 006,dhcp,192.0.2.11;192.0.2.12,Infrastructure,Update DNS servers handed to clients
+Static DNS on member servers,dns client,192.0.2.11,Infrastructure,Run the DNS client update script before DNS role is removed
+Backup agent job,script,DC-OLD03,,Owner unknown: find the owner before the DC is demoted
+Firewall rule to branch,firewall,192.0.2.13,Network team,Add rules for the new branch DC before cutover
+Time source setting,time,DC-OLD02,Infrastructure,Set the new PDC emulator to sync with an external source

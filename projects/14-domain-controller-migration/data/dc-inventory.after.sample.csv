@@ -1,0 +1,5 @@
+name,site,ip,os,global_catalog,fsmo_roles,sysvol_repl,dns_server,dhcp_server,other_roles,repl_failures,last_repl_success
+DC-NEW01,HQ,192.0.2.21,Windows Server 2025,yes,Schema master;Domain naming master;PDC emulator,DFSR,yes,no,,0,2026-12-12T05:40:00Z
+DC-NEW02,HQ,192.0.2.22,Windows Server 2022,yes,RID master;Infrastructure master,DFSR,yes,no,,0,2026-12-12T05:42:00Z
+DC-NEW03,Branch1,192.0.2.23,Windows Server 2022,yes,,DFSR,yes,no,,0,2026-12-12T05:31:00Z
+DC-OLD03,Branch1,192.0.2.13,Windows Server 2012 R2,no,,DFSR,yes,no,,0,2026-12-12T05:20:00Z

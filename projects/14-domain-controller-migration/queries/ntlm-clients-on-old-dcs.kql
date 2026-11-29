@@ -1,0 +1,9 @@
+// Which machines still validate NTLM against an old DC? These are the clients to fix first.
+// Event 4776: Workstation is the client name, Account is who signed in.
+let oldDcs = dynamic(["DC-OLD01.contoso.local", "DC-OLD02.contoso.local", "DC-OLD03.contoso.local"]);
+SecurityEvent
+| where TimeGenerated > ago(7d)
+| where EventID == 4776 and Computer in~ (oldDcs)
+| summarize Attempts = count(), Accounts = dcount(Account), LastSeen = max(TimeGenerated) by Workstation, Computer
+| order by Attempts desc
+| take 50

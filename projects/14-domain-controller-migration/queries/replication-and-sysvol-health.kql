@@ -1,0 +1,9 @@
+// Replication and SYSVOL warnings from the DC event logs. Any row during the migration window needs a look.
+// Directory Service: 1925 link failed, 1311 KCC topology problem, 2042 too long since last replication.
+// DFS Replication: 4012 stopped for too long, 2213 and 2212 database dirty shutdown, 4614 and 4604 SYSVOL initialised.
+Event
+| where TimeGenerated > ago(3d)
+| where (EventLog == "Directory Service" and EventID in (1925, 1311, 2042))
+     or (EventLog == "DFS Replication" and EventID in (4012, 2212, 2213, 4614, 4604))
+| project TimeGenerated, Computer, EventLog, EventID, RenderedDescription
+| order by TimeGenerated desc
