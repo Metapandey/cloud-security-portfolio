@@ -1,0 +1,4 @@
+[epel]
+name=EPEL
+baseurl=https://download.example.com/epel/7/x86_64/
+enabled=1

@@ -1,0 +1,6 @@
+// Who is using the new share? Compare with the list of users and servers that used the old file server.
+StorageFileLogs
+| where TimeGenerated > ago(7d)
+| summarize Requests = count(), LastSeen = max(TimeGenerated) by CallerIpAddress, AuthenticationType
+| order by Requests desc
+| take 50

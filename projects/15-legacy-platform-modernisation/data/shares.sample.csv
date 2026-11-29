@@ -1,0 +1,5 @@
+share,server,size_gb,file_count,longest_path,local_group_acls,alternate_streams,access_pattern
+Finance,FS01,640,2100000,310,no,no,hot
+Legal archive,FS01,3900,9400000,2200,no,no,cool
+Design,FS02,1800,610000,240,yes,yes,latency
+Home folders,FS02,950,4800000,255,no,no,hot

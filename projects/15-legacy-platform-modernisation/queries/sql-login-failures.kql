@@ -1,0 +1,8 @@
+// Failed logins on the new SQL Server after the cutover: clients still using the wrong driver, password or alias.
+// Event 18456 is logged to the Windows Application log by the MSSQLSERVER source (named instances use MSSQL$NAME).
+Event
+| where TimeGenerated > ago(1d)
+| where EventLog == "Application" and EventID == 18456
+| summarize Failures = count(), LastSeen = max(TimeGenerated) by Computer, RenderedDescription
+| order by Failures desc
+| take 50

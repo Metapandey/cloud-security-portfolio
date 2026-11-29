@@ -1,0 +1,7 @@
+// Errors from the migrated Linux servers. Needs the Syslog data source on the Azure Monitor agent.
+Syslog
+| where TimeGenerated > ago(1d)
+| where SeverityLevel in ("err", "crit", "alert", "emerg")
+| summarize Events = count() by Computer, ProcessName, SeverityLevel
+| order by Events desc
+| take 50

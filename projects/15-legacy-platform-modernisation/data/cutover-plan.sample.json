@@ -1,0 +1,12 @@
+{
+  "window_minutes": 240,
+  "steps": [
+    { "id": "S1", "name": "Freeze changes and confirm go", "owner": "Change manager", "minutes": 10, "depends_on": [], "verify": "Sign-off recorded", "rollback": "Abort window", "rollback_minutes": 0, "point_of_no_return": false },
+    { "id": "S2", "name": "Final replication sync of source VMs", "owner": "Infrastructure", "minutes": 40, "depends_on": ["S1"], "verify": "Replica at latest recovery point", "rollback": "Delete replica, source untouched", "rollback_minutes": 10, "point_of_no_return": false },
+    { "id": "S3", "name": "Stop source application and take final backup", "owner": "App owner", "minutes": 20, "depends_on": ["S2"], "verify": "Backup job succeeded", "rollback": "Start source application", "rollback_minutes": 10, "point_of_no_return": false },
+    { "id": "S4", "name": "Start workload in the private cloud spoke", "owner": "Infrastructure", "minutes": 30, "depends_on": ["S3"], "verify": "Hosts boot, agents report", "rollback": "Power off new hosts, start source", "rollback_minutes": 20, "point_of_no_return": false },
+    { "id": "S5", "name": "Switch DNS and routes through the hub firewall", "owner": "Network", "minutes": 20, "depends_on": ["S4"], "verify": "Name resolves to new address, firewall logs show traffic", "rollback": "Restore DNS records and routes", "rollback_minutes": 15, "point_of_no_return": false },
+    { "id": "S6", "name": "Application smoke test by owner", "owner": "App owner", "minutes": 30, "depends_on": ["S5"], "verify": "Test script passes", "rollback": "Run the rollback of S5, S4 and S3", "rollback_minutes": 45, "point_of_no_return": false },
+    { "id": "S7", "name": "Decommission source after rollback window", "owner": "Infrastructure", "minutes": 15, "depends_on": ["S6"], "verify": "Source powered off and backed up", "rollback": "", "rollback_minutes": 0, "point_of_no_return": true }
+  ]
+}

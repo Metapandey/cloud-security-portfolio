@@ -1,0 +1,6 @@
+application,owner,kind,driver,server,encrypt,notes
+Portfolio reporting,Finance IT,ODBC DSN,SQL Server Native Client 11.0,SQL14-A,default,Excel and BI tool on 40 desktops
+Order import job,App team B,connection string,ODBC Driver 17 for SQL Server,10.20.30.41,no,Runs on a scheduler host
+Trading UI,App team C,connection string,ODBC Driver 18 for SQL Server,SQL14-B,default,Self signed certificate on the old server
+Legacy VB tool,,ODBC DSN,SQL Server,SQL14-A,default,Nobody remembers who wrote it
+Reporting service,Finance IT,connection string,MSOLEDBSQL,sql-contoso-prod,yes,Already uses the alias

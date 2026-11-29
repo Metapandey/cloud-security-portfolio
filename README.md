@@ -61,6 +61,7 @@ Set up, stack list and design decisions: [docs/terraform-workflow.md](docs/terra
 | Ship applications safely and page only when users are hurt | [12](projects/12-cicd-sre-platform) |
 | Find out why the cloud bill keeps growing and cut it for every customer | [13](projects/13-cost-and-finops-programme) |
 | Replace old Windows Server domain controllers without breaking sign-in, DNS or DHCP | [14](projects/14-domain-controller-migration) |
+| Move old SQL Server, file servers and Linux servers onto supported platforms without breaking clients | [15](projects/15-legacy-platform-modernisation) |
 
 New projects are added to this table as they are published.
 
@@ -92,8 +93,8 @@ Status: done = published in this repo, next = in progress, todo = not started, l
 | 12 | [CI/CD and SRE platform](projects/12-cicd-sre-platform) | done |
 | 13 | [Cost and FinOps programme](projects/13-cost-and-finops-programme) | done |
 | 14 | [Domain controller migration](projects/14-domain-controller-migration) | done |
-| 15 | Legacy platform modernisation | next |
-| 16 | Google Cloud security | todo |
+| 15 | [Legacy platform modernisation](projects/15-legacy-platform-modernisation) | done |
+| 16 | Google Cloud security | next |
 
 ### Identity and access
 

@@ -1,0 +1,12 @@
+{
+  "target_version": "SQL Server 2022",
+  "target_compat_level": 160,
+  "max_days_since_checkdb": 7,
+  "large_database_gb": 500,
+  "removed_features": {
+    "Stretch Database": "removed in SQL Server 2022, bring the data back on premises or to a table before the move"
+  },
+  "old_servers": ["SQL14-A", "SQL14-B"],
+  "new_alias": "sql-contoso-prod",
+  "notes": "Synthetic example. Compatibility levels: 2014 is 120, 2016 is 130, 2017 is 140, 2019 is 150, 2022 is 160."
+}

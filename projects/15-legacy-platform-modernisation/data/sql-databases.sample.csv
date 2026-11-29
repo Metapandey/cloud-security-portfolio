@@ -1,0 +1,5 @@
+instance,database,size_gb,compat_level,recovery_model,uses_clr,linked_servers,agent_jobs,deprecated_features,uses_stretch,tde,days_since_checkdb
+SQL14-A,Portfolio,420,120,FULL,no,2,6,,no,no,3
+SQL14-A,Reporting,150,110,SIMPLE,yes,1,2,text and image data types,no,no,5
+SQL14-A,Archive2015,80,100,SIMPLE,no,0,0,,yes,no,41
+SQL14-B,Trading,1200,120,FULL,no,0,12,,no,yes,5

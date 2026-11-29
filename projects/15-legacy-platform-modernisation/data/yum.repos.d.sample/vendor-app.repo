@@ -1,0 +1,4 @@
+[vendor-app]
+name=Vendor application
+baseurl=https://repo.example.com/el7/
+enabled=1

@@ -1,0 +1,6 @@
+// Failed Azure Files requests after the file server cutover. Needs the diagnostic setting from bicep/azure-files.bicep.
+StorageFileLogs
+| where TimeGenerated > ago(1d)
+| where StatusText != "Success"
+| summarize Failures = count() by StatusText, OperationName, bin(TimeGenerated, 1h)
+| order by TimeGenerated desc, Failures desc

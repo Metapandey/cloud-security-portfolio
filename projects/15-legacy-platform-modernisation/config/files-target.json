@@ -1,0 +1,7 @@
+{
+  "max_path_length": 2048,
+  "quota_headroom_pct": 30,
+  "throughput_gb_per_hour": 150,
+  "tier_by_pattern": { "hot": "Hot", "cool": "Cool", "latency": "Premium" },
+  "notes": "Synthetic example. Throughput is a planning figure, measure it with a pilot copy."
+}
