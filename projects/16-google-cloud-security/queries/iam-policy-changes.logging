@@ -1,0 +1,5 @@
+-- Cloud Logging query. Who changed an IAM policy, and on what.
+-- Run it in Logs Explorer, or with:
+--   gcloud logging read "$(grep -v '^--' iam-policy-changes.logging)" --project PROJECT_ID --freshness 7d --format json
+logName:"cloudaudit.googleapis.com%2Factivity"
+protoPayload.methodName="SetIamPolicy"

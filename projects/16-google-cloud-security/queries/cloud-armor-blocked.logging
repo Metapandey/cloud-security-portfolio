@@ -1,0 +1,4 @@
+-- Requests Cloud Armor denied, or would deny while a rule is in preview.
+-- Group by rule and path to find false positives before turning preview off.
+resource.type="http_load_balancer"
+jsonPayload.enforcedSecurityPolicy.outcome="DENY" OR jsonPayload.previewSecurityPolicy.outcome="DENY"

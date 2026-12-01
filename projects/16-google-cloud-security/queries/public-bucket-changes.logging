@@ -1,0 +1,3 @@
+-- Bucket or object IAM changes. Check each result for allUsers or allAuthenticatedUsers in the request.
+logName:"cloudaudit.googleapis.com%2Factivity"
+protoPayload.methodName=("storage.setIamPermissions" OR "storage.buckets.setIamPolicy")

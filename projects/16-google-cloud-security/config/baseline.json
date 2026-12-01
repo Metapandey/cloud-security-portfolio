@@ -1,0 +1,39 @@
+{
+  "_comment": "Example security baseline for one Google Cloud project. Every number and name here is a placeholder. Replace them with your own standard before you rely on the checkers.",
+  "iam": {
+    "allowedDomains": ["contoso.example"],
+    "allowedOwnerMembers": ["group:break-glass@contoso.example"],
+    "publicMembers": ["allUsers", "allAuthenticatedUsers"],
+    "highRiskRoles": [
+      "roles/iam.serviceAccountTokenCreator",
+      "roles/iam.serviceAccountUser",
+      "roles/iam.serviceAccountKeyAdmin",
+      "roles/iam.securityAdmin",
+      "roles/resourcemanager.projectIamAdmin"
+    ],
+    "highRiskMaxMembers": 3,
+    "serviceAccountKeysAllowed": false,
+    "maxKeyAgeDays": 90
+  },
+  "network": {
+    "sensitivePorts": [22, 3389, 1433, 3306, 5432, 6379, 9200, 27017],
+    "allowedPublicIngressPorts": [80, 443],
+    "requireFirewallLogging": true,
+    "forbidDefaultNetwork": true
+  },
+  "scc": {
+    "slaDays": { "CRITICAL": 3, "HIGH": 14, "MEDIUM": 30, "LOW": 90 },
+    "internetExposedCategories": [
+      "OPEN_FIREWALL",
+      "OPEN_SSH_PORT",
+      "OPEN_RDP_PORT",
+      "PUBLIC_BUCKET_ACL",
+      "PUBLIC_IP_ADDRESS",
+      "PUBLIC_SQL_INSTANCE"
+    ],
+    "severityWeight": { "CRITICAL": 100, "HIGH": 70, "MEDIUM": 40, "LOW": 10 },
+    "classWeight": { "THREAT": 15, "VULNERABILITY": 5, "MISCONFIGURATION": 0 },
+    "exposureBonus": 20,
+    "slaBreachBonus": 10
+  }
+}

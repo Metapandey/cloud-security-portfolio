@@ -38,7 +38,7 @@ Every project README follows the same order, so you can skim any of them in two 
 
 ## Terraform workflow
 
-Every project that deploys infrastructure has a Terraform root module (14 stacks across Azure, AWS and Google Cloud), and one set of GitHub Actions workflows covers them all:
+Every project that deploys infrastructure has a Terraform root module (15 stacks across Azure, AWS and Google Cloud), and one set of GitHub Actions workflows covers them all:
 
 | Workflow | What it does |
 |---|---|
@@ -67,6 +67,7 @@ Set up, stack list and design decisions: [docs/terraform-workflow.md](docs/terra
 | Find out why the cloud bill keeps growing and cut it for every customer | [13](projects/13-cost-and-finops-programme) |
 | Replace old Windows Server domain controllers without breaking sign-in, DNS or DHCP | [14](projects/14-domain-controller-migration) |
 | Move old SQL Server, file servers and Linux servers onto supported platforms without breaking clients | [15](projects/15-legacy-platform-modernisation) |
+| Lock down a Google Cloud project: no public access, no open admin ports, no shared keys, and guardrails that do not break live traffic | [16](projects/16-google-cloud-security) |
 
 New projects are added to this table as they are published.
 
@@ -103,13 +104,13 @@ Status: done = published in this repo, next = in progress, todo = not started, l
 | 13 | [Cost and FinOps programme](projects/13-cost-and-finops-programme) | done |
 | 14 | [Domain controller migration](projects/14-domain-controller-migration) | done |
 | 15 | [Legacy platform modernisation](projects/15-legacy-platform-modernisation) | done |
-| 16 | Google Cloud security | next |
+| 16 | [Google Cloud security](projects/16-google-cloud-security) | done |
 
 ### Identity and access
 
 | # | Project | Status |
 |---|---|---|
-| 17 | Zero Trust identity architecture | todo |
+| 17 | Zero Trust identity architecture | next |
 | 18 | Conditional Access and privileged access | todo |
 | 19 | Privileged access with PIM | todo |
 | 20 | Identity lifecycle and governance | todo |

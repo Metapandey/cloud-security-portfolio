@@ -1,0 +1,4 @@
+-- Requests that a VPC Service Controls perimeter blocked, or would block in dry run.
+-- Review these for two weeks before enforcing. See runbooks/03-vpc-service-controls-rollout.md.
+protoPayload.metadata.@type="type.googleapis.com/google.cloud.audit.VpcServiceControlAuditMetadata"
+protoPayload.metadata.dryRun=true

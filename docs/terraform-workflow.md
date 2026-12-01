@@ -20,6 +20,7 @@ Every project that deploys infrastructure has a Terraform root module, and one s
 | P10_CUSTOMER_BASELINE | 10 IaC automation | `projects/10-iac-automation/terraform/stacks/customer-baseline` | Azure |
 | P12_SLO_ALERTS | 12 CI/CD and SRE | `projects/12-cicd-sre-platform/terraform` | Azure |
 | P13_FINOPS | 13 Cost and FinOps | `projects/13-cost-and-finops-programme/terraform` | Azure |
+| P16_GCP_SECURITY | 16 Google Cloud security | `projects/16-google-cloud-security/terraform` | Google Cloud |
 
 Project 11 has no stack of its own. Its policy checker and drift report are the gates inside the workflows.
 
@@ -62,7 +63,7 @@ You only need this for `terraform-deploy` and `terraform-drift`. The CI workflow
 
 1. **State storage.** Create a storage account with a `tfstate` container, versioning and soft delete on, and shared key access off.
 2. **Azure identity.** Create an app registration or user-assigned managed identity with a federated credential for this repository (subject `repo:<owner>/<repo>:environment:plan` and another for `environment:production`). Give it `Storage Blob Data Contributor` on the state container and the rights each stack needs on its target scope.
-3. **AWS and Google Cloud (only for stacks 06 and 07).** An IAM role trusted for GitHub OIDC, and a Google workload identity provider and service account.
+3. **AWS and Google Cloud (only for stacks 06, 07 and 16).** An IAM role trusted for GitHub OIDC, and a Google workload identity provider and service account.
 4. **Repository variables:** `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `TFSTATE_RESOURCE_GROUP`, `TFSTATE_STORAGE_ACCOUNT`, and when used `AWS_ROLE_ARN`, `AWS_REGION`, `GCP_WIF_PROVIDER`, `GCP_SERVICE_ACCOUNT`.
 5. **Secrets per stack:** `TFVARS_<STACK_ID>`, for example `TFVARS_P09_AVD`, holding the real `terraform.tfvars` content. Real IDs never go in the repository. Secret inputs such as the paging webhook for P12 go in as `TF_VAR_` style lines in the same secret.
 6. **Environments:** `plan` with no reviewers, and `production` with required reviewers who are not the people running the plan.

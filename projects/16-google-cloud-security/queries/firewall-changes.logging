@@ -1,0 +1,4 @@
+-- Firewall rules created, changed or deleted. Pair with scripts/gcp_firewall_audit.py.
+logName:"cloudaudit.googleapis.com%2Factivity"
+resource.type="gce_firewall_rule"
+protoPayload.methodName:"compute.firewalls."

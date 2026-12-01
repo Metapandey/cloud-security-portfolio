@@ -1,0 +1,3 @@
+-- VPC firewall log entries for denied connections. Needs firewall logging on, which the baseline sets.
+logName:"compute.googleapis.com%2Ffirewall"
+jsonPayload.disposition="DENIED"

@@ -1,0 +1,27 @@
+# Copy to terraform.tfvars and replace every placeholder. Never commit real values.
+project_id  = "contoso-security-lab"
+region      = "europe-west1"
+name_prefix = "contoso"
+
+# Production settings. Keep these on outside a throwaway lab.
+enable_data_access_logs = true
+
+# Switch to false after the Cloud Armor tuning period.
+armor_preview = true
+
+# Dry run first, see runbooks/03-vpc-service-controls-rollout.md.
+vpcsc_enforce = false
+
+# Turn on once you hold roles/orgpolicy.policyAdmin.
+enforce_org_policies = false
+
+# Optional pieces. Each one switches on only when its value is set.
+security_reviewer_members = ["group:secops@contoso.example"]
+alert_email               = "secops@contoso.example"
+enable_gke                = false
+
+# Domain for the load balancer, for example app.contoso.example.
+lb_domain = ""
+
+# Numeric ID of the organisation access policy.
+access_policy_id = ""

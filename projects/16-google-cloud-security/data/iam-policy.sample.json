@@ -1,0 +1,53 @@
+{
+  "version": 3,
+  "etag": "BwYAAAAAAAA=",
+  "bindings": [
+    {
+      "role": "roles/owner",
+      "members": [
+        "group:break-glass@contoso.example",
+        "user:former.contractor@fabrikam.example"
+      ]
+    },
+    {
+      "role": "roles/editor",
+      "members": [
+        "serviceAccount:000000000000-compute@developer.gserviceaccount.com",
+        "user:dev.one@contoso.example"
+      ]
+    },
+    {
+      "role": "roles/viewer",
+      "members": ["group:platform-readers@contoso.example"]
+    },
+    {
+      "role": "roles/storage.objectViewer",
+      "members": ["allUsers"]
+    },
+    {
+      "role": "roles/iam.serviceAccountTokenCreator",
+      "members": [
+        "user:dev.one@contoso.example",
+        "user:dev.two@contoso.example",
+        "group:platform-admins@contoso.example",
+        "serviceAccount:ci-deployer@contoso-lab-000000.iam.gserviceaccount.com"
+      ]
+    },
+    {
+      "role": "roles/run.invoker",
+      "members": ["serviceAccount:web-sa@contoso-lab-000000.iam.gserviceaccount.com"]
+    },
+    {
+      "role": "roles/logging.logWriter",
+      "members": ["serviceAccount:web-sa@contoso-lab-000000.iam.gserviceaccount.com"]
+    },
+    {
+      "role": "roles/compute.instanceAdmin.v1",
+      "members": ["group:platform-admins@contoso.example"],
+      "condition": {
+        "title": "business-hours-only",
+        "expression": "request.time.getHours(\"Europe/London\") >= 7 && request.time.getHours(\"Europe/London\") < 19"
+      }
+    }
+  ]
+}

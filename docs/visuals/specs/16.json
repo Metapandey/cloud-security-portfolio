@@ -1,0 +1,46 @@
+{
+  "id": "16",
+  "folder": "16-google-cloud-security",
+  "title": "Google Cloud security",
+  "tagline": "Least privilege, segmented networks and guardrails that start in dry run",
+  "tools": [
+    "Terraform",
+    "Cloud IAM",
+    "Cloud Armor",
+    "VPC Service Controls",
+    "Security Command Center",
+    "GKE and Cloud Run"
+  ],
+  "steps": [
+    {
+      "title": "Assess and set the baseline",
+      "summary": "Export IAM, firewall and findings, agree the standard",
+      "body": "Follow `runbooks/01-assess-and-baseline.md`. Export the read-only data, edit `config/baseline.json` to your own domains, break-glass group, sensitive ports and fix times, then run the three checkers.\n\n```bash\n./scripts/collect-gcp-exports.sh PROJECT_ID ./exports\npython3 scripts/gcp_iam_audit.py exports/iam-policy.json exports/service-accounts.json config/baseline.json\npython3 scripts/gcp_firewall_audit.py exports/firewall-rules.json config/baseline.json\n```\n\n**Done when:** every finding has an owner and a date in `templates/review-record.md`."
+    },
+    {
+      "title": "Fix exposure first",
+      "summary": "Public grants, open admin ports, service account keys",
+      "body": "Work the findings in order of exposure: public IAM members, internet-facing admin ports, then Owner and Editor grants and user-managed keys. Follow `runbooks/02-iam-least-privilege.md`, and disable a key for a week before deleting it.\n\n```bash\ngcloud iam service-accounts keys disable KEY_ID --iam-account SA_EMAIL\n```\n\n**Done when:** `gcp_iam_audit.py` and `gcp_firewall_audit.py` exit 0, or each remaining finding has a recorded exception with an expiry."
+    },
+    {
+      "title": "Deploy the baseline in a lab",
+      "summary": "VPC tiers, firewall by identity, logging, Cloud Run",
+      "body": "Set the project ID and prefix in a copy of `terraform.tfvars.example`, then plan and apply in a lab project. Optional pieces such as the load balancer, GKE, org policies and the perimeter stay off until their value is set.\n\n```bash\ncd terraform\ncp terraform.tfvars.example terraform.tfvars\nterraform init\nterraform plan -out tfplan\nterraform apply tfplan\n```\n\n**Done when:** the apply succeeds and `gcloud compute firewall-rules list` shows the deny rules and the tier rules."
+    },
+    {
+      "title": "Turn on alerts and triage",
+      "summary": "Change alerts, notification topic, ranked finding queue",
+      "body": "Set `alert_email` so IAM, firewall, key and org policy changes raise an alert, send high and critical findings to a topic with `scripts/enable-scc-notifications.sh`, and rank the queue with `scripts/scc_triage.py` as in `runbooks/04-scc-triage.md`.\n\n```bash\npython3 scripts/scc_triage.py scc-findings.json data/scc-exceptions.sample.json config/baseline.json\n```\n\n**Done when:** a test firewall change raises an alert and the triage queue has an owner on every row."
+    },
+    {
+      "title": "Add edge and perimeter in dry run",
+      "summary": "Cloud Armor in preview, VPC Service Controls in dry run",
+      "body": "Set `lb_domain` to put Cloud Armor in front of Cloud Run in preview mode, and set `access_policy_id` to create the perimeter in dry run. Collect matches and violations for two weeks using `queries/cloud-armor-blocked.logging` and `queries/vpc-sc-violations.logging`, and follow runbooks 03 and 05.\n\n**Done when:** a full week shows only unexpected matches, and each expected one has a rule, an exclusion or an ingress or egress rule."
+    },
+    {
+      "title": "Enforce and run it as a control",
+      "summary": "Switch to enforce with a rollback, then review weekly",
+      "body": "Record each switch in `templates/change-record.md`, then set `armor_preview = false` and `vpcsc_enforce = true`. Keep the rollback to one variable change. Run the three checkers weekly and review the exception register.\n\n**Done when:** a test attack string returns 403, a test request from outside the perimeter is denied, and the weekly review has no unowned finding."
+    }
+  ]
+}

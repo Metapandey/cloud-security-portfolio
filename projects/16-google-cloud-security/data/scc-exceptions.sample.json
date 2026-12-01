@@ -1,0 +1,16 @@
+[
+  {
+    "category": "PUBLIC_IP_ADDRESS",
+    "resourceContains": "contoso-web-lb",
+    "owner": "web-platform-team",
+    "reason": "Public front door for the web app, protected by Cloud Armor",
+    "expires": "2026-12-31"
+  },
+  {
+    "category": "WEAK_SSL_POLICY",
+    "resourceContains": "legacy-tls",
+    "owner": "integration-team",
+    "reason": "Partner client needs TLS 1.0 until its upgrade",
+    "expires": "2026-11-01"
+  }
+]

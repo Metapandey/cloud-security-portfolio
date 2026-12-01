@@ -1,0 +1,122 @@
+[
+  {
+    "id": "f01",
+    "category": "OPEN_FIREWALL",
+    "severity": "HIGH",
+    "state": "ACTIVE",
+    "findingClass": "MISCONFIGURATION",
+    "mute": "UNMUTED",
+    "resourceName": "//compute.googleapis.com/projects/contoso-lab-000000/global/firewalls/allow-rdp-any",
+    "createTime": "2026-11-10T08:00:00Z"
+  },
+  {
+    "id": "f02",
+    "category": "PUBLIC_BUCKET_ACL",
+    "severity": "CRITICAL",
+    "state": "ACTIVE",
+    "findingClass": "MISCONFIGURATION",
+    "mute": "UNMUTED",
+    "resourceName": "//storage.googleapis.com/contoso-lab-export",
+    "createTime": "2026-11-24T14:30:00Z"
+  },
+  {
+    "id": "f03",
+    "category": "SERVICE_ACCOUNT_KEY_NOT_ROTATED",
+    "severity": "MEDIUM",
+    "state": "ACTIVE",
+    "findingClass": "MISCONFIGURATION",
+    "mute": "UNMUTED",
+    "resourceName": "//iam.googleapis.com/projects/contoso-lab-000000/serviceAccounts/legacy-batch@contoso-lab-000000.iam.gserviceaccount.com",
+    "createTime": "2026-08-01T00:00:00Z"
+  },
+  {
+    "id": "f04",
+    "category": "OPEN_SSH_PORT",
+    "severity": "HIGH",
+    "state": "ACTIVE",
+    "findingClass": "MISCONFIGURATION",
+    "mute": "UNMUTED",
+    "resourceName": "//compute.googleapis.com/projects/contoso-lab-000000/global/firewalls/default-allow-ssh",
+    "createTime": "2026-11-20T09:00:00Z"
+  },
+  {
+    "id": "f05",
+    "category": "PUBLIC_IP_ADDRESS",
+    "severity": "HIGH",
+    "state": "ACTIVE",
+    "findingClass": "MISCONFIGURATION",
+    "mute": "UNMUTED",
+    "resourceName": "//compute.googleapis.com/projects/contoso-lab-000000/global/forwardingRules/contoso-web-lb",
+    "createTime": "2026-11-02T11:00:00Z"
+  },
+  {
+    "id": "f06",
+    "category": "FLOW_LOGS_DISABLED",
+    "severity": "LOW",
+    "state": "ACTIVE",
+    "findingClass": "MISCONFIGURATION",
+    "mute": "UNMUTED",
+    "resourceName": "//compute.googleapis.com/projects/contoso-lab-000000/regions/europe-west1/subnetworks/legacy-subnet",
+    "createTime": "2026-10-01T00:00:00Z"
+  },
+  {
+    "id": "f07",
+    "category": "DEFAULT_SERVICE_ACCOUNT_USED",
+    "severity": "MEDIUM",
+    "state": "ACTIVE",
+    "findingClass": "MISCONFIGURATION",
+    "mute": "UNMUTED",
+    "resourceName": "//compute.googleapis.com/projects/contoso-lab-000000/zones/europe-west1-b/instances/batch-vm-01",
+    "createTime": "2026-11-01T00:00:00Z"
+  },
+  {
+    "id": "f08",
+    "category": "Persistence: IAM Anomalous Grant",
+    "severity": "HIGH",
+    "state": "ACTIVE",
+    "findingClass": "THREAT",
+    "mute": "UNMUTED",
+    "resourceName": "//cloudresourcemanager.googleapis.com/projects/000000000000",
+    "createTime": "2026-11-24T22:10:00Z"
+  },
+  {
+    "id": "f09",
+    "category": "WEAK_SSL_POLICY",
+    "severity": "MEDIUM",
+    "state": "ACTIVE",
+    "findingClass": "MISCONFIGURATION",
+    "mute": "UNMUTED",
+    "resourceName": "//compute.googleapis.com/projects/contoso-lab-000000/global/sslPolicies/legacy-tls",
+    "createTime": "2026-09-15T00:00:00Z"
+  },
+  {
+    "id": "f10",
+    "category": "OS_VULNERABILITY",
+    "severity": "HIGH",
+    "state": "ACTIVE",
+    "findingClass": "VULNERABILITY",
+    "mute": "UNMUTED",
+    "resourceName": "//compute.googleapis.com/projects/contoso-lab-000000/zones/europe-west1-b/instances/batch-vm-01",
+    "createTime": "2026-11-18T06:00:00Z"
+  },
+  {
+    "id": "f11",
+    "category": "OPEN_FIREWALL",
+    "severity": "HIGH",
+    "state": "INACTIVE",
+    "findingClass": "MISCONFIGURATION",
+    "mute": "UNMUTED",
+    "resourceName": "//compute.googleapis.com/projects/contoso-lab-000000/global/firewalls/allow-old-ssh",
+    "createTime": "2026-10-05T00:00:00Z"
+  },
+  {
+    "id": "f12",
+    "category": "BUCKET_LOGGING_DISABLED",
+    "severity": "LOW",
+    "state": "ACTIVE",
+    "findingClass": "MISCONFIGURATION",
+    "mute": "MUTED",
+    "resourceName": "//storage.googleapis.com/contoso-lab-scratch",
+    "createTime": "2026-09-01T00:00:00Z"
+  }
+]
