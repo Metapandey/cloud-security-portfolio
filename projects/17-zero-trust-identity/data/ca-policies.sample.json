@@ -1,0 +1,246 @@
+[
+  {
+    "id": "00000000-0000-0000-0000-00000000c001",
+    "displayName": "CA001 Block legacy authentication",
+    "state": "enabled",
+    "createdDateTime": "2026-08-20T09:00:00Z",
+    "modifiedDateTime": "2026-09-02T10:00:00Z",
+    "conditions": {
+      "users": {
+        "includeUsers": [
+          "All"
+        ],
+        "excludeGroups": [
+          "00000000-0000-0000-0000-0000000000b0"
+        ]
+      },
+      "applications": {
+        "includeApplications": [
+          "All"
+        ]
+      },
+      "clientAppTypes": [
+        "exchangeActiveSync",
+        "other"
+      ]
+    },
+    "grantControls": {
+      "operator": "OR",
+      "builtInControls": [
+        "block"
+      ]
+    },
+    "sessionControls": null
+  },
+  {
+    "id": "00000000-0000-0000-0000-00000000c002",
+    "displayName": "CA002 Admins require phishing-resistant MFA",
+    "state": "enabledForReportingButNotEnforced",
+    "createdDateTime": "2026-08-20T09:00:00Z",
+    "modifiedDateTime": "2026-09-20T10:00:00Z",
+    "conditions": {
+      "users": {
+        "includeRoles": [
+          "62e90394-69f5-4237-9190-012177145e10",
+          "e8611ab8-c189-46e8-94e1-60213ab1f814",
+          "194ae4cb-b126-40b2-bd5b-6091b380977d",
+          "29232cdf-9323-42fd-ade2-1d097af3e4de"
+        ],
+        "excludeGroups": [
+          "00000000-0000-0000-0000-0000000000b0"
+        ]
+      },
+      "applications": {
+        "includeApplications": [
+          "All"
+        ]
+      },
+      "clientAppTypes": [
+        "all"
+      ]
+    },
+    "grantControls": {
+      "operator": "OR",
+      "builtInControls": [],
+      "authenticationStrength": {
+        "id": "00000000-0000-0000-0000-000000000004",
+        "displayName": "Phishing-resistant MFA"
+      }
+    },
+    "sessionControls": null
+  },
+  {
+    "id": "00000000-0000-0000-0000-00000000c003",
+    "displayName": "CA003 Employees require MFA on all apps",
+    "state": "enabled",
+    "createdDateTime": "2026-08-20T09:00:00Z",
+    "modifiedDateTime": "2026-09-05T10:00:00Z",
+    "conditions": {
+      "users": {
+        "includeGroups": [
+          "00000000-0000-0000-0000-0000000000e1"
+        ],
+        "excludeGroups": [
+          "00000000-0000-0000-0000-0000000000b0"
+        ],
+        "excludeUsers": [
+          "00000000-0000-0000-0000-0000000000c1"
+        ]
+      },
+      "applications": {
+        "includeApplications": [
+          "All"
+        ]
+      },
+      "clientAppTypes": [
+        "all"
+      ]
+    },
+    "grantControls": {
+      "operator": "OR",
+      "builtInControls": [],
+      "authenticationStrength": {
+        "id": "00000000-0000-0000-0000-000000000002",
+        "displayName": "Multifactor authentication"
+      }
+    },
+    "sessionControls": null
+  },
+  {
+    "id": "00000000-0000-0000-0000-00000000c004",
+    "displayName": "CA004 Guests require MFA on Office 365",
+    "state": "enabled",
+    "createdDateTime": "2026-08-20T09:00:00Z",
+    "modifiedDateTime": "2026-09-05T10:00:00Z",
+    "conditions": {
+      "users": {
+        "includeGuestsOrExternalUsers": {
+          "guestOrExternalUserTypes": "b2bCollaborationGuest,b2bCollaborationMember"
+        },
+        "excludeGroups": [
+          "00000000-0000-0000-0000-0000000000b0"
+        ]
+      },
+      "applications": {
+        "includeApplications": [
+          "Office365"
+        ]
+      },
+      "clientAppTypes": [
+        "all"
+      ]
+    },
+    "grantControls": {
+      "operator": "OR",
+      "builtInControls": [
+        "mfa"
+      ]
+    },
+    "sessionControls": null
+  },
+  {
+    "id": "00000000-0000-0000-0000-00000000c005",
+    "displayName": "CA005 Require compliant device for Office 365",
+    "state": "enabled",
+    "createdDateTime": "2026-08-20T09:00:00Z",
+    "modifiedDateTime": "2026-10-01T10:00:00Z",
+    "conditions": {
+      "users": {
+        "includeUsers": [
+          "All"
+        ]
+      },
+      "applications": {
+        "includeApplications": [
+          "Office365"
+        ]
+      },
+      "clientAppTypes": [
+        "all"
+      ]
+    },
+    "grantControls": {
+      "operator": "OR",
+      "builtInControls": [
+        "compliantDevice"
+      ]
+    },
+    "sessionControls": null
+  },
+  {
+    "id": "00000000-0000-0000-0000-00000000c006",
+    "displayName": "CA006 Sign-in risk medium and above requires MFA",
+    "state": "enabledForReportingButNotEnforced",
+    "createdDateTime": "2026-08-20T09:00:00Z",
+    "modifiedDateTime": "2026-11-10T10:00:00Z",
+    "conditions": {
+      "users": {
+        "includeUsers": [
+          "All"
+        ],
+        "excludeGroups": [
+          "00000000-0000-0000-0000-0000000000b0"
+        ]
+      },
+      "applications": {
+        "includeApplications": [
+          "All"
+        ]
+      },
+      "clientAppTypes": [
+        "all"
+      ],
+      "signInRiskLevels": [
+        "medium",
+        "high"
+      ]
+    },
+    "grantControls": {
+      "operator": "OR",
+      "builtInControls": [
+        "mfa"
+      ]
+    },
+    "sessionControls": null
+  },
+  {
+    "id": "00000000-0000-0000-0000-00000000c007",
+    "displayName": "CA007 Register security info from trusted locations only",
+    "state": "disabled",
+    "createdDateTime": "2026-08-20T09:00:00Z",
+    "modifiedDateTime": "2026-09-01T10:00:00Z",
+    "conditions": {
+      "users": {
+        "includeUsers": [
+          "All"
+        ],
+        "excludeGroups": [
+          "00000000-0000-0000-0000-0000000000b0"
+        ]
+      },
+      "applications": {
+        "includeUserActions": [
+          "urn:user:registersecurityinfo"
+        ]
+      },
+      "clientAppTypes": [
+        "all"
+      ],
+      "locations": {
+        "includeLocations": [
+          "All"
+        ],
+        "excludeLocations": [
+          "AllTrusted"
+        ]
+      }
+    },
+    "grantControls": {
+      "operator": "OR",
+      "builtInControls": [
+        "block"
+      ]
+    },
+    "sessionControls": null
+  }
+]

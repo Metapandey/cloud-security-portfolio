@@ -1,0 +1,46 @@
+{
+  "id": "17",
+  "folder": "17-zero-trust-identity",
+  "title": "Zero Trust identity architecture",
+  "tagline": "Conditional Access, privileged access and workload identity designed as one model, rolled out in report-only mode",
+  "tools": [
+    "Terraform",
+    "Entra Conditional Access",
+    "Authentication strengths",
+    "Privileged Identity Management",
+    "Managed identities",
+    "KQL"
+  ],
+  "steps": [
+    {
+      "title": "Assess and set the baseline",
+      "summary": "Export policies, roles and apps, agree the standard",
+      "body": "Follow `runbooks/01-assess-and-baseline.md`. Export the read-only data, edit `config/baseline.json` to your own groups, admin roles and limits, then run the three checkers.\n\n```bash\n./scripts/collect-entra-exports.sh ./exports 14\npython3 scripts/ca_coverage.py exports/ca-policies.json config/baseline.json\npython3 scripts/privilege_check.py exports/role-assignments.json exports/users.json config/baseline.json\npython3 scripts/workload_check.py exports/service-principals.json config/baseline.json\n```\n\n**Done when:** every GAP, PARTIAL and finding has an owner and a date in `templates/persona-register.md`."
+    },
+    {
+      "title": "Design the persona model",
+      "summary": "Personas, groups, exception route and device answer",
+      "body": "Follow `runbooks/02-design-the-model.md`. Fill the persona matrix in `docs/zero-trust-model.md`, decide how exceptions are granted and what happens on an unmanaged device, and agree it with the identity and security owners.\n\n**Done when:** each persona has a group with an owner, a membership source and a policy, and the matrix is signed off."
+    },
+    {
+      "title": "Deploy the policies in report-only",
+      "summary": "Groups, break-glass exclusion and six policies, none enforced",
+      "body": "Copy `terraform.tfvars.example`, then plan and apply in a lab or a pilot tenant. Every policy is created in report-only state and excludes the break-glass group. Replay your own scenarios before any user is affected.\n\n```bash\ncd terraform\ncp terraform.tfvars.example terraform.tfvars\nterraform init\nterraform plan -out tfplan\nterraform apply tfplan\npython3 ../scripts/ca_whatif.py ../data/ca-policies.sample.json ../data/scenarios.sample.json\n```\n\n**Done when:** the apply succeeds, `terraform output policy_states` shows report-only everywhere, and the replay has no unexplained MISMATCH."
+    },
+    {
+      "title": "Read the report-only results",
+      "summary": "Two weeks of sign-ins, one verdict per policy",
+      "body": "Wait at least two weeks, export the sign-ins and ask each policy for a verdict. Fix the cause of each failure (enrol the device, replace the legacy client, register the FIDO2 key). Never add an exclusion just to turn a verdict green.\n\n```bash\n./scripts/collect-entra-exports.sh ./exports 14\npython3 scripts/report_only_review.py exports/signins-report-only.json config/baseline.json\n```\n\n**Done when:** the first policies you plan to enforce show READY, or each failure has an owner and a date."
+    },
+    {
+      "title": "Remove the standing ways in",
+      "summary": "Eligible roles, separate admin accounts, secretless workloads",
+      "body": "Follow `runbooks/05-privileged-and-workload-identity.md`. Move admin roles to eligible assignments on dedicated cloud-only accounts, replace app secrets with managed identities or federated credentials, and test the break-glass accounts using `runbooks/04-break-glass.md`.\n\n```bash\npython3 scripts/privilege_check.py exports/role-assignments.json exports/users.json config/baseline.json\npython3 scripts/workload_check.py exports/service-principals.json config/baseline.json\n```\n\n**Done when:** the only permanent privileged assignments are the break-glass accounts, and the break-glass test is recorded."
+    },
+    {
+      "title": "Enforce one policy at a time and run it",
+      "summary": "Change records, a one-line rollback, weekly checks",
+      "body": "Follow `runbooks/06-enforce-and-operate.md`. Fill `templates/policy-change-record.md`, set one policy in `state_overrides`, apply, watch the first hour, and keep the rollback to one variable change.\n\n```hcl\nstate_overrides = { CA001 = \"enabled\" }\n```\n\n**Done when:** every baseline control shows PASS in `ca_coverage.py`, and the weekly review has no unowned finding."
+    }
+  ]
+}

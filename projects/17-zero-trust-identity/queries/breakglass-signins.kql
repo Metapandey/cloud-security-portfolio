@@ -1,0 +1,8 @@
+// Any sign-in by a break-glass account. Create an alert rule with a threshold of 1.
+// Replace the names with your own break-glass accounts.
+let breakGlass = dynamic(["breakglass01@contoso.example", "breakglass02@contoso.example"]);
+SigninLogs
+| where TimeGenerated > ago(1h)
+| where UserPrincipalName in~ (breakGlass)
+| project TimeGenerated, UserPrincipalName, AppDisplayName, IPAddress, ResultType, ConditionalAccessStatus, ClientAppUsed
+| order by TimeGenerated desc

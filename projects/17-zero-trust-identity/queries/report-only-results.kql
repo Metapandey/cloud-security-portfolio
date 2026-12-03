@@ -1,0 +1,9 @@
+// How each report-only policy would have behaved over the last 14 days.
+// reportOnlyInterrupted means the user would have been asked for MFA.
+SigninLogs
+| where TimeGenerated > ago(14d)
+| mv-expand policy = ConditionalAccessPolicies
+| extend PolicyName = tostring(policy.displayName), Result = tostring(policy.result)
+| where Result startswith "reportOnly" and Result != "reportOnlyNotApplied"
+| summarize SignIns = count(), Users = dcount(UserPrincipalName) by PolicyName, Result
+| order by PolicyName asc, Result asc

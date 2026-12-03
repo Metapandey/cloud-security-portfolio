@@ -1,0 +1,7 @@
+// Every change to a Conditional Access policy, with who made it. Alert on any change outside a change window.
+AuditLogs
+| where TimeGenerated > ago(7d)
+| where OperationName in ("Add conditional access policy", "Update conditional access policy", "Delete conditional access policy")
+| extend Actor = tostring(InitiatedBy.user.userPrincipalName), Policy = tostring(TargetResources[0].displayName)
+| project TimeGenerated, OperationName, Policy, Actor, Result
+| order by TimeGenerated desc

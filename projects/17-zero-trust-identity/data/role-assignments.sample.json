@@ -1,0 +1,68 @@
+[
+  {
+    "principal": "admin.alex@contoso.example",
+    "role": "Global Administrator",
+    "assignmentType": "eligible",
+    "endDateTime": "2027-05-25T00:00:00Z"
+  },
+  {
+    "principal": "admin.sam@contoso.example",
+    "role": "Global Administrator",
+    "assignmentType": "eligible",
+    "endDateTime": "2027-05-25T00:00:00Z"
+  },
+  {
+    "principal": "admin.sam@contoso.example",
+    "role": "Security Administrator",
+    "assignmentType": "active",
+    "endDateTime": null
+  },
+  {
+    "principal": "admin.priya@contoso.example",
+    "role": "Exchange Administrator",
+    "assignmentType": "active",
+    "endDateTime": null
+  },
+  {
+    "principal": "admin.priya@contoso.example",
+    "role": "Global Administrator",
+    "assignmentType": "active",
+    "endDateTime": null
+  },
+  {
+    "principal": "j.morgan@contoso.example",
+    "role": "Global Administrator",
+    "assignmentType": "active",
+    "endDateTime": null
+  },
+  {
+    "principal": "j.morgan@contoso.example",
+    "role": "Privileged Role Administrator",
+    "assignmentType": "eligible",
+    "endDateTime": "2027-05-25T00:00:00Z"
+  },
+  {
+    "principal": "breakglass01@contoso.example",
+    "role": "Global Administrator",
+    "assignmentType": "active",
+    "endDateTime": null
+  },
+  {
+    "principal": "breakglass02@contoso.example",
+    "role": "Global Administrator",
+    "assignmentType": "active",
+    "endDateTime": null
+  },
+  {
+    "principal": "breakglass03@contoso.example",
+    "role": "Global Administrator",
+    "assignmentType": "active",
+    "endDateTime": null
+  },
+  {
+    "principal": "admin.alex@contoso.example",
+    "role": "SharePoint Administrator",
+    "assignmentType": "eligible",
+    "endDateTime": "2027-05-25T00:00:00Z"
+  }
+]

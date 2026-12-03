@@ -1,0 +1,48 @@
+{
+  "tenant": "contoso.example",
+  "personas": {
+    "employees": {"groupId": "00000000-0000-0000-0000-0000000000e1", "name": "ZT-Employees"},
+    "guests": {"groupId": "00000000-0000-0000-0000-0000000000e2", "name": "ZT-Guests"},
+    "adminAccounts": {"groupId": "00000000-0000-0000-0000-0000000000e3", "name": "ZT-Admin-Accounts"},
+    "contractors": {"groupId": "00000000-0000-0000-0000-0000000000e4", "name": "ZT-Contractors-Unmanaged"}
+  },
+  "breakGlass": {
+    "groupId": "00000000-0000-0000-0000-0000000000b0",
+    "name": "ZT-BreakGlass",
+    "accounts": 2
+  },
+  "authStrength": {
+    "mfa": "00000000-0000-0000-0000-000000000002",
+    "phishingResistant": "00000000-0000-0000-0000-000000000004"
+  },
+  "adminRoles": {
+    "62e90394-69f5-4237-9190-012177145e10": "Global Administrator",
+    "e8611ab8-c189-46e8-94e1-60213ab1f814": "Privileged Role Administrator",
+    "194ae4cb-b126-40b2-bd5b-6091b380977d": "Security Administrator",
+    "b1be1c3e-b65d-4f19-8427-f6fa0d97feb9": "Conditional Access Administrator",
+    "29232cdf-9323-42fd-ade2-1d097af3e4de": "Exchange Administrator",
+    "f28a1f50-f6e7-4571-818b-6a12f2af6b6c": "SharePoint Administrator"
+  },
+  "policy": {
+    "maxReportOnlyDays": 30,
+    "maxNamedUserExclusions": 0,
+    "requireRiskPolicies": true
+  },
+  "reportOnly": {
+    "minSignIns": 25,
+    "maxFailureRatePercent": 2.0,
+    "neverFailAccountTypes": ["admin", "breakGlass"]
+  },
+  "privilege": {
+    "maxGlobalAdmins": 4,
+    "maxPermanentPrivilegedAssignments": 0,
+    "allowedPermanentPrincipals": ["breakglass01@contoso.example", "breakglass02@contoso.example"],
+    "requireCloudOnlyAdmins": true
+  },
+  "workload": {
+    "maxSecretAgeDays": 180,
+    "maxSecretLifetimeDays": 365,
+    "requireOwner": true,
+    "broadPermissions": ["Directory.ReadWrite.All", "Application.ReadWrite.All", "RoleManagement.ReadWrite.Directory", "Mail.ReadWrite", "Files.ReadWrite.All"]
+  }
+}

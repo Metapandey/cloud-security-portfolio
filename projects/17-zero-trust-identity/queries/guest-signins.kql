@@ -1,0 +1,6 @@
+// Guest sign-ins by app and by whether MFA was part of the sign-in.
+SigninLogs
+| where TimeGenerated > ago(30d)
+| where UserType == "Guest"
+| summarize SignIns = count(), Users = dcount(UserPrincipalName) by AppDisplayName, AuthenticationRequirement, ConditionalAccessStatus
+| order by SignIns desc

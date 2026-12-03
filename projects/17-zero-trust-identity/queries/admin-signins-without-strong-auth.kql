@@ -1,0 +1,12 @@
+// Sign-ins by admin accounts that did not use a phishing-resistant method.
+// Replace the prefix with your admin account naming.
+SigninLogs
+| where TimeGenerated > ago(14d)
+| where UserPrincipalName startswith "admin."
+| where ResultType == 0
+| mv-expand detail = AuthenticationDetails
+| extend Method = tostring(detail.authenticationMethod), Succeeded = tostring(detail.succeeded)
+| where Succeeded == "true"
+| summarize Methods = make_set(Method) by TimeGenerated, UserPrincipalName, AppDisplayName, CorrelationId
+| where not(Methods has_any ("FIDO2 security key", "Windows Hello for Business", "Passkey"))
+| order by TimeGenerated desc

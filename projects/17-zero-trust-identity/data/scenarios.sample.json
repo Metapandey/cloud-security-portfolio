@@ -1,0 +1,198 @@
+[
+  {
+    "name": "Employee, compliant laptop, browser",
+    "user": {
+      "id": "u-emp",
+      "type": "employee",
+      "groups": [
+        "00000000-0000-0000-0000-0000000000e1"
+      ],
+      "roles": []
+    },
+    "app": "Office365",
+    "clientApp": "browser",
+    "device": "compliant",
+    "signInRisk": "none",
+    "location": "untrusted",
+    "expected": "allow"
+  },
+  {
+    "name": "Employee, personal phone, browser",
+    "user": {
+      "id": "u-emp",
+      "type": "employee",
+      "groups": [
+        "00000000-0000-0000-0000-0000000000e1"
+      ],
+      "roles": []
+    },
+    "app": "Office365",
+    "clientApp": "browser",
+    "device": "unmanaged",
+    "signInRisk": "none",
+    "location": "untrusted",
+    "expected": "allow"
+  },
+  {
+    "name": "Contractor, BYOD laptop, browser",
+    "user": {
+      "id": "u-con",
+      "type": "contractor",
+      "groups": [
+        "00000000-0000-0000-0000-0000000000e4"
+      ],
+      "roles": []
+    },
+    "app": "Office365",
+    "clientApp": "browser",
+    "device": "unmanaged",
+    "signInRisk": "none",
+    "location": "untrusted",
+    "expected": "allow"
+  },
+  {
+    "name": "Guest partner, browser, Office 365",
+    "user": {
+      "id": "u-gst",
+      "type": "guest",
+      "groups": [
+        "00000000-0000-0000-0000-0000000000e2"
+      ],
+      "roles": []
+    },
+    "app": "Office365",
+    "clientApp": "browser",
+    "device": "unmanaged",
+    "signInRisk": "none",
+    "location": "untrusted",
+    "expected": "allow"
+  },
+  {
+    "name": "Guest partner, line of business app",
+    "user": {
+      "id": "u-gst",
+      "type": "guest",
+      "groups": [
+        "00000000-0000-0000-0000-0000000000e2"
+      ],
+      "roles": []
+    },
+    "app": "Contoso HR App",
+    "clientApp": "browser",
+    "device": "unmanaged",
+    "signInRisk": "none",
+    "location": "untrusted",
+    "expected": "allow"
+  },
+  {
+    "name": "Admin with FIDO2 key, managed device",
+    "user": {
+      "id": "u-adm",
+      "type": "admin",
+      "groups": [
+        "00000000-0000-0000-0000-0000000000e3"
+      ],
+      "roles": [
+        "62e90394-69f5-4237-9190-012177145e10"
+      ]
+    },
+    "app": "Azure Portal",
+    "clientApp": "browser",
+    "device": "compliant",
+    "signInRisk": "none",
+    "location": "untrusted",
+    "fido2": true,
+    "expected": "allow"
+  },
+  {
+    "name": "Admin with push MFA only",
+    "user": {
+      "id": "u-adm2",
+      "type": "admin",
+      "groups": [
+        "00000000-0000-0000-0000-0000000000e3"
+      ],
+      "roles": [
+        "194ae4cb-b126-40b2-bd5b-6091b380977d"
+      ]
+    },
+    "app": "Azure Portal",
+    "clientApp": "browser",
+    "device": "compliant",
+    "signInRisk": "none",
+    "location": "untrusted",
+    "fido2": false,
+    "expected": "block"
+  },
+  {
+    "name": "Employee, legacy IMAP client",
+    "user": {
+      "id": "u-emp",
+      "type": "employee",
+      "groups": [
+        "00000000-0000-0000-0000-0000000000e1"
+      ],
+      "roles": []
+    },
+    "app": "Office365",
+    "clientApp": "other",
+    "device": "compliant",
+    "signInRisk": "none",
+    "location": "untrusted",
+    "expected": "block"
+  },
+  {
+    "name": "Break-glass account, unmanaged laptop, Office 365",
+    "user": {
+      "id": "u-bg",
+      "type": "breakGlass",
+      "groups": [
+        "00000000-0000-0000-0000-0000000000b0"
+      ],
+      "roles": [
+        "62e90394-69f5-4237-9190-012177145e10"
+      ]
+    },
+    "app": "Office365",
+    "clientApp": "browser",
+    "device": "unmanaged",
+    "signInRisk": "none",
+    "location": "untrusted",
+    "fido2": true,
+    "expected": "allow"
+  },
+  {
+    "name": "Employee, medium sign-in risk",
+    "user": {
+      "id": "u-emp",
+      "type": "employee",
+      "groups": [
+        "00000000-0000-0000-0000-0000000000e1"
+      ],
+      "roles": []
+    },
+    "app": "Office365",
+    "clientApp": "browser",
+    "device": "compliant",
+    "signInRisk": "medium",
+    "location": "untrusted",
+    "expected": "allow"
+  },
+  {
+    "name": "Register security info, untrusted location",
+    "user": {
+      "id": "u-emp",
+      "type": "employee",
+      "groups": [
+        "00000000-0000-0000-0000-0000000000e1"
+      ],
+      "roles": []
+    },
+    "app": "urn:user:registersecurityinfo",
+    "clientApp": "browser",
+    "device": "unmanaged",
+    "signInRisk": "none",
+    "location": "untrusted",
+    "expected": "block"
+  }
+]

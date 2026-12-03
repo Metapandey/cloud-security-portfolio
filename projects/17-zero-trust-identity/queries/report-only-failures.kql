@@ -1,0 +1,9 @@
+// Who would be blocked or fail if one policy were enforced today. Change the policy name.
+let policyName = "CA010 Require compliant device for Office 365";
+SigninLogs
+| where TimeGenerated > ago(14d)
+| mv-expand policy = ConditionalAccessPolicies
+| where tostring(policy.displayName) == policyName and tostring(policy.result) == "reportOnlyFailure"
+| extend Compliant = tostring(DeviceDetail.isCompliant), Os = tostring(DeviceDetail.operatingSystem)
+| summarize SignIns = count(), LastSeen = max(TimeGenerated) by UserPrincipalName, AppDisplayName, ClientAppUsed, Compliant, Os
+| order by SignIns desc

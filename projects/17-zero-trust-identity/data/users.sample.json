@@ -1,0 +1,51 @@
+[
+  {
+    "id": "00000000-0000-0000-0000-0000000000a1",
+    "upn": "admin.alex@contoso.example",
+    "accountType": "admin",
+    "onPremisesSyncEnabled": false,
+    "hasMailbox": false
+  },
+  {
+    "id": "00000000-0000-0000-0000-0000000000a2",
+    "upn": "admin.sam@contoso.example",
+    "accountType": "admin",
+    "onPremisesSyncEnabled": false,
+    "hasMailbox": false
+  },
+  {
+    "id": "00000000-0000-0000-0000-0000000000a3",
+    "upn": "admin.priya@contoso.example",
+    "accountType": "admin",
+    "onPremisesSyncEnabled": true,
+    "hasMailbox": true
+  },
+  {
+    "id": "00000000-0000-0000-0000-0000000000a4",
+    "upn": "j.morgan@contoso.example",
+    "accountType": "employee",
+    "onPremisesSyncEnabled": true,
+    "hasMailbox": true
+  },
+  {
+    "id": "00000000-0000-0000-0000-0000000000b1",
+    "upn": "breakglass01@contoso.example",
+    "accountType": "breakGlass",
+    "onPremisesSyncEnabled": false,
+    "hasMailbox": false
+  },
+  {
+    "id": "00000000-0000-0000-0000-0000000000b2",
+    "upn": "breakglass02@contoso.example",
+    "accountType": "breakGlass",
+    "onPremisesSyncEnabled": false,
+    "hasMailbox": false
+  },
+  {
+    "id": "00000000-0000-0000-0000-0000000000b3",
+    "upn": "breakglass03@contoso.example",
+    "accountType": "breakGlass",
+    "onPremisesSyncEnabled": false,
+    "hasMailbox": false
+  }
+]

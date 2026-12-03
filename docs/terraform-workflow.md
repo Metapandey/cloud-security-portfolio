@@ -21,6 +21,7 @@ Every project that deploys infrastructure has a Terraform root module, and one s
 | P12_SLO_ALERTS | 12 CI/CD and SRE | `projects/12-cicd-sre-platform/terraform` | Azure |
 | P13_FINOPS | 13 Cost and FinOps | `projects/13-cost-and-finops-programme/terraform` | Azure |
 | P16_GCP_SECURITY | 16 Google Cloud security | `projects/16-google-cloud-security/terraform` | Google Cloud |
+| P17_ZT_IDENTITY | 17 Zero Trust identity architecture | `projects/17-zero-trust-identity/terraform` | Microsoft Entra ID |
 
 Project 11 has no stack of its own. Its policy checker and drift report are the gates inside the workflows.
 
@@ -62,7 +63,7 @@ TFLint and Checkov run on every stack but do not block yet. Their findings are i
 You only need this for `terraform-deploy` and `terraform-drift`. The CI workflow works with no set up.
 
 1. **State storage.** Create a storage account with a `tfstate` container, versioning and soft delete on, and shared key access off.
-2. **Azure identity.** Create an app registration or user-assigned managed identity with a federated credential for this repository (subject `repo:<owner>/<repo>:environment:plan` and another for `environment:production`). Give it `Storage Blob Data Contributor` on the state container and the rights each stack needs on its target scope.
+2. **Azure identity.** Create an app registration or user-assigned managed identity with a federated credential for this repository (subject `repo:<owner>/<repo>:environment:plan` and another for `environment:production`). Give it `Storage Blob Data Contributor` on the state container and the rights each stack needs on its target scope. Stack 17 manages Microsoft Entra ID, so its identity also needs Microsoft Graph application permissions (`Policy.ReadWrite.ConditionalAccess`, `Policy.Read.All`, `Group.ReadWrite.All`, `Application.ReadWrite.All`, `Directory.Read.All`) with admin consent, instead of an Azure role on a subscription.
 3. **AWS and Google Cloud (only for stacks 06, 07 and 16).** An IAM role trusted for GitHub OIDC, and a Google workload identity provider and service account.
 4. **Repository variables:** `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `TFSTATE_RESOURCE_GROUP`, `TFSTATE_STORAGE_ACCOUNT`, and when used `AWS_ROLE_ARN`, `AWS_REGION`, `GCP_WIF_PROVIDER`, `GCP_SERVICE_ACCOUNT`.
 5. **Secrets per stack:** `TFVARS_<STACK_ID>`, for example `TFVARS_P09_AVD`, holding the real `terraform.tfvars` content. Real IDs never go in the repository. Secret inputs such as the paging webhook for P12 go in as `TF_VAR_` style lines in the same secret.

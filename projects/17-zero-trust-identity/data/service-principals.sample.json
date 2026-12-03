@@ -1,0 +1,92 @@
+[
+  {
+    "name": "contoso-ci-deployer",
+    "appId": "00000000-0000-0000-0000-00000000d001",
+    "type": "application",
+    "owners": 1,
+    "lastSignIn": "2026-11-24",
+    "credentials": [
+      {
+        "type": "secret",
+        "startDate": "2026-03-01",
+        "endDate": "2027-03-01"
+      }
+    ],
+    "applicationPermissions": [
+      "Directory.ReadWrite.All"
+    ]
+  },
+  {
+    "name": "contoso-hr-sync",
+    "appId": "00000000-0000-0000-0000-00000000d002",
+    "type": "application",
+    "owners": 0,
+    "lastSignIn": "2026-11-22",
+    "credentials": [
+      {
+        "type": "secret",
+        "startDate": "2025-12-10",
+        "endDate": "2026-12-10"
+      }
+    ],
+    "applicationPermissions": [
+      "User.Read.All"
+    ]
+  },
+  {
+    "name": "contoso-report-export",
+    "appId": "00000000-0000-0000-0000-00000000d003",
+    "type": "application",
+    "owners": 1,
+    "lastSignIn": "2026-06-01",
+    "credentials": [
+      {
+        "type": "secret",
+        "startDate": "2026-01-05",
+        "endDate": "2026-07-05"
+      }
+    ],
+    "applicationPermissions": [
+      "Mail.ReadWrite"
+    ]
+  },
+  {
+    "name": "contoso-web-frontend",
+    "appId": "00000000-0000-0000-0000-00000000d004",
+    "type": "application",
+    "owners": 2,
+    "lastSignIn": "2026-11-25",
+    "credentials": [
+      {
+        "type": "certificate",
+        "startDate": "2026-09-01",
+        "endDate": "2027-09-01"
+      }
+    ],
+    "applicationPermissions": []
+  },
+  {
+    "name": "contoso-github-deploy",
+    "appId": "00000000-0000-0000-0000-00000000d005",
+    "type": "application",
+    "owners": 1,
+    "lastSignIn": "2026-11-25",
+    "credentials": [
+      {
+        "type": "federated",
+        "startDate": "2026-08-01",
+        "endDate": null
+      }
+    ],
+    "applicationPermissions": []
+  },
+  {
+    "name": "mi-contoso-app01",
+    "appId": "00000000-0000-0000-0000-00000000d006",
+    "type": "managedIdentity",
+    "owners": 0,
+    "lastSignIn": "2026-11-25",
+    "credentials": [],
+    "applicationPermissions": []
+  }
+]

@@ -1,0 +1,19 @@
+# Copy to terraform.tfvars and replace every placeholder. Never commit real values.
+name_prefix = "ZT"
+
+# Report-only is the default and the safe way to start. Never change it for all policies at once.
+policy_state = "enabledForReportingButNotEnforced"
+
+# Enforce one policy at a time after the report-only review is clean, for example:
+# state_overrides = { CA001 = "enabled" }
+state_overrides = {}
+
+# Needs Microsoft Entra ID P2.
+enable_risk_policies = false
+
+# Office or VPN egress in CIDR form. 192.0.2.0/24 is a documentation range, replace it.
+# Setting it also turns on CA007, which blocks security info registration from anywhere else.
+trusted_ip_ranges = []
+
+# Optional secretless pipeline identity, for example "contoso/platform".
+github_repo = ""

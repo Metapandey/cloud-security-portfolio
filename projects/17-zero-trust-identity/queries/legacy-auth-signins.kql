@@ -1,0 +1,6 @@
+// Sign-ins that use legacy authentication. Fix each client before CA001 is enforced.
+SigninLogs
+| where TimeGenerated > ago(30d)
+| where ClientAppUsed in ("Exchange ActiveSync", "IMAP4", "POP3", "SMTP", "Other clients", "Authenticated SMTP", "MAPI Over HTTP")
+| summarize SignIns = count(), LastSeen = max(TimeGenerated) by UserPrincipalName, ClientAppUsed, AppDisplayName
+| order by SignIns desc
