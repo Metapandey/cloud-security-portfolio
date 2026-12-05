@@ -1,0 +1,11 @@
+// Feeds rollout_gate.py "failures": who would fail, and why. Review each row for a business need.
+let rings = _GetWatchlist('rollout-rings') | project UserPrincipalName = tolower(UserPrincipalName), Ring = toint(Ring);
+SigninLogs
+| where TimeGenerated > ago(21d)
+| mv-expand policy = ConditionalAccessPolicies
+| where tostring(policy.displayName) startswith "CA-18-" and tostring(policy.result) == "reportOnlyFailure"
+| extend upn = tolower(UserPrincipalName)
+| join kind=leftouter rings on $left.upn == $right.UserPrincipalName
+| summarize SignIns = count(), LastSeen = max(TimeGenerated)
+    by upn, policy = tostring(policy.displayName), ring = coalesce(Ring, 3), ClientAppUsed, Compliant = tostring(DeviceDetail.isCompliant), Country = Location
+| order by SignIns desc

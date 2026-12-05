@@ -1,0 +1,8 @@
+// Early warning during an enforcement window: admins blocked by Conditional Access in the last hour.
+// Error 53000 and 53003 mean the sign-in was blocked by a policy.
+let adminAccounts = _GetWatchlist('admin-accounts') | project UserPrincipalName = tolower(UserPrincipalName);
+SigninLogs
+| where TimeGenerated > ago(1h) and ResultType in (53000, 53003)
+| where tolower(UserPrincipalName) in (adminAccounts)
+| summarize Blocks = count(), LastSeen = max(TimeGenerated) by UserPrincipalName, AppDisplayName, ClientAppUsed
+| order by Blocks desc

@@ -1,0 +1,15 @@
+{
+  "_ringScoped": false,
+  "displayName": "CA-18-05 Contractors in desktop and mobile apps need a compliant device or app protection",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "users": {
+      "includeGroups": ["{{CONTRACTORS_GROUP}}"],
+      "excludeGroups": ["{{BREAKGLASS_GROUP}}"]
+    },
+    "applications": {"includeApplications": ["Office365"]},
+    "clientAppTypes": ["mobileAppsAndDesktopClients"]
+  },
+  "grantControls": {"operator": "OR", "builtInControls": ["compliantDevice", "compliantApplication"]},
+  "sessionControls": null
+}

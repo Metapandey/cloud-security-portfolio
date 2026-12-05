@@ -1,0 +1,7 @@
+// Conditional Access policy changes. Alert on any change outside an approved change window.
+AuditLogs
+| where TimeGenerated > ago(7d) and Category == "Policy" and OperationName has "conditional access policy"
+| extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName))
+| extend Policy = tostring(TargetResources[0].displayName)
+| project TimeGenerated, OperationName, Actor, Policy, Result
+| order by TimeGenerated desc

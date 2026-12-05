@@ -1,0 +1,12 @@
+// Feeds rollout_gate.py "daily": sign-ins evaluated per day, policy and ring.
+// Needs a Sentinel watchlist named rollout-rings with columns UserPrincipalName and Ring.
+let rings = _GetWatchlist('rollout-rings') | project UserPrincipalName = tolower(UserPrincipalName), Ring = toint(Ring);
+SigninLogs
+| where TimeGenerated > ago(21d)
+| mv-expand policy = ConditionalAccessPolicies
+| where tostring(policy.displayName) startswith "CA-18-"
+| where tostring(policy.result) in ("reportOnlySuccess", "reportOnlyFailure", "reportOnlyNotApplied", "reportOnlyInterrupted")
+| extend upn = tolower(UserPrincipalName)
+| join kind=leftouter rings on $left.upn == $right.UserPrincipalName
+| summarize evaluated = count() by date = format_datetime(bin(TimeGenerated, 1d), "yyyy-MM-dd"), policy = tostring(policy.displayName), ring = coalesce(Ring, 3)
+| order by policy asc, ring asc, date asc

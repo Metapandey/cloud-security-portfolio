@@ -1,0 +1,16 @@
+{
+  "_ringScoped": true,
+  "displayName": "CA-18-01 Block sign-ins from blocked countries",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "users": {
+      "includeUsers": ["All"],
+      "excludeGroups": ["{{BREAKGLASS_GROUP}}", "{{EXCEPTIONS_GROUP}}"]
+    },
+    "applications": {"includeApplications": ["All"]},
+    "clientAppTypes": ["all"],
+    "locations": {"includeLocations": ["{{BLOCKED_COUNTRIES_LOCATION}}"]}
+  },
+  "grantControls": {"operator": "OR", "builtInControls": ["block"]},
+  "sessionControls": null
+}

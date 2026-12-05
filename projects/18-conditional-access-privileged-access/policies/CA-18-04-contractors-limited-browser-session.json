@@ -1,0 +1,15 @@
+{
+  "_ringScoped": false,
+  "displayName": "CA-18-04 Contractors get a limited browser session",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "users": {
+      "includeGroups": ["{{CONTRACTORS_GROUP}}"],
+      "excludeGroups": ["{{BREAKGLASS_GROUP}}"]
+    },
+    "applications": {"includeApplications": ["Office365"]},
+    "clientAppTypes": ["browser"]
+  },
+  "grantControls": {"operator": "OR", "builtInControls": ["mfa"]},
+  "sessionControls": {"applicationEnforcedRestrictions": {"isEnabled": true}}
+}

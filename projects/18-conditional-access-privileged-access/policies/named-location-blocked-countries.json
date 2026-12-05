@@ -1,0 +1,6 @@
+{
+  "@odata.type": "#microsoft.graph.countryNamedLocation",
+  "displayName": "Blocked countries",
+  "countriesAndRegions": ["XA", "XB"],
+  "includeUnknownCountriesAndRegions": false
+}

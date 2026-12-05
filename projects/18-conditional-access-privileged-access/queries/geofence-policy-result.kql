@@ -1,0 +1,9 @@
+// What the geofence policy did for each sign-in from a blocked country. Change the policy name.
+let policyName = "CA-18-01 Block sign-ins from blocked countries";
+let blocked = dynamic(["XA", "XB"]);
+union SigninLogs, AADNonInteractiveUserSignInLogs
+| where TimeGenerated > ago(14d) and Location in (blocked)
+| mv-expand policy = ConditionalAccessPolicies
+| where tostring(policy.displayName) == policyName
+| summarize SignIns = count(), Users = dcount(UserPrincipalName) by Result = tostring(policy.result), ClientAppUsed
+| order by SignIns desc

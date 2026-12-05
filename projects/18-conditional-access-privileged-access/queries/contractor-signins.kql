@@ -1,0 +1,7 @@
+// How contractors actually sign in: client app, device state and result. Watchlist: contractors (UserPrincipalName).
+let contractors = _GetWatchlist('contractors') | project UserPrincipalName = tolower(UserPrincipalName);
+SigninLogs
+| where TimeGenerated > ago(14d) and tolower(UserPrincipalName) in (contractors)
+| summarize SignIns = count(), Failures = countif(ResultType != 0), Users = dcount(UserPrincipalName)
+    by ClientAppUsed, Compliant = tostring(DeviceDetail.isCompliant), Managed = tostring(DeviceDetail.isManaged)
+| order by SignIns desc

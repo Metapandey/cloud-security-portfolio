@@ -1,0 +1,36 @@
+{
+  "_note": "Example standard. All GUIDs are placeholders. Replace them with the groups and locations in your own tenant.",
+  "breakglass_group": "00000000-0000-0000-0000-0000000000b0",
+  "exceptions_group": "00000000-0000-0000-0000-0000000000e0",
+  "contractors_group": "00000000-0000-0000-0000-0000000000c0",
+  "blocked_countries_location": "00000000-0000-0000-0000-0000000000f1",
+  "rings": [
+    {"ring": 0, "name": "IT team", "group": "00000000-0000-0000-0000-0000000000a0"},
+    {"ring": 1, "name": "Pilot users", "group": "00000000-0000-0000-0000-0000000000a1"},
+    {"ring": 2, "name": "First staff wave", "group": "00000000-0000-0000-0000-0000000000a2"},
+    {"ring": 3, "name": "Everyone", "group": null}
+  ],
+  "admin_roles": {
+    "Global Administrator": "62e90394-69f5-4237-9190-012177145e10",
+    "Privileged Role Administrator": "e8611ab8-c189-46e8-94e1-60213ab1f814",
+    "Security Administrator": "194ae4cb-b126-40b2-bd5b-6091b380977d",
+    "Exchange Administrator": "29232cdf-9323-42fd-ade2-1d097af3e4de",
+    "Conditional Access Administrator": "b1be1c3e-b65d-4f19-8427-f6fa0d97feb9",
+    "SharePoint Administrator": "f28a1f50-f6e7-4571-818b-6a12f2af6b6c",
+    "User Administrator": "fe930be7-5e62-47db-91af-98c3a49a38b1",
+    "Helpdesk Administrator": "729827e3-9c14-49f7-bb1b-9608f156bbb8"
+  },
+  "report_only_max_days": 45,
+  "gate": {"min_days": 14, "max_failure_rate_pct": 2.0, "min_applied": 20},
+  "pim": {
+    "tier0_roles": ["Global Administrator", "Privileged Role Administrator", "Conditional Access Administrator"],
+    "privileged_roles": ["Global Administrator", "Privileged Role Administrator", "Conditional Access Administrator", "Security Administrator", "Exchange Administrator", "SharePoint Administrator", "User Administrator", "Helpdesk Administrator"],
+    "admin_prefix": "admin.",
+    "breakglass_prefix": "breakglass",
+    "max_activation_hours": 8,
+    "tier0_max_activation_hours": 4,
+    "min_approvers": 2,
+    "review_overdue_factor": 1.5
+  },
+  "contractor": {"max_engagement_days": 180, "inactive_days": 60}
+}

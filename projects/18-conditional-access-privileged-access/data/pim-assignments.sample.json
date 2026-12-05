@@ -1,0 +1,13 @@
+[
+  {"principal": "breakglass01@contoso.example", "principalType": "user", "role": "Global Administrator", "assignmentType": "active", "permanent": true, "endDateTime": null},
+  {"principal": "breakglass02@contoso.example", "principalType": "user", "role": "Global Administrator", "assignmentType": "active", "permanent": true, "endDateTime": null},
+  {"principal": "admin.priya@contoso.example", "principalType": "user", "role": "Global Administrator", "assignmentType": "eligible", "permanent": false, "endDateTime": "2027-05-30T00:00:00Z"},
+  {"principal": "admin.sam@contoso.example", "principalType": "user", "role": "Global Administrator", "assignmentType": "active", "permanent": true, "endDateTime": null},
+  {"principal": "j.morgan@contoso.example", "principalType": "user", "role": "Privileged Role Administrator", "assignmentType": "eligible", "permanent": true, "endDateTime": null},
+  {"principal": "admin.sam@contoso.example", "principalType": "user", "role": "Exchange Administrator", "assignmentType": "eligible", "permanent": false, "endDateTime": "2027-05-30T00:00:00Z"},
+  {"principal": "admin.kim@contoso.example", "principalType": "user", "role": "Security Administrator", "assignmentType": "eligible", "permanent": false, "endDateTime": "2027-05-30T00:00:00Z"},
+  {"principal": "admin.kim@contoso.example", "principalType": "user", "role": "Conditional Access Administrator", "assignmentType": "eligible", "permanent": false, "endDateTime": "2027-05-30T00:00:00Z"},
+  {"principal": "helpdesk.team", "principalType": "group", "role": "Helpdesk Administrator", "assignmentType": "eligible", "permanent": false, "endDateTime": "2027-05-30T00:00:00Z"},
+  {"principal": "admin.lee@contoso.example", "principalType": "user", "role": "SharePoint Administrator", "assignmentType": "active", "permanent": true, "endDateTime": null},
+  {"principal": "admin.lee@contoso.example", "principalType": "user", "role": "User Administrator", "assignmentType": "eligible", "permanent": false, "endDateTime": "2027-05-30T00:00:00Z"}
+]

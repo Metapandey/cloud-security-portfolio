@@ -1,0 +1,8 @@
+// Successful sign-ins from blocked countries, grouped by client app and Conditional Access result.
+// Rows with a client other than Browser point to a client app scoping gap in the geofence policy.
+let blocked = dynamic(["XA", "XB"]);   // ISO country codes from your blocked-countries named location
+union SigninLogs, AADNonInteractiveUserSignInLogs
+| where TimeGenerated > ago(14d) and ResultType == 0 and Location in (blocked)
+| summarize SignIns = count(), Users = dcount(UserPrincipalName), LastSeen = max(TimeGenerated)
+    by ClientAppUsed, AppDisplayName, ConditionalAccessStatus
+| order by SignIns desc

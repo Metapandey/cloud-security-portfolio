@@ -1,0 +1,15 @@
+{
+  "_ringScoped": true,
+  "displayName": "CA-18-02 Block legacy authentication",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "users": {
+      "includeUsers": ["All"],
+      "excludeGroups": ["{{BREAKGLASS_GROUP}}"]
+    },
+    "applications": {"includeApplications": ["All"]},
+    "clientAppTypes": ["exchangeActiveSync", "other"]
+  },
+  "grantControls": {"operator": "OR", "builtInControls": ["block"]},
+  "sessionControls": null
+}

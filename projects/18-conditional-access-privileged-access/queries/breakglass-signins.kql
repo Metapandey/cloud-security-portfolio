@@ -1,0 +1,6 @@
+// Any sign-in by an emergency account. Alert on every row. Replace the names with your own.
+let breakglass = dynamic(["breakglass01@contoso.example", "breakglass02@contoso.example"]);
+union SigninLogs, AADNonInteractiveUserSignInLogs
+| where TimeGenerated > ago(1d) and UserPrincipalName in~ (breakglass)
+| project TimeGenerated, UserPrincipalName, ResultType, IPAddress, Location, AppDisplayName, ClientAppUsed, ConditionalAccessStatus
+| order by TimeGenerated desc

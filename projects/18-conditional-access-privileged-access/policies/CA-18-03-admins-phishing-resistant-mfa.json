@@ -1,0 +1,19 @@
+{
+  "_ringScoped": false,
+  "displayName": "CA-18-03 Admins require phishing-resistant MFA",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "users": {
+      "includeRoles": ["{{ADMIN_ROLE_IDS}}"],
+      "excludeGroups": ["{{BREAKGLASS_GROUP}}"]
+    },
+    "applications": {"includeApplications": ["All"]},
+    "clientAppTypes": ["all"]
+  },
+  "grantControls": {
+    "operator": "AND",
+    "builtInControls": [],
+    "authenticationStrength": {"id": "00000000-0000-0000-0000-000000000004"}
+  },
+  "sessionControls": null
+}

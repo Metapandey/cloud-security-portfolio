@@ -1,0 +1,6 @@
+[
+  {"role": "Global Administrator", "frequencyDays": 90, "lastCompleted": "2026-10-20", "reviewers": ["security.lead@contoso.example", "it.director@contoso.example"], "autoApplyDecisions": true},
+  {"role": "Privileged Role Administrator", "frequencyDays": 90, "lastCompleted": "2026-05-02", "reviewers": ["security.lead@contoso.example"], "autoApplyDecisions": true},
+  {"role": "Conditional Access Administrator", "frequencyDays": 90, "lastCompleted": "2026-10-20", "reviewers": ["security.lead@contoso.example"], "autoApplyDecisions": false},
+  {"role": "Security Administrator", "frequencyDays": 180, "lastCompleted": "2026-09-01", "reviewers": ["security.lead@contoso.example"], "autoApplyDecisions": true}
+]

@@ -1,0 +1,8 @@
+// Privileged role activations with the justification, to review against tickets.
+AuditLogs
+| where TimeGenerated > ago(30d)
+| where OperationName has "PIM activation" or OperationName == "Add member to role completed (PIM activation)"
+| extend Actor = tostring(InitiatedBy.user.userPrincipalName), Role = tostring(TargetResources[0].displayName)
+| extend Justification = tostring(parse_json(tostring(AdditionalDetails))[0].value)
+| project TimeGenerated, Actor, Role, Justification, Result
+| order by TimeGenerated desc

@@ -1,0 +1,10 @@
+[
+  {"role": "Global Administrator", "maxActivationHours": 4, "requireApproval": true, "approvers": ["admin.kim@contoso.example", "admin.priya@contoso.example"], "requireJustification": true, "requireMfaOnActivation": true, "requireTicket": true},
+  {"role": "Privileged Role Administrator", "maxActivationHours": 8, "requireApproval": true, "approvers": ["admin.kim@contoso.example"], "requireJustification": true, "requireMfaOnActivation": true, "requireTicket": true},
+  {"role": "Conditional Access Administrator", "maxActivationHours": 4, "requireApproval": true, "approvers": ["admin.priya@contoso.example", "admin.sam@contoso.example"], "requireJustification": true, "requireMfaOnActivation": true, "requireTicket": true},
+  {"role": "Security Administrator", "maxActivationHours": 8, "requireApproval": false, "approvers": [], "requireJustification": true, "requireMfaOnActivation": true, "requireTicket": false},
+  {"role": "Exchange Administrator", "maxActivationHours": 12, "requireApproval": false, "approvers": [], "requireJustification": false, "requireMfaOnActivation": true, "requireTicket": false},
+  {"role": "SharePoint Administrator", "maxActivationHours": 8, "requireApproval": false, "approvers": [], "requireJustification": true, "requireMfaOnActivation": false, "requireTicket": false},
+  {"role": "User Administrator", "maxActivationHours": 8, "requireApproval": false, "approvers": [], "requireJustification": true, "requireMfaOnActivation": true, "requireTicket": false},
+  {"role": "Helpdesk Administrator", "maxActivationHours": 8, "requireApproval": false, "approvers": [], "requireJustification": true, "requireMfaOnActivation": true, "requireTicket": false}
+]

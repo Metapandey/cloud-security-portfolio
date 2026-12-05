@@ -1,0 +1,209 @@
+[
+  {
+    "id": "00000000-0000-0000-0000-00000000c101",
+    "displayName": "CA101 Block countries",
+    "state": "enabled",
+    "createdDateTime": "2026-08-01T09:00:00Z",
+    "modifiedDateTime": "2026-09-14T10:00:00Z",
+    "conditions": {
+      "users": {
+        "includeUsers": [
+          "All"
+        ],
+        "excludeGroups": [
+          "00000000-0000-0000-0000-0000000000b0"
+        ]
+      },
+      "applications": {
+        "includeApplications": [
+          "All"
+        ]
+      },
+      "clientAppTypes": [
+        "browser"
+      ],
+      "locations": {
+        "includeLocations": [
+          "00000000-0000-0000-0000-0000000000f1"
+        ]
+      }
+    },
+    "grantControls": {
+      "operator": "OR",
+      "builtInControls": [
+        "block"
+      ]
+    },
+    "sessionControls": null
+  },
+  {
+    "id": "00000000-0000-0000-0000-00000000c102",
+    "displayName": "CA102 Block legacy authentication",
+    "state": "enabled",
+    "createdDateTime": "2026-08-01T09:00:00Z",
+    "modifiedDateTime": "2026-09-14T10:00:00Z",
+    "conditions": {
+      "users": {
+        "includeUsers": [
+          "All"
+        ],
+        "excludeGroups": [
+          "00000000-0000-0000-0000-0000000000b0"
+        ]
+      },
+      "applications": {
+        "includeApplications": [
+          "All"
+        ]
+      },
+      "clientAppTypes": [
+        "exchangeActiveSync",
+        "other"
+      ]
+    },
+    "grantControls": {
+      "operator": "OR",
+      "builtInControls": [
+        "block"
+      ]
+    },
+    "sessionControls": null
+  },
+  {
+    "id": "00000000-0000-0000-0000-00000000c103",
+    "displayName": "CA103 Admins require MFA",
+    "state": "enabled",
+    "createdDateTime": "2026-08-01T09:00:00Z",
+    "modifiedDateTime": "2026-09-14T10:00:00Z",
+    "conditions": {
+      "users": {
+        "includeRoles": [
+          "62e90394-69f5-4237-9190-012177145e10",
+          "e8611ab8-c189-46e8-94e1-60213ab1f814",
+          "194ae4cb-b126-40b2-bd5b-6091b380977d",
+          "29232cdf-9323-42fd-ade2-1d097af3e4de"
+        ]
+      },
+      "applications": {
+        "includeApplications": [
+          "All"
+        ]
+      },
+      "clientAppTypes": [
+        "all"
+      ]
+    },
+    "grantControls": {
+      "operator": "AND",
+      "builtInControls": [],
+      "authenticationStrength": {
+        "id": "00000000-0000-0000-0000-000000000002"
+      }
+    },
+    "sessionControls": null
+  },
+  {
+    "id": "00000000-0000-0000-0000-00000000c104",
+    "displayName": "CA104 Contractors require compliant device",
+    "state": "enabledForReportingButNotEnforced",
+    "createdDateTime": "2026-08-01T09:00:00Z",
+    "modifiedDateTime": "2026-09-14T10:00:00Z",
+    "conditions": {
+      "users": {
+        "includeGroups": [
+          "00000000-0000-0000-0000-0000000000c0"
+        ],
+        "excludeGroups": [
+          "00000000-0000-0000-0000-0000000000b0"
+        ],
+        "excludeUsers": [
+          "00000000-0000-0000-0000-00000000d001"
+        ]
+      },
+      "applications": {
+        "includeApplications": [
+          "All"
+        ]
+      },
+      "clientAppTypes": [
+        "all"
+      ]
+    },
+    "grantControls": {
+      "operator": "OR",
+      "builtInControls": [
+        "compliantDevice"
+      ]
+    },
+    "sessionControls": null
+  },
+  {
+    "id": "00000000-0000-0000-0000-00000000c105",
+    "displayName": "CA105 Countries pilot",
+    "state": "enabledForReportingButNotEnforced",
+    "createdDateTime": "2026-08-01T09:00:00Z",
+    "modifiedDateTime": "2026-11-02T10:00:00Z",
+    "conditions": {
+      "users": {
+        "includeGroups": [
+          "00000000-0000-0000-0000-0000000000a1"
+        ],
+        "excludeGroups": [
+          "00000000-0000-0000-0000-0000000000b0"
+        ]
+      },
+      "applications": {
+        "includeApplications": [
+          "All"
+        ]
+      },
+      "clientAppTypes": [
+        "all"
+      ],
+      "locations": {
+        "includeLocations": [
+          "00000000-0000-0000-0000-0000000000f1"
+        ]
+      }
+    },
+    "grantControls": {
+      "operator": "OR",
+      "builtInControls": [
+        "block"
+      ]
+    },
+    "sessionControls": null
+  },
+  {
+    "id": "00000000-0000-0000-0000-00000000c106",
+    "displayName": "CA106 Require MFA for all users",
+    "state": "enabledForReportingButNotEnforced",
+    "createdDateTime": "2026-08-01T09:00:00Z",
+    "modifiedDateTime": "2026-08-18T10:00:00Z",
+    "conditions": {
+      "users": {
+        "includeUsers": [
+          "All"
+        ],
+        "excludeGroups": [
+          "00000000-0000-0000-0000-0000000000b0"
+        ]
+      },
+      "applications": {
+        "includeApplications": [
+          "All"
+        ]
+      },
+      "clientAppTypes": [
+        "all"
+      ]
+    },
+    "grantControls": {
+      "operator": "OR",
+      "builtInControls": [
+        "mfa"
+      ]
+    },
+    "sessionControls": null
+  }
+]

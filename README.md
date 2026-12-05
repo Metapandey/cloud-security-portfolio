@@ -69,6 +69,7 @@ Set up, stack list and design decisions: [docs/terraform-workflow.md](docs/terra
 | Move old SQL Server, file servers and Linux servers onto supported platforms without breaking clients | [15](projects/15-legacy-platform-modernisation) |
 | Lock down a Google Cloud project: no public access, no open admin ports, no shared keys, and guardrails that do not break live traffic | [16](projects/16-google-cloud-security) |
 | Put one identity model over admins, staff, guests and unmanaged devices, and turn it on without locking anyone out | [17](projects/17-zero-trust-identity) |
+| Turn on a country block, admin MFA and contractor rules ring by ring, and cut standing admin roles, without locking out admins or contractors | [18](projects/18-conditional-access-privileged-access) |
 
 New projects are added to this table as they are published.
 
@@ -112,8 +113,8 @@ Status: done = published in this repo, next = in progress, todo = not started, l
 | # | Project | Status |
 |---|---|---|
 | 17 | [Zero Trust identity architecture](projects/17-zero-trust-identity) | done |
-| 18 | Conditional Access and privileged access | next |
-| 19 | Privileged access with PIM | todo |
+| 18 | [Conditional Access and privileged access](projects/18-conditional-access-privileged-access) | done |
+| 19 | Privileged access with PIM | next |
 | 20 | Identity lifecycle and governance | todo |
 | 21 | SSO and application integration | todo |
 | 22 | Risk-based sign-in protection | todo |
