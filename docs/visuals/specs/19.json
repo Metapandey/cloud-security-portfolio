@@ -1,0 +1,46 @@
+{
+  "id": "19",
+  "folder": "19-privileged-access-pim",
+  "title": "Privileged access with PIM",
+  "tagline": "Eligible roles across Entra ID, Azure and Microsoft 365, with approval, short activation windows, reviews and separate admin accounts",
+  "tools": [
+    "Privileged Identity Management",
+    "Microsoft Entra roles",
+    "Azure RBAC",
+    "Access reviews",
+    "Microsoft Graph",
+    "KQL"
+  ],
+  "steps": [
+    {
+      "title": "Inventory the roles and set tiers",
+      "summary": "Who holds what, in which plane, at which tier",
+      "body": "Follow `runbooks/01-inventory-and-tier-roles.md`. Export the assignments, put every controlled role in `config/catalog.json` with a tier and run the audit. Keep the output as the \"before\" record.\n\n```bash\npython3 scripts/pim_audit.py config/catalog.json exports/admin-accounts.json exports/role-settings.json exports/access-reviews.json --assignments exports/entra-assignments.json exports/azure-assignments.json\n```\n\n**Done when:** every privileged role is in the catalog or listed as out of scope, and the \"before\" output is saved."
+    },
+    {
+      "title": "Prepare admin and break-glass accounts",
+      "summary": "Dedicated cloud-only accounts, phishing-resistant sign-in",
+      "body": "Follow `runbooks/02-prepare-admin-accounts.md`. Create one cloud-only admin account per administrator, register a security key or Windows Hello, and test the two break-glass accounts. Record the test in `templates/emergency-access-test.md`.\n\n```bash\npython3 scripts/pim_audit.py config/catalog.json exports/admin-accounts.json exports/role-settings.json exports/access-reviews.json --assignments exports/entra-assignments.json exports/azure-assignments.json\n```\n\n**Done when:** the audit shows no `PA-07`, `PA-08` or `PA-09` finding."
+    },
+    {
+      "title": "Set the role settings",
+      "summary": "Window, approval, justification, ticket, eligibility length",
+      "body": "Follow `runbooks/03-set-role-settings.md`. Put your group IDs in a copy of `config/params.example.json`, render the rules, look at the dry run and apply one tier 2 role first.\n\n```bash\ncp config/params.example.json params.json\npython3 scripts/render_pim_rules.py config/catalog.json params.json --out build\n./scripts/deploy-pim-rules.sh build\n./scripts/deploy-pim-rules.sh build --apply\n```\n\n**Done when:** the audit shows no `PA-04` or `PA-05` finding and one activation per tier has been tested by a person."
+    },
+    {
+      "title": "Convert to eligible, one admin at a time",
+      "summary": "Activate once, then remove the permanent assignment",
+      "body": "Follow `runbooks/04-convert-to-eligible.md`. Work through the READY rows in order. After each conversion the administrator activates the role and does a real task before the old assignment is removed.\n\n```bash\npython3 scripts/conversion_plan.py config/catalog.json exports/admin-accounts.json exports/role-settings.json --assignments exports/entra-assignments.json exports/azure-assignments.json --emit requests\n```\n\n**Done when:** the plan shows no READY row and the only permanent active assignments are the break-glass accounts."
+    },
+    {
+      "title": "Review access on a schedule",
+      "summary": "Two reviewers per role, nobody reviews themselves",
+      "body": "Follow `runbooks/05-access-reviews.md`. Create one review per role from the rendered `review.json` files and record each completed review in `templates/privileged-access-review.md`.\n\n```bash\naz rest --method post --url \"https://graph.microsoft.com/v1.0/identityGovernance/accessReviews/definitions\" --headers \"Content-Type=application/json\" --body @build/global-administrator/review.json\n```\n\n**Done when:** the audit shows no `PA-06` finding."
+    },
+    {
+      "title": "Run it week to week",
+      "summary": "Activation review, alerts, quarterly break-glass test",
+      "body": "Follow `runbooks/06-run-and-monitor.md`. Review activations weekly, load the queries in `queries/` as alerts and test the break-glass accounts every quarter.\n\n```bash\npython3 scripts/activation_review.py config/catalog.json exports/activations.json --assignments exports/entra-assignments.json exports/azure-assignments.json\n```\n\n**Done when:** the weekly run takes under an hour and leaves no finding without an owner."
+    }
+  ]
+}

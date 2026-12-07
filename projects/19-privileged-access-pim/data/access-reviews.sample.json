@@ -1,0 +1,131 @@
+[
+ {
+  "role": "Global Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "frequencyDays": 90,
+  "lastCompleted": "2026-10-20",
+  "reviewers": [
+   "security.lead@contoso.example",
+   "it.director@contoso.example"
+  ],
+  "autoApplyDecisions": true
+ },
+ {
+  "role": "Privileged Role Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "frequencyDays": 90,
+  "lastCompleted": "2026-05-02",
+  "reviewers": [
+   "security.lead@contoso.example"
+  ],
+  "autoApplyDecisions": true
+ },
+ {
+  "role": "Conditional Access Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "frequencyDays": 90,
+  "lastCompleted": "2026-10-20",
+  "reviewers": [
+   "security.lead@contoso.example",
+   "it.director@contoso.example"
+  ],
+  "autoApplyDecisions": false
+ },
+ {
+  "role": "Security Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "frequencyDays": 180,
+  "lastCompleted": "2026-09-01",
+  "reviewers": [
+   "security.lead@contoso.example",
+   "it.director@contoso.example"
+  ],
+  "autoApplyDecisions": true
+ },
+ {
+  "role": "Exchange Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "frequencyDays": 180,
+  "lastCompleted": "2026-09-01",
+  "reviewers": [
+   "security.lead@contoso.example",
+   "it.director@contoso.example"
+  ],
+  "autoApplyDecisions": true
+ },
+ {
+  "role": "Owner",
+  "plane": "azure",
+  "scope": "/providers/Microsoft.Management/managementGroups/contoso-root",
+  "frequencyDays": 90,
+  "lastCompleted": "2026-09-28",
+  "reviewers": [
+   "security.lead@contoso.example"
+  ],
+  "autoApplyDecisions": true
+ },
+ {
+  "role": "Contributor",
+  "plane": "azure",
+  "scope": "/subscriptions/00000000-0000-0000-0000-00000000a001",
+  "frequencyDays": 180,
+  "lastCompleted": "2026-06-15",
+  "reviewers": [
+   "security.lead@contoso.example",
+   "it.director@contoso.example"
+  ],
+  "autoApplyDecisions": true
+ },
+ {
+  "role": "Helpdesk Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "frequencyDays": 180,
+  "lastCompleted": "2026-09-14",
+  "reviewers": [
+   "security.lead@contoso.example"
+  ],
+  "autoApplyDecisions": true
+ },
+ {
+  "role": "Intune Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "frequencyDays": 180,
+  "lastCompleted": "2026-09-14",
+  "reviewers": [
+   "security.lead@contoso.example",
+   "it.director@contoso.example"
+  ],
+  "autoApplyDecisions": true
+ },
+ {
+  "role": "SharePoint Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "frequencyDays": 180,
+  "lastCompleted": "2026-09-14",
+  "reviewers": [
+   "security.lead@contoso.example",
+   "it.director@contoso.example"
+  ],
+  "autoApplyDecisions": true
+ },
+ {
+  "role": "User Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "frequencyDays": 180,
+  "lastCompleted": "2026-09-14",
+  "reviewers": [
+   "security.lead@contoso.example",
+   "it.director@contoso.example"
+  ],
+  "autoApplyDecisions": true
+ }
+]

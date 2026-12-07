@@ -1,0 +1,112 @@
+[
+ {
+  "upn": "breakglass01@contoso.example",
+  "kind": "breakglass",
+  "cloudOnly": true,
+  "hasMailbox": false,
+  "methods": [
+   "fido2"
+  ],
+  "lastSignIn": "2026-10-02",
+  "enabled": true,
+  "owner": null
+ },
+ {
+  "upn": "breakglass02@contoso.example",
+  "kind": "breakglass",
+  "cloudOnly": true,
+  "hasMailbox": false,
+  "methods": [
+   "fido2"
+  ],
+  "lastSignIn": null,
+  "enabled": true,
+  "owner": null
+ },
+ {
+  "upn": "admin.priya@contoso.example",
+  "kind": "admin",
+  "cloudOnly": true,
+  "hasMailbox": false,
+  "methods": [
+   "fido2",
+   "authenticator-push"
+  ],
+  "lastSignIn": "2026-11-24",
+  "enabled": true,
+  "owner": "priya.n@contoso.example"
+ },
+ {
+  "upn": "admin.sam@contoso.example",
+  "kind": "admin",
+  "cloudOnly": true,
+  "hasMailbox": false,
+  "methods": [
+   "authenticator-push"
+  ],
+  "lastSignIn": "2026-11-24",
+  "enabled": true,
+  "owner": "sam.k@contoso.example"
+ },
+ {
+  "upn": "admin.omar@contoso.example",
+  "kind": "admin",
+  "cloudOnly": true,
+  "hasMailbox": false,
+  "methods": [
+   "fido2"
+  ],
+  "lastSignIn": "2026-11-10",
+  "enabled": true,
+  "owner": "omar.r@contoso.example"
+ },
+ {
+  "upn": "admin.dana@contoso.example",
+  "kind": "admin",
+  "cloudOnly": false,
+  "hasMailbox": true,
+  "methods": [
+   "authenticator-push"
+  ],
+  "lastSignIn": "2026-11-20",
+  "enabled": true,
+  "owner": "dana.w@contoso.example"
+ },
+ {
+  "upn": "admin.kim@contoso.example",
+  "kind": "admin",
+  "cloudOnly": true,
+  "hasMailbox": false,
+  "methods": [
+   "windowsHello",
+   "authenticator-push"
+  ],
+  "lastSignIn": "2026-11-24",
+  "enabled": true,
+  "owner": "kim.t@contoso.example"
+ },
+ {
+  "upn": "admin.lee@contoso.example",
+  "kind": "admin",
+  "cloudOnly": true,
+  "hasMailbox": false,
+  "methods": [
+   "fido2"
+  ],
+  "lastSignIn": "2026-11-23",
+  "enabled": true,
+  "owner": "lee.c@contoso.example"
+ },
+ {
+  "upn": "j.morgan@contoso.example",
+  "kind": "daily",
+  "cloudOnly": false,
+  "hasMailbox": true,
+  "methods": [
+   "authenticator-push"
+  ],
+  "lastSignIn": "2026-11-24",
+  "enabled": true,
+  "owner": null
+ }
+]

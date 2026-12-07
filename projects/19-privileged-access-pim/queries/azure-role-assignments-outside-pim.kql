@@ -1,0 +1,9 @@
+// Azure role assignments written directly on a subscription or management group.
+// Assignments made through PIM show up as eligibility or schedule requests, not as plain writes.
+AzureActivity
+| where TimeGenerated > ago(7d)
+| where OperationNameValue =~ "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE"
+| where ActivityStatusValue =~ "Success"
+| extend Props = parse_json(Properties)
+| project TimeGenerated, Caller, CallerIpAddress, Scope = tostring(Props.scope), ResourceGroup, SubscriptionId
+| order by TimeGenerated desc

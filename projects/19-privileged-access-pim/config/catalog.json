@@ -1,0 +1,187 @@
+{
+  "_note": "Example privileged access standard. All IDs of groups are placeholders. Role template IDs are the published built-in IDs, confirm them in your tenant before use.",
+  "break_glass": {
+    "prefix": "breakglass",
+    "expected_count": 2,
+    "test_every_days": 90
+  },
+  "admin_accounts": {
+    "prefix": "admin.",
+    "max_global_admin_holders": 5
+  },
+  "phishing_resistant_methods": [
+    "fido2",
+    "windowsHello",
+    "certificate"
+  ],
+  "business_hours_utc": {
+    "start": 6,
+    "end": 19,
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "incident_ticket_prefix": "INC",
+  "min_justification_chars": 12,
+  "weak_justifications": [
+    "test",
+    "testing",
+    "need access",
+    "admin",
+    "work",
+    "fix"
+  ],
+  "frequent_activation_count": 8,
+  "unused_eligibility_days": 90,
+  "review_overdue_factor": 1.5,
+  "tiers": {
+    "tier0": {
+      "description": "Control plane: can change who else has access, or change sign-in policy",
+      "max_activation_hours": 4,
+      "require_approval": true,
+      "min_approvers": 2,
+      "require_justification": true,
+      "require_mfa": true,
+      "require_ticket": true,
+      "use_auth_context": true,
+      "max_eligibility_days": 180,
+      "allow_permanent_active": false,
+      "notify_admins_on_activation": true,
+      "review_frequency_days": 90,
+      "min_reviewers": 2
+    },
+    "tier1": {
+      "description": "Workload administration for a service or a subscription",
+      "max_activation_hours": 8,
+      "require_approval": false,
+      "min_approvers": 0,
+      "require_justification": true,
+      "require_mfa": true,
+      "require_ticket": false,
+      "use_auth_context": false,
+      "max_eligibility_days": 365,
+      "allow_permanent_active": false,
+      "notify_admins_on_activation": false,
+      "review_frequency_days": 180,
+      "min_reviewers": 2
+    },
+    "tier2": {
+      "description": "Support and read-mostly roles",
+      "max_activation_hours": 8,
+      "require_approval": false,
+      "min_approvers": 0,
+      "require_justification": true,
+      "require_mfa": true,
+      "require_ticket": false,
+      "use_auth_context": false,
+      "max_eligibility_days": 365,
+      "allow_permanent_active": false,
+      "notify_admins_on_activation": false,
+      "review_frequency_days": 180,
+      "min_reviewers": 1
+    }
+  },
+  "roles": [
+    {
+      "name": "Global Administrator",
+      "plane": "entra",
+      "id": "62e90394-69f5-4237-9190-012177145e10",
+      "tier": "tier0",
+      "allow_permanent_active": true,
+      "note": "PIM cannot exempt single accounts, so the policy allows a permanent active assignment and pim_audit.py flags every holder except the break-glass accounts"
+    },
+    {
+      "name": "Privileged Role Administrator",
+      "plane": "entra",
+      "id": "e8611ab8-c189-46e8-94e1-60213ab1f814",
+      "tier": "tier0"
+    },
+    {
+      "name": "Privileged Authentication Administrator",
+      "plane": "entra",
+      "id": "7be44c8a-adaf-4e2a-84d6-ab2649e08a13",
+      "tier": "tier0"
+    },
+    {
+      "name": "Conditional Access Administrator",
+      "plane": "entra",
+      "id": "b1be1c3e-b65d-4f19-8427-f6fa0d97feb9",
+      "tier": "tier0"
+    },
+    {
+      "name": "Security Administrator",
+      "plane": "entra",
+      "id": "194ae4cb-b126-40b2-bd5b-6091b380977d",
+      "tier": "tier1"
+    },
+    {
+      "name": "Exchange Administrator",
+      "plane": "entra",
+      "id": "29232cdf-9323-42fd-ade2-1d097af3e4de",
+      "tier": "tier1"
+    },
+    {
+      "name": "SharePoint Administrator",
+      "plane": "entra",
+      "id": "f28a1f50-f6e7-4571-818b-6a12f2af6b6c",
+      "tier": "tier1"
+    },
+    {
+      "name": "Teams Administrator",
+      "plane": "entra",
+      "id": "69091246-20e8-4a56-aa4d-066075b2a7a8",
+      "tier": "tier1"
+    },
+    {
+      "name": "Intune Administrator",
+      "plane": "entra",
+      "id": "3a2c62db-5318-420d-8d74-23affee5d9d5",
+      "tier": "tier1"
+    },
+    {
+      "name": "User Administrator",
+      "plane": "entra",
+      "id": "fe930be7-5e62-47db-91af-98c3a49a38b1",
+      "tier": "tier1"
+    },
+    {
+      "name": "Helpdesk Administrator",
+      "plane": "entra",
+      "id": "729827e3-9c14-49f7-bb1b-9608f156bbb8",
+      "tier": "tier2"
+    },
+    {
+      "name": "Owner",
+      "plane": "azure",
+      "id": "8e3af657-a8ff-443c-a75c-2fe8c4bcb635",
+      "scope": "/providers/Microsoft.Management/managementGroups/contoso-root",
+      "tier": "tier0"
+    },
+    {
+      "name": "User Access Administrator",
+      "plane": "azure",
+      "id": "18d7d88d-d35e-4fb5-a5c3-7773c20a72d9",
+      "scope": "/providers/Microsoft.Management/managementGroups/contoso-root",
+      "tier": "tier0"
+    },
+    {
+      "name": "Contributor",
+      "plane": "azure",
+      "id": "b24988ac-6180-42a0-ab88-20f7382dd24c",
+      "scope": "/subscriptions/00000000-0000-0000-0000-00000000a001",
+      "tier": "tier1"
+    },
+    {
+      "name": "Key Vault Administrator",
+      "plane": "azure",
+      "id": "00482a5a-887f-4fb3-b363-3b7fe8e74483",
+      "scope": "/subscriptions/00000000-0000-0000-0000-00000000a001",
+      "tier": "tier1"
+    }
+  ],
+  "max_active_assignment_days": 30
+}

@@ -70,6 +70,7 @@ Set up, stack list and design decisions: [docs/terraform-workflow.md](docs/terra
 | Lock down a Google Cloud project: no public access, no open admin ports, no shared keys, and guardrails that do not break live traffic | [16](projects/16-google-cloud-security) |
 | Put one identity model over admins, staff, guests and unmanaged devices, and turn it on without locking anyone out | [17](projects/17-zero-trust-identity) |
 | Turn on a country block, admin MFA and contractor rules ring by ring, and cut standing admin roles, without locking out admins or contractors | [18](projects/18-conditional-access-privileged-access) |
+| Turn standing admin access into eligible roles with approval, short windows and reviews, across Entra ID, Azure and Microsoft 365 | [19](projects/19-privileged-access-pim) |
 
 New projects are added to this table as they are published.
 
@@ -114,8 +115,8 @@ Status: done = published in this repo, next = in progress, todo = not started, l
 |---|---|---|
 | 17 | [Zero Trust identity architecture](projects/17-zero-trust-identity) | done |
 | 18 | [Conditional Access and privileged access](projects/18-conditional-access-privileged-access) | done |
-| 19 | Privileged access with PIM | next |
-| 20 | Identity lifecycle and governance | todo |
+| 19 | [Privileged access with PIM](projects/19-privileged-access-pim) | done |
+| 20 | Identity lifecycle and governance | next |
 | 21 | SSO and application integration | todo |
 | 22 | Risk-based sign-in protection | todo |
 | 23 | Workload identity security | todo |

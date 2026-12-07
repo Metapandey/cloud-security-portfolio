@@ -1,0 +1,12 @@
+// How long approval requests wait. A long wait means the approver group is too small or on leave.
+AuditLogs
+| where TimeGenerated > ago(60d)
+| where Category == "RoleManagement"
+| where OperationName has "PIM activation" and (OperationName has "requested" or OperationName has "completed")
+| extend Role = tostring(TargetResources[0].displayName), CorrelationId
+| summarize Requested = minif(TimeGenerated, OperationName has "requested"),
+            Completed = maxif(TimeGenerated, OperationName has "completed") by CorrelationId, Role
+| where isnotnull(Requested) and isnotnull(Completed) and Completed > Requested
+| extend WaitMinutes = datetime_diff("minute", Completed, Requested)
+| summarize Requests = count(), MedianWait = percentile(WaitMinutes, 50), SlowestWait = max(WaitMinutes) by Role
+| order by SlowestWait desc

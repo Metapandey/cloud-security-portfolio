@@ -1,0 +1,11 @@
+// A role added directly, outside PIM. Anything here except a break-glass change is a finding.
+AuditLogs
+| where TimeGenerated > ago(7d)
+| where Category == "RoleManagement"
+| where OperationName in ("Add member to role", "Add member to role completed")
+| where OperationName !has "PIM"
+| extend Actor = tostring(InitiatedBy.user.userPrincipalName)
+| extend Member = tostring(TargetResources[0].userPrincipalName)
+| extend Role = tostring(TargetResources[0].modifiedProperties[1].newValue)
+| project TimeGenerated, Actor, Member, Role, OperationName, Result
+| order by TimeGenerated desc

@@ -1,0 +1,192 @@
+[
+ {
+  "principal": "breakglass01@contoso.example",
+  "principalType": "user",
+  "role": "Global Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "assignmentType": "active",
+  "permanent": true,
+  "endDateTime": null
+ },
+ {
+  "principal": "breakglass02@contoso.example",
+  "principalType": "user",
+  "role": "Global Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "assignmentType": "active",
+  "permanent": true,
+  "endDateTime": null
+ },
+ {
+  "principal": "admin.priya@contoso.example",
+  "principalType": "user",
+  "role": "Global Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "assignmentType": "eligible",
+  "permanent": false,
+  "endDateTime": "2027-05-15T00:00:00Z"
+ },
+ {
+  "principal": "admin.priya@contoso.example",
+  "principalType": "user",
+  "role": "Conditional Access Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "assignmentType": "eligible",
+  "permanent": false,
+  "endDateTime": "2027-05-15T00:00:00Z"
+ },
+ {
+  "principal": "admin.sam@contoso.example",
+  "principalType": "user",
+  "role": "Global Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "assignmentType": "active",
+  "permanent": true,
+  "endDateTime": null
+ },
+ {
+  "principal": "admin.sam@contoso.example",
+  "principalType": "user",
+  "role": "Exchange Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "assignmentType": "eligible",
+  "permanent": false,
+  "endDateTime": "2027-05-15T00:00:00Z"
+ },
+ {
+  "principal": "admin.omar@contoso.example",
+  "principalType": "user",
+  "role": "Global Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "assignmentType": "eligible",
+  "permanent": false,
+  "endDateTime": "2027-09-30T00:00:00Z"
+ },
+ {
+  "principal": "admin.dana@contoso.example",
+  "principalType": "user",
+  "role": "Global Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "assignmentType": "eligible",
+  "permanent": false,
+  "endDateTime": "2027-05-15T00:00:00Z"
+ },
+ {
+  "principal": "admin.kim@contoso.example",
+  "principalType": "user",
+  "role": "Privileged Role Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "assignmentType": "eligible",
+  "permanent": false,
+  "endDateTime": "2027-05-15T00:00:00Z"
+ },
+ {
+  "principal": "admin.kim@contoso.example",
+  "principalType": "user",
+  "role": "Security Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "assignmentType": "eligible",
+  "permanent": false,
+  "endDateTime": "2027-05-15T00:00:00Z"
+ },
+ {
+  "principal": "admin.kim@contoso.example",
+  "principalType": "user",
+  "role": "Conditional Access Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "assignmentType": "eligible",
+  "permanent": false,
+  "endDateTime": "2027-05-15T00:00:00Z"
+ },
+ {
+  "principal": "j.morgan@contoso.example",
+  "principalType": "user",
+  "role": "Privileged Role Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "assignmentType": "eligible",
+  "permanent": true,
+  "endDateTime": null
+ },
+ {
+  "principal": "admin.lee@contoso.example",
+  "principalType": "user",
+  "role": "SharePoint Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "assignmentType": "active",
+  "permanent": true,
+  "endDateTime": null
+ },
+ {
+  "principal": "admin.lee@contoso.example",
+  "principalType": "user",
+  "role": "User Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "assignmentType": "eligible",
+  "permanent": false,
+  "endDateTime": "2027-05-15T00:00:00Z"
+ },
+ {
+  "principal": "admin.lee@contoso.example",
+  "principalType": "user",
+  "role": "Teams Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "assignmentType": "eligible",
+  "permanent": false,
+  "endDateTime": "2027-05-15T00:00:00Z"
+ },
+ {
+  "principal": "admin.omar@contoso.example",
+  "principalType": "user",
+  "role": "Intune Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "assignmentType": "eligible",
+  "permanent": false,
+  "endDateTime": "2027-05-15T00:00:00Z"
+ },
+ {
+  "principal": "admin.omar@contoso.example",
+  "principalType": "user",
+  "role": "Security Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "assignmentType": "active",
+  "permanent": true,
+  "endDateTime": null
+ },
+ {
+  "principal": "helpdesk.team",
+  "principalType": "group",
+  "role": "Helpdesk Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "assignmentType": "eligible",
+  "permanent": false,
+  "endDateTime": "2027-05-15T00:00:00Z"
+ },
+ {
+  "principal": "automation-app",
+  "principalType": "servicePrincipal",
+  "role": "User Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "assignmentType": "active",
+  "permanent": true,
+  "endDateTime": null
+ }
+]

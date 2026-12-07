@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-labelledby="t d" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+<title id="t">Project 19: Privileged access with PIM</title>
+<desc id="d">Eligible roles across Entra ID, Azure and Microsoft 365, with approval, short activation windows, reviews and separate admin accounts</desc>
+
+<defs>
+  <linearGradient id="bgb19" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1120"/><stop offset="1" stop-color="#122340"/></linearGradient>
+  <linearGradient id="acb19" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
+  <radialGradient id="glowb19" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#a78bfa" stop-opacity="0.35"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
+  <pattern id="gridb19" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/></pattern>
+</defs>
+<rect width="1280" height="380" rx="22" fill="url(#bgb19)"/>
+<rect width="1280" height="380" rx="22" fill="url(#gridb19)"/>
+<circle cx="1110" cy="90" r="260" fill="url(#glowb19)"/>
+<rect x="0" y="0" width="1280" height="6" fill="url(#acb19)"/>
+<text x="64" y="66" font-size="16" font-weight="700" letter-spacing="2.5" fill="#a78bfa">PROJECT 19 OF 52   ·   IDENTITY</text>
+<text x="62" y="134" font-size="50" font-weight="700" fill="#f2f6fc">Privileged access with PIM</text>
+<text x="64" y="196" font-size="22" fill="#a9b7cf">Eligible roles across Entra ID, Azure and Microsoft 365, with</text>
+<text x="64" y="227" font-size="22" fill="#a9b7cf">approval, short activation windows, reviews and separate admin</text>
+<text x="64" y="258" font-size="22" fill="#a9b7cf">accounts</text>
+<rect x="64" y="304" width="305" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#a78bfa" stroke-opacity="0.55"/><text x="217" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Privileged Identity Management</text>
+<rect x="379" y="304" width="223" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#a78bfa" stroke-opacity="0.55"/><text x="491" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Microsoft Entra roles</text>
+<rect x="612" y="304" width="122" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#a78bfa" stroke-opacity="0.55"/><text x="673" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Azure RBAC</text>
+<rect x="950" y="42" width="270" height="296" rx="18" fill="#000000" fill-opacity="0.28" stroke="#24395e"/>
+<text x="972" y="128" font-size="92" font-weight="800" fill="url(#acb19)">19</text>
+<text x="974" y="176" font-size="28" font-weight="700" fill="#f2f6fc">7</text><text x="1026" y="174" font-size="18" fill="#a9b7cf">scripts</text>
+<text x="974" y="210" font-size="28" font-weight="700" fill="#f2f6fc">7</text><text x="1026" y="208" font-size="18" fill="#a9b7cf">queries and policies</text>
+<text x="974" y="244" font-size="28" font-weight="700" fill="#f2f6fc">10</text><text x="1026" y="242" font-size="18" fill="#a9b7cf">runbooks and docs</text>
+<text x="974" y="320" font-size="15" fill="#6b7c99">33 files, synthetic data only</text>
+</svg>

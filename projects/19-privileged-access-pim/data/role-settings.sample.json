@@ -1,0 +1,214 @@
+[
+ {
+  "role": "Global Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "maxActivationHours": 4,
+  "requireApproval": true,
+  "approvers": [
+   "admin.kim@contoso.example",
+   "admin.priya@contoso.example"
+  ],
+  "requireJustification": true,
+  "requireMfaOnActivation": false,
+  "requireTicket": true,
+  "useAuthContext": true,
+  "maxEligibilityDays": 180,
+  "allowPermanentActive": true
+ },
+ {
+  "role": "Privileged Role Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "maxActivationHours": 8,
+  "requireApproval": true,
+  "approvers": [
+   "admin.kim@contoso.example"
+  ],
+  "requireJustification": true,
+  "requireMfaOnActivation": true,
+  "requireTicket": true,
+  "useAuthContext": false,
+  "maxEligibilityDays": 180,
+  "allowPermanentActive": false
+ },
+ {
+  "role": "Privileged Authentication Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "maxActivationHours": 4,
+  "requireApproval": true,
+  "approvers": [
+   "admin.kim@contoso.example",
+   "admin.priya@contoso.example"
+  ],
+  "requireJustification": true,
+  "requireMfaOnActivation": true,
+  "requireTicket": true,
+  "useAuthContext": true,
+  "maxEligibilityDays": 180,
+  "allowPermanentActive": false
+ },
+ {
+  "role": "Conditional Access Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "maxActivationHours": 4,
+  "requireApproval": true,
+  "approvers": [
+   "admin.priya@contoso.example",
+   "admin.sam@contoso.example"
+  ],
+  "requireJustification": true,
+  "requireMfaOnActivation": true,
+  "requireTicket": true,
+  "useAuthContext": true,
+  "maxEligibilityDays": 180,
+  "allowPermanentActive": false
+ },
+ {
+  "role": "Security Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "maxActivationHours": 8,
+  "requireApproval": false,
+  "approvers": [],
+  "requireJustification": true,
+  "requireMfaOnActivation": true,
+  "requireTicket": false,
+  "useAuthContext": false,
+  "maxEligibilityDays": 365,
+  "allowPermanentActive": false
+ },
+ {
+  "role": "Exchange Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "maxActivationHours": 12,
+  "requireApproval": false,
+  "approvers": [],
+  "requireJustification": false,
+  "requireMfaOnActivation": true,
+  "requireTicket": false,
+  "useAuthContext": false,
+  "maxEligibilityDays": 0,
+  "allowPermanentActive": false
+ },
+ {
+  "role": "SharePoint Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "maxActivationHours": 8,
+  "requireApproval": false,
+  "approvers": [],
+  "requireJustification": true,
+  "requireMfaOnActivation": false,
+  "requireTicket": false,
+  "useAuthContext": false,
+  "maxEligibilityDays": 365,
+  "allowPermanentActive": true
+ },
+ {
+  "role": "Intune Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "maxActivationHours": 8,
+  "requireApproval": false,
+  "approvers": [],
+  "requireJustification": true,
+  "requireMfaOnActivation": true,
+  "requireTicket": false,
+  "useAuthContext": false,
+  "maxEligibilityDays": 365,
+  "allowPermanentActive": false
+ },
+ {
+  "role": "User Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "maxActivationHours": 8,
+  "requireApproval": false,
+  "approvers": [],
+  "requireJustification": true,
+  "requireMfaOnActivation": true,
+  "requireTicket": false,
+  "useAuthContext": false,
+  "maxEligibilityDays": 365,
+  "allowPermanentActive": false
+ },
+ {
+  "role": "Helpdesk Administrator",
+  "plane": "entra",
+  "scope": "/",
+  "maxActivationHours": 8,
+  "requireApproval": false,
+  "approvers": [],
+  "requireJustification": true,
+  "requireMfaOnActivation": true,
+  "requireTicket": false,
+  "useAuthContext": false,
+  "maxEligibilityDays": 365,
+  "allowPermanentActive": false
+ },
+ {
+  "role": "Owner",
+  "plane": "azure",
+  "scope": "/providers/Microsoft.Management/managementGroups/contoso-root",
+  "maxActivationHours": 4,
+  "requireApproval": true,
+  "approvers": [
+   "admin.kim@contoso.example",
+   "admin.priya@contoso.example"
+  ],
+  "requireJustification": true,
+  "requireMfaOnActivation": true,
+  "requireTicket": true,
+  "useAuthContext": true,
+  "maxEligibilityDays": 180,
+  "allowPermanentActive": false
+ },
+ {
+  "role": "User Access Administrator",
+  "plane": "azure",
+  "scope": "/providers/Microsoft.Management/managementGroups/contoso-root",
+  "maxActivationHours": 4,
+  "requireApproval": true,
+  "approvers": [
+   "admin.kim@contoso.example"
+  ],
+  "requireJustification": true,
+  "requireMfaOnActivation": true,
+  "requireTicket": true,
+  "useAuthContext": true,
+  "maxEligibilityDays": 180,
+  "allowPermanentActive": false
+ },
+ {
+  "role": "Contributor",
+  "plane": "azure",
+  "scope": "/subscriptions/00000000-0000-0000-0000-00000000a001",
+  "maxActivationHours": 8,
+  "requireApproval": false,
+  "approvers": [],
+  "requireJustification": true,
+  "requireMfaOnActivation": true,
+  "requireTicket": false,
+  "useAuthContext": false,
+  "maxEligibilityDays": 365,
+  "allowPermanentActive": false
+ },
+ {
+  "role": "Key Vault Administrator",
+  "plane": "azure",
+  "scope": "/subscriptions/00000000-0000-0000-0000-00000000a001",
+  "maxActivationHours": 8,
+  "requireApproval": false,
+  "approvers": [],
+  "requireJustification": true,
+  "requireMfaOnActivation": true,
+  "requireTicket": false,
+  "useAuthContext": false,
+  "maxEligibilityDays": 0,
+  "allowPermanentActive": false
+ }
+]

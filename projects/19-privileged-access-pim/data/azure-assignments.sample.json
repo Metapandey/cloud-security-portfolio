@@ -1,0 +1,72 @@
+[
+ {
+  "principal": "admin.sam@contoso.example",
+  "principalType": "user",
+  "role": "Owner",
+  "plane": "azure",
+  "scope": "/providers/Microsoft.Management/managementGroups/contoso-root",
+  "assignmentType": "active",
+  "permanent": true,
+  "endDateTime": null
+ },
+ {
+  "principal": "admin.priya@contoso.example",
+  "principalType": "user",
+  "role": "Owner",
+  "plane": "azure",
+  "scope": "/providers/Microsoft.Management/managementGroups/contoso-root",
+  "assignmentType": "eligible",
+  "permanent": false,
+  "endDateTime": "2027-03-31T00:00:00Z"
+ },
+ {
+  "principal": "admin.priya@contoso.example",
+  "principalType": "user",
+  "role": "User Access Administrator",
+  "plane": "azure",
+  "scope": "/providers/Microsoft.Management/managementGroups/contoso-root",
+  "assignmentType": "eligible",
+  "permanent": false,
+  "endDateTime": "2027-03-31T00:00:00Z"
+ },
+ {
+  "principal": "platform.team",
+  "principalType": "group",
+  "role": "Contributor",
+  "plane": "azure",
+  "scope": "/subscriptions/00000000-0000-0000-0000-00000000a001",
+  "assignmentType": "active",
+  "permanent": true,
+  "endDateTime": null
+ },
+ {
+  "principal": "admin.lee@contoso.example",
+  "principalType": "user",
+  "role": "Contributor",
+  "plane": "azure",
+  "scope": "/subscriptions/00000000-0000-0000-0000-00000000a001",
+  "assignmentType": "eligible",
+  "permanent": false,
+  "endDateTime": "2027-09-30T00:00:00Z"
+ },
+ {
+  "principal": "admin.kim@contoso.example",
+  "principalType": "user",
+  "role": "Key Vault Administrator",
+  "plane": "azure",
+  "scope": "/subscriptions/00000000-0000-0000-0000-00000000a001",
+  "assignmentType": "eligible",
+  "permanent": true,
+  "endDateTime": null
+ },
+ {
+  "principal": "devops-pipeline",
+  "principalType": "servicePrincipal",
+  "role": "Contributor",
+  "plane": "azure",
+  "scope": "/subscriptions/00000000-0000-0000-0000-00000000a001",
+  "assignmentType": "active",
+  "permanent": true,
+  "endDateTime": null
+ }
+]

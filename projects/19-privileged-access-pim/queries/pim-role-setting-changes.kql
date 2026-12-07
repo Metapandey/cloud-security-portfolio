@@ -1,0 +1,9 @@
+// Someone changed a PIM role setting. Compare with the standard in config/catalog.json.
+AuditLogs
+| where TimeGenerated > ago(14d)
+| where Category == "RoleManagement"
+| where OperationName has "role setting" or OperationName has "Update role setting"
+| extend Actor = tostring(InitiatedBy.user.userPrincipalName)
+| extend Role = tostring(TargetResources[0].displayName)
+| project TimeGenerated, Actor, Role, OperationName, Result
+| order by TimeGenerated desc

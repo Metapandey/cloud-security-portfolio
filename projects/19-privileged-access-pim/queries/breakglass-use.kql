@@ -1,0 +1,7 @@
+// Any sign-in by a break-glass account. Alert on every row outside a planned test.
+let BreakGlass = dynamic(["breakglass01@contoso.example", "breakglass02@contoso.example"]);
+SigninLogs
+| where TimeGenerated > ago(30d)
+| where UserPrincipalName in~ (BreakGlass)
+| project TimeGenerated, UserPrincipalName, IPAddress, AppDisplayName, ResultType, ConditionalAccessStatus
+| order by TimeGenerated desc

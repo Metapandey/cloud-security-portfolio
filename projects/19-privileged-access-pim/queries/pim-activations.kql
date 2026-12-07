@@ -1,0 +1,12 @@
+// Privileged role activations with the justification and ticket, for the weekly review.
+// Operation names differ a little between tenants. Run the query once without the filter on
+// OperationName to see the names in yours.
+AuditLogs
+| where TimeGenerated > ago(30d)
+| where Category == "RoleManagement"
+| where OperationName has "PIM activation" and OperationName has "completed"
+| extend Actor = tostring(InitiatedBy.user.userPrincipalName)
+| extend Role = tostring(TargetResources[0].displayName)
+| extend Reason = tostring(ResultReason)
+| project TimeGenerated, Actor, Role, Reason, Result
+| order by TimeGenerated desc
