@@ -1,0 +1,11 @@
+// Sign-ins by accounts after their leave date. Needs a Sentinel watchlist called Leavers with the
+// columns UserPrincipalName (the search key) and LeaveDate, loaded from the HR feed (runbook 04).
+let leavers = _GetWatchlist('Leavers')
+    | project UserPrincipalName = tolower(tostring(SearchKey)), LeaveDate = todatetime(LeaveDate);
+SigninLogs
+| where TimeGenerated > ago(30d)
+| extend UserPrincipalName = tolower(UserPrincipalName)
+| join kind=inner leavers on UserPrincipalName
+| where TimeGenerated > LeaveDate + 1d
+| project TimeGenerated, UserPrincipalName, LeaveDate, AppDisplayName, IPAddress, ResultType, ConditionalAccessStatus
+| order by TimeGenerated desc

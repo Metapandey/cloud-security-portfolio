@@ -1,0 +1,65 @@
+[
+  {
+    "package": "baseline-employee",
+    "lastCompleted": "2026-01-20",
+    "reviewer": "manager",
+    "decisionsPending": 0,
+    "completionPercent": 100
+  },
+  {
+    "package": "baseline-contractor",
+    "lastCompleted": "2026-10-20",
+    "reviewer": "manager",
+    "decisionsPending": 3,
+    "completionPercent": 62
+  },
+  {
+    "package": "dept-finance",
+    "lastCompleted": "2026-03-01",
+    "reviewer": "manager",
+    "decisionsPending": 0,
+    "completionPercent": 100
+  },
+  {
+    "package": "dept-engineering",
+    "lastCompleted": "2026-03-01",
+    "reviewer": "manager",
+    "decisionsPending": 0,
+    "completionPercent": 100
+  },
+  {
+    "package": "dept-sales",
+    "lastCompleted": "2026-03-01",
+    "reviewer": "manager",
+    "decisionsPending": 0,
+    "completionPercent": 100
+  },
+  {
+    "package": "dept-hr",
+    "lastCompleted": "2026-03-01",
+    "reviewer": "manager",
+    "decisionsPending": 0,
+    "completionPercent": 100
+  },
+  {
+    "package": "app-erp-finance",
+    "lastCompleted": "2026-09-30",
+    "reviewer": "manager",
+    "decisionsPending": 0,
+    "completionPercent": 100
+  },
+  {
+    "package": "app-erp-approver",
+    "lastCompleted": "2026-06-01",
+    "reviewer": "owner",
+    "decisionsPending": 0,
+    "completionPercent": 100
+  },
+  {
+    "package": "sharepoint-legal-matters",
+    "lastCompleted": "2026-10-01",
+    "reviewer": "owner",
+    "decisionsPending": 0,
+    "completionPercent": 100
+  }
+]

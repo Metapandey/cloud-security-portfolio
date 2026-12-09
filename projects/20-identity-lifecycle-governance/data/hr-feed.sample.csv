@@ -1,0 +1,12 @@
+event,employee_id,upn,worker_type,department,new_department,manager,effective_date,end_date
+joiner,E3001,mia.chen@contoso.example,employee,Finance,,nina.park@contoso.example,2026-12-07,
+joiner,C4010,tom.vega@contoso.example,contractor,Engineering,,priya.nair@contoso.example,2026-12-07,
+joiner,E3002,lena.fox@contoso.example,employee,Sales,,,2026-12-14,
+joiner,C4011,ben.ward@contoso.example,contractor,Sales,,rae.collins@contoso.example,2026-12-07,2027-03-31
+joiner,C4012,iris.cole@contoso.example,contractor,Sales,,rae.collins@contoso.example,2026-12-07,2027-09-30
+mover,E1007,sam.ortiz@contoso.example,employee,Engineering,Sales,rae.collins@contoso.example,2026-11-16,
+mover,E1006,dana.wu@contoso.example,employee,Finance,HR,elin.berg@contoso.example,2026-12-08,
+mover,E1003,priya.nair@contoso.example,employee,Engineering,Operations,leo.grant@contoso.example,2026-12-14,
+leaver,E1010,kai.mendez@contoso.example,employee,Sales,,,2026-11-20,
+leaver,E1011,ruth.sato@contoso.example,employee,Finance,,,2026-12-18,
+leaver,E1012,ivan.petrov@contoso.example,employee,HR,,,2026-11-13,

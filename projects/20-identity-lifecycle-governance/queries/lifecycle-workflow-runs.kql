@@ -1,0 +1,7 @@
+// Lifecycle Workflow runs and failures. The audit category name can differ, check it with
+// AuditLogs | summarize count() by Category before you rely on this as an alert.
+AuditLogs
+| where TimeGenerated > ago(14d)
+| where Category == "WorkflowManagement"
+| summarize Events = count(), Failed = countif(Result == "failure") by OperationName
+| order by Failed desc, Events desc

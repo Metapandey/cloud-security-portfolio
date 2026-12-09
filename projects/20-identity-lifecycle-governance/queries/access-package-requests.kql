@@ -1,0 +1,7 @@
+// Access package requests and their results, for the weekly review. The category and operation names
+// differ a little between tenants. Run it once without the filters to see yours.
+AuditLogs
+| where TimeGenerated > ago(30d)
+| where Category == "EntitlementManagement"
+| summarize Events = count(), Failed = countif(Result == "failure") by OperationName, bin(TimeGenerated, 1d)
+| order by TimeGenerated desc, Events desc

@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "catalog": {
+    "name": "Contoso access catalog",
+    "description": "Access packages for employees, contractors and guests"
+  },
+  "personas": {
+    "employee": {
+      "required": ["manager", "department"],
+      "baseline_package": "baseline-employee",
+      "max_term_days": null
+    },
+    "contractor": {
+      "required": ["manager", "department", "end_date"],
+      "baseline_package": "baseline-contractor",
+      "max_term_days": 180
+    },
+    "guest": {
+      "required": ["sponsor"],
+      "max_inactive_days": 90,
+      "max_pending_invitation_days": 30
+    }
+  },
+  "manager_exempt_titles": ["Chief Executive Officer"],
+  "joiner": {
+    "prehire_days": 2,
+    "tap_lifetime_minutes": 480,
+    "tap_usable_once": true
+  },
+  "mover": {
+    "department_package_grace_days": 14,
+    "reapproval_kinds": ["resource", "sensitive"]
+  },
+  "leaver": {
+    "disable_sla_days": 1,
+    "assignment_removal_sla_days": 1,
+    "licence_removal_days": 30,
+    "delete_after_days": 90
+  },
+  "department_packages": {
+    "Finance": "dept-finance",
+    "Engineering": "dept-engineering",
+    "Sales": "dept-sales",
+    "HR": "dept-hr"
+  },
+  "packages": [
+    {
+      "id": "baseline-employee",
+      "name": "Baseline for employees",
+      "kind": "baseline",
+      "audience": "employee",
+      "membership_rule": "(user.userType -eq \"Member\") and (user.employeeType -eq \"Employee\") and (user.accountEnabled -eq true)",
+      "approval": "none",
+      "expiry_days": 0,
+      "review_days": 365,
+      "reviewer": "manager"
+    },
+    {
+      "id": "baseline-contractor",
+      "name": "Baseline for contractors",
+      "kind": "baseline",
+      "audience": "contractor",
+      "membership_rule": "(user.userType -eq \"Member\") and (user.employeeType -eq \"Contractor\") and (user.accountEnabled -eq true)",
+      "approval": "none",
+      "expiry_days": 180,
+      "review_days": 90,
+      "reviewer": "manager"
+    },
+    {
+      "id": "dept-finance",
+      "name": "Finance department",
+      "kind": "department",
+      "audience": "employee",
+      "department": "Finance",
+      "approval": "none",
+      "expiry_days": 0,
+      "review_days": 365,
+      "reviewer": "manager"
+    },
+    {
+      "id": "dept-engineering",
+      "name": "Engineering department",
+      "kind": "department",
+      "audience": "employee",
+      "department": "Engineering",
+      "approval": "none",
+      "expiry_days": 0,
+      "review_days": 365,
+      "reviewer": "manager"
+    },
+    {
+      "id": "dept-sales",
+      "name": "Sales department",
+      "kind": "department",
+      "audience": "employee",
+      "department": "Sales",
+      "approval": "none",
+      "expiry_days": 0,
+      "review_days": 365,
+      "reviewer": "manager"
+    },
+    {
+      "id": "dept-hr",
+      "name": "HR department",
+      "kind": "department",
+      "audience": "employee",
+      "department": "HR",
+      "approval": "none",
+      "expiry_days": 0,
+      "review_days": 365,
+      "reviewer": "manager"
+    },
+    {
+      "id": "app-erp-finance",
+      "name": "ERP: raise and edit payments",
+      "kind": "resource",
+      "audience": "employee",
+      "approval": "manager",
+      "expiry_days": 180,
+      "review_days": 180,
+      "reviewer": "manager",
+      "incompatible_with": ["app-erp-approver"]
+    },
+    {
+      "id": "app-erp-approver",
+      "name": "ERP: approve payments",
+      "kind": "sensitive",
+      "audience": "employee",
+      "approval": "two_stage",
+      "expiry_days": 90,
+      "review_days": 90,
+      "reviewer": "owner",
+      "incompatible_with": ["app-erp-finance"]
+    },
+    {
+      "id": "sharepoint-legal-matters",
+      "name": "Legal matters site",
+      "kind": "sensitive",
+      "audience": "employee",
+      "approval": "two_stage",
+      "expiry_days": 180,
+      "review_days": 90,
+      "reviewer": "owner"
+    },
+    {
+      "id": "guest-project-collab",
+      "name": "Partner project collaboration",
+      "kind": "guest",
+      "audience": "guest",
+      "approval": "sponsor",
+      "expiry_days": 90,
+      "review_days": 90,
+      "reviewer": "sponsor"
+    }
+  ]
+}

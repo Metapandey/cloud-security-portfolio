@@ -1,0 +1,13 @@
+// An account was switched back on after its leave date. Same Leavers watchlist as the sign-in query.
+// The audit log records an enable as an "Update user" change on AccountEnabled.
+let leavers = _GetWatchlist('Leavers')
+    | project UserPrincipalName = tolower(tostring(SearchKey)), LeaveDate = todatetime(LeaveDate);
+AuditLogs
+| where TimeGenerated > ago(30d)
+| where OperationName == "Update user"
+| mv-expand prop = TargetResources[0].modifiedProperties
+| where tostring(prop.displayName) == "AccountEnabled" and tostring(prop.newValue) has "true"
+| extend UserPrincipalName = tolower(tostring(TargetResources[0].userPrincipalName))
+| join kind=inner leavers on UserPrincipalName
+| where TimeGenerated > LeaveDate
+| project TimeGenerated, UserPrincipalName, LeaveDate, Actor = tostring(InitiatedBy.user.userPrincipalName)

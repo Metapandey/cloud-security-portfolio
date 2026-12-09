@@ -1,0 +1,46 @@
+{
+  "id": "20",
+  "folder": "20-identity-lifecycle-governance",
+  "title": "Identity lifecycle and governance",
+  "tagline": "Joiner, mover and leaver flows with access packages, Lifecycle Workflows and access reviews, so access follows the HR record",
+  "tools": [
+    "Entitlement management",
+    "Lifecycle Workflows",
+    "Access reviews",
+    "Microsoft Graph",
+    "KQL",
+    "Python"
+  ],
+  "steps": [
+    {
+      "title": "Define the standard",
+      "summary": "People types, packages, owners, the HR feed",
+      "body": "Follow `runbooks/01-define-the-standard.md`. Write the people types, the package list with owners, approvals, expiry and review frequency, and agree the HR feed columns. Record each package in `templates/access-package-record.md`.\n\n```bash\npython3 -m json.tool config/lifecycle-standard.json > /dev/null\n```\n\n**Done when:** every package has an owner, an approval, an expiry, a review frequency and a reviewer, and HR has agreed the feed."
+    },
+    {
+      "title": "Audit what exists today",
+      "summary": "Keep the output as the before record",
+      "body": "Export users, access package assignments and review status, then run the audit. Keep the output as the \"before\" record.\n\n```bash\npython3 scripts/lifecycle_audit.py config/lifecycle-standard.json exports/users.json exports/assignments.json exports/reviews.json\n```\n\n**Done when:** the output is saved and every CRITICAL and HIGH finding has an owner."
+    },
+    {
+      "title": "Deploy to a lab, test on demand",
+      "summary": "Catalog, packages, policies, workflows with scheduling off",
+      "body": "Follow `runbooks/02-deploy-packages-and-workflows.md`. Put your group IDs in a copy of `config/params.example.json`, render, read the dry run, apply, add the resources to each package and run each workflow once on a test account.\n\n```bash\ncp config/params.example.json params.json\npython3 scripts/render_lifecycle.py config/lifecycle-standard.json params.json --out build\n./scripts/deploy-lifecycle.sh build\n./scripts/deploy-lifecycle.sh build --apply\n```\n\n**Done when:** each package has a test assignment that worked and each workflow ran once on demand with the result checked."
+    },
+    {
+      "title": "Run joiners and movers from the HR feed",
+      "summary": "Fix BLOCKED rows with HR, never by hand",
+      "body": "Follow `runbooks/03-joiner-and-mover.md`. Send the reason for every BLOCKED row back to HR and name new managers for HOLD rows before the move.\n\n```bash\npython3 scripts/jml_plan.py config/lifecycle-standard.json hr/feed.csv exports/users.json exports/assignments.json --emit tasks\n```\n\n**Done when:** no BLOCKED or HOLD row is older than a week and the audit shows no `LG-03` or `LG-07` finding."
+    },
+    {
+      "title": "Switch on leavers, guests and contractors",
+      "summary": "Schedule the workflows after the test",
+      "body": "Follow `runbooks/04-leaver.md` and `runbooks/05-guests-and-contractors.md`. Load the `Leavers` watchlist, render again with scheduling on and update the workflows.\n\n```bash\npython3 scripts/render_lifecycle.py config/lifecycle-standard.json params.json --out build --schedule\n```\n\n**Done when:** the audit shows no `LG-01`, `LG-02`, `LG-04`, `LG-05` or `LG-06` finding and the leaver queries return nothing for people who left more than a day ago."
+    },
+    {
+      "title": "Review and run it week to week",
+      "summary": "Reviews, exceptions, weekly audit",
+      "body": "Follow `runbooks/06-reviews-and-weekly-run.md`. Record each review in `templates/quarterly-review-record.md`, run the audit weekly and keep the exception register.\n\n```bash\npython3 scripts/lifecycle_audit.py config/lifecycle-standard.json exports/users.json exports/assignments.json exports/reviews.json\n```\n\n**Done when:** the weekly run takes under an hour and leaves no finding without an owner."
+    }
+  ]
+}

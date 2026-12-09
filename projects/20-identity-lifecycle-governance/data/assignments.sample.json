@@ -1,0 +1,275 @@
+[
+  {
+    "user": "leo.grant@contoso.example",
+    "package": "baseline-employee",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "nina.park@contoso.example",
+    "package": "baseline-employee",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "priya.nair@contoso.example",
+    "package": "baseline-employee",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "rae.collins@contoso.example",
+    "package": "baseline-employee",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "elin.berg@contoso.example",
+    "package": "baseline-employee",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "ana.rossi@contoso.example",
+    "package": "baseline-employee",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "jo.becker@contoso.example",
+    "package": "baseline-employee",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "dana.wu@contoso.example",
+    "package": "baseline-employee",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "omar.haddad@contoso.example",
+    "package": "baseline-employee",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "sam.ortiz@contoso.example",
+    "package": "baseline-employee",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "kai.mendez@contoso.example",
+    "package": "baseline-employee",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "ruth.sato@contoso.example",
+    "package": "baseline-employee",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "temp.ops@contoso.example",
+    "package": "baseline-employee",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "nina.park@contoso.example",
+    "package": "dept-finance",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "priya.nair@contoso.example",
+    "package": "dept-engineering",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "rae.collins@contoso.example",
+    "package": "dept-sales",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "elin.berg@contoso.example",
+    "package": "dept-hr",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "ana.rossi@contoso.example",
+    "package": "dept-finance",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "jo.becker@contoso.example",
+    "package": "dept-finance",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "dana.wu@contoso.example",
+    "package": "dept-finance",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "omar.haddad@contoso.example",
+    "package": "dept-engineering",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "kai.mendez@contoso.example",
+    "package": "dept-sales",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "ruth.sato@contoso.example",
+    "package": "dept-finance",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "sam.ortiz@contoso.example",
+    "package": "dept-engineering",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "lost.user@contoso.example",
+    "package": "dept-finance",
+    "state": "Delivered",
+    "assignedOn": "2022-01-10",
+    "expiresOn": null
+  },
+  {
+    "user": "cole.baines@contoso.example",
+    "package": "baseline-contractor",
+    "state": "Delivered",
+    "assignedOn": "2026-09-01",
+    "expiresOn": "2027-02-28"
+  },
+  {
+    "user": "cole.baines@contoso.example",
+    "package": "dept-engineering",
+    "state": "Delivered",
+    "assignedOn": "2026-09-01",
+    "expiresOn": null
+  },
+  {
+    "user": "dev.yamada@contoso.example",
+    "package": "baseline-contractor",
+    "state": "Delivered",
+    "assignedOn": "2026-10-15",
+    "expiresOn": "2027-04-13"
+  },
+  {
+    "user": "dev.yamada@contoso.example",
+    "package": "dept-engineering",
+    "state": "Delivered",
+    "assignedOn": "2026-09-01",
+    "expiresOn": null
+  },
+  {
+    "user": "ana.rossi@contoso.example",
+    "package": "app-erp-finance",
+    "state": "Delivered",
+    "assignedOn": "2026-10-01",
+    "expiresOn": "2027-03-30"
+  },
+  {
+    "user": "jo.becker@contoso.example",
+    "package": "app-erp-finance",
+    "state": "Delivered",
+    "assignedOn": "2026-09-15",
+    "expiresOn": "2027-03-14"
+  },
+  {
+    "user": "jo.becker@contoso.example",
+    "package": "app-erp-approver",
+    "state": "Delivered",
+    "assignedOn": "2026-07-01",
+    "expiresOn": null
+  },
+  {
+    "user": "dana.wu@contoso.example",
+    "package": "app-erp-finance",
+    "state": "Delivered",
+    "assignedOn": "2026-05-01",
+    "expiresOn": "2027-06-30"
+  },
+  {
+    "user": "nina.park@contoso.example",
+    "package": "app-erp-approver",
+    "state": "Delivered",
+    "assignedOn": "2026-11-01",
+    "expiresOn": "2027-01-30"
+  },
+  {
+    "user": "kai.mendez@contoso.example",
+    "package": "app-erp-finance",
+    "state": "Delivered",
+    "assignedOn": "2026-08-10",
+    "expiresOn": "2027-02-06"
+  },
+  {
+    "user": "ruth.sato@contoso.example",
+    "package": "app-erp-finance",
+    "state": "Delivered",
+    "assignedOn": "2026-10-20",
+    "expiresOn": "2027-04-17"
+  },
+  {
+    "user": "g.alvarez_fabrikam.example#EXT#@contoso.example",
+    "package": "guest-project-collab",
+    "state": "Delivered",
+    "assignedOn": "2026-10-20",
+    "expiresOn": "2027-01-18"
+  },
+  {
+    "user": "vendor.kim_tailspin.example#EXT#@contoso.example",
+    "package": "guest-project-collab",
+    "state": "Delivered",
+    "assignedOn": "2026-09-01",
+    "expiresOn": "2026-12-20"
+  },
+  {
+    "user": "old.partner_litware.example#EXT#@contoso.example",
+    "package": "guest-project-collab",
+    "state": "Expired",
+    "assignedOn": "2026-01-20",
+    "expiresOn": "2026-04-20"
+  }
+]

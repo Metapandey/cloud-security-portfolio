@@ -1,0 +1,13 @@
+// Department changes, for the mover review. Compare each one with the assignments the user still holds
+// (lifecycle_audit.py check LG-03).
+AuditLogs
+| where TimeGenerated > ago(30d)
+| where OperationName == "Update user"
+| mv-expand prop = TargetResources[0].modifiedProperties
+| where tostring(prop.displayName) == "Department"
+| project TimeGenerated,
+          UserPrincipalName = tostring(TargetResources[0].userPrincipalName),
+          OldDepartment = trim('"[] ', tostring(prop.oldValue)),
+          NewDepartment = trim('"[] ', tostring(prop.newValue)),
+          Actor = tostring(InitiatedBy.user.userPrincipalName)
+| order by TimeGenerated desc

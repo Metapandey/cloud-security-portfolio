@@ -1,0 +1,6 @@
+{
+  "approver_group_id": "00000000-0000-0000-0000-000000000001",
+  "security_approver_group_id": "00000000-0000-0000-0000-000000000002",
+  "reviewer_group_id": "00000000-0000-0000-0000-000000000003",
+  "workflow_scope_rule": "(userType eq 'Member')"
+}

@@ -1,0 +1,7 @@
+// What each guest signed in to over the last 90 days. A guest missing from this list is inactive.
+// lifecycle_audit.py compares the directory export the same way (check LG-06).
+SigninLogs
+| where TimeGenerated > ago(90d)
+| where UserType == "Guest" or UserPrincipalName has "#EXT#"
+| summarize LastSignIn = max(TimeGenerated), SignIns = count(), Apps = dcount(AppDisplayName) by UserPrincipalName
+| order by LastSignIn asc
