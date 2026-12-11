@@ -1,0 +1,8 @@
+// What guests sign in to, and from which organisation. A guest domain with no partner policy
+// shows up in b2b_audit.py as GB-08.
+SigninLogs
+| where TimeGenerated > ago(30d)
+| where UserType == "Guest" or UserPrincipalName has "#EXT#"
+| summarize SignIns = count(), Guests = dcount(UserPrincipalName), LastSignIn = max(TimeGenerated)
+    by AppDisplayName, HomeTenantId
+| order by SignIns desc

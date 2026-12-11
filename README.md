@@ -72,6 +72,7 @@ Set up, stack list and design decisions: [docs/terraform-workflow.md](docs/terra
 | Turn on a country block, admin MFA and contractor rules ring by ring, and cut standing admin roles, without locking out admins or contractors | [18](projects/18-conditional-access-privileged-access) |
 | Turn standing admin access into eligible roles with approval, short windows and reviews, across Entra ID, Azure and Microsoft 365 | [19](projects/19-privileged-access-pim) |
 | Give new starters the right access on day one, take the old team's access away after a move, and cut off leavers, contractors and guests on time | [20](projects/20-identity-lifecycle-governance) |
+| Put an application behind Entra ID sign-in with SAML or OIDC and SCIM, limit what partner guests can reach, and move relying parties off AD FS in waves | [21](projects/21-sso-app-integration) |
 
 New projects are added to this table as they are published.
 
@@ -118,8 +119,8 @@ Status: done = published in this repo, next = in progress, todo = not started, l
 | 18 | [Conditional Access and privileged access](projects/18-conditional-access-privileged-access) | done |
 | 19 | [Privileged access with PIM](projects/19-privileged-access-pim) | done |
 | 20 | [Identity lifecycle and governance](projects/20-identity-lifecycle-governance) | done |
-| 21 | SSO and application integration | next |
-| 22 | Risk-based sign-in protection | todo |
+| 21 | [SSO and application integration](projects/21-sso-app-integration) | done |
+| 22 | Risk-based sign-in protection | next |
 | 23 | Workload identity security | todo |
 | 24 | Identity attack detection and response | todo |
 | 25 | Identity posture assessment | todo |

@@ -1,0 +1,47 @@
+{
+  "id": "21",
+  "folder": "21-sso-app-integration",
+  "title": "SSO and application integration",
+  "tagline": "SAML and OIDC onboarding, SCIM provisioning, B2B guest governance and an AD FS exit plan, all checked against one sign-in standard",
+  "tools": [
+    "Enterprise applications",
+    "SAML and OIDC",
+    "SCIM provisioning",
+    "Cross-tenant access",
+    "Microsoft Graph",
+    "KQL",
+    "Python"
+  ],
+  "steps": [
+    {
+      "title": "Define the standard",
+      "summary": "Protocol choice, owners, credential limits",
+      "body": "Follow `runbooks/01-define-the-standard.md`. Agree the protocol order, the owner count, the secret and certificate limits and the guest rules with the application owners and the security lead.\n\n```bash\npython3 -m json.tool config/sso-standard.json > /dev/null\n```\n\n**Done when:** every application in scope has two owners, a protocol decision and an access group, and every legacy sign-in has a written exception."
+    },
+    {
+      "title": "Audit what exists today",
+      "summary": "Applications, SCIM jobs and guest settings",
+      "body": "Export the application inventory, the provisioning jobs and the guest settings. Run the three audits and keep the output as the \"before\" record.\n\n```bash\npython3 scripts/app_audit.py config/sso-standard.json exports/apps.json\npython3 scripts/scim_check.py config/sso-standard.json exports/scim.json\npython3 scripts/b2b_audit.py config/sso-standard.json exports/cross-tenant.json\n```\n\n**Done when:** the output is saved and every CRITICAL and HIGH finding has an owner."
+    },
+    {
+      "title": "Onboard in a lab",
+      "summary": "Render, dry run, apply, test inside and outside the group",
+      "body": "Follow `runbooks/02-onboard-an-application.md`. Put your group IDs in a copy of `config/params.example.json`, render, read the dry run and apply. Test with one user in the group and one outside it.\n\n```bash\npython3 scripts/render_apps.py config/sso-standard.json apps.json params.json --out build\n./scripts/deploy-apps.sh build\n./scripts/deploy-apps.sh build --apply\n```\n\n**Done when:** the user in the group signs in, the user outside it is refused, and `app_audit.py` shows nothing for the new application."
+    },
+    {
+      "title": "Add provisioning and guest rules",
+      "summary": "SCIM job, partner policies, guest Conditional Access",
+      "body": "Follow `runbooks/03-scim-provisioning.md` and `runbooks/04-b2b-guest-governance.md`. Test one user on demand before starting the SCIM job. Write the partner policies before blocking the default.\n\n```bash\npython3 scripts/scim_check.py config/sso-standard.json exports/scim.json\npython3 scripts/b2b_audit.py config/sso-standard.json exports/cross-tenant.json\n```\n\n**Done when:** no SC-01 to SC-04 finding, a disabled test user is disabled in the application, and every guest domain with sign-ins has a partner policy."
+    },
+    {
+      "title": "Move relying parties off AD FS",
+      "summary": "Waves, cutover record, rollback kept for two weeks",
+      "body": "Follow `runbooks/05-adfs-migration.md`. Work the plan in wave order and keep the AD FS trust for two weeks after each cutover.\n\n```bash\npython3 scripts/adfs_plan.py config/sso-standard.json exports/relying-parties.json\n```\n\n**Done when:** no READY row is left, every WORK and BLOCKED row has an owner and a date, and AD FS sign-ins are zero for 30 days."
+    },
+    {
+      "title": "Rotate and review week to week",
+      "summary": "Certificates, secrets and the weekly audit",
+      "body": "Follow `runbooks/06-rotation-and-weekly-run.md`. Run the audits weekly, rotate SAML certificates at 60 days and record each rotation.\n\n```bash\npython3 scripts/app_audit.py config/sso-standard.json exports/apps.json\n```\n\n**Done when:** the weekly run takes under an hour and no finding has been open without an owner for more than a month."
+    }
+  ]
+}

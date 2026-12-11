@@ -1,0 +1,34 @@
+{
+  "apps": [
+    {
+      "key": "bad-app",
+      "name": "Contoso bad app",
+      "protocol": "oidc",
+      "platform": "web",
+      "redirectUris": [
+        "https://*.bad.contoso.example/cb",
+        "http://bad.contoso.example/cb"
+      ],
+      "owners": [
+        "00000000-0000-0000-0000-0000000000c1"
+      ],
+      "groups": [
+        "nobody"
+      ]
+    },
+    {
+      "key": "bad-saml",
+      "name": "Contoso bad saml",
+      "protocol": "saml",
+      "identifier": "contoso-bad",
+      "replyUrls": [],
+      "owners": [
+        "00000000-0000-0000-0000-0000000000c1",
+        "00000000-0000-0000-0000-0000000000c2"
+      ],
+      "groups": [
+        "hr-portal-users"
+      ]
+    }
+  ]
+}

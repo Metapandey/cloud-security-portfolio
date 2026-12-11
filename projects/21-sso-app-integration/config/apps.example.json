@@ -1,0 +1,78 @@
+{
+  "apps": [
+    {
+      "key": "hr-portal",
+      "name": "Contoso HR portal",
+      "protocol": "saml",
+      "identifier": "https://hr.contoso.example",
+      "replyUrls": [
+        "https://hr.contoso.example/saml/acs"
+      ],
+      "signOnUrl": "https://hr.contoso.example/",
+      "logoutUrl": "https://hr.contoso.example/saml/logout",
+      "owners": [
+        "00000000-0000-0000-0000-0000000000c1",
+        "00000000-0000-0000-0000-0000000000c2"
+      ],
+      "groups": [
+        "hr-portal-users"
+      ],
+      "scim": {
+        "baseUrl": "https://hr.contoso.example/scim/v2",
+        "tokenEnv": "SCIM_TOKEN_HR_PORTAL"
+      },
+      "sensitive": true
+    },
+    {
+      "key": "expense",
+      "name": "Contoso expense app",
+      "protocol": "oidc",
+      "platform": "web",
+      "redirectUris": [
+        "https://expense.contoso.example/signin-oidc"
+      ],
+      "logoutUrl": "https://expense.contoso.example/signout-oidc",
+      "owners": [
+        "00000000-0000-0000-0000-0000000000c1",
+        "00000000-0000-0000-0000-0000000000c2"
+      ],
+      "groups": [
+        "expense-users"
+      ]
+    },
+    {
+      "key": "field",
+      "name": "Contoso field service app",
+      "protocol": "oidc",
+      "platform": "spa",
+      "redirectUris": [
+        "https://field.contoso.example/"
+      ],
+      "owners": [
+        "00000000-0000-0000-0000-0000000000c1",
+        "00000000-0000-0000-0000-0000000000c2"
+      ],
+      "groups": [
+        "field-users"
+      ]
+    },
+    {
+      "key": "partner-portal",
+      "name": "Contoso partner portal",
+      "protocol": "saml",
+      "identifier": "https://partners.contoso.example",
+      "replyUrls": [
+        "https://partners.contoso.example/saml/acs"
+      ],
+      "signOnUrl": "https://partners.contoso.example/",
+      "owners": [
+        "00000000-0000-0000-0000-0000000000c1",
+        "00000000-0000-0000-0000-0000000000c2"
+      ],
+      "groups": [
+        "partner-portal-guests"
+      ],
+      "guestsAllowed": true
+    }
+  ]
+}

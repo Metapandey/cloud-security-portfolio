@@ -1,0 +1,132 @@
+{
+  "exportedOn": "2026-12-01",
+  "farm": "adfs.contoso.example",
+  "relyingParties": [
+    {
+      "name": "Payroll",
+      "protocol": "saml",
+      "claimRules": [
+        "ldap-attributes",
+        "mfa-rule"
+      ],
+      "tokenEncryption": true,
+      "lastSignIn": "2026-11-30",
+      "signIns30d": 2100,
+      "uniqueUsers30d": 120,
+      "owner": "owner@contoso.example"
+    },
+    {
+      "name": "Contoso intranet",
+      "protocol": "saml",
+      "claimRules": [
+        "ldap-attributes"
+      ],
+      "tokenEncryption": false,
+      "lastSignIn": "2026-11-30",
+      "signIns30d": 9800,
+      "uniqueUsers30d": 380,
+      "owner": "owner@contoso.example"
+    },
+    {
+      "name": "Expense",
+      "protocol": "saml",
+      "claimRules": [
+        "ldap-attributes",
+        "group-to-role"
+      ],
+      "tokenEncryption": false,
+      "lastSignIn": "2026-11-29",
+      "signIns30d": 310,
+      "uniqueUsers30d": 22,
+      "owner": "owner@contoso.example"
+    },
+    {
+      "name": "Timesheet",
+      "protocol": "ws-fed",
+      "claimRules": [
+        "ldap-attributes"
+      ],
+      "tokenEncryption": false,
+      "lastSignIn": "2026-11-30",
+      "signIns30d": 1500,
+      "uniqueUsers30d": 45,
+      "owner": "owner@contoso.example"
+    },
+    {
+      "name": "HR reporting",
+      "protocol": "saml",
+      "claimRules": [
+        "ldap-attributes",
+        "custom-script"
+      ],
+      "tokenEncryption": false,
+      "lastSignIn": "2026-11-27",
+      "signIns30d": 95,
+      "uniqueUsers30d": 12,
+      "owner": "owner@contoso.example"
+    },
+    {
+      "name": "Partner extranet",
+      "protocol": "saml",
+      "claimRules": [
+        "ldap-attributes",
+        "ip-restriction"
+      ],
+      "tokenEncryption": false,
+      "lastSignIn": "2026-11-30",
+      "signIns30d": 880,
+      "uniqueUsers30d": 60,
+      "owner": "owner@contoso.example"
+    },
+    {
+      "name": "Old CRM",
+      "protocol": "saml",
+      "claimRules": [
+        "ldap-attributes",
+        "sql-attribute-store"
+      ],
+      "tokenEncryption": false,
+      "lastSignIn": "2026-11-28",
+      "signIns30d": 420,
+      "uniqueUsers30d": 30,
+      "owner": "owner@contoso.example"
+    },
+    {
+      "name": "Survey 2019",
+      "protocol": "saml",
+      "claimRules": [
+        "ldap-attributes"
+      ],
+      "tokenEncryption": false,
+      "lastSignIn": "2026-03-14",
+      "signIns30d": 0,
+      "uniqueUsers30d": 0,
+      "owner": "owner@contoso.example"
+    },
+    {
+      "name": "Facilities",
+      "protocol": "saml",
+      "claimRules": [
+        "ldap-attributes",
+        "issuance-authorization"
+      ],
+      "tokenEncryption": false,
+      "lastSignIn": "2026-11-26",
+      "signIns30d": 64,
+      "uniqueUsers30d": 8,
+      "owner": "owner@contoso.example"
+    },
+    {
+      "name": "Dev wiki",
+      "protocol": "ws-fed",
+      "claimRules": [
+        "ldap-attributes"
+      ],
+      "tokenEncryption": false,
+      "lastSignIn": "2026-11-02",
+      "signIns30d": 0,
+      "uniqueUsers30d": 0,
+      "owner": "owner@contoso.example"
+    }
+  ]
+}

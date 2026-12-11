@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-labelledby="t d" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+<title id="t">Project 21: SSO and application integration</title>
+<desc id="d">SAML and OIDC onboarding, SCIM provisioning, B2B guest governance and an AD FS exit plan, all checked against one sign-in standard</desc>
+
+<defs>
+  <linearGradient id="bgb21" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1120"/><stop offset="1" stop-color="#122340"/></linearGradient>
+  <linearGradient id="acb21" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
+  <radialGradient id="glowb21" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#a78bfa" stop-opacity="0.35"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
+  <pattern id="gridb21" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/></pattern>
+</defs>
+<rect width="1280" height="380" rx="22" fill="url(#bgb21)"/>
+<rect width="1280" height="380" rx="22" fill="url(#gridb21)"/>
+<circle cx="1110" cy="90" r="260" fill="url(#glowb21)"/>
+<rect x="0" y="0" width="1280" height="6" fill="url(#acb21)"/>
+<text x="64" y="66" font-size="16" font-weight="700" letter-spacing="2.5" fill="#a78bfa">PROJECT 21 OF 52   ·   IDENTITY</text>
+<text x="62" y="128" font-size="44" font-weight="700" fill="#f2f6fc">SSO and application</text>
+<text x="62" y="180" font-size="44" font-weight="700" fill="#f2f6fc">integration</text>
+<text x="64" y="236" font-size="22" fill="#a9b7cf">SAML and OIDC onboarding, SCIM provisioning, B2B guest</text>
+<text x="64" y="267" font-size="22" fill="#a9b7cf">governance and an AD FS exit plan, all checked against one</text>
+<text x="64" y="298" font-size="22" fill="#a9b7cf">sign-in standard</text>
+<rect x="64" y="304" width="241" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#a78bfa" stroke-opacity="0.55"/><text x="185" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Enterprise applications</text>
+<rect x="315" y="304" width="149" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#a78bfa" stroke-opacity="0.55"/><text x="390" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">SAML and OIDC</text>
+<rect x="474" y="304" width="186" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#a78bfa" stroke-opacity="0.55"/><text x="568" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">SCIM provisioning</text>
+<rect x="671" y="304" width="204" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#a78bfa" stroke-opacity="0.55"/><text x="773" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Cross-tenant access</text>
+<rect x="950" y="42" width="270" height="296" rx="18" fill="#000000" fill-opacity="0.28" stroke="#24395e"/>
+<text x="972" y="128" font-size="92" font-weight="800" fill="url(#acb21)">21</text>
+<text x="974" y="176" font-size="28" font-weight="700" fill="#f2f6fc">9</text><text x="1026" y="174" font-size="18" fill="#a9b7cf">scripts</text>
+<text x="974" y="210" font-size="28" font-weight="700" fill="#f2f6fc">6</text><text x="1026" y="208" font-size="18" fill="#a9b7cf">queries and policies</text>
+<text x="974" y="244" font-size="28" font-weight="700" fill="#f2f6fc">10</text><text x="1026" y="242" font-size="18" fill="#a9b7cf">runbooks and docs</text>
+<text x="974" y="320" font-size="15" fill="#6b7c99">34 files, synthetic data only</text>
+</svg>

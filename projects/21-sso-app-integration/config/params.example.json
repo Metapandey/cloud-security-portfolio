@@ -1,0 +1,19 @@
+{
+  "notificationEmail": "identity-ops@contoso.example",
+  "groups": {
+    "hr-portal-users": "00000000-0000-0000-0000-0000000000a1",
+    "expense-users": "00000000-0000-0000-0000-0000000000a2",
+    "field-users": "00000000-0000-0000-0000-0000000000a3",
+    "partner-portal-guests": "00000000-0000-0000-0000-0000000000a4"
+  },
+  "partners": [
+    {
+      "name": "Fabrikam",
+      "tenantId": "00000000-0000-0000-0000-0000000000b1",
+      "apps": [
+        "partner-portal"
+      ],
+      "trustMfa": false
+    }
+  ]
+}

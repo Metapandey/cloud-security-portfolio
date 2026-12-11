@@ -1,0 +1,64 @@
+{
+  "name": "Contoso application sign-in standard",
+  "protocols": {
+    "preferred": ["oidc", "saml"],
+    "legacy_needs_exception": ["password", "linked"]
+  },
+  "saml": {
+    "signing_algorithm": "SHA-256",
+    "certificate_lifetime_days": 1095,
+    "certificate_warn_days": 60,
+    "notification_emails_min": 1
+  },
+  "oidc": {
+    "allow_implicit_grant": false,
+    "secret_max_days": 180,
+    "secret_warn_days": 30,
+    "https_only": true,
+    "allow_localhost_http_in_lab": true,
+    "allow_wildcard_redirect": false
+  },
+  "assignment_required": true,
+  "owners_min": 2,
+  "direct_assignments_max": 5,
+  "stale_days": 90,
+  "conditional_access_required": true,
+  "scim": {
+    "scope": "assigned",
+    "matching_attribute_required": true,
+    "active_mapping_required": true,
+    "failure_rate_warn_percent": 5,
+    "failure_rate_high_percent": 20,
+    "token_max_age_days": 180,
+    "accidental_delete_threshold_required": true
+  },
+  "b2b": {
+    "guest_role": "restricted",
+    "invite_setting": "adminsAndGuestInviters",
+    "default_inbound": "blocked",
+    "partner_apps_must_be_named": true,
+    "guest_conditional_access_required": true,
+    "terms_of_use_for_sensitive_apps": true,
+    "partner_stale_days": 180
+  },
+  "adfs": {
+    "retire_if_no_sign_in_days": 90,
+    "waves": {
+      "1": "ready, fewer than 50 active users (pilot)",
+      "2": "ready, 50 or more active users",
+      "3": "needs claim or rule work",
+      "4": "blocked until the application changes"
+    },
+    "pilot_user_limit": 50,
+    "rule_equivalents": {
+      "ldap-attributes": "Map the attribute in Attributes and claims on the enterprise application",
+      "group-to-role": "Use app roles, or the groups claim limited to groups assigned to the application",
+      "mfa-rule": "Conditional Access policy targeting the application",
+      "ip-restriction": "Conditional Access policy with a named location",
+      "issuance-authorization": "Require user assignment and assign a group",
+      "sql-attribute-store": "No direct equivalent. Load the value into a directory or extension attribute first",
+      "custom-script": "Claims mapping policy or a custom claims provider. Check the application really needs the claim"
+    },
+    "unsupported_protocols": ["ws-fed"]
+  }
+}

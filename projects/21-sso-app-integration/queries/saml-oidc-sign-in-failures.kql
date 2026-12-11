@@ -1,0 +1,9 @@
+// The sign-in errors that point at an onboarding fault, by application, over the last 7 days.
+// 50011 reply URL mismatch, 50105 user not assigned, 700016 application not found in the tenant,
+// 7000215 invalid client secret, 7000222 client secret expired, 50146 application needs a signed request.
+SigninLogs
+| where TimeGenerated > ago(7d)
+| where ResultType in ("50011", "50105", "700016", "7000215", "7000222", "50146")
+| summarize Failures = count(), Users = dcount(UserPrincipalName), LastSeen = max(TimeGenerated)
+    by AppDisplayName, ResultType, ResultDescription
+| order by Failures desc

@@ -1,0 +1,6 @@
+// Which AD FS relying parties are still used, and by how many people. Needs the ADFSSignInLogs
+// diagnostic setting. adfs_plan.py reads the same numbers from an export (RETIRE, wave 1 and 2).
+ADFSSignInLogs
+| where TimeGenerated > ago(30d)
+| summarize SignIns = count(), Users = dcount(UserPrincipalName), LastSignIn = max(TimeGenerated) by ResourceDisplayName
+| order by SignIns desc

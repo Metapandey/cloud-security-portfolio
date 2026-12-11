@@ -1,0 +1,170 @@
+{
+  "exportedOn": "2026-12-01",
+  "apps": [
+    {
+      "app": "hr-portal",
+      "scope": "assigned",
+      "mappings": [
+        {
+          "source": "userPrincipalName",
+          "target": "userName",
+          "matching": true
+        },
+        {
+          "source": "objectId",
+          "target": "externalId",
+          "matching": false
+        },
+        {
+          "source": "accountEnabled",
+          "target": "active",
+          "matching": false
+        },
+        {
+          "source": "displayName",
+          "target": "displayName",
+          "matching": false
+        },
+        {
+          "source": "mail",
+          "target": "emails[type eq \"work\"].value",
+          "matching": false
+        }
+      ],
+      "quarantine": null,
+      "accidentalDeleteThreshold": 500,
+      "tokenAgeDays": 40,
+      "logSummary": {
+        "Create": {
+          "Success": 12,
+          "Failure": 0
+        },
+        "Update": {
+          "Success": 140,
+          "Failure": 2
+        },
+        "Disable": {
+          "Success": 3,
+          "Failure": 0
+        },
+        "Delete": {
+          "Success": 0,
+          "Failure": 0
+        }
+      },
+      "topErrors": [
+        {
+          "code": "DuplicateTargetEntries",
+          "count": 2,
+          "example": "Two users share one email in the target"
+        }
+      ]
+    },
+    {
+      "app": "crm-scim",
+      "scope": "all",
+      "mappings": [
+        {
+          "source": "userPrincipalName",
+          "target": "userName",
+          "matching": false
+        },
+        {
+          "source": "displayName",
+          "target": "displayName",
+          "matching": false
+        },
+        {
+          "source": "mail",
+          "target": "emails[type eq \"work\"].value",
+          "matching": false
+        }
+      ],
+      "quarantine": {
+        "status": "Quarantine",
+        "reason": "EncounteredEscrowProportionThreshold"
+      },
+      "accidentalDeleteThreshold": null,
+      "tokenAgeDays": 410,
+      "logSummary": {
+        "Create": {
+          "Success": 40,
+          "Failure": 31
+        },
+        "Update": {
+          "Success": 70,
+          "Failure": 38
+        },
+        "Disable": {
+          "Success": 0,
+          "Failure": 0
+        },
+        "Delete": {
+          "Success": 0,
+          "Failure": 0
+        }
+      },
+      "topErrors": [
+        {
+          "code": "InvalidAuthenticationToken",
+          "count": 69,
+          "example": "The target rejected the secret token"
+        },
+        {
+          "code": "DuplicateTargetEntries",
+          "count": 0,
+          "example": ""
+        }
+      ]
+    },
+    {
+      "app": "learning-scim",
+      "scope": "assigned",
+      "mappings": [
+        {
+          "source": "userPrincipalName",
+          "target": "userName",
+          "matching": true
+        },
+        {
+          "source": "accountEnabled",
+          "target": "active",
+          "matching": false
+        },
+        {
+          "source": "displayName",
+          "target": "displayName",
+          "matching": false
+        }
+      ],
+      "quarantine": null,
+      "accidentalDeleteThreshold": 200,
+      "tokenAgeDays": 120,
+      "logSummary": {
+        "Create": {
+          "Success": 20,
+          "Failure": 2
+        },
+        "Update": {
+          "Success": 55,
+          "Failure": 6
+        },
+        "Disable": {
+          "Success": 2,
+          "Failure": 0
+        },
+        "Delete": {
+          "Success": 1,
+          "Failure": 0
+        }
+      },
+      "topErrors": [
+        {
+          "code": "InvalidAttributeValue",
+          "count": 8,
+          "example": "displayName exceeds the target limit"
+        }
+      ]
+    }
+  ]
+}

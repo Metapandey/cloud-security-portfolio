@@ -1,0 +1,87 @@
+{
+  "exportedOn": "2026-12-01",
+  "tenant": {
+    "allowInvitesFrom": "everyone",
+    "guestUserRole": "limited",
+    "domainRestriction": "none"
+  },
+  "defaultInbound": {
+    "users": "allowed",
+    "apps": "allowed"
+  },
+  "partners": [
+    {
+      "name": "Fabrikam",
+      "domain": "fabrikam.example",
+      "tenantId": "00000000-0000-0000-0000-0000000000b1",
+      "apps": [
+        "partner-portal"
+      ],
+      "trustMfa": true,
+      "lastGuestSignIn": "2026-11-20"
+    },
+    {
+      "name": "Tailspin",
+      "domain": "tailspin.example",
+      "tenantId": "00000000-0000-0000-0000-0000000000b2",
+      "apps": "all",
+      "trustMfa": false,
+      "lastGuestSignIn": "2026-11-02"
+    },
+    {
+      "name": "Litware",
+      "domain": "litware.example",
+      "tenantId": "00000000-0000-0000-0000-0000000000b3",
+      "apps": [
+        "partner-portal"
+      ],
+      "trustMfa": false,
+      "lastGuestSignIn": "2026-02-01"
+    }
+  ],
+  "apps": [
+    {
+      "name": "partner-portal",
+      "guests": 12,
+      "sensitive": false,
+      "guestCaPolicy": true,
+      "termsOfUse": false
+    },
+    {
+      "name": "finance-erp",
+      "guests": 3,
+      "sensitive": true,
+      "guestCaPolicy": false,
+      "termsOfUse": false
+    },
+    {
+      "name": "team-wiki",
+      "guests": 25,
+      "sensitive": false,
+      "guestCaPolicy": false,
+      "termsOfUse": false
+    }
+  ],
+  "guestDomains": [
+    {
+      "domain": "fabrikam.example",
+      "guests": 9
+    },
+    {
+      "domain": "tailspin.example",
+      "guests": 6
+    },
+    {
+      "domain": "litware.example",
+      "guests": 2
+    },
+    {
+      "domain": "adatum.example",
+      "guests": 4
+    },
+    {
+      "domain": "wingtip.example",
+      "guests": 1
+    }
+  ]
+}

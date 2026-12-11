@@ -1,0 +1,422 @@
+{
+  "exportedOn": "2026-12-01",
+  "tenant": "contoso.example",
+  "apps": [
+    {
+      "key": "hr-portal",
+      "name": "HR portal",
+      "protocol": "saml",
+      "sensitive": true,
+      "assignmentRequired": true,
+      "owners": [
+        "a.owner@contoso.example",
+        "b.owner@contoso.example"
+      ],
+      "redirectUris": [],
+      "implicitGrant": false,
+      "credentials": [],
+      "samlSigning": {
+        "algorithm": "SHA-256",
+        "expires": "2026-12-20"
+      },
+      "notificationEmails": [
+        "identity-ops@contoso.example"
+      ],
+      "caPolicies": 2,
+      "directAssignments": 0,
+      "groupAssignments": 2,
+      "lastSignIn": "2026-11-30",
+      "supportsModern": false,
+      "guestsAssigned": 0,
+      "exception": null
+    },
+    {
+      "key": "payroll",
+      "name": "Payroll",
+      "protocol": "saml",
+      "sensitive": true,
+      "assignmentRequired": true,
+      "owners": [
+        "a.owner@contoso.example"
+      ],
+      "redirectUris": [],
+      "implicitGrant": false,
+      "credentials": [],
+      "samlSigning": {
+        "algorithm": "SHA-1",
+        "expires": "2026-11-10"
+      },
+      "notificationEmails": [],
+      "caPolicies": 2,
+      "directAssignments": 0,
+      "groupAssignments": 2,
+      "lastSignIn": "2026-11-30",
+      "supportsModern": false,
+      "guestsAssigned": 0,
+      "exception": null
+    },
+    {
+      "key": "expense",
+      "name": "Expense app",
+      "protocol": "oidc",
+      "sensitive": false,
+      "assignmentRequired": true,
+      "owners": [
+        "a.owner@contoso.example",
+        "b.owner@contoso.example"
+      ],
+      "redirectUris": [
+        "https://expense.contoso.example/signin-oidc"
+      ],
+      "implicitGrant": false,
+      "credentials": [
+        {
+          "type": "secret",
+          "expires": "2027-03-01",
+          "lifetimeDays": 730
+        }
+      ],
+      "samlSigning": null,
+      "notificationEmails": [],
+      "caPolicies": 2,
+      "directAssignments": 0,
+      "groupAssignments": 2,
+      "lastSignIn": "2026-11-30",
+      "supportsModern": false,
+      "guestsAssigned": 0,
+      "exception": null
+    },
+    {
+      "key": "field",
+      "name": "Field service app",
+      "protocol": "oidc",
+      "sensitive": false,
+      "assignmentRequired": true,
+      "owners": [
+        "a.owner@contoso.example",
+        "b.owner@contoso.example"
+      ],
+      "redirectUris": [
+        "http://field.contoso.example/"
+      ],
+      "implicitGrant": true,
+      "credentials": [],
+      "samlSigning": null,
+      "notificationEmails": [],
+      "caPolicies": 2,
+      "directAssignments": 0,
+      "groupAssignments": 2,
+      "lastSignIn": "2026-11-30",
+      "supportsModern": false,
+      "guestsAssigned": 0,
+      "exception": null
+    },
+    {
+      "key": "crm",
+      "name": "CRM",
+      "protocol": "oidc",
+      "sensitive": true,
+      "assignmentRequired": true,
+      "owners": [
+        "a.owner@contoso.example",
+        "b.owner@contoso.example"
+      ],
+      "redirectUris": [
+        "https://crm.contoso.example/auth/callback"
+      ],
+      "implicitGrant": false,
+      "credentials": [
+        {
+          "type": "secret",
+          "expires": "2026-11-25",
+          "lifetimeDays": 180
+        }
+      ],
+      "samlSigning": null,
+      "notificationEmails": [],
+      "caPolicies": 0,
+      "directAssignments": 0,
+      "groupAssignments": 2,
+      "lastSignIn": "2026-11-30",
+      "supportsModern": false,
+      "guestsAssigned": 0,
+      "exception": null
+    },
+    {
+      "key": "wiki",
+      "name": "Team wiki",
+      "protocol": "saml",
+      "sensitive": false,
+      "assignmentRequired": false,
+      "owners": [
+        "a.owner@contoso.example",
+        "b.owner@contoso.example"
+      ],
+      "redirectUris": [],
+      "implicitGrant": false,
+      "credentials": [],
+      "samlSigning": {
+        "algorithm": "SHA-256",
+        "expires": "2028-06-01"
+      },
+      "notificationEmails": [
+        "identity-ops@contoso.example"
+      ],
+      "caPolicies": 2,
+      "directAssignments": 9,
+      "groupAssignments": 0,
+      "lastSignIn": "2026-11-30",
+      "supportsModern": false,
+      "guestsAssigned": 0,
+      "exception": null
+    },
+    {
+      "key": "timesheet",
+      "name": "Timesheet",
+      "protocol": "password",
+      "sensitive": false,
+      "assignmentRequired": true,
+      "owners": [
+        "a.owner@contoso.example",
+        "b.owner@contoso.example"
+      ],
+      "redirectUris": [],
+      "implicitGrant": false,
+      "credentials": [],
+      "samlSigning": null,
+      "notificationEmails": [],
+      "caPolicies": 2,
+      "directAssignments": 4,
+      "groupAssignments": 2,
+      "lastSignIn": "2026-04-02",
+      "supportsModern": true,
+      "guestsAssigned": 0,
+      "exception": null
+    },
+    {
+      "key": "partner-portal",
+      "name": "Partner portal",
+      "protocol": "saml",
+      "sensitive": false,
+      "assignmentRequired": true,
+      "owners": [
+        "a.owner@contoso.example",
+        "b.owner@contoso.example"
+      ],
+      "redirectUris": [],
+      "implicitGrant": false,
+      "credentials": [],
+      "samlSigning": {
+        "algorithm": "SHA-256",
+        "expires": "2028-01-15"
+      },
+      "notificationEmails": [
+        "identity-ops@contoso.example"
+      ],
+      "caPolicies": 1,
+      "directAssignments": 0,
+      "groupAssignments": 2,
+      "lastSignIn": "2026-11-30",
+      "supportsModern": false,
+      "guestsAssigned": 12,
+      "exception": null
+    },
+    {
+      "key": "finance-erp",
+      "name": "Finance ERP",
+      "protocol": "saml",
+      "sensitive": true,
+      "assignmentRequired": false,
+      "owners": [],
+      "redirectUris": [],
+      "implicitGrant": false,
+      "credentials": [],
+      "samlSigning": {
+        "algorithm": "SHA-256",
+        "expires": "2028-03-10"
+      },
+      "notificationEmails": [
+        "identity-ops@contoso.example"
+      ],
+      "caPolicies": 2,
+      "directAssignments": 0,
+      "groupAssignments": 2,
+      "lastSignIn": "2026-11-30",
+      "supportsModern": false,
+      "guestsAssigned": 3,
+      "exception": null
+    },
+    {
+      "key": "intranet",
+      "name": "Intranet",
+      "protocol": "linked",
+      "sensitive": false,
+      "assignmentRequired": true,
+      "owners": [
+        "a.owner@contoso.example",
+        "b.owner@contoso.example"
+      ],
+      "redirectUris": [],
+      "implicitGrant": false,
+      "credentials": [],
+      "samlSigning": null,
+      "notificationEmails": [],
+      "caPolicies": 2,
+      "directAssignments": 0,
+      "groupAssignments": 2,
+      "lastSignIn": "2026-11-30",
+      "supportsModern": false,
+      "guestsAssigned": 0,
+      "exception": "EX-014"
+    },
+    {
+      "key": "helpdesk",
+      "name": "Help desk",
+      "protocol": "oidc",
+      "sensitive": false,
+      "assignmentRequired": true,
+      "owners": [
+        "a.owner@contoso.example",
+        "b.owner@contoso.example"
+      ],
+      "redirectUris": [
+        "https://*.helpdesk.contoso.example/callback"
+      ],
+      "implicitGrant": false,
+      "credentials": [
+        {
+          "type": "certificate",
+          "expires": "2027-09-01",
+          "lifetimeDays": 365
+        }
+      ],
+      "samlSigning": null,
+      "notificationEmails": [],
+      "caPolicies": 2,
+      "directAssignments": 0,
+      "groupAssignments": 2,
+      "lastSignIn": "2026-11-30",
+      "supportsModern": false,
+      "guestsAssigned": 0,
+      "exception": null
+    },
+    {
+      "key": "learning",
+      "name": "Learning platform",
+      "protocol": "saml",
+      "sensitive": false,
+      "assignmentRequired": true,
+      "owners": [
+        "a.owner@contoso.example",
+        "b.owner@contoso.example"
+      ],
+      "redirectUris": [],
+      "implicitGrant": false,
+      "credentials": [],
+      "samlSigning": {
+        "algorithm": "SHA-256",
+        "expires": "2028-05-20"
+      },
+      "notificationEmails": [
+        "identity-ops@contoso.example"
+      ],
+      "caPolicies": 2,
+      "directAssignments": 0,
+      "groupAssignments": 2,
+      "lastSignIn": "2026-11-30",
+      "supportsModern": false,
+      "guestsAssigned": 0,
+      "exception": null
+    },
+    {
+      "key": "survey",
+      "name": "Old survey tool",
+      "protocol": "saml",
+      "sensitive": false,
+      "assignmentRequired": true,
+      "owners": [
+        "a.owner@contoso.example",
+        "b.owner@contoso.example"
+      ],
+      "redirectUris": [],
+      "implicitGrant": false,
+      "credentials": [],
+      "samlSigning": {
+        "algorithm": "SHA-256",
+        "expires": "2027-08-30"
+      },
+      "notificationEmails": [
+        "identity-ops@contoso.example"
+      ],
+      "caPolicies": 2,
+      "directAssignments": 0,
+      "groupAssignments": 2,
+      "lastSignIn": "2026-02-10",
+      "supportsModern": false,
+      "guestsAssigned": 0,
+      "exception": null
+    },
+    {
+      "key": "dev-sandbox",
+      "name": "Dev sandbox",
+      "protocol": "oidc",
+      "sensitive": false,
+      "assignmentRequired": true,
+      "owners": [
+        "a.owner@contoso.example",
+        "b.owner@contoso.example"
+      ],
+      "redirectUris": [
+        "http://localhost:5000/signin-oidc"
+      ],
+      "implicitGrant": false,
+      "credentials": [
+        {
+          "type": "certificate",
+          "expires": "2027-06-01",
+          "lifetimeDays": 365
+        }
+      ],
+      "samlSigning": null,
+      "notificationEmails": [],
+      "caPolicies": 2,
+      "directAssignments": 0,
+      "groupAssignments": 2,
+      "lastSignIn": "2026-11-30",
+      "supportsModern": false,
+      "guestsAssigned": 0,
+      "exception": null
+    },
+    {
+      "key": "reporting",
+      "name": "Reporting portal",
+      "protocol": "oidc",
+      "sensitive": false,
+      "assignmentRequired": true,
+      "owners": [
+        "a.owner@contoso.example",
+        "b.owner@contoso.example"
+      ],
+      "redirectUris": [
+        "https://reports.contoso.example/signin-oidc"
+      ],
+      "implicitGrant": false,
+      "credentials": [
+        {
+          "type": "secret",
+          "expires": "2026-12-15",
+          "lifetimeDays": 180
+        }
+      ],
+      "samlSigning": null,
+      "notificationEmails": [],
+      "caPolicies": 2,
+      "directAssignments": 0,
+      "groupAssignments": 2,
+      "lastSignIn": "2026-11-30",
+      "supportsModern": false,
+      "guestsAssigned": 0,
+      "exception": null
+    }
+  ]
+}

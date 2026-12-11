@@ -1,0 +1,7 @@
+// Provisioning operations that failed or were skipped in the last 7 days, by application and action.
+// scim_check.py (SC-05) applies the failure rate limits to an export of the same numbers.
+AADProvisioningLogs
+| where TimeGenerated > ago(7d)
+| where ResultType != "Success"
+| summarize Operations = count(), LastSeen = max(TimeGenerated) by tostring(ServicePrincipal.displayName), Action, ResultType
+| order by Operations desc

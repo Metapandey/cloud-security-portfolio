@@ -1,0 +1,9 @@
+// Who changed single sign-on settings, credentials, owners or assignments in the last 30 days.
+AuditLogs
+| where TimeGenerated > ago(30d)
+| where OperationName in ("Update application", "Update service principal", "Update application - Certificates and secrets management",
+    "Add owner to application", "Add owner to service principal", "Add app role assignment to service principal",
+    "Remove app role assignment from service principal", "Consent to application")
+| extend Actor = tostring(InitiatedBy.user.userPrincipalName), App = tostring(TargetResources[0].displayName)
+| project TimeGenerated, OperationName, Actor, App, Result
+| order by TimeGenerated desc
