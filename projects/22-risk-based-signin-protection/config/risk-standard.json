@@ -1,0 +1,86 @@
+{
+  "_note": "Example standard for risk-based sign-in protection. All GUIDs are placeholders.",
+  "breakglass_group": "00000000-0000-0000-0000-0000000000b0",
+  "rings": [
+    {
+      "ring": 0,
+      "name": "IT team",
+      "group": "00000000-0000-0000-0000-0000000000a0"
+    },
+    {
+      "ring": 1,
+      "name": "Pilot users",
+      "group": "00000000-0000-0000-0000-0000000000a1"
+    },
+    {
+      "ring": 2,
+      "name": "First staff wave",
+      "group": "00000000-0000-0000-0000-0000000000a2"
+    },
+    {
+      "ring": 3,
+      "name": "Everyone",
+      "group": null
+    }
+  ],
+  "response_ladder": {
+    "sign_in_risk": {
+      "low": "allow and log",
+      "medium": "require MFA",
+      "high": "require MFA, block for admins"
+    },
+    "user_risk": {
+      "low": "allow and log",
+      "medium": "queue for triage, no prompt",
+      "high": "require MFA and secure password change, block for admins"
+    }
+  },
+  "readiness": {
+    "min_mfa_registered_pct": 98,
+    "min_sspr_registered_pct": 98,
+    "weak_admin_methods": [
+      "sms",
+      "voice",
+      "email"
+    ]
+  },
+  "gate": {
+    "min_days": 14,
+    "min_evaluated": 1000,
+    "max_prompt_rate_pct": 5.0,
+    "max_blocked_business_users": 0
+  },
+  "triage": {
+    "sla_hours": {
+      "confirm_compromised": 1,
+      "investigate": 4,
+      "support_callback": 24,
+      "wait": 168
+    },
+    "travel_grace_days": 2,
+    "new_device_grace_days": 7,
+    "always_investigate_types": [
+      "admin",
+      "breakglass"
+    ],
+    "compromise_event_types": [
+      "leakedCredentials",
+      "maliciousIPAddress",
+      "attackerinTheMiddle",
+      "anomalousToken",
+      "tokenIssuerAnomaly",
+      "mcasImpossibleTravel",
+      "passwordSpray"
+    ],
+    "explainable_event_types": [
+      "unfamiliarFeatures",
+      "anonymizedIPAddress",
+      "unlikelyTravel",
+      "newCountry"
+    ]
+  },
+  "change_rules": {
+    "report_only_max_days": 45,
+    "enforce_needs_change_record": true
+  }
+}

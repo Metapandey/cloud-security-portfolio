@@ -1,0 +1,9 @@
+// Sign-ins that stopped because the user had no usable method for the control asked of them.
+// 50072 user must enrol for MFA, 50074 strong authentication required, 50079 user must enrol for MFA.
+// A rising count after a ring is switched on means the readiness check was skipped or is out of date.
+SigninLogs
+| where TimeGenerated > ago(7d)
+| where ResultType in ("50072", "50074", "50079")
+| where RiskLevelDuringSignIn in ("medium", "high") or RiskLevelAggregated in ("medium", "high")
+| summarize Failures = count(), LastSeen = max(TimeGenerated) by UserPrincipalName, ResultType, ResultDescription
+| order by Failures desc

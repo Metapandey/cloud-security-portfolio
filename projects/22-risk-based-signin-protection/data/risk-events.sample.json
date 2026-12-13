@@ -1,0 +1,218 @@
+[
+ {
+  "upn": "maria.silva@contoso.example",
+  "userType": "member",
+  "riskLevel": "high",
+  "riskState": "atRisk",
+  "riskDetail": "none",
+  "events": [
+   {
+    "type": "leakedCredentials",
+    "level": "high",
+    "time": "2026-12-01",
+    "ip": "203.0.113.50",
+    "country": "US",
+    "mfa_completed": false,
+    "signin_succeeded": false
+   }
+  ]
+ },
+ {
+  "upn": "j.okafor@contoso.example",
+  "userType": "member",
+  "riskLevel": "medium",
+  "riskState": "atRisk",
+  "riskDetail": "none",
+  "events": [
+   {
+    "type": "unlikelyTravel",
+    "level": "medium",
+    "time": "2026-11-30",
+    "ip": "203.0.113.77",
+    "country": "DE",
+    "mfa_completed": true,
+    "signin_succeeded": true
+   }
+  ]
+ },
+ {
+  "upn": "p.nguyen@contoso.example",
+  "userType": "member",
+  "riskLevel": "medium",
+  "riskState": "atRisk",
+  "riskDetail": "none",
+  "events": [
+   {
+    "type": "anonymizedIPAddress",
+    "level": "medium",
+    "time": "2026-12-01",
+    "ip": "198.51.100.14",
+    "country": "NL",
+    "mfa_completed": true,
+    "signin_succeeded": true
+   }
+  ]
+ },
+ {
+  "upn": "a.khan@contoso.example",
+  "userType": "member",
+  "riskLevel": "medium",
+  "riskState": "remediated",
+  "riskDetail": "userPassedMFADrivenByRiskBasedPolicy",
+  "events": [
+   {
+    "type": "unfamiliarFeatures",
+    "level": "medium",
+    "time": "2026-11-30",
+    "ip": "203.0.113.90",
+    "country": "FR",
+    "mfa_completed": true,
+    "signin_succeeded": true
+   }
+  ]
+ },
+ {
+  "upn": "admin.lee@contoso.example",
+  "userType": "admin",
+  "riskLevel": "medium",
+  "riskState": "atRisk",
+  "riskDetail": "none",
+  "events": [
+   {
+    "type": "unfamiliarFeatures",
+    "level": "medium",
+    "time": "2026-12-01",
+    "ip": "203.0.113.61",
+    "country": "CA",
+    "mfa_completed": true,
+    "signin_succeeded": true
+   }
+  ]
+ },
+ {
+  "upn": "s.martin@contoso.example",
+  "userType": "member",
+  "riskLevel": "high",
+  "riskState": "atRisk",
+  "riskDetail": "none",
+  "events": [
+   {
+    "type": "maliciousIPAddress",
+    "level": "high",
+    "time": "2026-12-01",
+    "ip": "203.0.113.200",
+    "country": "RO",
+    "mfa_completed": false,
+    "signin_succeeded": true
+   },
+   {
+    "type": "unfamiliarFeatures",
+    "level": "medium",
+    "time": "2026-12-01",
+    "ip": "203.0.113.200",
+    "country": "RO",
+    "mfa_completed": false,
+    "signin_succeeded": true
+   }
+  ]
+ },
+ {
+  "upn": "t.brown@contoso.example",
+  "userType": "member",
+  "riskLevel": "low",
+  "riskState": "atRisk",
+  "riskDetail": "none",
+  "events": [
+   {
+    "type": "unfamiliarFeatures",
+    "level": "low",
+    "time": "2026-12-01",
+    "ip": "203.0.113.31",
+    "country": "GB",
+    "mfa_completed": true,
+    "signin_succeeded": true
+   }
+  ]
+ },
+ {
+  "upn": "c.davies@contoso.example",
+  "userType": "member",
+  "riskLevel": "medium",
+  "riskState": "atRisk",
+  "riskDetail": "none",
+  "events": [
+   {
+    "type": "unfamiliarFeatures",
+    "level": "medium",
+    "time": "2026-11-30",
+    "ip": "203.0.113.120",
+    "country": "BR",
+    "mfa_completed": true,
+    "signin_succeeded": true
+   },
+   {
+    "type": "anonymizedIPAddress",
+    "level": "medium",
+    "time": "2026-12-01",
+    "ip": "203.0.113.121",
+    "country": "VN",
+    "mfa_completed": true,
+    "signin_succeeded": true
+   }
+  ]
+ },
+ {
+  "upn": "breakglass-01@contoso.example",
+  "userType": "breakglass",
+  "riskLevel": "medium",
+  "riskState": "atRisk",
+  "riskDetail": "none",
+  "events": [
+   {
+    "type": "unfamiliarFeatures",
+    "level": "medium",
+    "time": "2026-12-01",
+    "ip": "203.0.113.140",
+    "country": "US",
+    "mfa_completed": true,
+    "signin_succeeded": true
+   }
+  ]
+ },
+ {
+  "upn": "l.wong@contoso.example",
+  "userType": "member",
+  "riskLevel": "high",
+  "riskState": "atRisk",
+  "riskDetail": "none",
+  "events": [
+   {
+    "type": "unlikelyTravel",
+    "level": "high",
+    "time": "2026-12-01",
+    "ip": "203.0.113.151",
+    "country": "SG",
+    "mfa_completed": true,
+    "signin_succeeded": true
+   }
+  ]
+ },
+ {
+  "upn": "r.patel@contoso.example",
+  "userType": "member",
+  "riskLevel": "high",
+  "riskState": "atRisk",
+  "riskDetail": "none",
+  "events": [
+   {
+    "type": "passwordSpray",
+    "level": "high",
+    "time": "2026-11-30",
+    "ip": "203.0.113.160",
+    "country": "RU",
+    "mfa_completed": false,
+    "signin_succeeded": false
+   }
+  ]
+ }
+]

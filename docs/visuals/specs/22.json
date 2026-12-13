@@ -1,0 +1,21 @@
+{
+  "id": "22",
+  "folder": "22-risk-based-signin-protection",
+  "title": "Risk-based sign-in protection",
+  "tagline": "Entra ID Protection and Conditional Access staged responses: MFA, self-remediation, password change or block, with a support desk path for false positives",
+  "tools": ["Entra ID Protection", "Conditional Access", "MFA and SSPR", "Microsoft Graph", "KQL", "Python"],
+  "steps": [
+    {"title": "Define the response ladder", "summary": "What happens at each risk level, and for whom",
+     "body": "Follow `runbooks/01-define-the-response-ladder.md`. Agree the ladder, the break-glass group, the rings and the support desk SLAs with the security lead.\n\n```bash\npython3 scripts/policy_lint.py config/risk-standard.json policies\n```\n\n**Done when:** the standard is signed off, the lint shows no findings and the desk has the callback script."},
+    {"title": "Stage in report-only", "summary": "Ring by ring, 14 days each, read with the gate",
+     "body": "Follow `runbooks/02-stage-in-report-only.md`. Render ring 0, read the dry run, apply, and move up a ring every 14 days.\n\n```bash\npython3 scripts/render_policies.py params.json --ring 0 --out build\n./scripts/deploy-policies.sh build\n./scripts/deploy-policies.sh build --apply\npython3 scripts/rollout_gate.py config/risk-standard.json exports/report-only-results.json\n```\n\n**Done when:** every ring you want to enforce shows GO and nobody in the would-fail list has a business need."},
+    {"title": "Check self-remediation readiness", "summary": "MFA, SSPR and password writeback",
+     "body": "Follow `runbooks/03-self-remediation-readiness.md`. Export the registration report and fix every user who could not clear their own risk.\n\n```bash\npython3 scripts/readiness_check.py config/risk-standard.json exports/auth-methods.json\n```\n\n**Done when:** the ring has no RD-01 or RD-02 finding and coverage meets the standard."},
+    {"title": "Run the support desk path", "summary": "Triage, callback, dismiss or escalate",
+     "body": "Follow `runbooks/04-support-desk-false-positives.md`. Sort the risky users, call back the explained ones and send the rest to an analyst.\n\n```bash\npython3 scripts/triage.py config/risk-standard.json exports/risky-users.json exports/context.json\n```\n\n**Done when:** every case has a record and no high risk user was dismissed on context alone."},
+    {"title": "Enforce and keep a way back", "summary": "Change record, break-glass test, rollback to report-only",
+     "body": "Follow `runbooks/05-enforce-and-roll-back.md`. Enforce one ring with a change record and watch the first day.\n\n```bash\npython3 scripts/render_policies.py params.json --ring 1 --state enabled --change-record CHG-0042 --out build\nCHANGE_RECORD=CHG-0042 ./scripts/deploy-policies.sh build --apply\n```\n\n**Done when:** the ring has run a week with no stuck user and the change record is closed."},
+    {"title": "Review and tune weekly", "summary": "Lint, readiness, detection types and dismissals",
+     "body": "Follow `runbooks/06-weekly-review-and-tuning.md`. Run the lint on a fresh policy export and read the dismissal and detection queries.\n\n```bash\npython3 scripts/policy_lint.py config/risk-standard.json exports/ca-policies.json\n```\n\n**Done when:** the weekly run takes under an hour and no open risky user is without an owner."}
+  ]
+}

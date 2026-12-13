@@ -1,0 +1,9 @@
+// Sign-ins blocked by a CA-22 policy (53003 means blocked by Conditional Access). For admins this
+// is the intended result. For anyone else, find out whether the risk was real before unblocking.
+SigninLogs
+| where TimeGenerated > ago(7d)
+| where ResultType == "53003"
+| mv-expand Policy = ConditionalAccessPolicies
+| where tostring(Policy.displayName) startswith "CA-22" and tostring(Policy.result) == "failure"
+| project TimeGenerated, UserPrincipalName, AppDisplayName, IPAddress, Location, RiskLevelDuringSignIn, RiskLevelAggregated, PolicyName = tostring(Policy.displayName)
+| order by TimeGenerated desc

@@ -1,0 +1,10 @@
+// Sign-ins by risk level during sign-in and what the user had to do, last 14 days.
+// Run this before enforcing anything. A large medium count means MFA prompts, so check the numbers.
+SigninLogs
+| where TimeGenerated > ago(14d)
+| where RiskLevelDuringSignIn in ("low", "medium", "high")
+| summarize SignIns = count(), Users = dcount(UserPrincipalName),
+    CompletedMfa = countif(AuthenticationRequirement == "multiFactorAuthentication" and ResultType == "0"),
+    Failed = countif(ResultType != "0")
+    by RiskLevelDuringSignIn, bin(TimeGenerated, 1d)
+| order by TimeGenerated desc, RiskLevelDuringSignIn asc

@@ -1,0 +1,1018 @@
+{
+ "daily": [
+  {
+   "date": "2026-11-09",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 2
+  },
+  {
+   "date": "2026-11-10",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 1
+  },
+  {
+   "date": "2026-11-11",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 2
+  },
+  {
+   "date": "2026-11-12",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 1
+  },
+  {
+   "date": "2026-11-13",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 2
+  },
+  {
+   "date": "2026-11-14",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 2
+  },
+  {
+   "date": "2026-11-15",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 1
+  },
+  {
+   "date": "2026-11-16",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 2
+  },
+  {
+   "date": "2026-11-17",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 1
+  },
+  {
+   "date": "2026-11-18",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 2
+  },
+  {
+   "date": "2026-11-19",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 2
+  },
+  {
+   "date": "2026-11-20",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 1
+  },
+  {
+   "date": "2026-11-21",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 2
+  },
+  {
+   "date": "2026-11-22",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 1
+  },
+  {
+   "date": "2026-11-23",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 2
+  },
+  {
+   "date": "2026-11-09",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 8
+  },
+  {
+   "date": "2026-11-10",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 7
+  },
+  {
+   "date": "2026-11-11",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 9
+  },
+  {
+   "date": "2026-11-12",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 8
+  },
+  {
+   "date": "2026-11-13",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 6
+  },
+  {
+   "date": "2026-11-14",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 8
+  },
+  {
+   "date": "2026-11-15",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 7
+  },
+  {
+   "date": "2026-11-16",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 9
+  },
+  {
+   "date": "2026-11-17",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 8
+  },
+  {
+   "date": "2026-11-18",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 6
+  },
+  {
+   "date": "2026-11-19",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 8
+  },
+  {
+   "date": "2026-11-20",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 7
+  },
+  {
+   "date": "2026-11-21",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 9
+  },
+  {
+   "date": "2026-11-22",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 8
+  },
+  {
+   "date": "2026-11-23",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 6
+  },
+  {
+   "date": "2026-11-09",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 70
+  },
+  {
+   "date": "2026-11-10",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 64
+  },
+  {
+   "date": "2026-11-11",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 72
+  },
+  {
+   "date": "2026-11-12",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 66
+  },
+  {
+   "date": "2026-11-13",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 60
+  },
+  {
+   "date": "2026-11-14",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 70
+  },
+  {
+   "date": "2026-11-15",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 64
+  },
+  {
+   "date": "2026-11-16",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 72
+  },
+  {
+   "date": "2026-11-17",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 66
+  },
+  {
+   "date": "2026-11-18",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 60
+  },
+  {
+   "date": "2026-11-19",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 70
+  },
+  {
+   "date": "2026-11-20",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 64
+  },
+  {
+   "date": "2026-11-21",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 72
+  },
+  {
+   "date": "2026-11-22",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 66
+  },
+  {
+   "date": "2026-11-18",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 3,
+   "evaluated": 2000,
+   "prompted": 30
+  },
+  {
+   "date": "2026-11-19",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 3,
+   "evaluated": 2000,
+   "prompted": 26
+  },
+  {
+   "date": "2026-11-20",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 3,
+   "evaluated": 2000,
+   "prompted": 28
+  },
+  {
+   "date": "2026-11-21",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 3,
+   "evaluated": 2000,
+   "prompted": 31
+  },
+  {
+   "date": "2026-11-22",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 3,
+   "evaluated": 2000,
+   "prompted": 25
+  },
+  {
+   "date": "2026-11-23",
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 3,
+   "evaluated": 2000,
+   "prompted": 30
+  },
+  {
+   "date": "2026-11-09",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-10",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-11",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 1
+  },
+  {
+   "date": "2026-11-12",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-13",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-14",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-15",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-16",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 1
+  },
+  {
+   "date": "2026-11-17",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-18",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-19",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-20",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-21",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 1
+  },
+  {
+   "date": "2026-11-22",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-23",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-09",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 1
+  },
+  {
+   "date": "2026-11-10",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-11",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-12",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 1
+  },
+  {
+   "date": "2026-11-13",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-14",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 1
+  },
+  {
+   "date": "2026-11-15",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-16",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-17",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 1
+  },
+  {
+   "date": "2026-11-18",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-19",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 1
+  },
+  {
+   "date": "2026-11-20",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-21",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-22",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 1
+  },
+  {
+   "date": "2026-11-23",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 1,
+   "evaluated": 400,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-09",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 2
+  },
+  {
+   "date": "2026-11-10",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 1
+  },
+  {
+   "date": "2026-11-11",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-12",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 1
+  },
+  {
+   "date": "2026-11-13",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 3
+  },
+  {
+   "date": "2026-11-14",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 2
+  },
+  {
+   "date": "2026-11-15",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 1
+  },
+  {
+   "date": "2026-11-16",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-17",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 1
+  },
+  {
+   "date": "2026-11-18",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 3
+  },
+  {
+   "date": "2026-11-19",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 2
+  },
+  {
+   "date": "2026-11-20",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 1
+  },
+  {
+   "date": "2026-11-21",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-22",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 1
+  },
+  {
+   "date": "2026-11-23",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 2,
+   "evaluated": 900,
+   "prompted": 3
+  },
+  {
+   "date": "2026-11-09",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 3,
+   "evaluated": 2000,
+   "prompted": 4
+  },
+  {
+   "date": "2026-11-10",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 3,
+   "evaluated": 2000,
+   "prompted": 3
+  },
+  {
+   "date": "2026-11-11",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 3,
+   "evaluated": 2000,
+   "prompted": 5
+  },
+  {
+   "date": "2026-11-12",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 3,
+   "evaluated": 2000,
+   "prompted": 2
+  },
+  {
+   "date": "2026-11-13",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 3,
+   "evaluated": 2000,
+   "prompted": 4
+  },
+  {
+   "date": "2026-11-14",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 3,
+   "evaluated": 2000,
+   "prompted": 4
+  },
+  {
+   "date": "2026-11-15",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 3,
+   "evaluated": 2000,
+   "prompted": 3
+  },
+  {
+   "date": "2026-11-16",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 3,
+   "evaluated": 2000,
+   "prompted": 5
+  },
+  {
+   "date": "2026-11-17",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 3,
+   "evaluated": 2000,
+   "prompted": 2
+  },
+  {
+   "date": "2026-11-18",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 3,
+   "evaluated": 2000,
+   "prompted": 4
+  },
+  {
+   "date": "2026-11-19",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 3,
+   "evaluated": 2000,
+   "prompted": 4
+  },
+  {
+   "date": "2026-11-20",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 3,
+   "evaluated": 2000,
+   "prompted": 3
+  },
+  {
+   "date": "2026-11-21",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 3,
+   "evaluated": 2000,
+   "prompted": 5
+  },
+  {
+   "date": "2026-11-22",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 3,
+   "evaluated": 2000,
+   "prompted": 2
+  },
+  {
+   "date": "2026-11-23",
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 3,
+   "evaluated": 2000,
+   "prompted": 4
+  },
+  {
+   "date": "2026-11-09",
+   "policy": "CA-22-03 Admins with high sign-in risk are blocked",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-10",
+   "policy": "CA-22-03 Admins with high sign-in risk are blocked",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-11",
+   "policy": "CA-22-03 Admins with high sign-in risk are blocked",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-12",
+   "policy": "CA-22-03 Admins with high sign-in risk are blocked",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-13",
+   "policy": "CA-22-03 Admins with high sign-in risk are blocked",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-14",
+   "policy": "CA-22-03 Admins with high sign-in risk are blocked",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-15",
+   "policy": "CA-22-03 Admins with high sign-in risk are blocked",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-16",
+   "policy": "CA-22-03 Admins with high sign-in risk are blocked",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-17",
+   "policy": "CA-22-03 Admins with high sign-in risk are blocked",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-18",
+   "policy": "CA-22-03 Admins with high sign-in risk are blocked",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-19",
+   "policy": "CA-22-03 Admins with high sign-in risk are blocked",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-20",
+   "policy": "CA-22-03 Admins with high sign-in risk are blocked",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-21",
+   "policy": "CA-22-03 Admins with high sign-in risk are blocked",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-22",
+   "policy": "CA-22-03 Admins with high sign-in risk are blocked",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-23",
+   "policy": "CA-22-03 Admins with high sign-in risk are blocked",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-09",
+   "policy": "CA-22-04 Admins with high user risk are blocked until an analyst clears them",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-10",
+   "policy": "CA-22-04 Admins with high user risk are blocked until an analyst clears them",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-11",
+   "policy": "CA-22-04 Admins with high user risk are blocked until an analyst clears them",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-12",
+   "policy": "CA-22-04 Admins with high user risk are blocked until an analyst clears them",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-13",
+   "policy": "CA-22-04 Admins with high user risk are blocked until an analyst clears them",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-14",
+   "policy": "CA-22-04 Admins with high user risk are blocked until an analyst clears them",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-15",
+   "policy": "CA-22-04 Admins with high user risk are blocked until an analyst clears them",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-16",
+   "policy": "CA-22-04 Admins with high user risk are blocked until an analyst clears them",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-17",
+   "policy": "CA-22-04 Admins with high user risk are blocked until an analyst clears them",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-18",
+   "policy": "CA-22-04 Admins with high user risk are blocked until an analyst clears them",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-19",
+   "policy": "CA-22-04 Admins with high user risk are blocked until an analyst clears them",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-20",
+   "policy": "CA-22-04 Admins with high user risk are blocked until an analyst clears them",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-21",
+   "policy": "CA-22-04 Admins with high user risk are blocked until an analyst clears them",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-22",
+   "policy": "CA-22-04 Admins with high user risk are blocked until an analyst clears them",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  },
+  {
+   "date": "2026-11-23",
+   "policy": "CA-22-04 Admins with high user risk are blocked until an analyst clears them",
+   "ring": 0,
+   "evaluated": 120,
+   "prompted": 0
+  }
+ ],
+ "blocked": [
+  {
+   "policy": "CA-22-04 Admins with high user risk are blocked until an analyst clears them",
+   "ring": 0,
+   "upn": "admin.omar@contoso.example",
+   "userType": "admin",
+   "business_need": true,
+   "date": "2026-11-17"
+  },
+  {
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 2,
+   "upn": "staff09@contoso.example",
+   "userType": "member",
+   "business_need": true,
+   "date": "2026-11-12"
+  },
+  {
+   "policy": "CA-22-01 Sign-in risk medium or high requires MFA",
+   "ring": 2,
+   "upn": "staff28@contoso.example",
+   "userType": "member",
+   "business_need": true,
+   "date": "2026-11-14"
+  },
+  {
+   "policy": "CA-22-02 User risk high requires MFA and secure password change",
+   "ring": 0,
+   "upn": "breakglass-01@contoso.example",
+   "userType": "breakglass",
+   "business_need": false,
+   "date": "2026-11-11"
+  }
+ ]
+}

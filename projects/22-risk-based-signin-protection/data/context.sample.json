@@ -1,0 +1,26 @@
+{
+ "travel": [
+  {
+   "upn": "j.okafor@contoso.example",
+   "country": "DE",
+   "from": "2026-11-28",
+   "to": "2026-12-02"
+  }
+ ],
+ "approved_egress": [
+  {
+   "name": "Contoso approved VPN",
+   "prefix": "198.51.100."
+  },
+  {
+   "name": "Contoso head office",
+   "prefix": "192.0.2."
+  }
+ ],
+ "device_enrolments": [
+  {
+   "upn": "t.brown@contoso.example",
+   "enrolled_on": "2026-11-29"
+  }
+ ]
+}

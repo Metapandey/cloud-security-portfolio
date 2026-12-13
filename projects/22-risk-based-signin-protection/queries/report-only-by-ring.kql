@@ -1,0 +1,16 @@
+// The two lists rollout_gate.py reads. Replace the group lists with the members of each ring
+// (a watchlist named RiskRing with columns UserPrincipalName and Ring works well).
+let rings = _GetWatchlist('RiskRing') | project UserPrincipalName = tostring(UserPrincipalName), Ring = toint(Ring);
+let rows = SigninLogs
+    | where TimeGenerated > ago(21d)
+    | join kind=inner rings on UserPrincipalName
+    | mv-expand Policy = ConditionalAccessPolicies
+    | extend PolicyName = tostring(Policy.displayName), Result = tostring(Policy.result)
+    | where PolicyName startswith "CA-22";
+// daily: evaluated and would-prompt counts
+rows
+| summarize evaluated = count(), prompted = countif(Result == "reportOnlyInterrupted")
+    by date = format_datetime(bin(TimeGenerated, 1d), "yyyy-MM-dd"), policy = PolicyName, ring = Ring
+| order by date asc
+// blocked: one row per user who would fail (run as a second query)
+// rows | where Result == "reportOnlyFailure" | summarize any(Ring) by UserPrincipalName, PolicyName

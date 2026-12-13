@@ -1,0 +1,12 @@
+{
+  "displayName": "CA-22-04 Admins with high user risk are blocked until an analyst clears them",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "users": {"includeRoles": ["{{ADMIN_ROLE_IDS}}"], "excludeGroups": ["{{BREAKGLASS_GROUP}}"]},
+    "applications": {"includeApplications": ["All"]},
+    "clientAppTypes": ["all"],
+    "userRiskLevels": ["high"]
+  },
+  "grantControls": {"operator": "OR", "builtInControls": ["block"]},
+  "sessionControls": null
+}

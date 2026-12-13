@@ -1,0 +1,7 @@
+// Users whose risk is still open, newest state per user. Join this with the triage output.
+AADRiskyUsers
+| where TimeGenerated > ago(30d)
+| summarize arg_max(TimeGenerated, *) by UserPrincipalName
+| where RiskState in ("atRisk", "confirmedCompromised")
+| project UserPrincipalName, RiskLevel, RiskState, RiskDetail, RiskLastUpdatedDateTime, IsDeleted, IsProcessing
+| order by RiskLevel asc, RiskLastUpdatedDateTime desc

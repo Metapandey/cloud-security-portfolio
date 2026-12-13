@@ -1,0 +1,10 @@
+// Which detection types fire and how many are real. Look for a type that fires mostly for one
+// office, VPN or country, because that is where a named location or an egress record helps.
+AADUserRiskEvents
+| where TimeGenerated > ago(30d)
+| summarize Events = count(), Users = dcount(UserPrincipalName),
+    Dismissed = countif(RiskState in ("dismissed", "confirmedSafe")),
+    Remediated = countif(RiskState == "remediated"),
+    Confirmed = countif(RiskState == "confirmedCompromised")
+    by RiskEventType, RiskLevel
+| order by Events desc

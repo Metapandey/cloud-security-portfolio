@@ -1,0 +1,12 @@
+{
+  "displayName": "CA-22-03 Admins with high sign-in risk are blocked",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "users": {"includeRoles": ["{{ADMIN_ROLE_IDS}}"], "excludeGroups": ["{{BREAKGLASS_GROUP}}"]},
+    "applications": {"includeApplications": ["All"]},
+    "clientAppTypes": ["all"],
+    "signInRiskLevels": ["high"]
+  },
+  "grantControls": {"operator": "OR", "builtInControls": ["block"]},
+  "sessionControls": null
+}

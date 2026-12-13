@@ -1,0 +1,9 @@
+// How risk was closed. RiskDetail values to watch: adminDismissedAllRiskForUser and
+// adminConfirmedUserCompromised are analyst or desk decisions and need a case record.
+// userPassedMFADrivenByRiskBasedPolicy and userPerformedSecuredPasswordChange are self-remediation.
+AADRiskyUsers
+| where TimeGenerated > ago(30d)
+| where RiskState in ("dismissed", "confirmedSafe", "remediated", "confirmedCompromised")
+| summarize arg_max(TimeGenerated, *) by UserPrincipalName
+| summarize Users = count() by RiskState, RiskDetail
+| order by Users desc

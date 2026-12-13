@@ -1,0 +1,13 @@
+{
+  "_ringScoped": true,
+  "displayName": "CA-22-01 Sign-in risk medium or high requires MFA",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "users": {"includeUsers": ["All"], "excludeGroups": ["{{BREAKGLASS_GROUP}}"]},
+    "applications": {"includeApplications": ["All"]},
+    "clientAppTypes": ["all"],
+    "signInRiskLevels": ["medium", "high"]
+  },
+  "grantControls": {"operator": "OR", "builtInControls": ["mfa"]},
+  "sessionControls": null
+}

@@ -1,0 +1,1215 @@
+{
+ "tenant": {
+  "password_writeback": false,
+  "sspr_enabled_for": "all"
+ },
+ "users": [
+  {
+   "upn": "it01@contoso.example",
+   "ring": 0,
+   "role": "user",
+   "methods": [
+    "authenticatorApp",
+    "fido2"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "it02@contoso.example",
+   "ring": 0,
+   "role": "user",
+   "methods": [
+    "authenticatorApp",
+    "fido2"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "it03@contoso.example",
+   "ring": 0,
+   "role": "user",
+   "methods": [
+    "authenticatorApp",
+    "fido2"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "it04@contoso.example",
+   "ring": 0,
+   "role": "user",
+   "methods": [
+    "authenticatorApp",
+    "fido2"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "it05@contoso.example",
+   "ring": 0,
+   "role": "user",
+   "methods": [
+    "authenticatorApp",
+    "fido2"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "it06@contoso.example",
+   "ring": 0,
+   "role": "user",
+   "methods": [
+    "authenticatorApp",
+    "fido2"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "it07@contoso.example",
+   "ring": 0,
+   "role": "user",
+   "methods": [
+    "authenticatorApp",
+    "fido2"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "it08@contoso.example",
+   "ring": 0,
+   "role": "user",
+   "methods": [
+    "authenticatorApp",
+    "fido2"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "admin.lee@contoso.example",
+   "ring": 0,
+   "role": "admin",
+   "methods": [
+    "authenticatorApp",
+    "sms"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "admin.omar@contoso.example",
+   "ring": 0,
+   "role": "admin",
+   "methods": [
+    "sms"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "pilot01@contoso.example",
+   "ring": 1,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "pilot02@contoso.example",
+   "ring": 1,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "pilot03@contoso.example",
+   "ring": 1,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "pilot04@contoso.example",
+   "ring": 1,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "pilot05@contoso.example",
+   "ring": 1,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "pilot06@contoso.example",
+   "ring": 1,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "pilot07@contoso.example",
+   "ring": 1,
+   "role": "user",
+   "methods": [],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "pilot08@contoso.example",
+   "ring": 1,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "pilot09@contoso.example",
+   "ring": 1,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "pilot10@contoso.example",
+   "ring": 1,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "pilot11@contoso.example",
+   "ring": 1,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "pilot12@contoso.example",
+   "ring": 1,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "pilot13@contoso.example",
+   "ring": 1,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": false,
+   "hybrid": false
+  },
+  {
+   "upn": "pilot14@contoso.example",
+   "ring": 1,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "pilot15@contoso.example",
+   "ring": 1,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "pilot16@contoso.example",
+   "ring": 1,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "pilot17@contoso.example",
+   "ring": 1,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "pilot18@contoso.example",
+   "ring": 1,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "pilot19@contoso.example",
+   "ring": 1,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "pilot20@contoso.example",
+   "ring": 1,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "staff01@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff02@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff03@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "staff04@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff05@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp",
+    "sms"
+   ],
+   "sspr": false,
+   "hybrid": false
+  },
+  {
+   "upn": "staff06@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "staff07@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff08@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff09@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "staff10@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp",
+    "sms"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff11@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff12@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "staff13@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff14@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff15@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp",
+    "sms"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "staff16@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff17@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff18@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "staff19@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff20@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp",
+    "sms"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff21@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "staff22@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": false,
+   "hybrid": false
+  },
+  {
+   "upn": "staff23@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff24@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "staff25@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp",
+    "sms"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff26@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff27@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "staff28@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff29@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff30@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp",
+    "sms"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "staff31@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": false,
+   "hybrid": false
+  },
+  {
+   "upn": "staff32@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff33@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "staff34@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff35@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp",
+    "sms"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff36@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "staff37@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff38@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "staff39@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "staff40@contoso.example",
+   "ring": 2,
+   "role": "user",
+   "methods": [
+    "authenticatorApp",
+    "sms"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user01@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user02@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "user03@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user04@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": false,
+   "hybrid": true
+  },
+  {
+   "upn": "user05@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user06@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "user07@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user08@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "user09@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user10@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "sms"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "user11@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": false,
+   "hybrid": false
+  },
+  {
+   "upn": "user12@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": false,
+   "hybrid": true
+  },
+  {
+   "upn": "user13@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user14@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "user15@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user16@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "user17@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user18@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "user19@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user20@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "sms"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "user21@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user22@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "user23@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user24@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "user25@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user26@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "user27@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user28@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "user29@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user30@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "sms"
+   ],
+   "sspr": false,
+   "hybrid": true
+  },
+  {
+   "upn": "user31@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user32@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "user33@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user34@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "user35@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user36@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "user37@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user38@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "user39@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user40@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "sms"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "user41@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": false,
+   "hybrid": false
+  },
+  {
+   "upn": "user42@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "user43@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user44@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "user45@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user46@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "user47@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": false,
+   "hybrid": false
+  },
+  {
+   "upn": "user48@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "user49@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "authenticatorApp"
+   ],
+   "sspr": true,
+   "hybrid": false
+  },
+  {
+   "upn": "user50@contoso.example",
+   "ring": 3,
+   "role": "user",
+   "methods": [
+    "sms"
+   ],
+   "sspr": true,
+   "hybrid": true
+  },
+  {
+   "upn": "breakglass-01@contoso.example",
+   "ring": 0,
+   "role": "breakglass",
+   "methods": [
+    "fido2"
+   ],
+   "sspr": false,
+   "hybrid": false
+  }
+ ]
+}

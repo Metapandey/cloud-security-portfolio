@@ -1,0 +1,160 @@
+[
+ {
+  "displayName": "Risk MFA (old)",
+  "state": "enabled",
+  "modifiedDateTime": "2026-03-02T09:00:00Z",
+  "conditions": {
+   "users": {
+    "includeUsers": [
+     "All"
+    ],
+    "excludeGroups": []
+   },
+   "applications": {
+    "includeApplications": [
+     "All"
+    ]
+   },
+   "clientAppTypes": [
+    "browser"
+   ],
+   "signInRiskLevels": [
+    "high"
+   ]
+  },
+  "grantControls": {
+   "operator": "OR",
+   "builtInControls": [
+    "mfa"
+   ]
+  }
+ },
+ {
+  "displayName": "User risk password change",
+  "state": "enabled",
+  "modifiedDateTime": "2026-04-11T09:00:00Z",
+  "conditions": {
+   "users": {
+    "includeUsers": [
+     "All"
+    ],
+    "excludeGroups": [
+     "00000000-0000-0000-0000-0000000000b0"
+    ]
+   },
+   "applications": {
+    "includeApplications": [
+     "All"
+    ]
+   },
+   "clientAppTypes": [
+    "all"
+   ],
+   "userRiskLevels": [
+    "medium",
+    "high"
+   ]
+  },
+  "grantControls": {
+   "operator": "OR",
+   "builtInControls": [
+    "passwordChange"
+   ]
+  }
+ },
+ {
+  "displayName": "Block risky sign-ins for everyone",
+  "state": "enabled",
+  "modifiedDateTime": "2026-05-20T09:00:00Z",
+  "conditions": {
+   "users": {
+    "includeUsers": [
+     "All"
+    ],
+    "excludeGroups": [
+     "00000000-0000-0000-0000-0000000000b0"
+    ]
+   },
+   "applications": {
+    "includeApplications": [
+     "All"
+    ]
+   },
+   "clientAppTypes": [
+    "all"
+   ],
+   "signInRiskLevels": [
+    "high"
+   ]
+  },
+  "grantControls": {
+   "operator": "OR",
+   "builtInControls": [
+    "block"
+   ]
+  }
+ },
+ {
+  "displayName": "Risk MFA trial (low and up)",
+  "state": "enabledForReportingButNotEnforced",
+  "modifiedDateTime": "2026-08-01T09:00:00Z",
+  "conditions": {
+   "users": {
+    "includeUsers": [
+     "All"
+    ],
+    "excludeGroups": [
+     "00000000-0000-0000-0000-0000000000b0"
+    ]
+   },
+   "applications": {
+    "includeApplications": [
+     "All"
+    ]
+   },
+   "clientAppTypes": [
+    "all"
+   ],
+   "signInRiskLevels": [
+    "low",
+    "medium",
+    "high"
+   ]
+  },
+  "grantControls": {
+   "operator": "OR",
+   "builtInControls": [
+    "mfa"
+   ]
+  }
+ },
+ {
+  "displayName": "Require MFA for all users",
+  "state": "enabled",
+  "modifiedDateTime": "2026-02-01T09:00:00Z",
+  "conditions": {
+   "users": {
+    "includeUsers": [
+     "All"
+    ],
+    "excludeGroups": [
+     "00000000-0000-0000-0000-0000000000b0"
+    ]
+   },
+   "applications": {
+    "includeApplications": [
+     "All"
+    ]
+   },
+   "clientAppTypes": [
+    "all"
+   ]
+  },
+  "grantControls": {
+   "operator": "OR",
+   "builtInControls": [
+    "mfa"
+   ]
+  }
+ }
+]

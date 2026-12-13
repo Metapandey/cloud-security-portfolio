@@ -1,0 +1,9 @@
+// What each CA-22 policy did to sign-ins. Report-only results show as reportOnlySuccess,
+// reportOnlyFailure, reportOnlyInterrupted and reportOnlyNotApplied. Read this by day and policy.
+SigninLogs
+| where TimeGenerated > ago(14d)
+| mv-expand Policy = ConditionalAccessPolicies
+| extend PolicyName = tostring(Policy.displayName), Result = tostring(Policy.result)
+| where PolicyName startswith "CA-22"
+| summarize SignIns = count(), Users = dcount(UserPrincipalName) by PolicyName, Result, bin(TimeGenerated, 1d)
+| order by TimeGenerated desc, PolicyName asc
