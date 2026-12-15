@@ -1,0 +1,12 @@
+// An app that signs in from an IP it has not used in the previous 30 days.
+// Run daily. A new IP for a workload that always runs in one place is worth a look.
+let window = 1d;
+let baseline = AADServicePrincipalSignInLogs
+    | where TimeGenerated between (ago(31d) .. ago(window))
+    | distinct AppId, IPAddress;
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(window)
+| where ResultType == "0"
+| join kind=leftanti baseline on AppId, IPAddress
+| summarize FirstSeen = min(TimeGenerated), SignIns = count() by ServicePrincipalName, AppId, IPAddress
+| order by FirstSeen desc

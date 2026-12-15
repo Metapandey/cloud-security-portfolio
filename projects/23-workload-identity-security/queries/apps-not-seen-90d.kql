@@ -1,0 +1,9 @@
+// Apps in the inventory that have not signed in for 90 days, using a Sentinel watchlist named
+// WorkloadInventory with a column AppId. Load the watchlist from the inventory export.
+let seen = AADServicePrincipalSignInLogs
+    | where TimeGenerated > ago(90d)
+    | distinct AppId;
+_GetWatchlist('WorkloadInventory')
+| project AppId = tostring(AppId), DisplayName = tostring(DisplayName), Owner = tostring(Owner)
+| join kind=leftanti seen on AppId
+| order by DisplayName asc

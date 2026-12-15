@@ -1,0 +1,576 @@
+{
+  "_note": "Synthetic app registration inventory for Contoso. Reference date 2026-12-14.",
+  "apps": [
+    {
+      "appId": "00000000-0000-0000-0000-000000002301",
+      "displayName": "contoso-billing-api",
+      "signInAudience": "AzureADMyOrg",
+      "multiTenantApproved": false,
+      "createdDateTime": "2025-01-15",
+      "hostedOn": "azure-functions",
+      "owners": [
+        {
+          "upn": "a.rossi@contoso.example",
+          "accountEnabled": true
+        }
+      ],
+      "credentials": [
+        {
+          "type": "secret",
+          "startDateTime": "2025-02-01",
+          "endDateTime": "2027-02-01",
+          "hint": "secret"
+        }
+      ],
+      "permissions": [
+        {
+          "resource": "Microsoft Graph",
+          "name": "User.Read.All",
+          "type": "Application"
+        }
+      ],
+      "federatedCredentials": [],
+      "lastSignIn": "2026-12-13"
+    },
+    {
+      "appId": "00000000-0000-0000-0000-000000002302",
+      "displayName": "contoso-ci-deploy",
+      "signInAudience": "AzureADMyOrg",
+      "multiTenantApproved": false,
+      "createdDateTime": "2025-01-15",
+      "hostedOn": "github-actions",
+      "owners": [
+        {
+          "upn": "dev.lead@contoso.example",
+          "accountEnabled": true
+        },
+        {
+          "upn": "plat.eng@contoso.example",
+          "accountEnabled": true
+        }
+      ],
+      "credentials": [
+        {
+          "type": "secret",
+          "startDateTime": "2026-06-22",
+          "endDateTime": "2026-12-19",
+          "hint": "secret"
+        }
+      ],
+      "permissions": [],
+      "federatedCredentials": [
+        {
+          "name": "main-branch",
+          "issuer": "https://token.actions.githubusercontent.com",
+          "subject": "repo:contoso/platform:ref:refs/heads/main",
+          "audiences": [
+            "api://AzureADTokenExchange"
+          ]
+        }
+      ],
+      "lastSignIn": "2026-12-14"
+    },
+    {
+      "appId": "00000000-0000-0000-0000-000000002303",
+      "displayName": "contoso-hr-sync",
+      "signInAudience": "AzureADMyOrg",
+      "multiTenantApproved": false,
+      "createdDateTime": "2025-01-15",
+      "hostedOn": "on-premises",
+      "owners": [],
+      "credentials": [
+        {
+          "type": "secret",
+          "startDateTime": "2026-09-02",
+          "endDateTime": "2027-03-01",
+          "hint": "secret"
+        }
+      ],
+      "permissions": [
+        {
+          "resource": "Microsoft Graph",
+          "name": "Directory.ReadWrite.All",
+          "type": "Application"
+        },
+        {
+          "resource": "Microsoft Graph",
+          "name": "User.ReadWrite.All",
+          "type": "Application"
+        }
+      ],
+      "federatedCredentials": [],
+      "lastSignIn": "2026-12-14"
+    },
+    {
+      "appId": "00000000-0000-0000-0000-000000002304",
+      "displayName": "contoso-legacy-reports",
+      "signInAudience": "AzureADMyOrg",
+      "multiTenantApproved": false,
+      "createdDateTime": "2025-01-15",
+      "hostedOn": "unknown",
+      "owners": [
+        {
+          "upn": "m.keane@contoso.example",
+          "accountEnabled": false
+        }
+      ],
+      "credentials": [
+        {
+          "type": "secret",
+          "startDateTime": "2025-08-30",
+          "endDateTime": "2026-08-30",
+          "hint": "secret"
+        }
+      ],
+      "permissions": [
+        {
+          "resource": "Microsoft Graph",
+          "name": "Mail.ReadWrite",
+          "type": "Application"
+        }
+      ],
+      "federatedCredentials": [],
+      "lastSignIn": "2026-03-02"
+    },
+    {
+      "appId": "00000000-0000-0000-0000-000000002305",
+      "displayName": "contoso-mail-relay",
+      "signInAudience": "AzureADMultipleOrgs",
+      "multiTenantApproved": false,
+      "createdDateTime": "2025-01-15",
+      "hostedOn": "saas-vendor",
+      "owners": [
+        {
+          "upn": "it.ops@contoso.example",
+          "accountEnabled": true
+        },
+        {
+          "upn": "a.rossi@contoso.example",
+          "accountEnabled": true
+        }
+      ],
+      "credentials": [
+        {
+          "type": "certificate",
+          "startDateTime": "2026-06-01",
+          "endDateTime": "2027-06-01",
+          "hint": "cert"
+        }
+      ],
+      "permissions": [
+        {
+          "resource": "Microsoft Graph",
+          "name": "Mail.Send",
+          "type": "Application"
+        }
+      ],
+      "federatedCredentials": [],
+      "lastSignIn": "2026-12-13"
+    },
+    {
+      "appId": "00000000-0000-0000-0000-000000002306",
+      "displayName": "contoso-aks-orders",
+      "signInAudience": "AzureADMyOrg",
+      "multiTenantApproved": false,
+      "createdDateTime": "2025-01-15",
+      "hostedOn": "aks",
+      "owners": [
+        {
+          "upn": "a.rossi@contoso.example",
+          "accountEnabled": true
+        },
+        {
+          "upn": "k.omar@contoso.example",
+          "accountEnabled": true
+        }
+      ],
+      "credentials": [
+        {
+          "type": "secret",
+          "startDateTime": "2026-07-24",
+          "endDateTime": "2027-01-20",
+          "hint": "secret"
+        }
+      ],
+      "permissions": [
+        {
+          "resource": "Microsoft Graph",
+          "name": "Group.Read.All",
+          "type": "Application"
+        }
+      ],
+      "federatedCredentials": [],
+      "lastSignIn": "2026-12-14"
+    },
+    {
+      "appId": "00000000-0000-0000-0000-000000002307",
+      "displayName": "contoso-data-export",
+      "signInAudience": "AzureADMyOrg",
+      "multiTenantApproved": false,
+      "createdDateTime": "2025-01-15",
+      "hostedOn": "azure-vm",
+      "owners": [
+        {
+          "upn": "d.shah@contoso.example",
+          "accountEnabled": true
+        },
+        {
+          "upn": "p.lee@contoso.example",
+          "accountEnabled": true
+        }
+      ],
+      "credentials": [
+        {
+          "type": "secret",
+          "startDateTime": "2026-07-03",
+          "endDateTime": "2026-12-30",
+          "hint": "secret"
+        }
+      ],
+      "permissions": [
+        {
+          "resource": "Microsoft Graph",
+          "name": "Sites.FullControl.All",
+          "type": "Application"
+        }
+      ],
+      "federatedCredentials": [],
+      "lastSignIn": "2026-12-12"
+    },
+    {
+      "appId": "00000000-0000-0000-0000-000000002308",
+      "displayName": "contoso-devops-pipeline",
+      "signInAudience": "AzureADMyOrg",
+      "multiTenantApproved": false,
+      "createdDateTime": "2025-01-15",
+      "hostedOn": "azure-devops",
+      "owners": [
+        {
+          "upn": "plat.eng@contoso.example",
+          "accountEnabled": true
+        },
+        {
+          "upn": "dev.lead@contoso.example",
+          "accountEnabled": true
+        }
+      ],
+      "credentials": [],
+      "permissions": [],
+      "federatedCredentials": [
+        {
+          "name": "prod-service-connection",
+          "issuer": "https://vstoken.dev.azure.com/00000000-0000-0000-0000-000000000000",
+          "subject": "sc://contoso/platform/prod-connection",
+          "audiences": [
+            "api://AzureADTokenExchange"
+          ]
+        }
+      ],
+      "lastSignIn": "2026-12-14"
+    },
+    {
+      "appId": "00000000-0000-0000-0000-000000002309",
+      "displayName": "contoso-gh-deploy-prod",
+      "signInAudience": "AzureADMyOrg",
+      "multiTenantApproved": false,
+      "createdDateTime": "2025-01-15",
+      "hostedOn": "github-actions",
+      "owners": [
+        {
+          "upn": "plat.eng@contoso.example",
+          "accountEnabled": true
+        },
+        {
+          "upn": "dev.lead@contoso.example",
+          "accountEnabled": true
+        }
+      ],
+      "credentials": [
+        {
+          "type": "secret",
+          "startDateTime": "2025-11-01",
+          "endDateTime": "2026-04-30",
+          "hint": "secret"
+        }
+      ],
+      "permissions": [],
+      "federatedCredentials": [
+        {
+          "name": "prod-environment",
+          "issuer": "https://token.actions.githubusercontent.com",
+          "subject": "repo:contoso/platform:environment:prod",
+          "audiences": [
+            "api://AzureADTokenExchange"
+          ]
+        },
+        {
+          "name": "pr-build",
+          "issuer": "https://token.actions.githubusercontent.com",
+          "subject": "repo:contoso/platform:pull_request",
+          "audiences": [
+            "api://AzureADTokenExchange"
+          ]
+        }
+      ],
+      "lastSignIn": "2026-12-14"
+    },
+    {
+      "appId": "00000000-0000-0000-0000-000000002310",
+      "displayName": "contoso-gh-deploy-dev",
+      "signInAudience": "AzureADMyOrg",
+      "multiTenantApproved": false,
+      "createdDateTime": "2025-01-15",
+      "hostedOn": "github-actions",
+      "owners": [
+        {
+          "upn": "plat.eng@contoso.example",
+          "accountEnabled": true
+        },
+        {
+          "upn": "dev.lead@contoso.example",
+          "accountEnabled": true
+        }
+      ],
+      "credentials": [],
+      "permissions": [],
+      "federatedCredentials": [
+        {
+          "name": "dev-any-branch",
+          "issuer": "https://token.actions.githubusercontent.com",
+          "subject": "repo:contoso/*:ref:refs/heads/main",
+          "audiences": [
+            "api://contoso"
+          ]
+        }
+      ],
+      "lastSignIn": "2026-12-10"
+    },
+    {
+      "appId": "00000000-0000-0000-0000-000000002311",
+      "displayName": "contoso-partner-portal",
+      "signInAudience": "AzureADMyOrg",
+      "multiTenantApproved": false,
+      "createdDateTime": "2025-01-15",
+      "hostedOn": "saas-vendor",
+      "owners": [
+        {
+          "upn": "it.ops@contoso.example",
+          "accountEnabled": true
+        }
+      ],
+      "credentials": [],
+      "permissions": [
+        {
+          "resource": "Microsoft Graph",
+          "name": "User.Read",
+          "type": "Delegated"
+        }
+      ],
+      "federatedCredentials": [
+        {
+          "name": "partner-idp",
+          "issuer": "https://sts.example-idp.test/",
+          "subject": "portal-service",
+          "audiences": [
+            "api://AzureADTokenExchange"
+          ]
+        }
+      ],
+      "lastSignIn": "2026-12-11"
+    },
+    {
+      "appId": "00000000-0000-0000-0000-000000002312",
+      "displayName": "contoso-test-app",
+      "signInAudience": "AzureADMyOrg",
+      "multiTenantApproved": false,
+      "createdDateTime": "2026-01-10",
+      "hostedOn": "unknown",
+      "owners": [],
+      "credentials": [
+        {
+          "type": "secret",
+          "startDateTime": "2026-01-10",
+          "endDateTime": "2027-01-10",
+          "hint": "secret"
+        }
+      ],
+      "permissions": [],
+      "federatedCredentials": [],
+      "lastSignIn": null
+    },
+    {
+      "appId": "00000000-0000-0000-0000-000000002313",
+      "displayName": "contoso-teams-bot",
+      "signInAudience": "AzureADMyOrg",
+      "multiTenantApproved": false,
+      "createdDateTime": "2025-01-15",
+      "hostedOn": "azure-functions",
+      "owners": [
+        {
+          "upn": "k.omar@contoso.example",
+          "accountEnabled": true
+        },
+        {
+          "upn": "a.rossi@contoso.example",
+          "accountEnabled": true
+        }
+      ],
+      "credentials": [
+        {
+          "type": "secret",
+          "startDateTime": "2026-08-01",
+          "endDateTime": "2027-01-28",
+          "hint": "bot-a"
+        },
+        {
+          "type": "secret",
+          "startDateTime": "2026-10-01",
+          "endDateTime": "2027-03-30",
+          "hint": "bot-b"
+        },
+        {
+          "type": "certificate",
+          "startDateTime": "2026-10-01",
+          "endDateTime": "2027-10-01",
+          "hint": "bot-cert"
+        }
+      ],
+      "permissions": [
+        {
+          "resource": "Microsoft Graph",
+          "name": "ChatMessage.Send",
+          "type": "Delegated"
+        }
+      ],
+      "federatedCredentials": [],
+      "lastSignIn": "2026-12-14"
+    },
+    {
+      "appId": "00000000-0000-0000-0000-000000002314",
+      "displayName": "contoso-monitoring-agent",
+      "signInAudience": "AzureADMyOrg",
+      "multiTenantApproved": false,
+      "createdDateTime": "2025-01-15",
+      "hostedOn": "azure-vm",
+      "owners": [
+        {
+          "upn": "d.shah@contoso.example",
+          "accountEnabled": true
+        },
+        {
+          "upn": "p.lee@contoso.example",
+          "accountEnabled": true
+        }
+      ],
+      "credentials": [
+        {
+          "type": "certificate",
+          "startDateTime": "2025-12-24",
+          "endDateTime": "2026-12-24",
+          "hint": "cert"
+        }
+      ],
+      "permissions": [],
+      "federatedCredentials": [],
+      "lastSignIn": "2026-12-14"
+    },
+    {
+      "appId": "00000000-0000-0000-0000-000000002315",
+      "displayName": "contoso-finance-recon",
+      "signInAudience": "AzureADMyOrg",
+      "multiTenantApproved": false,
+      "createdDateTime": "2025-01-15",
+      "hostedOn": "on-premises",
+      "owners": [
+        {
+          "upn": "f.novak@contoso.example",
+          "accountEnabled": true
+        },
+        {
+          "upn": "it.ops@contoso.example",
+          "accountEnabled": true
+        }
+      ],
+      "credentials": [
+        {
+          "type": "secret",
+          "startDateTime": "2026-12-01",
+          "endDateTime": "2027-05-30",
+          "hint": "secret"
+        }
+      ],
+      "permissions": [
+        {
+          "resource": "Microsoft Graph",
+          "name": "Files.ReadWrite.All",
+          "type": "Application"
+        }
+      ],
+      "federatedCredentials": [],
+      "lastSignIn": "2026-11-28"
+    },
+    {
+      "appId": "00000000-0000-0000-0000-000000002316",
+      "displayName": "contoso-intranet-spa",
+      "signInAudience": "AzureADMyOrg",
+      "multiTenantApproved": false,
+      "createdDateTime": "2025-01-15",
+      "hostedOn": "none",
+      "owners": [
+        {
+          "upn": "a.rossi@contoso.example",
+          "accountEnabled": true
+        },
+        {
+          "upn": "k.omar@contoso.example",
+          "accountEnabled": true
+        }
+      ],
+      "credentials": [],
+      "permissions": [
+        {
+          "resource": "Microsoft Graph",
+          "name": "User.Read",
+          "type": "Delegated"
+        }
+      ],
+      "federatedCredentials": [],
+      "lastSignIn": "2026-12-14"
+    },
+    {
+      "appId": "00000000-0000-0000-0000-000000002317",
+      "displayName": "contoso-old-crm-connector",
+      "signInAudience": "AzureADMyOrg",
+      "multiTenantApproved": false,
+      "createdDateTime": "2025-01-15",
+      "hostedOn": "saas-vendor",
+      "owners": [
+        {
+          "upn": "it.ops@contoso.example",
+          "accountEnabled": true
+        },
+        {
+          "upn": "a.rossi@contoso.example",
+          "accountEnabled": true
+        }
+      ],
+      "credentials": [
+        {
+          "type": "secret",
+          "startDateTime": "2026-02-10",
+          "endDateTime": "2026-08-09",
+          "hint": "secret"
+        }
+      ],
+      "permissions": [
+        {
+          "resource": "Microsoft Graph",
+          "name": "User.Read",
+          "type": "Delegated"
+        }
+      ],
+      "federatedCredentials": [],
+      "lastSignIn": "2026-07-01"
+    }
+  ]
+}

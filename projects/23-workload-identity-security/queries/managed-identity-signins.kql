@@ -1,0 +1,7 @@
+// Managed identity sign-ins by resource. Use it to confirm a migrated workload now signs in
+// as its managed identity, and to spot an identity that has gone quiet and can be removed.
+AADManagedIdentitySignInLogs
+| where TimeGenerated > ago(30d)
+| summarize SignIns = count(), LastSeen = max(TimeGenerated), Resources = dcount(ResourceDisplayName)
+    by ServicePrincipalName, ServicePrincipalId
+| order by LastSeen asc

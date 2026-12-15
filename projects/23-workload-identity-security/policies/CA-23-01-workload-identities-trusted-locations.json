@@ -1,0 +1,11 @@
+{
+  "displayName": "CA-23-01 Workload identities only from trusted locations",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "clientApplications": {"includeServicePrincipals": ["{{SERVICE_PRINCIPAL_IDS}}"], "excludeServicePrincipals": []},
+    "applications": {"includeApplications": ["All"]},
+    "locations": {"includeLocations": ["All"], "excludeLocations": ["{{TRUSTED_LOCATION_ID}}"]}
+  },
+  "grantControls": {"operator": "OR", "builtInControls": ["block"]},
+  "sessionControls": null
+}

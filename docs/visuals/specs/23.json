@@ -1,0 +1,21 @@
+{
+  "id": "23",
+  "folder": "23-workload-identity-security",
+  "title": "Workload identity security",
+  "tagline": "Inventory app registrations and service principals, flag stale secrets and unowned apps, and move workloads to managed identities and federated credentials",
+  "tools": ["Microsoft Entra ID", "Managed identities", "Federated credentials", "Microsoft Graph", "Bicep", "KQL", "Python"],
+  "steps": [
+    {"title": "Inventory and classify", "summary": "Every app, owner, host and credential form",
+     "body": "Follow `runbooks/01-inventory-and-classify.md`. Export the registrations, tag each app with where it runs and run the audit.\n\n```bash\n./scripts/export-workload-identities.sh exports\npython3 scripts/normalise_export.py exports exports/apps.json\npython3 scripts/audit_workload_identities.py config/workload-standard.json exports/apps.json\n```\n\n**Done when:** every app has an owner, a host tag and a credential form, and the first audit is saved as the baseline."},
+    {"title": "Stop the outages and fix ownership", "summary": "Expiring and expired credentials, unowned apps",
+     "body": "Follow `runbooks/02-stop-the-outages-and-fix-ownership.md`. Replace credentials that expire in under 14 days, remove expired ones and give every high privilege app two owners.\n\n```bash\npython3 scripts/audit_workload_identities.py config/workload-standard.json exports/apps.json\n```\n\n**Done when:** the audit shows no WI-01, no WI-02 and no HIGH WI-04."},
+    {"title": "Move to managed identities", "summary": "Azure-hosted workloads hold no secret",
+     "body": "Follow `runbooks/03-move-to-managed-identity.md`. Deploy the identity, give it the narrowest role and switch the code to the host identity.\n\n```bash\npython3 scripts/migration_plan.py config/workload-standard.json exports/apps.json\naz deployment group create --resource-group rg-workload --template-file infra/workload-identity.bicep --parameters @params.json\n```\n\n**Done when:** the workload runs a full release on the managed identity and the old secret is gone."},
+    {"title": "Move pipelines and clusters to federation", "summary": "GitHub Actions, Azure DevOps and AKS",
+     "body": "Follow `runbooks/04-move-to-federated-credentials.md`. Pin each subject to an environment or protected branch and remove the secret after the first good run.\n\n```bash\npython3 scripts/federation_check.py config/workload-standard.json exports/apps.json\n```\n\n**Done when:** the federation check has no findings and no pipeline variable holds a client secret."},
+    {"title": "Retire stale apps", "summary": "Ask, disable, wait, then delete",
+     "body": "Follow `runbooks/05-retire-stale-apps.md`. Disable the service principal first and watch for failed sign-ins before deleting.\n\n```bash\npython3 scripts/migration_plan.py config/workload-standard.json exports/apps.json\n```\n\n**Done when:** every stale app is deleted or has a written reason and a review date."},
+    {"title": "Guardrails and weekly review", "summary": "App management policy, location policy, drift checks",
+     "body": "Follow `runbooks/06-guardrails-and-weekly-review.md`. Cap new secret lifetimes, add the report-only location policy and run the audit every week.\n\n```bash\n./scripts/apply-policy.sh policies/app-management-policy.json\n./scripts/apply-policy.sh policies/app-management-policy.json --apply\n```\n\n**Done when:** the weekly run takes under an hour and every new HIGH finding has an owner and a date."}
+  ]
+}

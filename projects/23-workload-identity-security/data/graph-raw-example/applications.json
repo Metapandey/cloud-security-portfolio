@@ -1,0 +1,19 @@
+{"value": [
+  {"id": "00000000-0000-0000-0000-00000000a001", "appId": "00000000-0000-0000-0000-000000002301", "displayName": "contoso-example-sync", "signInAudience": "AzureADMyOrg", "createdDateTime": "2026-02-01T09:00:00Z",
+   "tags": ["host:on-premises"],
+   "passwordCredentials": [{"keyId": "00000000-0000-0000-0000-0000000000c1", "displayName": "sync-secret", "startDateTime": "2026-02-01T09:00:00Z", "endDateTime": "2027-02-01T09:00:00Z"}],
+   "keyCredentials": [],
+   "requiredResourceAccess": [{"resourceAppId": "00000003-0000-0000-c000-000000000000", "resourceAccess": [{"id": "00000000-0000-0000-0000-0000000000d1", "type": "Role"}, {"id": "00000000-0000-0000-0000-0000000000d2", "type": "Scope"}]}],
+   "owners": []},
+  {"id": "00000000-0000-0000-0000-00000000a002", "appId": "00000000-0000-0000-0000-000000002302", "displayName": "contoso-example-deploy", "signInAudience": "AzureADMyOrg", "createdDateTime": "2026-05-01T09:00:00Z",
+   "tags": ["host:github-actions"],
+   "passwordCredentials": [], "keyCredentials": [],
+   "requiredResourceAccess": [],
+   "owners": [{"userPrincipalName": "plat.eng@contoso.example", "accountEnabled": true}, {"userPrincipalName": "dev.lead@contoso.example", "accountEnabled": true}]},
+  {"id": "00000000-0000-0000-0000-00000000a003", "appId": "00000000-0000-0000-0000-000000002303", "displayName": "contoso-example-untagged", "signInAudience": "AzureADMultipleOrgs", "createdDateTime": "2025-09-01T09:00:00Z",
+   "tags": [],
+   "passwordCredentials": [{"keyId": "00000000-0000-0000-0000-0000000000c3", "displayName": null, "startDateTime": "2025-09-01T09:00:00Z", "endDateTime": "2026-03-01T09:00:00Z"}],
+   "keyCredentials": [],
+   "requiredResourceAccess": [],
+   "owners": [{"userPrincipalName": "m.keane@contoso.example", "accountEnabled": false}]}
+]}

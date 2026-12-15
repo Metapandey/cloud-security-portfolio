@@ -1,0 +1,7 @@
+// Service principal sign-ins per app over 30 days, with distinct source IPs and failures.
+// Table: AADServicePrincipalSignInLogs (needs the ServicePrincipalSignInLogs diagnostic setting).
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(30d)
+| summarize SignIns = count(), Failures = countif(ResultType != "0"), SourceIPs = dcount(IPAddress), LastSeen = max(TimeGenerated)
+    by ServicePrincipalName, AppId
+| order by SignIns desc

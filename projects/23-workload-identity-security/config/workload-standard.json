@@ -1,0 +1,68 @@
+{
+  "_note": "Example standard for workload identity security. All GUIDs and names are placeholders.",
+  "today_note": "Checks use today's date unless --today is given.",
+  "credentials": {
+    "max_secret_days": 180,
+    "max_certificate_days": 365,
+    "expiry_warn_days": 30,
+    "expiry_high_days": 14,
+    "max_credentials_per_app": 2
+  },
+  "ownership": {
+    "min_active_owners": 2
+  },
+  "stale": {
+    "stale_days": 90,
+    "never_signed_in_grace_days": 30
+  },
+  "high_privilege_application_permissions": [
+    "Application.ReadWrite.All",
+    "AppRoleAssignment.ReadWrite.All",
+    "Directory.ReadWrite.All",
+    "Files.ReadWrite.All",
+    "Group.ReadWrite.All",
+    "Mail.ReadWrite",
+    "Mail.Send",
+    "RoleManagement.ReadWrite.Directory",
+    "Sites.FullControl.All",
+    "User.ReadWrite.All"
+  ],
+  "federation": {
+    "audience": "api://AzureADTokenExchange",
+    "allowed_issuers": [
+      "https://token.actions.githubusercontent.com",
+      "https://vstoken.dev.azure.com/00000000-0000-0000-0000-000000000000"
+    ],
+    "github_subject_pattern": "^repo:[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+:(environment:[A-Za-z0-9_.-]+|ref:refs/(heads|tags)/[A-Za-z0-9_./-]+)$"
+  },
+  "managed_identities": {
+    "broad_roles": ["Owner", "Contributor", "User Access Administrator"],
+    "broad_scope_levels": ["subscription", "managementGroup"],
+    "orphan_days": 90
+  },
+  "target_by_hosting": {
+    "azure-functions": "system-assigned managed identity",
+    "azure-app-service": "system-assigned managed identity",
+    "azure-vm": "managed identity (user-assigned if several VMs share it)",
+    "aks": "workload identity federation on a user-assigned managed identity",
+    "github-actions": "federated credential, no secret",
+    "azure-devops": "workload identity federation service connection",
+    "on-premises": "certificate in a protected store (managed identity if the server is Azure Arc-enabled)",
+    "saas-vendor": "certificate with a short life, rotated by the vendor or by a runbook",
+    "unknown": "find the owner and the host first",
+    "none": "no credential needed"
+  },
+  "migration": {
+    "score": {
+      "base": 10,
+      "high_privilege": 40,
+      "expired_or_expiring": 25,
+      "secret_too_long": 15,
+      "no_active_owner": 10,
+      "stale": 10
+    },
+    "wave1_min": 60,
+    "wave2_min": 35,
+    "retire_disable_days": 30
+  }
+}

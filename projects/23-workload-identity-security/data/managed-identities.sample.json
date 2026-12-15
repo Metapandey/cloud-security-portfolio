@@ -1,0 +1,77 @@
+{
+  "_note": "Synthetic managed identity inventory for Contoso. Reference date 2026-12-14.",
+  "identities": [
+    {
+      "name": "id-contoso-web",
+      "type": "user-assigned",
+      "createdDateTime": "2025-06-01",
+      "lastSignIn": "2026-12-14",
+      "roleAssignments": [
+        {
+          "role": "Key Vault Secrets User",
+          "scopeLevel": "resource",
+          "scope": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-web/providers/Microsoft.KeyVault/vaults/kv-web"
+        }
+      ]
+    },
+    {
+      "name": "id-contoso-deploy",
+      "type": "user-assigned",
+      "createdDateTime": "2025-06-01",
+      "lastSignIn": "2026-12-13",
+      "roleAssignments": [
+        {
+          "role": "Contributor",
+          "scopeLevel": "subscription",
+          "scope": "/subscriptions/00000000-0000-0000-0000-000000000001"
+        }
+      ]
+    },
+    {
+      "name": "func-billing",
+      "type": "system-assigned",
+      "createdDateTime": "2025-06-01",
+      "lastSignIn": "2026-12-14",
+      "roleAssignments": [
+        {
+          "role": "Storage Blob Data Reader",
+          "scopeLevel": "resource",
+          "scope": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-bill/providers/Microsoft.Storage/storageAccounts/stbill"
+        }
+      ]
+    },
+    {
+      "name": "id-contoso-migration",
+      "type": "user-assigned",
+      "createdDateTime": "2025-06-01",
+      "lastSignIn": "2026-09-02",
+      "roleAssignments": [
+        {
+          "role": "Owner",
+          "scopeLevel": "subscription",
+          "scope": "/subscriptions/00000000-0000-0000-0000-000000000001"
+        }
+      ]
+    },
+    {
+      "name": "id-contoso-old-batch",
+      "type": "user-assigned",
+      "createdDateTime": "2025-06-01",
+      "lastSignIn": "2026-05-15",
+      "roleAssignments": []
+    },
+    {
+      "name": "vm-monitor-01",
+      "type": "system-assigned",
+      "createdDateTime": "2025-06-01",
+      "lastSignIn": "2026-12-14",
+      "roleAssignments": [
+        {
+          "role": "Monitoring Reader",
+          "scopeLevel": "resourceGroup",
+          "scope": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-ops"
+        }
+      ]
+    }
+  ]
+}

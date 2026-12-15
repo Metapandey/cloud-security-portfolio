@@ -1,0 +1,8 @@
+// Failed service principal sign-ins by error code. 7000215 is a wrong secret, 7000222 an expired one.
+// A spike of 7000215 from one IP is guessing. A steady 7000222 is an outage waiting to be noticed.
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(7d)
+| where ResultType != "0"
+| summarize Failures = count(), LastSeen = max(TimeGenerated), SourceIPs = dcount(IPAddress)
+    by ServicePrincipalName, ResultType, ResultDescription
+| order by Failures desc

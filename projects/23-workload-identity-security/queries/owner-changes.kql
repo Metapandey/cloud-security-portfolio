@@ -1,0 +1,10 @@
+// Owners added to or removed from app registrations and service principals.
+// An owner added just before a credential change is a classic persistence step.
+AuditLogs
+| where TimeGenerated > ago(30d)
+| where OperationName in ("Add owner to application", "Remove owner from application",
+                          "Add owner to service principal", "Remove owner from service principal")
+| extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName))
+| extend Target = tostring(TargetResources[0].displayName)
+| project TimeGenerated, OperationName, Actor, Target, Result
+| order by TimeGenerated desc

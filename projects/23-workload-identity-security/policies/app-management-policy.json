@@ -1,0 +1,11 @@
+{
+  "isEnabled": true,
+  "applicationRestrictions": {
+    "passwordCredentials": [
+      {"restrictionType": "passwordLifetime", "maxLifetime": "P180D", "restrictForAppsCreatedAfterDateTime": "2027-01-01T00:00:00Z"}
+    ],
+    "keyCredentials": [
+      {"restrictionType": "asymmetricKeyLifetime", "maxLifetime": "P365D", "restrictForAppsCreatedAfterDateTime": "2027-01-01T00:00:00Z"}
+    ]
+  }
+}

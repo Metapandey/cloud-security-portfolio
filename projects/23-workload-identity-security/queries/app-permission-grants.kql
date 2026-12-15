@@ -1,0 +1,12 @@
+// Application permissions and delegated consents granted in the last 14 days.
+// Join this with the inventory output of audit_workload_identities.py (WI-06) to see which
+// grants added high privilege.
+AuditLogs
+| where TimeGenerated > ago(14d)
+| where OperationName in ("Add app role assignment to service principal",
+                          "Add delegated permission grant",
+                          "Consent to application")
+| extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName))
+| extend Target = tostring(TargetResources[0].displayName)
+| project TimeGenerated, OperationName, Actor, Target, Result
+| order by TimeGenerated desc
