@@ -75,6 +75,7 @@ Set up, stack list and design decisions: [docs/terraform-workflow.md](docs/terra
 | Put an application behind Entra ID sign-in with SAML or OIDC and SCIM, limit what partner guests can reach, and move relying parties off AD FS in waves | [21](projects/21-sso-app-integration) |
 | Answer risky sign-ins in proportion: MFA for odd sign-ins, a password change for stolen accounts, blocks for admins, and a clear path for the support desk to clear false alarms | [22](projects/22-risk-based-signin-protection) |
 | Find every app registration and service principal, fix expiring secrets and unowned apps, and move workloads onto managed identities and federated credentials so no secret is left to leak | [23](projects/23-workload-identity-security) |
+| Detect a password spray, a risky app consent, a quiet admin role grant or a taken-over mailbox, and respond without any disruptive step running before an analyst approves it | [24](projects/24-identity-attack-detection-response) |
 
 New projects are added to this table as they are published.
 
@@ -124,8 +125,8 @@ Status: done = published in this repo, next = in progress, todo = not started, l
 | 21 | [SSO and application integration](projects/21-sso-app-integration) | done |
 | 22 | [Risk-based sign-in protection](projects/22-risk-based-signin-protection) | done |
 | 23 | [Workload identity security](projects/23-workload-identity-security) | done |
-| 24 | Identity attack detection and response | next |
-| 25 | Identity posture assessment | todo |
+| 24 | [Identity attack detection and response](projects/24-identity-attack-detection-response) | done |
+| 25 | Identity posture assessment | next |
 
 ### Microsoft 365, Purview and endpoint
 

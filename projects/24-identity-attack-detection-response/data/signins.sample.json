@@ -1,0 +1,533 @@
+[
+ {
+  "time": "2026-12-02T08:10:00Z",
+  "user": "lena.fischer@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-02T08:10:00Z",
+  "user": "tariq.aziz@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-02T08:10:00Z",
+  "user": "marco.bianchi@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-04T08:13:00Z",
+  "user": "lena.fischer@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-04T08:13:00Z",
+  "user": "tariq.aziz@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-04T08:13:00Z",
+  "user": "marco.bianchi@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-07T08:16:00Z",
+  "user": "lena.fischer@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-07T08:16:00Z",
+  "user": "tariq.aziz@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-07T08:16:00Z",
+  "user": "marco.bianchi@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-09T08:19:00Z",
+  "user": "lena.fischer@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-09T08:19:00Z",
+  "user": "tariq.aziz@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-09T08:19:00Z",
+  "user": "marco.bianchi@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-11T08:22:00Z",
+  "user": "lena.fischer@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-11T08:22:00Z",
+  "user": "tariq.aziz@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-11T08:22:00Z",
+  "user": "marco.bianchi@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-12T08:25:00Z",
+  "user": "lena.fischer@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-12T08:25:00Z",
+  "user": "tariq.aziz@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-12T08:25:00Z",
+  "user": "marco.bianchi@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-13T08:28:00Z",
+  "user": "lena.fischer@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-14T08:31:00Z",
+  "user": "lena.fischer@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T02:10:00Z",
+  "user": "priya.shah@contoso.com",
+  "ip": "198.51.100.23",
+  "country": "NL",
+  "app": "Azure Portal",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T02:12:00Z",
+  "user": "breakglass01@contoso.com",
+  "ip": "198.51.100.23",
+  "country": "NL",
+  "app": "Azure Portal",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T02:14:00Z",
+  "user": "james.okafor@contoso.com",
+  "ip": "198.51.100.23",
+  "country": "NL",
+  "app": "Azure Portal",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T02:16:00Z",
+  "user": "mei.lin@contoso.com",
+  "ip": "198.51.100.23",
+  "country": "NL",
+  "app": "Azure Portal",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T02:18:00Z",
+  "user": "carlos.diaz@contoso.com",
+  "ip": "198.51.100.23",
+  "country": "NL",
+  "app": "Azure Portal",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T02:20:00Z",
+  "user": "sara.haddad@contoso.com",
+  "ip": "198.51.100.23",
+  "country": "NL",
+  "app": "Azure Portal",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T02:22:00Z",
+  "user": "ivan.petrov@contoso.com",
+  "ip": "198.51.100.23",
+  "country": "NL",
+  "app": "Azure Portal",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T02:24:00Z",
+  "user": "olu.adeyemi@contoso.com",
+  "ip": "198.51.100.23",
+  "country": "NL",
+  "app": "Azure Portal",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T02:26:00Z",
+  "user": "hannah.weber@contoso.com",
+  "ip": "198.51.100.23",
+  "country": "NL",
+  "app": "Azure Portal",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T02:28:00Z",
+  "user": "raj.patel@contoso.com",
+  "ip": "198.51.100.23",
+  "country": "NL",
+  "app": "Azure Portal",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T02:30:00Z",
+  "user": "noah.smith@contoso.com",
+  "ip": "198.51.100.23",
+  "country": "NL",
+  "app": "Azure Portal",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T02:32:00Z",
+  "user": "amira.khalil@contoso.com",
+  "ip": "198.51.100.23",
+  "country": "NL",
+  "app": "Azure Portal",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T02:36:00Z",
+  "user": "jsmith@contoso.com",
+  "ip": "198.51.100.23",
+  "country": "NL",
+  "app": "Azure Portal",
+  "result_type": "50034",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T02:41:00Z",
+  "user": "priya.shah@contoso.com",
+  "ip": "198.51.100.23",
+  "country": "NL",
+  "app": "Azure Portal",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T02:43:00Z",
+  "user": "breakglass01@contoso.com",
+  "ip": "198.51.100.23",
+  "country": "NL",
+  "app": "Azure Portal",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T07:50:00Z",
+  "user": "a.nguyen@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T07:51:00Z",
+  "user": "b.jones@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T07:52:00Z",
+  "user": "c.lopez@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T07:53:00Z",
+  "user": "d.kim@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T07:54:00Z",
+  "user": "e.rossi@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T07:55:00Z",
+  "user": "f.murphy@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T08:00:00Z",
+  "user": "tom.reyes@contoso.com",
+  "ip": "203.0.113.15",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T08:02:00Z",
+  "user": "tom.reyes@contoso.com",
+  "ip": "203.0.113.15",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T08:04:00Z",
+  "user": "tom.reyes@contoso.com",
+  "ip": "203.0.113.15",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T08:06:00Z",
+  "user": "tom.reyes@contoso.com",
+  "ip": "203.0.113.15",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T08:08:00Z",
+  "user": "tom.reyes@contoso.com",
+  "ip": "203.0.113.15",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T08:10:00Z",
+  "user": "tom.reyes@contoso.com",
+  "ip": "203.0.113.15",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T08:10:00Z",
+  "user": "a.nguyen@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T08:11:00Z",
+  "user": "b.jones@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T08:12:00Z",
+  "user": "tom.reyes@contoso.com",
+  "ip": "203.0.113.15",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T08:12:00Z",
+  "user": "c.lopez@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T08:13:00Z",
+  "user": "d.kim@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T08:14:00Z",
+  "user": "tom.reyes@contoso.com",
+  "ip": "203.0.113.15",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "50126",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T08:14:00Z",
+  "user": "e.rossi@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T08:15:00Z",
+  "user": "f.murphy@contoso.com",
+  "ip": "192.0.2.10",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T08:20:00Z",
+  "user": "tom.reyes@contoso.com",
+  "ip": "203.0.113.15",
+  "country": "GB",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ },
+ {
+  "time": "2026-12-15T09:05:00Z",
+  "user": "lena.fischer@contoso.com",
+  "ip": "203.0.113.77",
+  "country": "VN",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "high"
+ },
+ {
+  "time": "2026-12-15T11:10:00Z",
+  "user": "tariq.aziz@contoso.com",
+  "ip": "203.0.113.88",
+  "country": "BR",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "medium"
+ },
+ {
+  "time": "2026-12-15T14:00:00Z",
+  "user": "marco.bianchi@contoso.com",
+  "ip": "203.0.113.99",
+  "country": "IT",
+  "app": "Office 365",
+  "result_type": "0",
+  "risk_level": "none"
+ }
+]

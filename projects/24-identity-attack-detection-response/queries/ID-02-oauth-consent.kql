@@ -1,0 +1,27 @@
+// ID-02 Suspicious OAuth consent. MITRE T1528. Severity High, escalate on admin consent.
+// A user or an admin consents to an app that is not on the approved list and asks for a high risk
+// scope. Run every 15 minutes over 1 hour. Watchlist alias: ApprovedApps (SearchKey = application ID).
+// The let values below must match config/detection-standard.json. scripts/check_detections.py checks that.
+// Not run against a workspace. The property names in ModifiedProperties are the ones Entra ID writes for
+// "Consent to application" at the time of writing. Confirm them in your tenant with queries/T-02.
+let lookback = 1h;
+let highRiskScopes = dynamic(["Mail.Read", "Mail.ReadWrite", "Mail.Send", "MailboxSettings.ReadWrite", "Files.Read.All", "Files.ReadWrite.All", "Sites.Read.All", "Sites.ReadWrite.All", "Sites.FullControl.All", "Directory.ReadWrite.All", "User.ReadWrite.All", "Application.ReadWrite.All", "RoleManagement.ReadWrite.Directory", "EWS.AccessAsUser.All"]);
+let approvedApps = _GetWatchlist('ApprovedApps') | project AppId = tolower(tostring(SearchKey));
+AuditLogs
+| where TimeGenerated > ago(lookback)
+| where OperationName == "Consent to application" and Result == "success"
+| extend UserPrincipalName = tostring(InitiatedBy.user.userPrincipalName), AppName = tostring(TargetResources[0].displayName)
+| mv-apply Prop = TargetResources[0].modifiedProperties on (
+    summarize
+        Permissions = take_anyif(tostring(Prop.newValue), tostring(Prop.displayName) == "ConsentAction.Permissions"),
+        AdminRaw = take_anyif(tostring(Prop.newValue), tostring(Prop.displayName) == "ConsentContext.IsAdminConsent"),
+        AppIdRaw = take_anyif(tostring(Prop.newValue), tostring(Prop.displayName) == "TargetId.ServicePrincipalNames"))
+| extend AppId = tolower(extract(@"([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})", 1, AppIdRaw)),
+    AdminConsent = tolower(AdminRaw) contains "true",
+    ScopeText = extract(@"Scope:\s*([^,\]]+)", 1, Permissions)
+| extend ScopeList = set_difference(split(trim(@"\s+", ScopeText), " "), dynamic([""]))
+| extend HighRiskScopes = set_intersect(ScopeList, highRiskScopes)
+| where array_length(HighRiskScopes) > 0
+| join kind=leftanti approvedApps on AppId
+| extend AlertSeverity = "High", Escalate = AdminConsent
+| project TimeGenerated, UserPrincipalName, AppName, AppId, AdminConsent, HighRiskScopes, AlertSeverity, Escalate

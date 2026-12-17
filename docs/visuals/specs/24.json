@@ -1,0 +1,47 @@
+{
+  "id": "24",
+  "folder": "24-identity-attack-detection-response",
+  "title": "Identity attack detection and response",
+  "tagline": "KQL detections and playbooks for password spray, suspicious OAuth consent, privilege escalation and account compromise, with analyst approval before any disruptive action",
+  "tools": [
+    "Microsoft Sentinel",
+    "Microsoft Entra ID",
+    "KQL",
+    "Logic Apps",
+    "Bicep",
+    "MITRE ATT&CK",
+    "Python"
+  ],
+  "steps": [
+    {
+      "title": "Check the catalogue",
+      "summary": "Standard, queries and sample alerts agree",
+      "body": "Read `config/detection-standard.json` and run the checker. It fails if a KQL threshold and the standard disagree.\n\n```bash\npython3 scripts/check_detections.py config/detection-standard.json\n```\n\n**Done when:** all checks pass and you know which thresholds and watchlists you will change."
+    },
+    {
+      "title": "Fill the watchlists",
+      "summary": "Break-glass, privileged accounts and approved apps",
+      "body": "Replace the placeholder rows in `watchlists/` with your own break-glass accounts, privileged accounts and approved apps.\n\n```bash\ncat watchlists/break-glass-accounts.csv\n```\n\n**Done when:** every break-glass and privileged account is listed and every approved app has an owner."
+    },
+    {
+      "title": "Deploy the rules in a lab",
+      "summary": "Four scheduled analytics rules, disabled first",
+      "body": "Deploy the rules disabled, read the queries in the portal and run them against a week of data.\n\n```bash\naz deployment group create --resource-group rg-sentinel --template-file infra/identity-detections.bicep --parameters workspaceName=law-contoso-sentinel enabled=false\n```\n\n**Done when:** each query returns without errors and the columns match the entity mappings."
+    },
+    {
+      "title": "Turn the rules on and tune",
+      "summary": "Enable, then use the weekly tuning log",
+      "body": "Follow `runbooks/05-tuning-and-weekly-review.md`. Enable the rules, then change one threshold at a time and record it.\n\n```bash\npython3 scripts/check_detections.py config/detection-standard.json\n```\n\n**Done when:** every incident has a closing reason and no rule is mostly benign."
+    },
+    {
+      "title": "Set up playbooks and approvals",
+      "summary": "Enrich on its own, disrupt only after approval",
+      "body": "Follow `runbooks/06-approvals-and-playbooks.md`. Deploy the enrich playbook, the approval playbook and test a lab incident.\n\n```bash\npython3 scripts/respond_plan.py config/detection-standard.json alerts.json --approvals approvals.json --now 2026-12-16T10:00:00Z\n```\n\n**Done when:** a lab incident shows approved, rejected and refused outcomes as described."
+    },
+    {
+      "title": "Run the incident runbooks",
+      "summary": "Spray, consent, role grant and compromise",
+      "body": "Use runbooks 01 to 04 for real incidents and close each one with `templates/incident-record.md`.\n\n```bash\npython3 scripts/detect_local.py config/detection-standard.json data/signins.sample.json data/events.sample.json --now 2026-12-16T00:00:00Z\n```\n\n**Done when:** every incident ends with a recorded prevention change."
+    }
+  ]
+}

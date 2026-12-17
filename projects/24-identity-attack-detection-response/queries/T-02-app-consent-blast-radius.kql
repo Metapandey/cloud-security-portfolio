@@ -1,0 +1,11 @@
+// T-02 Everyone who consented to one app in the last 30 days, and the raw consent properties.
+// Triage query. Use it to find the blast radius of a bad app and to confirm the property names
+// that ID-02 reads. Not run against a workspace.
+let appId = "00000000-0000-0000-0000-0000000000a1";
+AuditLogs
+| where TimeGenerated > ago(30d)
+| where OperationName == "Consent to application"
+| where tostring(TargetResources[0].modifiedProperties) has appId
+| project TimeGenerated, UserPrincipalName = tostring(InitiatedBy.user.userPrincipalName),
+    AppName = tostring(TargetResources[0].displayName), Result, Properties = TargetResources[0].modifiedProperties
+| order by TimeGenerated asc

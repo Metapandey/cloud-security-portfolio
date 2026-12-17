@@ -1,0 +1,159 @@
+[
+ {
+  "time": "2026-12-15T03:05:00Z",
+  "type": "mfa_method_added",
+  "user": "priya.shah@contoso.com",
+  "ip": "198.51.100.23",
+  "method": "Authenticator app"
+ },
+ {
+  "time": "2026-12-15T09:20:00Z",
+  "type": "mfa_method_added",
+  "user": "lena.fischer@contoso.com",
+  "ip": "203.0.113.77",
+  "method": "Phone (SMS)"
+ },
+ {
+  "time": "2026-12-15T09:31:00Z",
+  "type": "inbox_rule",
+  "user": "lena.fischer@contoso.com",
+  "ip": "203.0.113.77",
+  "rule_name": ".",
+  "forward_to": "collector@example.net",
+  "delete_message": true
+ },
+ {
+  "time": "2026-12-15T09:50:00Z",
+  "type": "consent",
+  "user": "grace.ho@contoso.com",
+  "app_name": "Contoso Calendar Sync",
+  "app_id": "00000000-0000-0000-0000-0000000000a3",
+  "admin_consent": false,
+  "scopes": [
+   "Calendars.Read",
+   "Mail.Read"
+  ]
+ },
+ {
+  "time": "2026-12-15T10:05:00Z",
+  "type": "inbox_rule",
+  "user": "grace.ho@contoso.com",
+  "ip": "192.0.2.10",
+  "rule_name": "Leads to team",
+  "forward_to": "team.leads@contoso.com",
+  "delete_message": false
+ },
+ {
+  "time": "2026-12-15T10:15:00Z",
+  "type": "role_assignment",
+  "actor": "owen.park@contoso.com",
+  "actor_type": "user",
+  "target_user": "owen.park@contoso.com",
+  "role": "Security Administrator",
+  "assignment_type": "activation",
+  "target_is_guest": false,
+  "target_age_days": 700
+ },
+ {
+  "time": "2026-12-15T10:30:00Z",
+  "type": "role_assignment",
+  "actor": "admin.dave@contoso.com",
+  "actor_type": "user",
+  "target_user": "chen.wu@contoso.com",
+  "role": "User Administrator",
+  "assignment_type": "eligible",
+  "target_is_guest": false,
+  "target_age_days": 400
+ },
+ {
+  "time": "2026-12-15T11:30:00Z",
+  "type": "mfa_method_added",
+  "user": "tariq.aziz@contoso.com",
+  "ip": "203.0.113.88",
+  "method": "Authenticator app"
+ },
+ {
+  "time": "2026-12-15T11:45:00Z",
+  "type": "consent",
+  "user": "ahmed.khan@contoso.com",
+  "app_name": "PDF Merge Online",
+  "app_id": "00000000-0000-0000-0000-0000000000a1",
+  "admin_consent": false,
+  "scopes": [
+   "Mail.ReadWrite",
+   "Mail.Send",
+   "offline_access",
+   "User.Read"
+  ]
+ },
+ {
+  "time": "2026-12-15T12:05:00Z",
+  "type": "consent",
+  "user": "admin.dave@contoso.com",
+  "app_name": "Data Sync Helper",
+  "app_id": "00000000-0000-0000-0000-0000000000a2",
+  "admin_consent": true,
+  "scopes": [
+   "Directory.ReadWrite.All",
+   "Files.ReadWrite.All"
+  ]
+ },
+ {
+  "time": "2026-12-15T13:00:00Z",
+  "type": "role_assignment",
+  "actor": "admin.dave@contoso.com",
+  "actor_type": "user",
+  "target_user": "svc.temp@contoso.com",
+  "role": "Global Administrator",
+  "assignment_type": "permanent",
+  "target_is_guest": false,
+  "target_age_days": 2
+ },
+ {
+  "time": "2026-12-15T13:20:00Z",
+  "type": "role_assignment",
+  "actor": "priv.role.admin@contoso.com",
+  "actor_type": "user",
+  "target_user": "nina.osei@contoso.com",
+  "role": "Exchange Administrator",
+  "assignment_type": "permanent",
+  "target_is_guest": false,
+  "target_age_days": 900
+ },
+ {
+  "time": "2026-12-15T14:30:00Z",
+  "type": "consent",
+  "user": "liam.chen@contoso.com",
+  "app_name": "Mind Map Pro",
+  "app_id": "00000000-0000-0000-0000-0000000000a4",
+  "admin_consent": false,
+  "scopes": [
+   "User.Read",
+   "openid",
+   "profile"
+  ]
+ },
+ {
+  "time": "2026-12-15T15:00:00Z",
+  "type": "role_assignment",
+  "actor": "admin.dave@contoso.com",
+  "actor_type": "user",
+  "target_user": "dana.ruiz@contoso.com",
+  "role": "Reports Reader",
+  "assignment_type": "permanent",
+  "target_is_guest": false,
+  "target_age_days": 300
+ },
+ {
+  "time": "2026-12-15T16:10:00Z",
+  "type": "consent",
+  "user": "sofia.rossi@contoso.com",
+  "app_name": "Fabrikam Notes",
+  "app_id": "00000000-0000-0000-0000-0000000000a5",
+  "admin_consent": false,
+  "scopes": [
+   "Mail.Read",
+   "offline_access"
+  ]
+ }
+]

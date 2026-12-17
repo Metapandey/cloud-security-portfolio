@@ -1,0 +1,20 @@
+// T-01 One user timeline: sign-ins, directory changes and mailbox activity in time order.
+// Triage query. Set the user and the lookback, then run it in Log Analytics or Sentinel.
+// Not run against a workspace.
+let user = "user@contoso.com";
+let lookback = 1d;
+union
+    (SigninLogs
+        | where TimeGenerated > ago(lookback) and UserPrincipalName =~ user
+        | project TimeGenerated, Source = "signin",
+            Detail = strcat(AppDisplayName, " result ", ResultType, " from ", tostring(LocationDetails.countryOrRegion)),
+            IPAddress),
+    (AuditLogs
+        | where TimeGenerated > ago(lookback)
+        | where tostring(InitiatedBy.user.userPrincipalName) =~ user or tostring(TargetResources[0].userPrincipalName) =~ user
+        | project TimeGenerated, Source = "audit", Detail = OperationName, IPAddress = tostring(InitiatedBy.user.ipAddress)),
+    (OfficeActivity
+        | where TimeGenerated > ago(lookback) and UserId =~ user
+        | where Operation in ("New-InboxRule", "Set-InboxRule", "UpdateInboxRules", "Send")
+        | project TimeGenerated, Source = "mailbox", Detail = Operation, IPAddress = ClientIP)
+| order by TimeGenerated asc

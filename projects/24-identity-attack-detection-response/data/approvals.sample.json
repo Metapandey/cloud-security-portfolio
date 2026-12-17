@@ -1,0 +1,8 @@
+[
+  {"alert": "ID-01-01", "action": "revoke-sessions", "target": "priya.shah@contoso.com", "requested_by": "analyst.a@contoso.com", "approved_by": "lead.b@contoso.com", "approved_at": "2026-12-16T09:40:00Z", "ticket": "INC-0001"},
+  {"alert": "ID-03-01", "action": "remove-role-assignment", "target": "svc.temp@contoso.com", "requested_by": "analyst.a@contoso.com", "approved_by": "lead.b@contoso.com", "approved_at": "2026-12-16T09:50:00Z", "ticket": "INC-0002"},
+  {"alert": "ID-04-01", "action": "revoke-sessions", "target": "lena.fischer@contoso.com", "requested_by": "analyst.a@contoso.com", "approved_by": "analyst.a@contoso.com", "approved_at": "2026-12-16T09:45:00Z", "ticket": "INC-0003"},
+  {"alert": "ID-04-01", "action": "delete-inbox-rule", "target": "lena.fischer@contoso.com", "requested_by": "analyst.a@contoso.com", "approved_by": "lead.b@contoso.com", "approved_at": "2026-12-15T22:00:00Z", "ticket": "INC-0003"},
+  {"alert": "ID-04-02", "action": "revoke-sessions", "target": "tariq.aziz@contoso.com", "requested_by": "analyst.a@contoso.com", "approved_by": "lead.b@contoso.com", "approved_at": "2026-12-16T09:30:00Z", "ticket": "INC-0004"},
+  {"alert": "ID-01-01", "action": "revoke-sessions", "target": "breakglass01@contoso.com", "requested_by": "analyst.a@contoso.com", "approved_by": "lead.b@contoso.com", "approved_at": "2026-12-16T09:41:00Z", "ticket": "INC-0001"}
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "id": "ID-01-01",
+  "severity": "High",
+  "escalate": true,
+  "entity": "198.51.100.23"
+ },
+ {
+  "id": "ID-02-01",
+  "severity": "High",
+  "escalate": false,
+  "entity": "ahmed.khan@contoso.com -> PDF Merge Online"
+ },
+ {
+  "id": "ID-02-02",
+  "severity": "High",
+  "escalate": true,
+  "entity": "admin.dave@contoso.com -> Data Sync Helper"
+ },
+ {
+  "id": "ID-02-03",
+  "severity": "High",
+  "escalate": false,
+  "entity": "sofia.rossi@contoso.com -> Fabrikam Notes"
+ },
+ {
+  "id": "ID-03-01",
+  "severity": "High",
+  "escalate": true,
+  "entity": "svc.temp@contoso.com"
+ },
+ {
+  "id": "ID-03-02",
+  "severity": "High",
+  "escalate": false,
+  "entity": "nina.osei@contoso.com"
+ },
+ {
+  "id": "ID-04-01",
+  "severity": "High",
+  "escalate": true,
+  "entity": "lena.fischer@contoso.com"
+ },
+ {
+  "id": "ID-04-02",
+  "severity": "High",
+  "escalate": false,
+  "entity": "tariq.aziz@contoso.com"
+ }
+]

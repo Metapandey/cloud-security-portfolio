@@ -1,0 +1,301 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "description": "Tier 1 playbook. Run by an analyst from an incident. Asks a named approver by email and revokes sign-in sessions only after Approve. Refuses break-glass accounts. Placeholder values. Not deployed or run."
+  },
+  "parameters": {
+    "PlaybookName": {
+      "type": "string",
+      "defaultValue": "Revoke-Sessions-With-Approval"
+    },
+    "ApproverEmail": {
+      "type": "string",
+      "defaultValue": "soc-lead@contoso.com"
+    },
+    "BreakGlassAccounts": {
+      "type": "array",
+      "defaultValue": [
+        "breakglass01@contoso.com",
+        "breakglass02@contoso.com"
+      ]
+    }
+  },
+  "variables": {
+    "SentinelConnection": "[concat('azuresentinel-', parameters('PlaybookName'))]",
+    "OfficeConnection": "[concat('office365-', parameters('PlaybookName'))]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Web/connections",
+      "apiVersion": "2016-06-01",
+      "name": "[variables('SentinelConnection')]",
+      "location": "[resourceGroup().location]",
+      "kind": "V1",
+      "properties": {
+        "displayName": "[variables('SentinelConnection')]",
+        "customParameterValues": {},
+        "parameterValueType": "Alternative",
+        "api": {
+          "id": "[concat('/subscriptions/', subscription().subscriptionId, '/providers/Microsoft.Web/locations/', resourceGroup().location, '/managedApis/azuresentinel')]"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Web/connections",
+      "apiVersion": "2016-06-01",
+      "name": "[variables('OfficeConnection')]",
+      "location": "[resourceGroup().location]",
+      "kind": "V1",
+      "properties": {
+        "displayName": "[variables('OfficeConnection')]",
+        "customParameterValues": {},
+        "api": {
+          "id": "[concat('/subscriptions/', subscription().subscriptionId, '/providers/Microsoft.Web/locations/', resourceGroup().location, '/managedApis/office365')]"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Logic/workflows",
+      "apiVersion": "2017-07-01",
+      "name": "[parameters('PlaybookName')]",
+      "location": "[resourceGroup().location]",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/connections', variables('SentinelConnection'))]",
+        "[resourceId('Microsoft.Web/connections', variables('OfficeConnection'))]"
+      ],
+      "properties": {
+        "state": "Enabled",
+        "definition": {
+          "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+          "contentVersion": "1.0.0.0",
+          "parameters": {
+            "$connections": {
+              "defaultValue": {},
+              "type": "Object"
+            },
+            "ApproverEmail": {
+              "type": "string",
+              "defaultValue": "[parameters('ApproverEmail')]"
+            },
+            "BreakGlassAccounts": {
+              "type": "array",
+              "defaultValue": "[parameters('BreakGlassAccounts')]"
+            }
+          },
+          "triggers": {
+            "Microsoft_Sentinel_incident": {
+              "type": "ApiConnectionWebhook",
+              "inputs": {
+                "body": {
+                  "callback_url": "@{listCallbackUrl()}"
+                },
+                "host": {
+                  "connection": {
+                    "name": "@parameters('$connections')['azuresentinel']['connectionId']"
+                  }
+                },
+                "path": "/incident-creation"
+              }
+            }
+          },
+          "actions": {
+            "Entities_Get_Accounts": {
+              "type": "ApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "body": "@triggerBody()?['object']?['properties']?['relatedEntities']",
+                "host": {
+                  "connection": {
+                    "name": "@parameters('$connections')['azuresentinel']['connectionId']"
+                  }
+                },
+                "method": "post",
+                "path": "/entities/account"
+              }
+            },
+            "For_each_account": {
+              "type": "Foreach",
+              "runAfter": {
+                "Entities_Get_Accounts": [
+                  "Succeeded"
+                ]
+              },
+              "foreach": "@body('Entities_Get_Accounts')?['Accounts']",
+              "actions": {
+                "Compose_upn": {
+                  "type": "Compose",
+                  "runAfter": {},
+                  "inputs": "@toLower(concat(items('For_each_account')?['Name'], '@', items('For_each_account')?['UPNSuffix']))"
+                },
+                "Is_break_glass": {
+                  "type": "If",
+                  "runAfter": {
+                    "Compose_upn": [
+                      "Succeeded"
+                    ]
+                  },
+                  "expression": {
+                    "and": [
+                      {
+                        "contains": [
+                          "@parameters('BreakGlassAccounts')",
+                          "@outputs('Compose_upn')"
+                        ]
+                      }
+                    ]
+                  },
+                  "actions": {
+                    "Comment_refused": {
+                      "type": "ApiConnection",
+                      "runAfter": {},
+                      "inputs": {
+                        "body": {
+                          "incidentArmId": "@triggerBody()?['object']?['id']",
+                          "message": "<p>Refused: @{outputs('Compose_upn')} is a break-glass account. Manual action only, by the incident lead.</p>"
+                        },
+                        "host": {
+                          "connection": {
+                            "name": "@parameters('$connections')['azuresentinel']['connectionId']"
+                          }
+                        },
+                        "method": "post",
+                        "path": "/Incidents/Comment"
+                      }
+                    }
+                  },
+                  "else": {
+                    "actions": {
+                      "Send_approval_email": {
+                        "type": "ApiConnectionWebhook",
+                        "runAfter": {},
+                        "inputs": {
+                          "body": {
+                            "Message": {
+                              "Body": "Revoke sign-in sessions for @{outputs('Compose_upn')}? Incident: @{triggerBody()?['object']?['properties']?['title']}",
+                              "HideHTMLMessage": false,
+                              "Importance": "High",
+                              "Options": "Approve, Reject",
+                              "ShowHTMLConfirmationDialog": false,
+                              "Subject": "Approval needed: revoke sessions for @{outputs('Compose_upn')}",
+                              "To": "@parameters('ApproverEmail')"
+                            },
+                            "NotificationUrl": "@{listCallbackUrl()}"
+                          },
+                          "host": {
+                            "connection": {
+                              "name": "@parameters('$connections')['office365']['connectionId']"
+                            }
+                          },
+                          "path": "/approvalmail/$subscriptions"
+                        }
+                      },
+                      "Was_it_approved": {
+                        "type": "If",
+                        "runAfter": {
+                          "Send_approval_email": [
+                            "Succeeded"
+                          ]
+                        },
+                        "expression": {
+                          "and": [
+                            {
+                              "equals": [
+                                "@body('Send_approval_email')?['SelectedOption']",
+                                "Approve"
+                              ]
+                            }
+                          ]
+                        },
+                        "actions": {
+                          "Revoke_sign_in_sessions": {
+                            "type": "Http",
+                            "runAfter": {},
+                            "inputs": {
+                              "method": "POST",
+                              "uri": "https://graph.microsoft.com/v1.0/users/@{outputs('Compose_upn')}/revokeSignInSessions",
+                              "authentication": {
+                                "type": "ManagedServiceIdentity",
+                                "audience": "https://graph.microsoft.com"
+                              }
+                            }
+                          },
+                          "Comment_done": {
+                            "type": "ApiConnection",
+                            "runAfter": {
+                              "Revoke_sign_in_sessions": [
+                                "Succeeded"
+                              ]
+                            },
+                            "inputs": {
+                              "body": {
+                                "incidentArmId": "@triggerBody()?['object']?['id']",
+                                "message": "<p>Approved by @{body('Send_approval_email')?['UserEmailAddress']}. Sessions revoked for @{outputs('Compose_upn')}.</p>"
+                              },
+                              "host": {
+                                "connection": {
+                                  "name": "@parameters('$connections')['azuresentinel']['connectionId']"
+                                }
+                              },
+                              "method": "post",
+                              "path": "/Incidents/Comment"
+                            }
+                          }
+                        },
+                        "else": {
+                          "actions": {
+                            "Comment_not_approved": {
+                              "type": "ApiConnection",
+                              "runAfter": {},
+                              "inputs": {
+                                "body": {
+                                  "incidentArmId": "@triggerBody()?['object']?['id']",
+                                  "message": "<p>Not approved. No action taken for @{outputs('Compose_upn')}.</p>"
+                                },
+                                "host": {
+                                  "connection": {
+                                    "name": "@parameters('$connections')['azuresentinel']['connectionId']"
+                                  }
+                                },
+                                "method": "post",
+                                "path": "/Incidents/Comment"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": {
+          "$connections": {
+            "value": {
+              "azuresentinel": {
+                "connectionId": "[resourceId('Microsoft.Web/connections', variables('SentinelConnection'))]",
+                "connectionName": "[variables('SentinelConnection')]",
+                "id": "[concat('/subscriptions/', subscription().subscriptionId, '/providers/Microsoft.Web/locations/', resourceGroup().location, '/managedApis/azuresentinel')]",
+                "connectionProperties": {
+                  "authentication": {
+                    "type": "ManagedServiceIdentity"
+                  }
+                }
+              },
+              "office365": {
+                "connectionId": "[resourceId('Microsoft.Web/connections', variables('OfficeConnection'))]",
+                "connectionName": "[variables('OfficeConnection')]",
+                "id": "[concat('/subscriptions/', subscription().subscriptionId, '/providers/Microsoft.Web/locations/', resourceGroup().location, '/managedApis/office365')]"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

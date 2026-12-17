@@ -1,0 +1,148 @@
+{
+  "name": "Identity attack detection standard (generic)",
+  "version": "1.0",
+  "internal_domains": ["contoso.com"],
+  "privileged_roles": [
+    "Global Administrator",
+    "Privileged Role Administrator",
+    "Privileged Authentication Administrator",
+    "Exchange Administrator",
+    "SharePoint Administrator",
+    "User Administrator",
+    "Application Administrator",
+    "Cloud Application Administrator",
+    "Conditional Access Administrator",
+    "Security Administrator"
+  ],
+  "critical_roles": [
+    "Global Administrator",
+    "Privileged Role Administrator",
+    "Privileged Authentication Administrator"
+  ],
+  "high_risk_scopes": [
+    "Mail.Read",
+    "Mail.ReadWrite",
+    "Mail.Send",
+    "MailboxSettings.ReadWrite",
+    "Files.Read.All",
+    "Files.ReadWrite.All",
+    "Sites.Read.All",
+    "Sites.ReadWrite.All",
+    "Sites.FullControl.All",
+    "Directory.ReadWrite.All",
+    "User.ReadWrite.All",
+    "Application.ReadWrite.All",
+    "RoleManagement.ReadWrite.Directory",
+    "EWS.AccessAsUser.All"
+  ],
+  "detections": [
+    {
+      "id": "ID-01",
+      "name": "Password spray",
+      "file": "queries/ID-01-password-spray.kql",
+      "description": "One IP address fails against many different users in one window. A success from the same IP in the window raises the severity.",
+      "tactics": ["CredentialAccess"],
+      "techniques": ["T1110.003"],
+      "frequency": "PT15M",
+      "period": "PT2H",
+      "params": {"window": "60m", "minUsers": 10, "failureCodes": ["50126", "50034"], "lookback": "2h"},
+      "severity": {"base": "Medium", "success_in_window": "High"},
+      "entities": [
+        {"entityType": "IP", "fieldMappings": [{"identifier": "Address", "columnName": "IPAddress"}]},
+        {"entityType": "Account", "fieldMappings": [{"identifier": "FullName", "columnName": "FirstSucceededUser"}]}
+      ],
+      "response": {
+        "auto": ["enrich-incident", "list-user-signins"],
+        "approval": ["require-password-reset", "revoke-sessions", "block-ip"],
+        "approval_if_escalate": []
+      },
+      "runbook": "runbooks/01-password-spray.md"
+    },
+    {
+      "id": "ID-02",
+      "name": "Suspicious OAuth consent",
+      "file": "queries/ID-02-oauth-consent.kql",
+      "description": "A user or an admin consents to an app that is not on the approved list and asks for a high risk scope. Admin consent is escalated.",
+      "tactics": ["CredentialAccess", "Persistence"],
+      "techniques": ["T1528"],
+      "frequency": "PT15M",
+      "period": "PT1H",
+      "params": {"lookback": "1h", "highRiskScopes": "@high_risk_scopes"},
+      "severity": {"base": "High", "escalate_when": "admin consent"},
+      "entities": [
+        {"entityType": "Account", "fieldMappings": [{"identifier": "FullName", "columnName": "UserPrincipalName"}]},
+        {"entityType": "CloudApplication", "fieldMappings": [{"identifier": "Name", "columnName": "AppName"}]}
+      ],
+      "response": {
+        "auto": ["enrich-incident", "list-consent-holders"],
+        "approval": ["remove-consent-grant", "disable-service-principal", "revoke-sessions"],
+        "approval_if_escalate": []
+      },
+      "runbook": "runbooks/02-oauth-consent.md"
+    },
+    {
+      "id": "ID-03",
+      "name": "Privilege escalation",
+      "file": "queries/ID-03-privilege-escalation.kql",
+      "description": "A privileged directory role is assigned permanently, outside PIM activation and eligible assignment. Critical roles, guests and new accounts are escalated.",
+      "tactics": ["PrivilegeEscalation", "Persistence"],
+      "techniques": ["T1098.003"],
+      "frequency": "PT15M",
+      "period": "PT1H",
+      "params": {"lookback": "1h", "newAccountDays": 7, "privilegedRoles": "@privileged_roles", "criticalRoles": "@critical_roles"},
+      "severity": {"base": "High", "escalate_when": "critical role, guest or new account"},
+      "entities": [
+        {"entityType": "Account", "fieldMappings": [{"identifier": "FullName", "columnName": "TargetUser"}]},
+        {"entityType": "Account", "fieldMappings": [{"identifier": "FullName", "columnName": "Actor"}]}
+      ],
+      "response": {
+        "auto": ["enrich-incident", "list-user-signins"],
+        "approval": ["remove-role-assignment", "revoke-sessions"],
+        "approval_if_escalate": ["disable-account"]
+      },
+      "runbook": "runbooks/03-privilege-escalation.md"
+    },
+    {
+      "id": "ID-04",
+      "name": "Account compromise",
+      "file": "queries/ID-04-account-compromise.kql",
+      "description": "A successful sign-in from a country the user has not signed in from, followed within hours by a new MFA method or an inbox rule. A sign-in alone does not alert.",
+      "tactics": ["InitialAccess", "Persistence", "Collection"],
+      "techniques": ["T1078.004", "T1556.006", "T1114.003"],
+      "frequency": "PT1H",
+      "period": "P14D",
+      "params": {"baselineDays": "14d", "signalWindow": "1d", "correlation": "4h", "minBaseline": 5, "internalDomains": "@internal_domains"},
+      "severity": {"base": "High", "escalate_when": "two kinds of follow-on action, or a rule that forwards outside the organisation"},
+      "entities": [
+        {"entityType": "Account", "fieldMappings": [{"identifier": "FullName", "columnName": "UserPrincipalName"}]},
+        {"entityType": "IP", "fieldMappings": [{"identifier": "Address", "columnName": "IPAddress"}]}
+      ],
+      "response": {
+        "auto": ["enrich-incident", "list-user-signins"],
+        "approval": ["revoke-sessions", "require-password-reset", "delete-inbox-rule"],
+        "approval_if_escalate": ["disable-account"]
+      },
+      "runbook": "runbooks/04-account-compromise.md"
+    }
+  ],
+  "actions": {
+    "enrich-incident": {"tier": 0, "target": "incident", "description": "Add the entity summary and recent activity to the incident as a comment. Read only.", "command": ""},
+    "list-user-signins": {"tier": 0, "target": "user", "description": "List the last 24 hours of sign-ins for the user. Read only.", "command": "KQL: queries/T-01-user-timeline.kql with user = '{user}'"},
+    "list-consent-holders": {"tier": 0, "target": "app", "description": "List every user and admin who consented to the app. Read only.", "command": "KQL: queries/T-02-app-consent-blast-radius.kql with appId = '{app_id}'"},
+    "revoke-sessions": {"tier": 1, "target": "user", "description": "Revoke refresh tokens and sign-in sessions.", "command": "az rest --method post --url \"https://graph.microsoft.com/v1.0/users/{user}/revokeSignInSessions\""},
+    "require-password-reset": {"tier": 1, "target": "user", "description": "Force a password change at next sign-in.", "command": "az rest --method patch --url \"https://graph.microsoft.com/v1.0/users/{user}\" --body '{\"passwordProfile\": {\"forceChangePasswordNextSignIn\": true}}'"},
+    "disable-account": {"tier": 1, "target": "user", "description": "Block sign-in for the account.", "command": "az rest --method patch --url \"https://graph.microsoft.com/v1.0/users/{user}\" --body '{\"accountEnabled\": false}'"},
+    "block-ip": {"tier": 1, "target": "ip", "description": "Add the address to the named location that a block policy uses.", "command": "Add {ip} to the named location 'Blocked IPs' (see runbooks/01-password-spray.md, step 5)"},
+    "remove-consent-grant": {"tier": 1, "target": "app", "description": "Delete the delegated permission grants for the app.", "command": "az rest --method delete --url \"https://graph.microsoft.com/v1.0/oauth2PermissionGrants/<grant-id>\"  # find <grant-id> with T-02 and a GET on /oauth2PermissionGrants"},
+    "disable-service-principal": {"tier": 1, "target": "app", "description": "Disable the enterprise application so no new tokens are issued.", "command": "az rest --method patch --url \"https://graph.microsoft.com/v1.0/servicePrincipals(appId='{app_id}')\" --body '{\"accountEnabled\": false}'"},
+    "remove-role-assignment": {"tier": 1, "target": "user", "description": "Remove the permanent directory role assignment.", "command": "az rest --method delete --url \"https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments/<assignment-id>\"  # find <assignment-id> for {user} with a GET on roleAssignments"},
+    "delete-inbox-rule": {"tier": 1, "target": "user", "description": "Remove the malicious inbox rule from the mailbox.", "command": "Exchange Online PowerShell: Get-InboxRule -Mailbox {user} | Remove-InboxRule  # review the rules first"}
+  },
+  "approval": {
+    "max_age_minutes": 240,
+    "require_ticket": true,
+    "approver_must_differ_from_requester": true,
+    "privileged_needs_second_approver": true,
+    "break_glass": "refuse"
+  }
+}

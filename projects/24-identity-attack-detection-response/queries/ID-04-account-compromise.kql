@@ -1,0 +1,50 @@
+// ID-04 Account compromise. MITRE T1078.004, T1556.006, T1114.003. Severity High, escalate on two kinds of action
+// or a rule that forwards outside the organisation.
+// A successful sign-in from a country the user has not signed in from in the baseline period, followed
+// within the correlation window by a new MFA method or an inbox rule that forwards outside or deletes mail.
+// A new country alone does not alert. Users with fewer than minBaseline successful sign-ins are skipped.
+// Run every hour over 14 days, because the baseline needs the history. Sentinel allows at most 14 days.
+// The let values below must match config/detection-standard.json. scripts/check_detections.py checks that.
+// Not run against a workspace. OfficeActivity must be connected for the inbox rule part.
+let baselineDays = 14d;
+let signalWindow = 1d;
+let correlation = 4h;
+let minBaseline = 5;
+let internalDomains = dynamic(["contoso.com"]);
+let baseline = SigninLogs
+    | where TimeGenerated between (ago(signalWindow + baselineDays) .. ago(signalWindow))
+    | where ResultType == "0"
+    | extend Country = tostring(LocationDetails.countryOrRegion)
+    | summarize BaselineCountries = make_set(Country), BaselineCount = count() by UserPrincipalName = tolower(UserPrincipalName);
+let signals = SigninLogs
+    | where TimeGenerated > ago(signalWindow)
+    | where ResultType == "0"
+    | extend Country = tostring(LocationDetails.countryOrRegion), UserPrincipalName = tolower(UserPrincipalName)
+    | join kind=inner baseline on UserPrincipalName
+    | where BaselineCount >= minBaseline and not(set_has_element(BaselineCountries, Country))
+    | project SignalTime = TimeGenerated, UserPrincipalName, IPAddress, Country, RiskLevel = tostring(RiskLevelDuringSignIn);
+let mfaAdded = AuditLogs
+    | where TimeGenerated > ago(signalWindow)
+    | where OperationName == "User registered security info" and Result == "success"
+    | project ActionTime = TimeGenerated, UserPrincipalName = tolower(tostring(TargetResources[0].userPrincipalName)),
+        Kind = "mfa", Detail = "new MFA method", Outside = 0;
+let inboxRules = OfficeActivity
+    | where TimeGenerated > ago(signalWindow)
+    | where Operation in ("New-InboxRule", "Set-InboxRule")
+    | extend Params = todynamic(Parameters)
+    | mv-apply P = Params on (
+        summarize
+            ForwardTo = take_anyif(tostring(P.Value), tostring(P.Name) in ("ForwardTo", "RedirectTo", "ForwardAsAttachmentTo")),
+            DeleteMessage = take_anyif(tostring(P.Value), tostring(P.Name) == "DeleteMessage"))
+    | extend Address = extract(@"([^\s;:<>]+@[^\s;<>]+)", 1, ForwardTo)
+    | extend Outside = iff(isnotempty(Address) and not(tostring(split(Address, "@")[1]) in~ (internalDomains)), 1, 0)
+    | where Outside == 1 or DeleteMessage =~ "True"
+    | project ActionTime = TimeGenerated, UserPrincipalName = tolower(UserId), Kind = "rule",
+        Detail = iff(Outside == 1, "inbox rule forwarding outside", "inbox rule deleting mail"), Outside;
+signals
+| join kind=inner (union mfaAdded, inboxRules) on UserPrincipalName
+| where ActionTime between (SignalTime .. (SignalTime + correlation))
+| summarize Kinds = make_set(Kind), Actions = make_set(Detail), OutsideForward = max(Outside)
+    by UserPrincipalName, SignalTime, IPAddress, Country, RiskLevel
+| extend AlertSeverity = "High", Escalate = array_length(Kinds) >= 2 or OutsideForward == 1
+| project TimeGenerated = SignalTime, UserPrincipalName, IPAddress, Country, RiskLevel, Actions, AlertSeverity, Escalate

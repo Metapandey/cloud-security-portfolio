@@ -1,0 +1,15 @@
+// T-03 Every inbox rule created or changed in the last 30 days that forwards or redirects mail.
+// Triage query for a compromise: run it after ID-04 fires to find rules on other mailboxes too.
+// Not run against a workspace.
+let internalDomains = dynamic(["contoso.com"]);
+OfficeActivity
+| where TimeGenerated > ago(30d)
+| where Operation in ("New-InboxRule", "Set-InboxRule")
+| extend Params = todynamic(Parameters)
+| mv-apply P = Params on (
+    summarize ForwardTo = take_anyif(tostring(P.Value), tostring(P.Name) in ("ForwardTo", "RedirectTo", "ForwardAsAttachmentTo")))
+| where isnotempty(ForwardTo)
+| extend Address = extract(@"([^\s;:<>]+@[^\s;<>]+)", 1, ForwardTo)
+| extend GoesOutside = not(tostring(split(Address, "@")[1]) in~ (internalDomains))
+| project TimeGenerated, UserId, ClientIP, Operation, ForwardTo, GoesOutside
+| order by GoesOutside desc, TimeGenerated desc

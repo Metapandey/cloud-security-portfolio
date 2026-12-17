@@ -1,0 +1,34 @@
+// ID-03 Privilege escalation. MITRE T1098.003. Severity High, escalate on a critical role, a guest or a new account.
+// A privileged directory role is assigned permanently. Eligible assignments and PIM activations are
+// the wanted path and do not alert. Run every 15 minutes over 1 hour.
+// The let values below must match config/detection-standard.json. scripts/check_detections.py checks that.
+// Not run against a workspace. Needs the IdentityInfo table (UEBA) for account age and user type.
+// The operation names are the ones Entra ID writes at the time of writing. Confirm them in your tenant.
+let lookback = 1h;
+let newAccountDays = 7;
+let privilegedRoles = dynamic(["Global Administrator", "Privileged Role Administrator", "Privileged Authentication Administrator", "Exchange Administrator", "SharePoint Administrator", "User Administrator", "Application Administrator", "Cloud Application Administrator", "Conditional Access Administrator", "Security Administrator"]);
+let criticalRoles = dynamic(["Global Administrator", "Privileged Role Administrator", "Privileged Authentication Administrator"]);
+let identity = IdentityInfo
+    | where TimeGenerated > ago(14d)
+    | summarize arg_max(TimeGenerated, *) by AccountUPN
+    | project TargetUser = tolower(AccountUPN), AccountCreationTime, UserType;
+AuditLogs
+| where TimeGenerated > ago(lookback)
+| where Category == "RoleManagement" and Result == "success"
+| extend AssignmentType = case(
+    OperationName == "Add member to role", "permanent",
+    OperationName == "Add member to role in PIM completed (permanent)", "permanent",
+    OperationName has "eligible member to role", "eligible",
+    OperationName has "PIM activation", "activation",
+    "other")
+| where AssignmentType == "permanent"
+| extend Actor = tolower(coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName)))
+| extend TargetUser = tolower(tostring(TargetResources[0].userPrincipalName))
+| mv-apply Prop = TargetResources[0].modifiedProperties on (
+    summarize Role = take_anyif(trim('"', tostring(Prop.newValue)), tostring(Prop.displayName) == "Role.DisplayName"))
+| where Role in (privilegedRoles)
+| join kind=leftouter identity on TargetUser
+| extend AccountAgeDays = coalesce(datetime_diff('day', TimeGenerated, AccountCreationTime), 9999)
+| extend AlertSeverity = "High",
+    Escalate = Role in (criticalRoles) or UserType == "Guest" or AccountAgeDays < newAccountDays
+| project TimeGenerated, Actor, TargetUser, Role, AccountAgeDays, UserType, AlertSeverity, Escalate

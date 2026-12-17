@@ -1,0 +1,5 @@
+UserPrincipalName,Role
+admin.dave@contoso.com,Global Administrator
+priv.role.admin@contoso.com,Privileged Role Administrator
+owen.park@contoso.com,Security Administrator
+tariq.aziz@contoso.com,User Administrator

@@ -1,0 +1,12 @@
+[
+  {
+    "alert": "ID-00-00",
+    "action": "revoke-sessions",
+    "target": "user@contoso.com",
+    "requested_by": "analyst@contoso.com",
+    "approved_by": "lead@contoso.com",
+    "second_approved_by": "",
+    "approved_at": "2026-01-01T00:00:00Z",
+    "ticket": "INC-0000"
+  }
+]
