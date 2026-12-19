@@ -1,0 +1,13 @@
+// Q-04 Guests with no interactive sign-in in the last 90 days. Evidence for GST-03.
+// Not run against a workspace. Needs IdentityInfo (UEBA) for the guest list and SigninLogs for activity.
+// Confirm the UserType value for guests in your IdentityInfo table. A guest that never signed in has no row in SigninLogs.
+let active = SigninLogs
+    | where TimeGenerated > ago(90d) and ResultType == 0
+    | summarize LastSignIn = max(TimeGenerated) by UserPrincipalName = tolower(UserPrincipalName);
+IdentityInfo
+| where TimeGenerated > ago(14d)
+| summarize arg_max(TimeGenerated, *) by AccountUPN
+| where UserType =~ "Guest"
+| project GuestUpn = tolower(AccountUPN), AccountCreationTime
+| join kind=leftanti active on $left.GuestUpn == $right.UserPrincipalName
+| order by AccountCreationTime asc

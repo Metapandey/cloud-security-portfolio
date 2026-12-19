@@ -1,0 +1,10 @@
+// Q-05 Directory role assignments added in the last 90 days, permanent or eligible. Evidence for PIM-01, PIM-02,
+// ROLE-01 and ROLE-02. Shows who adds standing roles and how often.
+// Not run against a workspace. Confirm the operation names Entra ID writes in your tenant.
+AuditLogs
+| where TimeGenerated > ago(90d)
+| where Category == "RoleManagement" and Result == "success"
+| where OperationName has "member to role" or OperationName has "eligible"
+| extend Actor = tolower(coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName)))
+| summarize Changes = count(), LastChange = max(TimeGenerated) by OperationName, Actor
+| order by Changes desc

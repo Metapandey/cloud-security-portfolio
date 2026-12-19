@@ -1,0 +1,46 @@
+{
+  "id": "25",
+  "folder": "25-identity-posture-assessment",
+  "title": "Identity posture assessment",
+  "tagline": "A scored review of Conditional Access, MFA, PIM, privileged roles, access reviews and guest access, with evidence for each finding and a ranked remediation plan",
+  "tools": [
+    "Microsoft Entra ID",
+    "Microsoft Graph",
+    "KQL",
+    "PowerShell",
+    "Python",
+    "Bash"
+  ],
+  "steps": [
+    {
+      "title": "Agree scope and read-only access",
+      "summary": "Domains, sponsor, contact and evidence storage",
+      "body": "Fill in `templates/assessment-scope.md` and follow `runbooks/01-scope-and-access.md`. Ask for Global Reader and Security Reader only, never a write role.\n\n```bash\ncat templates/assessment-scope.md\n```\n\n**Done when:** the sponsor has signed the scope and read-only access is confirmed."
+    },
+    {
+      "title": "Collect one export",
+      "summary": "One tenant export and five evidence queries",
+      "body": "Run the read-only collector in a lab first, then in the customer tenant. Follow `runbooks/02-collect-evidence.md`.\n\n```powershell\n./scripts/collect-export.ps1 -BreakGlassUpn breakglass01@contoso.example,breakglass02@contoso.example -BreakGlassAlertExists -DomainRestrictionMode allowlist -OutFile tenant-export.json\n```\n\n**Done when:** every section of the export has rows or a written reason, and the evidence index lists each file with its date."
+    },
+    {
+      "title": "Score the tenant",
+      "summary": "28 controls scored pass, partial or gap",
+      "body": "Run the assessment on the export. Check each PARTIAL and GAP against the portal.\n\n```bash\npython3 scripts/assess.py config/assessment-standard.json tenant-export.json --json findings.json --markdown findings.md\n```\n\n**Done when:** every finding has an evidence line you have opened and confirmed."
+    },
+    {
+      "title": "Review findings with the customer",
+      "summary": "Agree each finding and record exceptions",
+      "body": "Follow `runbooks/03-score-and-review-findings.md`. Change a status only when the evidence changes. Record accepted risks with `templates/finding-record.md`.\n\n```bash\npython3 scripts/check_assessment.py config/assessment-standard.json --export data/tenant-export.sample.json --expected data/expected-findings.json\n```\n\n**Done when:** every disagreement has a written outcome."
+    },
+    {
+      "title": "Rank the remediation plan",
+      "summary": "Waves, effort, owners and the score after each wave",
+      "body": "Build the plan and write the report with `runbooks/04-write-the-report.md`.\n\n```bash\npython3 scripts/plan_remediation.py config/assessment-standard.json findings.json --markdown plan.md\n```\n\n**Done when:** each row names an owner, a wave and the project that explains the fix."
+    },
+    {
+      "title": "Fix and retest",
+      "summary": "Close wave 1 first, then collect again",
+      "body": "Follow `runbooks/05-remediate-and-retest.md`. After each batch of fixes, collect a new export and score it again.\n\n```bash\npython3 scripts/assess.py config/assessment-standard.json after.json --json after-findings.json\n```\n\n**Done when:** no Critical or High finding is a gap and the next assessment is booked."
+    }
+  ]
+}

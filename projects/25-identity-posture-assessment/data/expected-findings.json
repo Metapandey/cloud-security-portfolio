@@ -1,0 +1,381 @@
+{
+  "tenant": "Contoso (synthetic)",
+  "collectedAt": "2026-12-14T09:00:00Z",
+  "score": 48.1,
+  "rating": "Weak",
+  "counts": {
+    "PASS": 6,
+    "PARTIAL": 16,
+    "GAP": 6,
+    "NOT ASSESSED": 0
+  },
+  "domains": {
+    "CA": {
+      "name": "Conditional Access",
+      "score": 57.4
+    },
+    "MFA": {
+      "name": "Multifactor authentication",
+      "score": 38.5
+    },
+    "PIM": {
+      "name": "Privileged Identity Management",
+      "score": 40.0
+    },
+    "ROLE": {
+      "name": "Privileged roles",
+      "score": 35.0
+    },
+    "AR": {
+      "name": "Access reviews",
+      "score": 71.4
+    },
+    "GST": {
+      "name": "Guest access",
+      "score": 44.4
+    }
+  },
+  "findings": [
+    {
+      "id": "CA-01",
+      "domain": "CA",
+      "title": "MFA is enforced for all users",
+      "severity": "Critical",
+      "status": "PARTIAL",
+      "detail": "CA001 matches but is only in report-only",
+      "evidence": [
+        "CA001 CA001 Require MFA for all users: state=enabledForReportingButNotEnforced, since 2026-09-20T09:00:00Z"
+      ],
+      "weight": 5
+    },
+    {
+      "id": "CA-02",
+      "domain": "CA",
+      "title": "Legacy authentication is blocked",
+      "severity": "High",
+      "status": "PASS",
+      "detail": "CA003 is on",
+      "evidence": [
+        "CA003 CA003 Block legacy authentication: state=enabled"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "CA-03",
+      "domain": "CA",
+      "title": "Administrators must use phishing-resistant MFA",
+      "severity": "Critical",
+      "status": "PARTIAL",
+      "detail": "CA002 is on but asks for plain MFA, not an authentication strength",
+      "evidence": [
+        "CA002 CA002 Require MFA for administrators: state=enabled, grant=['mfa'], authStrength=none"
+      ],
+      "weight": 5
+    },
+    {
+      "id": "CA-04",
+      "domain": "CA",
+      "title": "Policy exclusions are limited to break-glass accounts",
+      "severity": "High",
+      "status": "PARTIAL",
+      "detail": "2 exclusion(s) beyond break-glass",
+      "evidence": [
+        "CA001 excludes user svc.legacy-scan@contoso.example",
+        "CA001 excludes group grp-ca-exclusions-temp"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "CA-05",
+      "domain": "CA",
+      "title": "Report-only policies are not left running",
+      "severity": "Medium",
+      "status": "GAP",
+      "detail": "2 policy(ies) in report-only longer than 30 days",
+      "evidence": [
+        "CA001 CA001 Require MFA for all users: report-only for 85 days",
+        "CA006 CA006 Require compliant device for Office 365: report-only for 60 days"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "CA-06",
+      "domain": "CA",
+      "title": "Guests are required to use MFA",
+      "severity": "High",
+      "status": "PASS",
+      "detail": "CA004 is on",
+      "evidence": [
+        "CA004 CA004 Require MFA for guests: state=enabled"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "CA-07",
+      "domain": "CA",
+      "title": "Sign-in risk is answered by a policy",
+      "severity": "High",
+      "status": "PASS",
+      "detail": "CA005 is on",
+      "evidence": [
+        "CA005 CA005 Step up on medium and high sign-in risk: state=enabled"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "CA-08",
+      "domain": "CA",
+      "title": "User risk is answered by a policy",
+      "severity": "High",
+      "status": "GAP",
+      "detail": "no enabled or report-only policy matches",
+      "evidence": [
+        "searched all policies, none match"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "MFA-01",
+      "domain": "MFA",
+      "title": "Nearly every enabled user has registered MFA",
+      "severity": "High",
+      "status": "PARTIAL",
+      "detail": "84 of 92 registered (91.3%)",
+      "evidence": [
+        "not registered: helpdesk.sam@contoso.example, user01@contoso.example, user02@contoso.example, user03@contoso.example, user04@contoso.example, user05@contoso.example and 2 more"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "MFA-02",
+      "domain": "MFA",
+      "title": "Every administrator has registered MFA",
+      "severity": "Critical",
+      "status": "PARTIAL",
+      "detail": "12 of 13 admins registered (92.3%)",
+      "evidence": [
+        "admin without MFA: helpdesk.sam@contoso.example"
+      ],
+      "weight": 5
+    },
+    {
+      "id": "MFA-03",
+      "domain": "MFA",
+      "title": "Administrators hold a phishing-resistant method",
+      "severity": "High",
+      "status": "GAP",
+      "detail": "4 of 13 admins have a phishing-resistant method (30.8%)",
+      "evidence": [
+        "no strong method: admin.omar@contoso.example, priv.role.admin@contoso.example, sec.lena@contoso.example, sec.tariq@contoso.example, exch.nina@contoso.example, exch.carlos@contoso.example and 3 more"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "MFA-04",
+      "domain": "MFA",
+      "title": "Few users rely on SMS or voice alone",
+      "severity": "Medium",
+      "status": "PARTIAL",
+      "detail": "9 of 84 registered users have only SMS or voice (10.7%)",
+      "evidence": [
+        "SMS or voice only: user07@contoso.example, user08@contoso.example, user09@contoso.example, user10@contoso.example and 5 more"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "PIM-01",
+      "domain": "PIM",
+      "title": "No permanent Global Administrators except break-glass",
+      "severity": "Critical",
+      "status": "PARTIAL",
+      "detail": "2 permanent Global Administrator assignment(s) outside break-glass",
+      "evidence": [
+        "permanent: admin.dave@contoso.example, admin.ines@contoso.example"
+      ],
+      "weight": 5
+    },
+    {
+      "id": "PIM-02",
+      "domain": "PIM",
+      "title": "Privileged roles are mostly eligible, not permanent",
+      "severity": "High",
+      "status": "PARTIAL",
+      "detail": "8 of 14 privileged assignments are eligible (57.1%)",
+      "evidence": [
+        "permanent: Global Administrator admin.dave@contoso.example, Global Administrator admin.ines@contoso.example, Global Administrator sp-automation-runner, Security Administrator sec.tariq@contoso.example and 2 more"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "PIM-03",
+      "domain": "PIM",
+      "title": "Activation needs MFA, a reason and a short window",
+      "severity": "High",
+      "status": "GAP",
+      "detail": "1 role(s) do not require MFA on activation",
+      "evidence": [
+        "User Administrator: MFA not required (window 24h)",
+        "Exchange Administrator: justification=False, window 12h"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "PIM-04",
+      "domain": "PIM",
+      "title": "The most powerful roles need approval to activate",
+      "severity": "Medium",
+      "status": "PARTIAL",
+      "detail": "1 of 2 roles require approval",
+      "evidence": [
+        "Global Administrator: approval=True",
+        "Privileged Role Administrator: approval=False"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "PIM-05",
+      "domain": "PIM",
+      "title": "Admins use separate admin accounts",
+      "severity": "Medium",
+      "status": "PARTIAL",
+      "detail": "2 privileged user(s) are not dedicated admin accounts",
+      "evidence": [
+        "daily account holds a role: exch.nina@contoso.example, helpdesk.sam@contoso.example"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ROLE-01",
+      "domain": "ROLE",
+      "title": "Between 2 and 5 accounts can reach Global Administrator",
+      "severity": "Medium",
+      "status": "PASS",
+      "detail": "5 accounts can reach Global Administrator",
+      "evidence": [
+        "admin.dave@contoso.example, admin.ines@contoso.example, admin.omar@contoso.example, breakglass01@contoso.example, breakglass02@contoso.example"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ROLE-02",
+      "domain": "ROLE",
+      "title": "No guest or service principal holds a privileged role",
+      "severity": "Critical",
+      "status": "GAP",
+      "detail": "1 guest(s) hold a privileged role",
+      "evidence": [
+        "partner.vendor@fabrikam.example holds Application Administrator (eligible)",
+        "sp-automation-runner holds Global Administrator (permanent)"
+      ],
+      "weight": 5
+    },
+    {
+      "id": "ROLE-03",
+      "domain": "ROLE",
+      "title": "Break-glass accounts exist and their use raises an alert",
+      "severity": "High",
+      "status": "PARTIAL",
+      "detail": "2 break-glass accounts exist but no sign-in alert",
+      "evidence": [
+        "breakGlassSignInAlert=False"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "AR-01",
+      "domain": "AR",
+      "title": "Privileged roles are reviewed every quarter",
+      "severity": "High",
+      "status": "PASS",
+      "detail": "review repeats every 90 days (target 92)",
+      "evidence": [
+        "Quarterly review of privileged roles: every 90 days, last completed 2026-11-04T09:00:00Z"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "AR-02",
+      "domain": "AR",
+      "title": "Guest access is reviewed at least every six months",
+      "severity": "Medium",
+      "status": "PARTIAL",
+      "detail": "review repeats every 365 days (target 180)",
+      "evidence": [
+        "Annual review of guest users: every 365 days, last completed 2026-02-17T09:00:00Z"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "AR-03",
+      "domain": "AR",
+      "title": "Access review instances are completed on time",
+      "severity": "Medium",
+      "status": "PARTIAL",
+      "detail": "2 overdue review instance(s)",
+      "evidence": [
+        "Annual review of guest users: 2 overdue"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "GST-01",
+      "domain": "GST",
+      "title": "Only admins and guest inviters can invite guests",
+      "severity": "Medium",
+      "status": "PARTIAL",
+      "detail": "guestInvitePolicy is membersAndGuestInviters",
+      "evidence": [
+        "externalCollaboration.guestInvitePolicy = membersAndGuestInviters"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "GST-02",
+      "domain": "GST",
+      "title": "Guests have restricted directory permissions",
+      "severity": "Medium",
+      "status": "PARTIAL",
+      "detail": "guestUserRole is limited",
+      "evidence": [
+        "externalCollaboration.guestUserRole = limited"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "GST-03",
+      "domain": "GST",
+      "title": "Few guests are stale",
+      "severity": "Medium",
+      "status": "PARTIAL",
+      "detail": "3 of 14 guests inactive for 90 days or more (21.4%)",
+      "evidence": [
+        "stale: partner.vendor@fabrikam.example, designer.b@adatum.example, contractor.2@proseware.example"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "GST-04",
+      "domain": "GST",
+      "title": "Guests have a named sponsor",
+      "severity": "Low",
+      "status": "PASS",
+      "detail": "1 of 14 guests have no sponsor (7.1%)",
+      "evidence": [
+        "no sponsor: analyst.ext@wingtip.example"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "GST-05",
+      "domain": "GST",
+      "title": "Guest invitations are limited to named partner domains",
+      "severity": "Medium",
+      "status": "GAP",
+      "detail": "domainRestrictionMode is none",
+      "evidence": [
+        "externalCollaboration.domainRestrictionMode = none"
+      ],
+      "weight": 2
+    }
+  ]
+}

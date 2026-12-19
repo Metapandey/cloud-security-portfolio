@@ -1,0 +1,350 @@
+{
+  "name": "Identity posture assessment standard",
+  "version": "1.0",
+  "scoring": {
+    "severityWeight": {"Critical": 5, "High": 3, "Medium": 2, "Low": 1},
+    "statusValue": {"PASS": 1.0, "PARTIAL": 0.5, "GAP": 0.0},
+    "ratings": [
+      {"min": 85, "label": "Strong"},
+      {"min": 65, "label": "Adequate"},
+      {"min": 40, "label": "Weak"},
+      {"min": 0, "label": "Poor"}
+    ]
+  },
+  "waves": {
+    "Critical": "Wave 1 (days 0 to 14)",
+    "High": "Wave 2 (days 15 to 45)",
+    "Medium": "Wave 3 (days 46 to 90)",
+    "Low": "Backlog"
+  },
+  "domains": {
+    "CA": "Conditional Access",
+    "MFA": "Multifactor authentication",
+    "PIM": "Privileged Identity Management",
+    "ROLE": "Privileged roles",
+    "AR": "Access reviews",
+    "GST": "Guest access"
+  },
+  "privilegedRoles": [
+    "Global Administrator",
+    "Privileged Role Administrator",
+    "Security Administrator",
+    "Exchange Administrator",
+    "SharePoint Administrator",
+    "User Administrator",
+    "Conditional Access Administrator",
+    "Application Administrator"
+  ],
+  "strongMethods": ["fido2", "windowsHello", "certificate"],
+  "weakMethods": ["sms", "voice"],
+  "controls": [
+    {
+      "id": "CA-01", "domain": "CA", "severity": "Critical",
+      "title": "MFA is enforced for all users",
+      "requirement": "An enabled Conditional Access policy requires MFA for all users on all cloud apps.",
+      "check": "ca_policy",
+      "params": {"targets": ["All"], "need": "mfa"},
+      "effort_days": 5, "owner": "Identity lead",
+      "fix": "Move the all-users MFA policy from report-only to on, ring by ring, with break-glass exclusions.",
+      "fixProject": "18", "query": "Q-03-report-only-impact.kql",
+      "frameworks": {"iso27001": ["A.8.5"], "soc2": ["CC6.1"], "hipaa": ["164.312(d)"]}
+    },
+    {
+      "id": "CA-02", "domain": "CA", "severity": "High",
+      "title": "Legacy authentication is blocked",
+      "requirement": "An enabled policy blocks Exchange ActiveSync and other legacy clients for all users.",
+      "check": "ca_policy",
+      "params": {"targets": ["All"], "need": "block", "clientAppTypes": ["exchangeActiveSync", "other"]},
+      "effort_days": 3, "owner": "Identity lead",
+      "fix": "Find legacy sign-ins with Q-01, move the clients, then turn the block policy on.",
+      "fixProject": "18", "query": "Q-01-legacy-auth-signins.kql",
+      "frameworks": {"iso27001": ["A.8.5"], "soc2": ["CC6.1"], "hipaa": ["164.312(d)"]}
+    },
+    {
+      "id": "CA-03", "domain": "CA", "severity": "Critical",
+      "title": "Administrators must use phishing-resistant MFA",
+      "requirement": "An enabled policy targets directory roles and requires an authentication strength, not plain MFA.",
+      "check": "ca_policy",
+      "params": {"targets": ["DirectoryRoles"], "need": "mfa", "strength": true},
+      "effort_days": 5, "owner": "Identity lead",
+      "fix": "Issue FIDO2 keys or Windows Hello for Business to admins, then require the phishing-resistant strength.",
+      "fixProject": "19", "query": "Q-02-single-factor-signins.kql",
+      "frameworks": {"iso27001": ["A.8.2", "A.8.5"], "soc2": ["CC6.1", "CC6.3"], "hipaa": ["164.312(d)"]}
+    },
+    {
+      "id": "CA-04", "domain": "CA", "severity": "High",
+      "title": "Policy exclusions are limited to break-glass accounts",
+      "requirement": "Enabled and report-only policies exclude no user except break-glass accounts, and no group except the break-glass group.",
+      "check": "ca_exclusions",
+      "params": {"pass": 0, "partial": 3},
+      "effort_days": 2, "owner": "Identity lead",
+      "fix": "Remove each exclusion or record it in the exception register with an owner and an end date.",
+      "fixProject": "17", "query": "",
+      "frameworks": {"iso27001": ["A.5.15", "A.8.5"], "soc2": ["CC6.1"], "hipaa": ["164.312(a)(1)"]}
+    },
+    {
+      "id": "CA-05", "domain": "CA", "severity": "Medium",
+      "title": "Report-only policies are not left running",
+      "requirement": "No policy stays in report-only for more than 30 days. It is turned on or deleted.",
+      "check": "ca_report_only_age",
+      "params": {"maxDays": 30, "pass": 0, "partial": 1},
+      "effort_days": 2, "owner": "Identity lead",
+      "fix": "Read the report-only results with Q-03, fix what would break, then enforce or retire the policy.",
+      "fixProject": "18", "query": "Q-03-report-only-impact.kql",
+      "frameworks": {"iso27001": ["A.8.5"], "soc2": ["CC6.1"], "hipaa": ["164.312(a)(1)"]}
+    },
+    {
+      "id": "CA-06", "domain": "CA", "severity": "High",
+      "title": "Guests are required to use MFA",
+      "requirement": "An enabled policy requires MFA for guest and external users on all cloud apps.",
+      "check": "ca_policy",
+      "params": {"targets": ["GuestsOrExternalUsers", "All"], "need": "mfa"},
+      "effort_days": 2, "owner": "Identity lead",
+      "fix": "Add a guest MFA policy, or cover guests in the all-users policy, and set cross-tenant trust deliberately.",
+      "fixProject": "21", "query": "",
+      "frameworks": {"iso27001": ["A.5.15", "A.8.5"], "soc2": ["CC6.1", "CC6.6"], "hipaa": ["164.312(d)"]}
+    },
+    {
+      "id": "CA-07", "domain": "CA", "severity": "High",
+      "title": "Sign-in risk is answered by a policy",
+      "requirement": "An enabled policy responds to medium and high sign-in risk with MFA or a block.",
+      "check": "ca_policy",
+      "params": {"targets": ["All"], "need": "grant", "signInRisk": true},
+      "effort_days": 3, "owner": "Identity lead",
+      "fix": "Create the sign-in risk policy with the staged responses from project 22.",
+      "fixProject": "22", "query": "",
+      "frameworks": {"iso27001": ["A.8.5"], "soc2": ["CC6.1"], "hipaa": ["164.312(d)"]}
+    },
+    {
+      "id": "CA-08", "domain": "CA", "severity": "High",
+      "title": "User risk is answered by a policy",
+      "requirement": "An enabled policy requires a password change or blocks users at high user risk.",
+      "check": "ca_policy",
+      "params": {"targets": ["All"], "need": "grant", "userRisk": true},
+      "effort_days": 3, "owner": "Identity lead",
+      "fix": "Create the user risk policy with self-remediation by password change, and tell the support desk how to clear false positives.",
+      "fixProject": "22", "query": "",
+      "frameworks": {"iso27001": ["A.8.5"], "soc2": ["CC6.1"], "hipaa": ["164.312(d)"]}
+    },
+    {
+      "id": "MFA-01", "domain": "MFA", "severity": "High",
+      "title": "Nearly every enabled user has registered MFA",
+      "requirement": "At least 95 percent of enabled users have a registered MFA method. 80 percent is partial.",
+      "check": "mfa_coverage",
+      "params": {"pass": 95, "partial": 80},
+      "effort_days": 10, "owner": "Service desk lead",
+      "fix": "Run a registration campaign, chase the unregistered list weekly and disable accounts that never register.",
+      "fixProject": "20", "query": "",
+      "frameworks": {"iso27001": ["A.5.17", "A.8.5"], "soc2": ["CC6.1"], "hipaa": ["164.312(d)"]}
+    },
+    {
+      "id": "MFA-02", "domain": "MFA", "severity": "Critical",
+      "title": "Every administrator has registered MFA",
+      "requirement": "100 percent of accounts that hold a privileged role have a registered MFA method. 90 percent is partial.",
+      "check": "mfa_admin",
+      "params": {"pass": 100, "partial": 90},
+      "effort_days": 2, "owner": "Identity lead",
+      "fix": "Register the missing admins this week. An admin without MFA is an open door.",
+      "fixProject": "19", "query": "",
+      "frameworks": {"iso27001": ["A.8.2", "A.8.5"], "soc2": ["CC6.1", "CC6.3"], "hipaa": ["164.312(d)"]}
+    },
+    {
+      "id": "MFA-03", "domain": "MFA", "severity": "High",
+      "title": "Administrators hold a phishing-resistant method",
+      "requirement": "100 percent of administrators have a FIDO2 key, Windows Hello for Business or a certificate. 50 percent is partial.",
+      "check": "mfa_admin_strong",
+      "params": {"pass": 100, "partial": 50},
+      "effort_days": 15, "owner": "Identity lead",
+      "fix": "Buy and issue security keys, enrol Windows Hello for Business, then enforce the strength in CA-03.",
+      "fixProject": "19", "query": "",
+      "frameworks": {"iso27001": ["A.8.2", "A.8.5"], "soc2": ["CC6.1"], "hipaa": ["164.312(d)"]}
+    },
+    {
+      "id": "MFA-04", "domain": "MFA", "severity": "Medium",
+      "title": "Few users rely on SMS or voice alone",
+      "requirement": "At most 5 percent of registered users have only SMS or voice. 20 percent is partial.",
+      "check": "mfa_weak_only",
+      "params": {"pass": 5, "partial": 20},
+      "effort_days": 8, "owner": "Service desk lead",
+      "fix": "Move SMS-only users to the authenticator app, then retire SMS as a sign-in method for staff.",
+      "fixProject": "22", "query": "",
+      "frameworks": {"iso27001": ["A.5.17", "A.8.5"], "soc2": ["CC6.1"], "hipaa": ["164.312(d)"]}
+    },
+    {
+      "id": "PIM-01", "domain": "PIM", "severity": "Critical",
+      "title": "No permanent Global Administrators except break-glass",
+      "requirement": "No permanent Global Administrator assignment exists apart from break-glass accounts. Up to 2 is partial.",
+      "check": "pim_permanent_ga",
+      "params": {"role": "Global Administrator", "pass": 0, "partial": 2},
+      "effort_days": 3, "owner": "Identity lead",
+      "fix": "Convert each permanent assignment to eligible, with activation limits (project 19).",
+      "fixProject": "19", "query": "Q-05-role-assignment-changes.kql",
+      "frameworks": {"iso27001": ["A.8.2"], "soc2": ["CC6.3"], "hipaa": ["164.308(a)(4)"]}
+    },
+    {
+      "id": "PIM-02", "domain": "PIM", "severity": "High",
+      "title": "Privileged roles are mostly eligible, not permanent",
+      "requirement": "At least 90 percent of privileged role assignments are eligible. 50 percent is partial.",
+      "check": "pim_eligible_ratio",
+      "params": {"pass": 90, "partial": 50},
+      "effort_days": 5, "owner": "Identity lead",
+      "fix": "Convert standing assignments to eligible and keep a short list of justified permanent ones.",
+      "fixProject": "19", "query": "Q-05-role-assignment-changes.kql",
+      "frameworks": {"iso27001": ["A.8.2"], "soc2": ["CC6.3"], "hipaa": ["164.308(a)(4)"]}
+    },
+    {
+      "id": "PIM-03", "domain": "PIM", "severity": "High",
+      "title": "Activation needs MFA, a reason and a short window",
+      "requirement": "Every privileged role requires MFA and justification on activation, and a maximum of 8 hours.",
+      "check": "pim_settings",
+      "params": {"maxHours": 8},
+      "effort_days": 2, "owner": "Identity lead",
+      "fix": "Edit each role setting in PIM: require MFA and justification, set the window to 8 hours or less.",
+      "fixProject": "19", "query": "",
+      "frameworks": {"iso27001": ["A.8.2"], "soc2": ["CC6.3"], "hipaa": ["164.308(a)(4)"]}
+    },
+    {
+      "id": "PIM-04", "domain": "PIM", "severity": "Medium",
+      "title": "The most powerful roles need approval to activate",
+      "requirement": "Global Administrator and Privileged Role Administrator require approval. One of the two is partial.",
+      "check": "pim_approval",
+      "params": {"roles": ["Global Administrator", "Privileged Role Administrator"]},
+      "effort_days": 2, "owner": "Identity lead",
+      "fix": "Turn on approval for both roles and name two approvers who are not the assignees.",
+      "fixProject": "19", "query": "",
+      "frameworks": {"iso27001": ["A.8.2"], "soc2": ["CC6.3"], "hipaa": ["164.308(a)(4)"]}
+    },
+    {
+      "id": "PIM-05", "domain": "PIM", "severity": "Medium",
+      "title": "Admins use separate admin accounts",
+      "requirement": "Every privileged user is a dedicated admin account, not a daily mailbox account. Up to 2 exceptions is partial.",
+      "check": "pim_dedicated",
+      "params": {"pass": 0, "partial": 2},
+      "effort_days": 5, "owner": "Identity lead",
+      "fix": "Create cloud-only admin accounts without a mailbox and move the role assignments to them.",
+      "fixProject": "19", "query": "",
+      "frameworks": {"iso27001": ["A.8.2"], "soc2": ["CC6.3"], "hipaa": ["164.308(a)(4)"]}
+    },
+    {
+      "id": "ROLE-01", "domain": "ROLE", "severity": "Medium",
+      "title": "Between 2 and 5 accounts can reach Global Administrator",
+      "requirement": "Between 2 and 5 accounts can reach Global Administrator, counting eligible ones. 6 to 8 is partial.",
+      "check": "role_ga_count",
+      "params": {"min": 2, "max": 5, "partialMax": 8},
+      "effort_days": 2, "owner": "Identity lead",
+      "fix": "Cut the list to the people who need it, and keep at least two so one absence is survivable.",
+      "fixProject": "19", "query": "Q-05-role-assignment-changes.kql",
+      "frameworks": {"iso27001": ["A.8.2"], "soc2": ["CC6.3"], "hipaa": ["164.308(a)(4)"]}
+    },
+    {
+      "id": "ROLE-02", "domain": "ROLE", "severity": "Critical",
+      "title": "No guest or service principal holds a privileged role",
+      "requirement": "No guest user holds a privileged role. A service principal with a privileged role is partial.",
+      "check": "role_non_user",
+      "params": {},
+      "effort_days": 3, "owner": "Identity lead",
+      "fix": "Remove guests from privileged roles. Replace service principal roles with scoped Graph permissions (project 23).",
+      "fixProject": "23", "query": "Q-05-role-assignment-changes.kql",
+      "frameworks": {"iso27001": ["A.8.2", "A.5.18"], "soc2": ["CC6.3"], "hipaa": ["164.308(a)(4)"]}
+    },
+    {
+      "id": "ROLE-03", "domain": "ROLE", "severity": "High",
+      "title": "Break-glass accounts exist and their use raises an alert",
+      "requirement": "Two or more break-glass accounts exist and a sign-in alert is in place. Accounts without the alert is partial.",
+      "check": "breakglass",
+      "params": {"min": 2},
+      "effort_days": 2, "owner": "Security lead",
+      "fix": "Create the second account if missing and add an alert for any break-glass sign-in (project 24).",
+      "fixProject": "24", "query": "",
+      "frameworks": {"iso27001": ["A.8.2"], "soc2": ["CC6.3", "CC7.2"], "hipaa": ["164.308(a)(4)"]}
+    },
+    {
+      "id": "AR-01", "domain": "AR", "severity": "High",
+      "title": "Privileged roles are reviewed every quarter",
+      "requirement": "An active access review of privileged roles repeats at least every 92 days. Up to 180 days is partial.",
+      "check": "ar_review",
+      "params": {"scope": "privilegedRoles", "passDays": 92, "partialDays": 180},
+      "effort_days": 3, "owner": "Governance lead",
+      "fix": "Create a recurring review of privileged role assignments with the role owner as reviewer.",
+      "fixProject": "19", "query": "",
+      "frameworks": {"iso27001": ["A.5.18"], "soc2": ["CC6.2", "CC6.3"], "hipaa": ["164.308(a)(3)"]}
+    },
+    {
+      "id": "AR-02", "domain": "AR", "severity": "Medium",
+      "title": "Guest access is reviewed at least every six months",
+      "requirement": "An active access review of guests repeats at least every 180 days. Up to 365 days is partial.",
+      "check": "ar_review",
+      "params": {"scope": "guests", "passDays": 180, "partialDays": 365},
+      "effort_days": 3, "owner": "Governance lead",
+      "fix": "Create a recurring guest review where the sponsor decides and no response removes access.",
+      "fixProject": "20", "query": "",
+      "frameworks": {"iso27001": ["A.5.18"], "soc2": ["CC6.2", "CC6.3"], "hipaa": ["164.308(a)(3)"]}
+    },
+    {
+      "id": "AR-03", "domain": "AR", "severity": "Medium",
+      "title": "Access review instances are completed on time",
+      "requirement": "No review instance is overdue. Up to 2 overdue instances is partial.",
+      "check": "ar_overdue",
+      "params": {"pass": 0, "partial": 2},
+      "effort_days": 2, "owner": "Governance lead",
+      "fix": "Chase reviewers, add a backup reviewer and set the default decision for no response.",
+      "fixProject": "20", "query": "",
+      "frameworks": {"iso27001": ["A.5.18"], "soc2": ["CC6.2"], "hipaa": ["164.308(a)(3)"]}
+    },
+    {
+      "id": "GST-01", "domain": "GST", "severity": "Medium",
+      "title": "Only admins and guest inviters can invite guests",
+      "requirement": "Guest invitations are limited to admins and the Guest Inviter role. Members can invite is partial. Anyone is a gap.",
+      "check": "guest_policy",
+      "params": {"field": "guestInvitePolicy", "pass": ["adminsAndGuestInviters", "none"], "partial": ["membersAndGuestInviters"]},
+      "effort_days": 1, "owner": "Identity lead",
+      "fix": "Restrict invitations in External collaboration settings and give the Guest Inviter role to a short list.",
+      "fixProject": "21", "query": "",
+      "frameworks": {"iso27001": ["A.5.15", "A.5.16"], "soc2": ["CC6.2"], "hipaa": ["164.312(a)(1)"]}
+    },
+    {
+      "id": "GST-02", "domain": "GST", "severity": "Medium",
+      "title": "Guests have restricted directory permissions",
+      "requirement": "Guest user access is restricted to their own objects. Limited is partial. Same as members is a gap.",
+      "check": "guest_policy",
+      "params": {"field": "guestUserRole", "pass": ["restricted"], "partial": ["limited"]},
+      "effort_days": 1, "owner": "Identity lead",
+      "fix": "Set guest user access to the most restrictive level and test partner apps first.",
+      "fixProject": "21", "query": "",
+      "frameworks": {"iso27001": ["A.5.15"], "soc2": ["CC6.1", "CC6.6"], "hipaa": ["164.312(a)(1)"]}
+    },
+    {
+      "id": "GST-03", "domain": "GST", "severity": "Medium",
+      "title": "Few guests are stale",
+      "requirement": "At most 10 percent of guests have not signed in for 90 days. 25 percent is partial.",
+      "check": "guest_stale",
+      "params": {"days": 90, "pass": 10, "partial": 25},
+      "effort_days": 3, "owner": "Governance lead",
+      "fix": "Disable stale guests, delete them after a grace period and add the guest review from AR-02.",
+      "fixProject": "20", "query": "Q-04-stale-guests.kql",
+      "frameworks": {"iso27001": ["A.5.18"], "soc2": ["CC6.2", "CC6.3"], "hipaa": ["164.308(a)(3)"]}
+    },
+    {
+      "id": "GST-04", "domain": "GST", "severity": "Low",
+      "title": "Guests have a named sponsor",
+      "requirement": "At most 10 percent of guests lack a sponsor. 25 percent is partial.",
+      "check": "guest_sponsor",
+      "params": {"pass": 10, "partial": 25},
+      "effort_days": 3, "owner": "Governance lead",
+      "fix": "Assign a sponsor to every guest, or remove the guest. Make the sponsor the reviewer.",
+      "fixProject": "20", "query": "",
+      "frameworks": {"iso27001": ["A.5.16"], "soc2": ["CC6.2"], "hipaa": ["164.308(a)(3)"]}
+    },
+    {
+      "id": "GST-05", "domain": "GST", "severity": "Medium",
+      "title": "Guest invitations are limited to named partner domains",
+      "requirement": "Collaboration is restricted to an allow list of domains. A block list is partial. No restriction is a gap.",
+      "check": "guest_policy",
+      "params": {"field": "domainRestrictionMode", "pass": ["allowlist"], "partial": ["denylist"]},
+      "effort_days": 2, "owner": "Identity lead",
+      "fix": "List the partner domains in use, switch to an allow list and review it every quarter.",
+      "fixProject": "21", "query": "",
+      "frameworks": {"iso27001": ["A.5.19"], "soc2": ["CC6.6"], "hipaa": ["164.312(a)(1)"]}
+    }
+  ]
+}

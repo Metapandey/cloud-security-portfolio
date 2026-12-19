@@ -1,0 +1,10 @@
+// Q-02 Successful sign-ins that used a single factor in the last 30 days. Evidence for CA-01 and CA-03.
+// Shows which users and apps get in without MFA, and whether the user holds a privileged role.
+// Not run against a workspace. Needs SigninLogs. The privileged list is a placeholder, load your own watchlist.
+let privileged = dynamic(["admin.dave@contoso.example", "admin.ines@contoso.example"]);
+SigninLogs
+| where TimeGenerated > ago(30d)
+| where ResultType == 0 and AuthenticationRequirement == "singleFactorAuthentication"
+| extend IsPrivileged = UserPrincipalName in (privileged)
+| summarize Signins = count(), Apps = make_set(AppDisplayName, 5), Locations = dcount(tostring(LocationDetails.countryOrRegion)) by UserPrincipalName, IsPrivileged
+| order by IsPrivileged desc, Signins desc

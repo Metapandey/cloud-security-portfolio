@@ -76,6 +76,7 @@ Set up, stack list and design decisions: [docs/terraform-workflow.md](docs/terra
 | Answer risky sign-ins in proportion: MFA for odd sign-ins, a password change for stolen accounts, blocks for admins, and a clear path for the support desk to clear false alarms | [22](projects/22-risk-based-signin-protection) |
 | Find every app registration and service principal, fix expiring secrets and unowned apps, and move workloads onto managed identities and federated credentials so no secret is left to leak | [23](projects/23-workload-identity-security) |
 | Detect a password spray, a risky app consent, a quiet admin role grant or a taken-over mailbox, and respond without any disruptive step running before an analyst approves it | [24](projects/24-identity-attack-detection-response) |
+| Find out how safe the identity setup really is: score Conditional Access, MFA, admin roles, reviews and guests with evidence, and get a ranked list of fixes | [25](projects/25-identity-posture-assessment) |
 
 New projects are added to this table as they are published.
 
@@ -126,13 +127,13 @@ Status: done = published in this repo, next = in progress, todo = not started, l
 | 22 | [Risk-based sign-in protection](projects/22-risk-based-signin-protection) | done |
 | 23 | [Workload identity security](projects/23-workload-identity-security) | done |
 | 24 | [Identity attack detection and response](projects/24-identity-attack-detection-response) | done |
-| 25 | Identity posture assessment | next |
+| 25 | [Identity posture assessment](projects/25-identity-posture-assessment) | done |
 
 ### Microsoft 365, Purview and endpoint
 
 | # | Project | Status |
 |---|---|---|
-| 26 | Microsoft 365 security baseline | todo |
+| 26 | Microsoft 365 security baseline | next |
 | 27 | Classification and sensitivity labels | todo |
 | 28 | Purview DLP, retention and oversharing reduction | todo |
 | 29 | Copilot data security and oversharing reduction | todo |

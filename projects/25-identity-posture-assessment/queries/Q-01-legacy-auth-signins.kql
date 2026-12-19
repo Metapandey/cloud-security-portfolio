@@ -1,0 +1,10 @@
+// Q-01 Legacy authentication sign-ins that succeeded in the last 30 days. Evidence for CA-02.
+// Each row is a user and client that must move to modern authentication before the block policy goes on.
+// Not run against a workspace. Needs SigninLogs. Confirm the ClientAppUsed values in your tenant.
+let legacyClients = dynamic(["Exchange ActiveSync", "IMAP4", "POP3", "SMTP", "Authenticated SMTP", "Other clients", "MAPI Over HTTP", "Exchange Web Services", "Offline Address Book"]);
+SigninLogs
+| where TimeGenerated > ago(30d)
+| where ResultType == 0
+| where ClientAppUsed in (legacyClients)
+| summarize Signins = count(), LastSeen = max(TimeGenerated), Apps = make_set(AppDisplayName, 5) by UserPrincipalName, ClientAppUsed
+| order by Signins desc

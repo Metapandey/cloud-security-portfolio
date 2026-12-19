@@ -1,0 +1,1542 @@
+{
+  "meta": {
+    "tenantName": "Contoso (synthetic)",
+    "tenantId": "00000000-0000-0000-0000-000000000000",
+    "collectedAt": "2026-12-14T09:00:00Z",
+    "collector": "make_sample_data.py (synthetic, not a real tenant)",
+    "schema": 1
+  },
+  "breakGlass": [
+    "breakglass01@contoso.example",
+    "breakglass02@contoso.example"
+  ],
+  "monitoring": {
+    "breakGlassSignInAlert": false
+  },
+  "users": [
+    {
+      "upn": "breakglass01@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": true,
+      "mfaRegistered": true,
+      "methods": [
+        "fido2"
+      ],
+      "lastSignIn": "2026-12-13T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "breakglass02@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": true,
+      "mfaRegistered": true,
+      "methods": [
+        "fido2"
+      ],
+      "lastSignIn": "2026-12-13T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "admin.dave@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": true,
+      "mfaRegistered": true,
+      "methods": [
+        "fido2",
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-13T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "admin.ines@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": true,
+      "mfaRegistered": true,
+      "methods": [
+        "windowsHello",
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-13T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "admin.omar@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": true,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-13T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "priv.role.admin@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": true,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-13T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "sec.lena@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": true,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-13T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "sec.tariq@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": true,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp",
+        "sms"
+      ],
+      "lastSignIn": "2026-12-13T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "exch.nina@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-13T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "exch.carlos@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": true,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-13T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "spo.hana@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": true,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-13T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "helpdesk.sam@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": false,
+      "methods": [],
+      "lastSignIn": "2026-12-13T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user01@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": false,
+      "methods": [],
+      "lastSignIn": "2026-12-13T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user02@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": false,
+      "methods": [],
+      "lastSignIn": "2026-12-12T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user03@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": false,
+      "methods": [],
+      "lastSignIn": "2026-12-11T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user04@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": false,
+      "methods": [],
+      "lastSignIn": "2026-12-10T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user05@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": false,
+      "methods": [],
+      "lastSignIn": "2026-12-09T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user06@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": false,
+      "methods": [],
+      "lastSignIn": "2026-12-08T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user07@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "sms"
+      ],
+      "lastSignIn": "2026-12-07T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user08@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "sms"
+      ],
+      "lastSignIn": "2026-12-06T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user09@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "sms"
+      ],
+      "lastSignIn": "2026-12-14T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user10@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "sms"
+      ],
+      "lastSignIn": "2026-12-13T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user11@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "sms"
+      ],
+      "lastSignIn": "2026-12-12T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user12@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "sms"
+      ],
+      "lastSignIn": "2026-12-11T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user13@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "sms",
+        "voice"
+      ],
+      "lastSignIn": "2026-12-10T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user14@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "sms",
+        "voice"
+      ],
+      "lastSignIn": "2026-12-09T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user15@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-08T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user16@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-07T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user17@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-06T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user18@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-14T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user19@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-13T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user20@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-12T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user21@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-11T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user22@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-10T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user23@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-09T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user24@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-08T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user25@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-07T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user26@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-06T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user27@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-14T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user28@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-13T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user29@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-12T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user30@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-11T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user31@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-10T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user32@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-09T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user33@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-08T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user34@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-07T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user35@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-06T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user36@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-14T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user37@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-13T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user38@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-12T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user39@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-11T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user40@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-10T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user41@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-09T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user42@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-08T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user43@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-07T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user44@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-06T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user45@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-14T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user46@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-13T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user47@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-12T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user48@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-11T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user49@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-10T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user50@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-09T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user51@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-08T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user52@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-07T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user53@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-06T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user54@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-14T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user55@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-13T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user56@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-12T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user57@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-11T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user58@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-10T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user59@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-09T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user60@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-08T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user61@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-07T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user62@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-06T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user63@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-14T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user64@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-13T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user65@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-12T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "user66@contoso.example",
+      "userType": "member",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-11T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "partner.vendor@fabrikam.example",
+      "userType": "guest",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-08-16T09:00:00Z",
+      "sponsor": "user05@contoso.example"
+    },
+    {
+      "upn": "auditor.ext@litware.example",
+      "userType": "guest",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-11-29T09:00:00Z",
+      "sponsor": "user07@contoso.example"
+    },
+    {
+      "upn": "designer.a@adatum.example",
+      "userType": "guest",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-11-14T09:00:00Z",
+      "sponsor": "user09@contoso.example"
+    },
+    {
+      "upn": "designer.b@adatum.example",
+      "userType": "guest",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "sms"
+      ],
+      "lastSignIn": "2026-05-28T09:00:00Z",
+      "sponsor": "user09@contoso.example"
+    },
+    {
+      "upn": "legal.counsel@tailspin.example",
+      "userType": "guest",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-06T09:00:00Z",
+      "sponsor": "user11@contoso.example"
+    },
+    {
+      "upn": "consultant.1@woodgrove.example",
+      "userType": "guest",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-10-30T09:00:00Z",
+      "sponsor": "user13@contoso.example"
+    },
+    {
+      "upn": "consultant.2@woodgrove.example",
+      "userType": "guest",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": false,
+      "methods": [],
+      "lastSignIn": "2026-10-15T09:00:00Z",
+      "sponsor": "user13@contoso.example"
+    },
+    {
+      "upn": "supplier.1@northwind.example",
+      "userType": "guest",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-11T09:00:00Z",
+      "sponsor": "user15@contoso.example"
+    },
+    {
+      "upn": "supplier.2@northwind.example",
+      "userType": "guest",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-11-22T09:00:00Z",
+      "sponsor": "user15@contoso.example"
+    },
+    {
+      "upn": "contractor.1@proseware.example",
+      "userType": "guest",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-09T09:00:00Z",
+      "sponsor": "user17@contoso.example"
+    },
+    {
+      "upn": "contractor.2@proseware.example",
+      "userType": "guest",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-09-10T09:00:00Z",
+      "sponsor": "user17@contoso.example"
+    },
+    {
+      "upn": "analyst.ext@wingtip.example",
+      "userType": "guest",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-12-02T09:00:00Z",
+      "sponsor": null
+    },
+    {
+      "upn": "trainer.ext@fourthcoffee.example",
+      "userType": "guest",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-11-04T09:00:00Z",
+      "sponsor": "user19@contoso.example"
+    },
+    {
+      "upn": "bookkeeper.ext@lucerne.example",
+      "userType": "guest",
+      "enabled": true,
+      "dedicatedAdmin": false,
+      "mfaRegistered": true,
+      "methods": [
+        "authenticatorApp"
+      ],
+      "lastSignIn": "2026-11-18T09:00:00Z",
+      "sponsor": "user21@contoso.example"
+    }
+  ],
+  "conditionalAccess": {
+    "policies": [
+      {
+        "id": "CA001",
+        "name": "CA001 Require MFA for all users",
+        "state": "enabledForReportingButNotEnforced",
+        "createdDateTime": "2026-08-16T09:00:00Z",
+        "reportOnlySince": "2026-09-20T09:00:00Z",
+        "users": {
+          "include": [
+            "All"
+          ],
+          "excludeUsers": [
+            "breakglass01@contoso.example",
+            "breakglass02@contoso.example",
+            "svc.legacy-scan@contoso.example"
+          ],
+          "excludeGroups": [
+            "grp-ca-exclusions-temp"
+          ]
+        },
+        "apps": [
+          "All"
+        ],
+        "clientAppTypes": [
+          "browser",
+          "mobileAppsAndDesktopClients"
+        ],
+        "conditions": {},
+        "grant": {
+          "operator": "OR",
+          "builtIn": [
+            "mfa"
+          ],
+          "authStrength": null
+        }
+      },
+      {
+        "id": "CA002",
+        "name": "CA002 Require MFA for administrators",
+        "state": "enabled",
+        "createdDateTime": "2026-05-28T09:00:00Z",
+        "reportOnlySince": null,
+        "users": {
+          "include": [
+            "DirectoryRoles"
+          ],
+          "excludeUsers": [
+            "breakglass01@contoso.example",
+            "breakglass02@contoso.example"
+          ],
+          "excludeGroups": []
+        },
+        "apps": [
+          "All"
+        ],
+        "clientAppTypes": [
+          "all"
+        ],
+        "conditions": {},
+        "grant": {
+          "operator": "OR",
+          "builtIn": [
+            "mfa"
+          ],
+          "authStrength": null
+        }
+      },
+      {
+        "id": "CA003",
+        "name": "CA003 Block legacy authentication",
+        "state": "enabled",
+        "createdDateTime": "2026-05-28T09:00:00Z",
+        "reportOnlySince": null,
+        "users": {
+          "include": [
+            "All"
+          ],
+          "excludeUsers": [
+            "breakglass01@contoso.example"
+          ],
+          "excludeGroups": []
+        },
+        "apps": [
+          "All"
+        ],
+        "clientAppTypes": [
+          "exchangeActiveSync",
+          "other"
+        ],
+        "conditions": {},
+        "grant": {
+          "operator": "OR",
+          "builtIn": [
+            "block"
+          ],
+          "authStrength": null
+        }
+      },
+      {
+        "id": "CA004",
+        "name": "CA004 Require MFA for guests",
+        "state": "enabled",
+        "createdDateTime": "2026-07-17T09:00:00Z",
+        "reportOnlySince": null,
+        "users": {
+          "include": [
+            "GuestsOrExternalUsers"
+          ],
+          "excludeUsers": [],
+          "excludeGroups": []
+        },
+        "apps": [
+          "All"
+        ],
+        "clientAppTypes": [
+          "all"
+        ],
+        "conditions": {},
+        "grant": {
+          "operator": "OR",
+          "builtIn": [
+            "mfa"
+          ],
+          "authStrength": null
+        }
+      },
+      {
+        "id": "CA005",
+        "name": "CA005 Step up on medium and high sign-in risk",
+        "state": "enabled",
+        "createdDateTime": "2026-09-15T09:00:00Z",
+        "reportOnlySince": null,
+        "users": {
+          "include": [
+            "All"
+          ],
+          "excludeUsers": [
+            "breakglass01@contoso.example",
+            "breakglass02@contoso.example"
+          ],
+          "excludeGroups": []
+        },
+        "apps": [
+          "All"
+        ],
+        "clientAppTypes": [
+          "all"
+        ],
+        "conditions": {
+          "signInRiskLevels": [
+            "medium",
+            "high"
+          ]
+        },
+        "grant": {
+          "operator": "OR",
+          "builtIn": [
+            "mfa"
+          ],
+          "authStrength": null
+        }
+      },
+      {
+        "id": "CA006",
+        "name": "CA006 Require compliant device for Office 365",
+        "state": "enabledForReportingButNotEnforced",
+        "createdDateTime": "2026-10-05T09:00:00Z",
+        "reportOnlySince": "2026-10-15T09:00:00Z",
+        "users": {
+          "include": [
+            "All"
+          ],
+          "excludeUsers": [
+            "breakglass01@contoso.example",
+            "breakglass02@contoso.example"
+          ],
+          "excludeGroups": []
+        },
+        "apps": [
+          "Office365"
+        ],
+        "clientAppTypes": [
+          "all"
+        ],
+        "conditions": {},
+        "grant": {
+          "operator": "OR",
+          "builtIn": [
+            "compliantDevice"
+          ],
+          "authStrength": null
+        }
+      },
+      {
+        "id": "CA007",
+        "name": "CA007 Block unsupported device platforms",
+        "state": "disabled",
+        "createdDateTime": "2026-02-17T09:00:00Z",
+        "reportOnlySince": null,
+        "users": {
+          "include": [
+            "All"
+          ],
+          "excludeUsers": [],
+          "excludeGroups": []
+        },
+        "apps": [
+          "All"
+        ],
+        "clientAppTypes": [
+          "all"
+        ],
+        "conditions": {},
+        "grant": {
+          "operator": "OR",
+          "builtIn": [
+            "block"
+          ],
+          "authStrength": null
+        }
+      }
+    ]
+  },
+  "roles": {
+    "assignments": [
+      {
+        "role": "Global Administrator",
+        "principal": "breakglass01@contoso.example",
+        "principalType": "user",
+        "principalUserType": "member",
+        "assignment": "permanent"
+      },
+      {
+        "role": "Global Administrator",
+        "principal": "breakglass02@contoso.example",
+        "principalType": "user",
+        "principalUserType": "member",
+        "assignment": "permanent"
+      },
+      {
+        "role": "Global Administrator",
+        "principal": "admin.dave@contoso.example",
+        "principalType": "user",
+        "principalUserType": "member",
+        "assignment": "permanent"
+      },
+      {
+        "role": "Global Administrator",
+        "principal": "admin.ines@contoso.example",
+        "principalType": "user",
+        "principalUserType": "member",
+        "assignment": "permanent"
+      },
+      {
+        "role": "Global Administrator",
+        "principal": "admin.omar@contoso.example",
+        "principalType": "user",
+        "principalUserType": "member",
+        "assignment": "eligible"
+      },
+      {
+        "role": "Global Administrator",
+        "principal": "sp-automation-runner",
+        "principalType": "servicePrincipal",
+        "principalUserType": null,
+        "assignment": "permanent"
+      },
+      {
+        "role": "Privileged Role Administrator",
+        "principal": "priv.role.admin@contoso.example",
+        "principalType": "user",
+        "principalUserType": "member",
+        "assignment": "eligible"
+      },
+      {
+        "role": "Security Administrator",
+        "principal": "sec.lena@contoso.example",
+        "principalType": "user",
+        "principalUserType": "member",
+        "assignment": "eligible"
+      },
+      {
+        "role": "Security Administrator",
+        "principal": "sec.tariq@contoso.example",
+        "principalType": "user",
+        "principalUserType": "member",
+        "assignment": "permanent"
+      },
+      {
+        "role": "Exchange Administrator",
+        "principal": "exch.nina@contoso.example",
+        "principalType": "user",
+        "principalUserType": "member",
+        "assignment": "permanent"
+      },
+      {
+        "role": "Exchange Administrator",
+        "principal": "exch.carlos@contoso.example",
+        "principalType": "user",
+        "principalUserType": "member",
+        "assignment": "eligible"
+      },
+      {
+        "role": "SharePoint Administrator",
+        "principal": "spo.hana@contoso.example",
+        "principalType": "user",
+        "principalUserType": "member",
+        "assignment": "eligible"
+      },
+      {
+        "role": "User Administrator",
+        "principal": "helpdesk.sam@contoso.example",
+        "principalType": "user",
+        "principalUserType": "member",
+        "assignment": "permanent"
+      },
+      {
+        "role": "Conditional Access Administrator",
+        "principal": "admin.dave@contoso.example",
+        "principalType": "user",
+        "principalUserType": "member",
+        "assignment": "eligible"
+      },
+      {
+        "role": "Application Administrator",
+        "principal": "partner.vendor@fabrikam.example",
+        "principalType": "user",
+        "principalUserType": "guest",
+        "assignment": "eligible"
+      },
+      {
+        "role": "Application Administrator",
+        "principal": "admin.ines@contoso.example",
+        "principalType": "user",
+        "principalUserType": "member",
+        "assignment": "eligible"
+      },
+      {
+        "role": "Reports Reader",
+        "principal": "user03@contoso.example",
+        "principalType": "user",
+        "principalUserType": "member",
+        "assignment": "permanent"
+      }
+    ],
+    "pimSettings": [
+      {
+        "role": "Global Administrator",
+        "requireMfa": true,
+        "requireJustification": true,
+        "requireApproval": true,
+        "maxActivationHours": 4
+      },
+      {
+        "role": "Privileged Role Administrator",
+        "requireMfa": true,
+        "requireJustification": true,
+        "requireApproval": false,
+        "maxActivationHours": 8
+      },
+      {
+        "role": "Security Administrator",
+        "requireMfa": true,
+        "requireJustification": true,
+        "requireApproval": false,
+        "maxActivationHours": 8
+      },
+      {
+        "role": "Exchange Administrator",
+        "requireMfa": true,
+        "requireJustification": false,
+        "requireApproval": false,
+        "maxActivationHours": 12
+      },
+      {
+        "role": "SharePoint Administrator",
+        "requireMfa": true,
+        "requireJustification": true,
+        "requireApproval": false,
+        "maxActivationHours": 8
+      },
+      {
+        "role": "User Administrator",
+        "requireMfa": false,
+        "requireJustification": false,
+        "requireApproval": false,
+        "maxActivationHours": 24
+      },
+      {
+        "role": "Conditional Access Administrator",
+        "requireMfa": true,
+        "requireJustification": true,
+        "requireApproval": false,
+        "maxActivationHours": 8
+      },
+      {
+        "role": "Application Administrator",
+        "requireMfa": true,
+        "requireJustification": true,
+        "requireApproval": false,
+        "maxActivationHours": 8
+      }
+    ]
+  },
+  "accessReviews": [
+    {
+      "name": "Quarterly review of privileged roles",
+      "scope": "privilegedRoles",
+      "recurrenceDays": 90,
+      "status": "active",
+      "autoApply": false,
+      "overdueInstances": 0,
+      "lastCompleted": "2026-11-04T09:00:00Z"
+    },
+    {
+      "name": "Annual review of guest users",
+      "scope": "guests",
+      "recurrenceDays": 365,
+      "status": "active",
+      "autoApply": false,
+      "overdueInstances": 2,
+      "lastCompleted": "2026-02-17T09:00:00Z"
+    }
+  ],
+  "externalCollaboration": {
+    "guestInvitePolicy": "membersAndGuestInviters",
+    "guestUserRole": "limited",
+    "domainRestrictionMode": "none",
+    "domains": []
+  }
+}

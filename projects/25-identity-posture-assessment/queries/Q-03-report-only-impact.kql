@@ -1,0 +1,10 @@
+// Q-03 What each report-only policy would have done in the last 14 days. Evidence for CA-01 and CA-05.
+// reportOnlyFailure means the user would have been blocked. reportOnlyInterrupted means they would have been asked
+// for something such as MFA. Read this before turning a policy on.
+// Not run against a workspace. Needs SigninLogs with the ConditionalAccessPolicies column.
+SigninLogs
+| where TimeGenerated > ago(14d)
+| mv-expand Policy = ConditionalAccessPolicies
+| where tostring(Policy.result) startswith "reportOnly"
+| summarize Signins = count(), Users = dcount(UserPrincipalName) by PolicyName = tostring(Policy.displayName), Result = tostring(Policy.result)
+| order by PolicyName asc, Result asc
