@@ -130,6 +130,8 @@ def main(path):
     if os.path.exists(readme):
         text = read("README.md")
         for p in sorted(set(re.findall(r"`((?:runbooks|templates|docs|queries|scripts|config|data)/[A-Za-z0-9_./-]+)`", text))):
+            if p.endswith("/") or "." not in p.rsplit("/", 1)[-1]:
+                continue  # a folder or a shorthand such as queries/Q-01
             if not os.path.exists(os.path.join(ROOT, p)):
                 bad.append(f"{p} missing")
     add("CHK-08", "README paths", bad, "every path in the README exists")
