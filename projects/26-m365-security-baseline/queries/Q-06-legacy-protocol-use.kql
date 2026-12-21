@@ -1,0 +1,9 @@
+// Q-06 Successful sign-ins over legacy mail protocols in the last 30 days. Run before EXO-02 and EXO-08.
+// Evidence for who would break when SMTP AUTH, POP or IMAP is turned off. Not run against a workspace.
+// Needs SigninLogs. Non-interactive logs are in AADNonInteractiveUserSignInLogs, so add a union if you use them.
+SigninLogs
+| where TimeGenerated > ago(30d) and ResultType == 0
+| where ClientAppUsed in ("Authenticated SMTP", "IMAP4", "POP3", "Other clients")
+| summarize Signins = count(), LastSeen = max(TimeGenerated), IPs = dcount(IPAddress)
+    by UserPrincipalName, ClientAppUsed, AppDisplayName
+| order by Signins desc

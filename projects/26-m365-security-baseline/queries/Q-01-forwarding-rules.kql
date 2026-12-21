@@ -1,0 +1,9 @@
+// Q-01 Inbox rules that forward or redirect mail, created in the last 30 days. Evidence for EXO-01.
+// Not run against a workspace. Needs the Office 365 connector in Sentinel (OfficeActivity table).
+// Check the Parameters format in your workspace. It is a string of name and value pairs.
+OfficeActivity
+| where TimeGenerated > ago(30d)
+| where OfficeWorkload == "Exchange" and Operation in ("New-InboxRule", "Set-InboxRule", "UpdateInboxRules")
+| where tostring(Parameters) has_any ("ForwardTo", "RedirectTo", "ForwardAsAttachmentTo")
+| project TimeGenerated, UserId, Operation, ClientIP, Parameters
+| order by TimeGenerated desc

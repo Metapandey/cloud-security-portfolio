@@ -1,0 +1,5 @@
+exception_id,control_id,scope,reason,compensating_control,owner,approved_by,approved_on,expires_on,ticket
+EX-001,EXO-02,Three warehouse label printers,Printers only support SMTP AUTH and cannot be replaced before the next hardware cycle,Printer mailboxes are in a transport rule that allows only internal recipients and a long random password is stored in the vault,IT Operations,Head of IT (example),2026-10-01,2027-03-30,CHG-1042
+EX-002,SPO-04,Partner project sites,Open invitations needed while the partner list was agreed,Guests are reviewed monthly by the site owners,Project Office,Head of IT (example),2026-04-05,2026-09-30,CHG-0977
+EX-003,SPO-09,Legal matter sites,Legal wanted outside counsel to reshare,Sites carry a restricted label,Legal Operations,Head of IT (example),2026-06-01,2026-12-01,CHG-1003
+EX-004,TEAMS-05,Marketing team,The team shares large video files through a personal storage account,Reviewed by marketing manager,,Head of IT (example),2026-11-01,2027-02-01,CHG-1060

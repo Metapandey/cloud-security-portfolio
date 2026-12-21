@@ -1,0 +1,15 @@
+// Q-05 Days in the last 30 with no Microsoft 365 audit events for a workload. Evidence for AUD-01 and AUD-04.
+// Not run against a workspace. A busy tenant has events every day for Exchange, SharePoint and OneDrive. A day
+// with none can mean the audit log was switched off or the connector stopped, so check both.
+let days = range Day from startofday(ago(30d)) to startofday(now()) step 1d;
+let workloads = datatable(OfficeWorkload: string) ["Exchange", "SharePoint", "OneDrive"];
+let seen = OfficeActivity
+    | where TimeGenerated > ago(30d)
+    | summarize Events = count() by Day = startofday(TimeGenerated), OfficeWorkload;
+days
+| extend dummy = 1
+| join kind=inner (workloads | extend dummy = 1) on dummy
+| join kind=leftouter seen on Day, OfficeWorkload
+| where isnull(Events)
+| project Day, OfficeWorkload
+| order by Day desc

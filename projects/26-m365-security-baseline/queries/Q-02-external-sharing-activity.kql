@@ -1,0 +1,9 @@
+// Q-02 Anyone links and external invitations created in the last 30 days, by site. Evidence for SPO-01 and SPO-02.
+// Not run against a workspace. Needs OfficeActivity. Operation names can differ slightly, so list them first with
+// OfficeActivity | where OfficeWorkload in ("SharePoint","OneDrive") | summarize count() by Operation
+OfficeActivity
+| where TimeGenerated > ago(30d)
+| where OfficeWorkload in ("SharePoint", "OneDrive")
+| where Operation in ("AnonymousLinkCreated", "SharingInvitationCreated", "AnonymousLinkUsed")
+| summarize Events = count(), Users = dcount(UserId), LastSeen = max(TimeGenerated) by Operation, Site_Url
+| order by Events desc

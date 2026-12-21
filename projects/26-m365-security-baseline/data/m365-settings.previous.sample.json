@@ -1,0 +1,84 @@
+{
+  "tenant": {
+    "name": "Contoso (synthetic)",
+    "id": "00000000-0000-0000-0000-000000000000",
+    "collected": "2026-11-16T09:00:00Z"
+  },
+  "exchange": {
+    "autoForwardingMode": "Off",
+    "smtpClientAuthDisabled": false,
+    "oauth2ClientProfileEnabled": true,
+    "domains": [
+      {
+        "name": "contoso.example",
+        "dkimEnabled": true,
+        "dmarcPolicy": "reject"
+      },
+      {
+        "name": "contoso-events.example",
+        "dkimEnabled": false,
+        "dmarcPolicy": "none"
+      },
+      {
+        "name": "contoso-legacy.example",
+        "dkimEnabled": true,
+        "dmarcPolicy": "missing"
+      }
+    ],
+    "domainsWithoutDkim": [
+      "contoso-events.example",
+      "contoso-legacy.example"
+    ],
+    "domainsBelowDmarcQuarantine": [
+      "contoso-events.example",
+      "contoso-legacy.example"
+    ],
+    "riskyTransportRules": [],
+    "presetSecurityPolicy": "None",
+    "mailboxCount": 250,
+    "popImapMailboxPercent": 21.0
+  },
+  "sharepoint": {
+    "sharingCapability": "ExternalUserSharingOnly",
+    "oneDriveSharingCapability": "ExternalUserSharingOnly",
+    "defaultSharingLinkType": "AnonymousAccess",
+    "anyoneLinkExpiryDays": null,
+    "domainRestrictionMode": "AllowList",
+    "requireAcceptingAccountMatch": true,
+    "guestExpiryDays": null,
+    "legacyAuthProtocolsEnabled": false,
+    "preventExternalResharing": true,
+    "unmanagedDeviceControl": "AllowFullAccess"
+  },
+  "teams": {
+    "federationMode": "AllowAllKnownDomains",
+    "consumerAccessAllowed": false,
+    "anonymousCanStartMeeting": true,
+    "autoAdmittedUsers": "EveryoneInCompany",
+    "thirdPartyStorageEnabled": [
+      "DropBox",
+      "GoogleDrive"
+    ]
+  },
+  "entra": {
+    "securityDefaultsEnabled": false,
+    "caMfaPolicyEnabled": true,
+    "allowInvitesFrom": "adminsAndGuestInviters",
+    "guestUserAccess": "limited",
+    "groupCreationRestricted": false,
+    "userConsent": "all",
+    "adminConsentWorkflowEnabled": true
+  },
+  "audit": {
+    "unifiedAuditLogEnabled": true,
+    "retentionDays": 180,
+    "auditBypassMailboxes": [
+      "svc-archive@contoso.example"
+    ],
+    "alertPolicies": [
+      "Creation of forwarding/redirect rule",
+      "Elevation of Exchange admin privilege",
+      "Unusual volume of external file sharing"
+    ]
+  }
+}

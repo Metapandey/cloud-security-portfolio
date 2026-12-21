@@ -1,0 +1,47 @@
+{
+  "id": "26",
+  "folder": "26-m365-security-baseline",
+  "title": "Microsoft 365 security baseline",
+  "tagline": "One baseline for Exchange Online, SharePoint, Teams, external collaboration, secure defaults and audit logging, with a checker, staged rollout and an exception register that expires",
+  "tools": [
+    "Exchange Online",
+    "SharePoint Online",
+    "Microsoft Teams",
+    "Microsoft Graph",
+    "KQL",
+    "PowerShell",
+    "Python"
+  ],
+  "steps": [
+    {
+      "title": "Agree the baseline",
+      "summary": "Controls, owners, rings and exception rules",
+      "body": "Read `config/baseline-standard.json` with the owners of messaging, collaboration, identity and security, and follow `runbooks/01-agree-the-baseline.md`. Name an exception approver and a pilot group.\n\n```bash\npython3 scripts/validate_baseline.py config/baseline-standard.json\n```\n\n**Done when:** owners, the approver and the pilot ring are named and the standard is signed off."
+    },
+    {
+      "title": "Collect and check",
+      "summary": "A read-only export and the first honest score",
+      "body": "Run the read-only collector in a lab, then check the export. Follow `runbooks/02-collect-and-check.md`.\n\n```powershell\n./scripts/export-settings.ps1 -TenantName contoso -AuditRetentionDays 180 -SignInLogsToWorkspace -OutFile m365-settings.json\n```\n\n```bash\npython3 scripts/check_baseline.py config/baseline-standard.json m365-settings.json --exceptions exception-register.csv --markdown report.md\n```\n\n**Done when:** every FAIL has been confirmed in the admin centre."
+    },
+    {
+      "title": "Apply the safe settings",
+      "summary": "Preview first, then one change record",
+      "body": "Preview, then apply the controls marked safe in one change. Follow `runbooks/03-roll-out-by-ring.md`.\n\n```powershell\n./scripts/apply-baseline.ps1 -TenantName contoso -Controls EXO-03,SPO-02,SPO-05,AUD-01\n./scripts/apply-baseline.ps1 -TenantName contoso -Controls EXO-03,SPO-02,SPO-05,AUD-01 -Apply\n```\n\n**Done when:** a new export shows those controls as PASS."
+    },
+    {
+      "title": "Stage the risky settings",
+      "summary": "Look first, tell users, pilot, then widen",
+      "body": "For forwarding, SMTP AUTH, sharing, Teams external access and consent, find who is affected, tell them, then go pilot, wave, everyone.\n\n```bash\n# Run queries/Q-06 and queries/Q-01 in Log Analytics first, then apply one ring at a time\n./scripts/apply-baseline.ps1 -TenantName contoso -Controls EXO-01,EXO-02 -Apply\n```\n\n**Done when:** the pilot ring had no open tickets for a week and the next ring is approved."
+    },
+    {
+      "title": "Record exceptions",
+      "summary": "Owner, compensating control and an end date",
+      "body": "Anything the business must keep goes in the register, using `templates/exception-request.md` and `runbooks/04-handle-exceptions.md`.\n\n```bash\npython3 scripts/check_baseline.py config/baseline-standard.json m365-settings.json --exceptions exception-register.csv --fail-on High\n```\n\n**Done when:** every FAIL on a needed setting is an EXCEPTION with an owner and a date, or has a scheduled fix."
+    },
+    {
+      "title": "Review drift monthly",
+      "summary": "Compare exports, find who changed what",
+      "body": "Collect each month and compare with the last export. Follow `runbooks/05-monthly-drift-review.md`.\n\n```bash\npython3 scripts/compare_exports.py config/baseline-standard.json last-month.json this-month.json\n```\n\n**Done when:** every regression has an owner and an outcome, and the report is stored."
+    }
+  ]
+}

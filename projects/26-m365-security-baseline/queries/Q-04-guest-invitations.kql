@@ -1,0 +1,10 @@
+// Q-04 Guest invitations in the last 30 days and who sent them. Evidence for EXT-01.
+// Not run against a workspace. Needs the Entra ID audit logs in the workspace (AuditLogs table).
+// The initiating user is a dynamic column, so check the shape in your own data.
+AuditLogs
+| where TimeGenerated > ago(30d)
+| where OperationName == "Invite external user" and Result == "success"
+| extend InvitedBy = tostring(InitiatedBy.user.userPrincipalName)
+| extend Invited = tostring(TargetResources[0].userPrincipalName)
+| summarize Invitations = count(), LastInvite = max(TimeGenerated) by InvitedBy
+| order by Invitations desc

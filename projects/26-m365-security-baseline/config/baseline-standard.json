@@ -1,0 +1,1172 @@
+{
+  "version": "1.0",
+  "name": "Microsoft 365 security baseline (generic)",
+  "areas": {
+    "EXO": "Exchange Online",
+    "SPO": "SharePoint and OneDrive",
+    "TEAMS": "Microsoft Teams",
+    "EXT": "External collaboration",
+    "DEF": "Secure defaults and consent",
+    "AUD": "Audit and logging"
+  },
+  "scoring": {
+    "severityWeight": {
+      "Critical": 5,
+      "High": 3,
+      "Medium": 2,
+      "Low": 1
+    },
+    "ratings": [
+      {
+        "min": 90,
+        "label": "Strong"
+      },
+      {
+        "min": 75,
+        "label": "Good"
+      },
+      {
+        "min": 55,
+        "label": "Fair"
+      },
+      {
+        "min": 0,
+        "label": "Weak"
+      }
+    ]
+  },
+  "exceptionPolicy": {
+    "maxDays": 180,
+    "warnDays": 30,
+    "blockedSeverities": [
+      "Critical"
+    ],
+    "requiredFields": [
+      "exception_id",
+      "control_id",
+      "scope",
+      "reason",
+      "compensating_control",
+      "owner",
+      "approved_by",
+      "approved_on",
+      "expires_on"
+    ]
+  },
+  "controls": [
+    {
+      "id": "EXO-01",
+      "area": "EXO",
+      "title": "Automatic external forwarding is blocked",
+      "severity": "High",
+      "path": "exchange.autoForwardingMode",
+      "rule": {
+        "type": "eq",
+        "value": "Off"
+      },
+      "expected": "AutoForwardingMode is Off in the default outbound spam policy",
+      "why": "Mailbox rules that forward to personal addresses are the usual way a taken-over mailbox leaks mail for weeks.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.14",
+          "A.8.12"
+        ],
+        "soc2": [
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(e)(1)"
+        ]
+      },
+      "fix": "Set-HostedOutboundSpamFilterPolicy -Identity Default -AutoForwardingMode Off",
+      "apply": "scripted",
+      "effortDays": 1,
+      "rollout": "staged",
+      "owner": "Messaging admin",
+      "project": "38",
+      "queries": [
+        "Q-01"
+      ]
+    },
+    {
+      "id": "EXO-02",
+      "area": "EXO",
+      "title": "SMTP AUTH client submission is disabled for the organisation",
+      "severity": "High",
+      "path": "exchange.smtpClientAuthDisabled",
+      "rule": {
+        "type": "eq",
+        "value": true
+      },
+      "expected": "SmtpClientAuthenticationDisabled is True; named mailboxes that need it are enabled one by one",
+      "why": "SMTP AUTH takes a password and often skips MFA. Devices and old apps that use it are the reason it stays on.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.5",
+          "A.8.9"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(d)"
+        ]
+      },
+      "fix": "Set-TransportConfig -SmtpClientAuthenticationDisabled $true",
+      "apply": "scripted",
+      "effortDays": 3,
+      "rollout": "staged",
+      "owner": "Messaging admin",
+      "project": "31",
+      "queries": [
+        "Q-06"
+      ]
+    },
+    {
+      "id": "EXO-03",
+      "area": "EXO",
+      "title": "Modern authentication is enabled for Exchange Online",
+      "severity": "Medium",
+      "path": "exchange.oauth2ClientProfileEnabled",
+      "rule": {
+        "type": "eq",
+        "value": true
+      },
+      "expected": "OAuth2ClientProfileEnabled is True",
+      "why": "Without it, clients fall back to basic prompts and Conditional Access cannot see them.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.5"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(d)"
+        ]
+      },
+      "fix": "Set-OrganizationConfig -OAuth2ClientProfileEnabled $true",
+      "apply": "scripted",
+      "effortDays": 1,
+      "rollout": "safe",
+      "owner": "Messaging admin",
+      "project": "18",
+      "queries": []
+    },
+    {
+      "id": "EXO-04",
+      "area": "EXO",
+      "title": "Every accepted domain signs mail with DKIM",
+      "severity": "Medium",
+      "path": "exchange.domainsWithoutDkim",
+      "rule": {
+        "type": "empty"
+      },
+      "expected": "No accepted domain without an enabled DKIM signing config",
+      "why": "Unsigned mail is easier to spoof and is more often rejected by receivers that check.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.14",
+          "A.8.24"
+        ],
+        "soc2": [
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(e)(1)"
+        ]
+      },
+      "fix": "Set-DkimSigningConfig -Identity <domain> -Enabled $true (after the CNAME records exist)",
+      "apply": "manual",
+      "effortDays": 2,
+      "rollout": "safe",
+      "owner": "Messaging admin",
+      "project": "31",
+      "queries": []
+    },
+    {
+      "id": "EXO-05",
+      "area": "EXO",
+      "title": "Every accepted domain publishes DMARC at quarantine or reject",
+      "severity": "High",
+      "path": "exchange.domainsBelowDmarcQuarantine",
+      "rule": {
+        "type": "empty"
+      },
+      "expected": "No accepted domain with a missing DMARC record or p=none",
+      "why": "A domain without an enforced DMARC policy can be used to send convincing mail in your name.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.14",
+          "A.8.20"
+        ],
+        "soc2": [
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(e)(1)"
+        ]
+      },
+      "fix": "Publish _dmarc TXT with p=quarantine or p=reject, after reading the aggregate reports",
+      "apply": "manual",
+      "effortDays": 10,
+      "rollout": "staged",
+      "owner": "Messaging admin",
+      "project": "31",
+      "queries": []
+    },
+    {
+      "id": "EXO-06",
+      "area": "EXO",
+      "title": "No mail flow rule skips spam filtering or forwards outside",
+      "severity": "High",
+      "path": "exchange.riskyTransportRules",
+      "rule": {
+        "type": "empty"
+      },
+      "expected": "No enabled rule sets SCL to -1 or redirects to an external address",
+      "why": "One old rule can switch off filtering for a whole domain, or copy every message to an outside address.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.9",
+          "A.5.14"
+        ],
+        "soc2": [
+          "CC6.6"
+        ],
+        "hipaa": [
+          "164.312(e)(1)"
+        ]
+      },
+      "fix": "Review with Get-TransportRule, then Disable-TransportRule or narrow the conditions",
+      "apply": "manual",
+      "effortDays": 2,
+      "rollout": "safe",
+      "owner": "Messaging admin",
+      "queries": []
+    },
+    {
+      "id": "EXO-07",
+      "area": "EXO",
+      "title": "A preset security policy is applied to all mailboxes",
+      "severity": "Medium",
+      "path": "exchange.presetSecurityPolicy",
+      "rule": {
+        "type": "in",
+        "values": [
+          "Standard",
+          "Strict"
+        ]
+      },
+      "expected": "Standard or Strict preset policy is enabled and scoped to all recipients",
+      "why": "Presets keep anti-phishing, Safe Links and Safe Attachments on current settings without hand tuning. Needs Defender for Office 365.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.7"
+        ],
+        "soc2": [
+          "CC6.8"
+        ],
+        "hipaa": [
+          "164.308(a)(5)"
+        ]
+      },
+      "fix": "Enable the Standard preset in the Defender portal and scope it to all recipients",
+      "apply": "manual",
+      "effortDays": 3,
+      "rollout": "staged",
+      "owner": "Messaging admin",
+      "queries": []
+    },
+    {
+      "id": "EXO-08",
+      "area": "EXO",
+      "title": "Few mailboxes keep POP or IMAP enabled",
+      "severity": "Medium",
+      "path": "exchange.popImapMailboxPercent",
+      "rule": {
+        "type": "lte",
+        "value": 5
+      },
+      "expected": "At most 5 percent of mailboxes have POP or IMAP on",
+      "why": "Both protocols are legacy and are used by password spray. Turn them off per mailbox once Q-06 shows no use.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.5",
+          "A.8.9"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(d)"
+        ]
+      },
+      "fix": "Set-CASMailbox -Identity <user> -PopEnabled $false -ImapEnabled $false",
+      "apply": "manual",
+      "effortDays": 5,
+      "rollout": "staged",
+      "owner": "Messaging admin",
+      "project": "31",
+      "queries": [
+        "Q-06"
+      ]
+    },
+    {
+      "id": "SPO-01",
+      "area": "SPO",
+      "title": "Tenant sharing is no wider than new and existing guests",
+      "severity": "High",
+      "path": "sharepoint.sharingCapability",
+      "rule": {
+        "type": "in",
+        "values": [
+          "Disabled",
+          "ExistingExternalUserSharingOnly",
+          "ExternalUserSharingOnly"
+        ]
+      },
+      "expected": "SharingCapability is not ExternalUserAndGuestSharing (Anyone links)",
+      "why": "Anyone links work without sign-in, so you cannot say who opened a file.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.14",
+          "A.5.15"
+        ],
+        "soc2": [
+          "CC6.1",
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Set-SPOTenant -SharingCapability ExternalUserSharingOnly",
+      "apply": "scripted",
+      "effortDays": 2,
+      "rollout": "staged",
+      "owner": "SharePoint admin",
+      "project": "28",
+      "queries": [
+        "Q-02"
+      ]
+    },
+    {
+      "id": "SPO-02",
+      "area": "SPO",
+      "title": "The default sharing link is not an Anyone link",
+      "severity": "Medium",
+      "path": "sharepoint.defaultSharingLinkType",
+      "rule": {
+        "type": "in",
+        "values": [
+          "Direct",
+          "Internal"
+        ]
+      },
+      "expected": "DefaultSharingLinkType is Direct or Internal",
+      "why": "Users pick the pre-selected link. If it is Anyone, most links will be Anyone links.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.14"
+        ],
+        "soc2": [
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Set-SPOTenant -DefaultSharingLinkType Direct",
+      "apply": "scripted",
+      "effortDays": 1,
+      "rollout": "safe",
+      "owner": "SharePoint admin",
+      "queries": [
+        "Q-02"
+      ]
+    },
+    {
+      "id": "SPO-03",
+      "area": "SPO",
+      "title": "Anyone links, where allowed, expire within 30 days",
+      "severity": "Medium",
+      "path": "sharepoint.anyoneLinkExpiryDays",
+      "rule": {
+        "type": "lte",
+        "value": 30,
+        "when": {
+          "path": "sharepoint.sharingCapability",
+          "eq": "ExternalUserAndGuestSharing"
+        }
+      },
+      "expected": "RequireAnonymousLinksExpireInDays is 30 or less when Anyone links are on",
+      "why": "A link with no expiry stays open after the project ends.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.15"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Set-SPOTenant -RequireAnonymousLinksExpireInDays 30",
+      "apply": "scripted",
+      "effortDays": 1,
+      "rollout": "safe",
+      "owner": "SharePoint admin",
+      "queries": []
+    },
+    {
+      "id": "SPO-04",
+      "area": "SPO",
+      "title": "External sharing is limited to named partner domains",
+      "severity": "Medium",
+      "path": "sharepoint.domainRestrictionMode",
+      "rule": {
+        "type": "eq",
+        "value": "AllowList"
+      },
+      "expected": "SharingDomainRestrictionMode is AllowList",
+      "why": "Guests from any domain can be invited by any site owner.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.14",
+          "A.5.19"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Set-SPOTenant -SharingDomainRestrictionMode AllowList -SharingAllowedDomainList 'partner1.example partner2.example'",
+      "apply": "scripted",
+      "effortDays": 2,
+      "rollout": "staged",
+      "owner": "SharePoint admin",
+      "project": "20",
+      "queries": []
+    },
+    {
+      "id": "SPO-05",
+      "area": "SPO",
+      "title": "Guests must sign in with the account they were invited with",
+      "severity": "Medium",
+      "path": "sharepoint.requireAcceptingAccountMatch",
+      "rule": {
+        "type": "eq",
+        "value": true
+      },
+      "expected": "RequireAcceptingAccountMatchInvitedAccount is True",
+      "why": "A forwarded invitation can otherwise be redeemed by someone else.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.16"
+        ],
+        "soc2": [
+          "CC6.2"
+        ],
+        "hipaa": [
+          "164.312(d)"
+        ]
+      },
+      "fix": "Set-SPOTenant -RequireAcceptingAccountMatchInvitedAccount $true",
+      "apply": "scripted",
+      "effortDays": 1,
+      "rollout": "safe",
+      "owner": "SharePoint admin",
+      "queries": []
+    },
+    {
+      "id": "SPO-06",
+      "area": "SPO",
+      "title": "External user access expires within 60 days",
+      "severity": "Medium",
+      "path": "sharepoint.guestExpiryDays",
+      "rule": {
+        "type": "lte",
+        "value": 60
+      },
+      "expected": "ExternalUserExpirationRequired is True and ExternalUserExpireInDays is 60 or less",
+      "why": "Access that nobody renews should end by itself.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.18"
+        ],
+        "soc2": [
+          "CC6.2",
+          "CC6.3"
+        ],
+        "hipaa": [
+          "164.308(a)(3)"
+        ]
+      },
+      "fix": "Set-SPOTenant -ExternalUserExpirationRequired $true -ExternalUserExpireInDays 60",
+      "apply": "scripted",
+      "effortDays": 1,
+      "rollout": "staged",
+      "owner": "SharePoint admin",
+      "project": "20",
+      "queries": []
+    },
+    {
+      "id": "SPO-07",
+      "area": "SPO",
+      "title": "Legacy authentication protocols are off for SharePoint",
+      "severity": "High",
+      "path": "sharepoint.legacyAuthProtocolsEnabled",
+      "rule": {
+        "type": "eq",
+        "value": false
+      },
+      "expected": "LegacyAuthProtocolsEnabled is False",
+      "why": "Old Office clients and scripts that skip modern auth also skip MFA.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.5"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(d)"
+        ]
+      },
+      "fix": "Set-SPOTenant -LegacyAuthProtocolsEnabled $false",
+      "apply": "scripted",
+      "effortDays": 1,
+      "rollout": "staged",
+      "owner": "SharePoint admin",
+      "project": "18",
+      "queries": []
+    },
+    {
+      "id": "SPO-08",
+      "area": "SPO",
+      "title": "OneDrive sharing is no wider than SharePoint sharing",
+      "severity": "Medium",
+      "path": "sharepoint.oneDriveSharingCapability",
+      "rule": {
+        "type": "order_lte",
+        "ref": "sharepoint.sharingCapability",
+        "scale": [
+          "Disabled",
+          "ExistingExternalUserSharingOnly",
+          "ExternalUserSharingOnly",
+          "ExternalUserAndGuestSharing"
+        ]
+      },
+      "expected": "OneDriveSharingCapability is at or below SharingCapability",
+      "why": "Personal storage tends to hold the most sensitive working files.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.14"
+        ],
+        "soc2": [
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Set-SPOTenant -OneDriveSharingCapability ExternalUserSharingOnly",
+      "apply": "scripted",
+      "effortDays": 1,
+      "rollout": "safe",
+      "owner": "SharePoint admin",
+      "queries": []
+    },
+    {
+      "id": "SPO-09",
+      "area": "SPO",
+      "title": "External users cannot reshare items they do not own",
+      "severity": "Low",
+      "path": "sharepoint.preventExternalResharing",
+      "rule": {
+        "type": "eq",
+        "value": true
+      },
+      "expected": "PreventExternalUsersFromResharing is True",
+      "why": "A guest should not be able to widen access on their own.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.15"
+        ],
+        "soc2": [
+          "CC6.3"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Set-SPOTenant -PreventExternalUsersFromResharing $true",
+      "apply": "scripted",
+      "effortDays": 1,
+      "rollout": "safe",
+      "owner": "SharePoint admin",
+      "queries": []
+    },
+    {
+      "id": "SPO-10",
+      "area": "SPO",
+      "title": "Unmanaged devices get limited or no access to SharePoint",
+      "severity": "High",
+      "path": "sharepoint.unmanagedDeviceControl",
+      "rule": {
+        "type": "in",
+        "values": [
+          "AllowLimitedAccess",
+          "BlockAccess"
+        ]
+      },
+      "expected": "ConditionalAccessPolicy is AllowLimitedAccess or BlockAccess, with a matching Conditional Access policy",
+      "why": "Downloads to a personal laptop leave your control. Needs a Conditional Access policy that uses app enforced restrictions.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.1",
+          "A.5.15"
+        ],
+        "soc2": [
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.310(d)(1)"
+        ]
+      },
+      "fix": "Set-SPOTenant -ConditionalAccessPolicy AllowLimitedAccess",
+      "apply": "scripted",
+      "effortDays": 3,
+      "rollout": "staged",
+      "owner": "SharePoint admin",
+      "project": "18",
+      "queries": []
+    },
+    {
+      "id": "TEAMS-01",
+      "area": "TEAMS",
+      "title": "Teams external access is limited to named domains",
+      "severity": "Medium",
+      "path": "teams.federationMode",
+      "rule": {
+        "type": "in",
+        "values": [
+          "AllowList",
+          "Blocked"
+        ]
+      },
+      "expected": "Federation is AllowList or Blocked, not open to all domains",
+      "why": "Open federation lets any domain message your staff, which is how phishing over chat starts.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.14",
+          "A.5.19"
+        ],
+        "soc2": [
+          "CC6.6"
+        ],
+        "hipaa": [
+          "164.312(e)(1)"
+        ]
+      },
+      "fix": "Set-CsTenantFederationConfiguration with an allow list of partner domains",
+      "apply": "manual",
+      "effortDays": 2,
+      "rollout": "staged",
+      "owner": "Teams admin",
+      "queries": []
+    },
+    {
+      "id": "TEAMS-02",
+      "area": "TEAMS",
+      "title": "Teams accounts that are not managed by an organisation are blocked",
+      "severity": "Medium",
+      "path": "teams.consumerAccessAllowed",
+      "rule": {
+        "type": "eq",
+        "value": false
+      },
+      "expected": "AllowTeamsConsumer and AllowTeamsConsumerInbound are False",
+      "why": "Personal Teams accounts are not covered by anything you manage.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.14"
+        ],
+        "soc2": [
+          "CC6.6"
+        ],
+        "hipaa": [
+          "164.312(e)(1)"
+        ]
+      },
+      "fix": "Set-CsTenantFederationConfiguration -AllowTeamsConsumer $false -AllowTeamsConsumerInbound $false",
+      "apply": "scripted",
+      "effortDays": 1,
+      "rollout": "safe",
+      "owner": "Teams admin",
+      "queries": []
+    },
+    {
+      "id": "TEAMS-03",
+      "area": "TEAMS",
+      "title": "Anonymous users cannot start a meeting",
+      "severity": "Medium",
+      "path": "teams.anonymousCanStartMeeting",
+      "rule": {
+        "type": "eq",
+        "value": false
+      },
+      "expected": "AllowAnonymousUsersToStartMeeting is False in the global meeting policy",
+      "why": "An anonymous joiner should wait to be admitted by someone from your organisation.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.15"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Set-CsTeamsMeetingPolicy -Identity Global -AllowAnonymousUsersToStartMeeting $false",
+      "apply": "scripted",
+      "effortDays": 1,
+      "rollout": "safe",
+      "owner": "Teams admin",
+      "queries": []
+    },
+    {
+      "id": "TEAMS-04",
+      "area": "TEAMS",
+      "title": "Only people from your organisation skip the meeting lobby",
+      "severity": "Medium",
+      "path": "teams.autoAdmittedUsers",
+      "rule": {
+        "type": "in",
+        "values": [
+          "EveryoneInCompany",
+          "EveryoneInCompanyExcludingGuests",
+          "InvitedUsers",
+          "OrganizerOnly"
+        ]
+      },
+      "expected": "AutoAdmittedUsers is not Everyone",
+      "why": "If everyone is admitted automatically, a leaked meeting link is a leaked meeting.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.15"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Set-CsTeamsMeetingPolicy -Identity Global -AutoAdmittedUsers EveryoneInCompany",
+      "apply": "scripted",
+      "effortDays": 1,
+      "rollout": "staged",
+      "owner": "Teams admin",
+      "queries": []
+    },
+    {
+      "id": "TEAMS-05",
+      "area": "TEAMS",
+      "title": "Third-party cloud storage is off in the Teams client",
+      "severity": "Low",
+      "path": "teams.thirdPartyStorageEnabled",
+      "rule": {
+        "type": "empty"
+      },
+      "expected": "Dropbox, Box, Google Drive, ShareFile and Egnyte are all off",
+      "why": "Files shared through a personal storage account sit outside the retention and DLP you set.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.14",
+          "A.8.12"
+        ],
+        "soc2": [
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(e)(1)"
+        ]
+      },
+      "fix": "Set-CsTeamsClientConfiguration -AllowDropBox $false -AllowBox $false -AllowGoogleDrive $false -AllowShareFile $false -AllowEgnyte $false",
+      "apply": "scripted",
+      "effortDays": 1,
+      "rollout": "safe",
+      "owner": "Teams admin",
+      "queries": []
+    },
+    {
+      "id": "EXT-01",
+      "area": "EXT",
+      "title": "Only admins and guest inviters can invite guests",
+      "severity": "Medium",
+      "path": "entra.allowInvitesFrom",
+      "rule": {
+        "type": "in",
+        "values": [
+          "adminsAndGuestInviters",
+          "none"
+        ]
+      },
+      "expected": "allowInvitesFrom is adminsAndGuestInviters or none",
+      "why": "When every member can invite, nobody owns the guest list.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.16",
+          "A.5.18"
+        ],
+        "soc2": [
+          "CC6.2"
+        ],
+        "hipaa": [
+          "164.308(a)(3)"
+        ]
+      },
+      "fix": "Update-MgPolicyAuthorizationPolicy -AllowInvitesFrom adminsAndGuestInviters",
+      "apply": "scripted",
+      "effortDays": 1,
+      "rollout": "safe",
+      "owner": "Identity admin",
+      "project": "20",
+      "queries": [
+        "Q-04"
+      ]
+    },
+    {
+      "id": "EXT-02",
+      "area": "EXT",
+      "title": "Guests have limited or restricted directory access",
+      "severity": "Medium",
+      "path": "entra.guestUserAccess",
+      "rule": {
+        "type": "in",
+        "values": [
+          "limited",
+          "restricted"
+        ]
+      },
+      "expected": "Guest user access is limited or restricted, not same as members",
+      "why": "Guests that can list users and groups make an attacker's reconnaissance easier.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.15"
+        ],
+        "soc2": [
+          "CC6.3"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Update-MgPolicyAuthorizationPolicy -GuestUserRoleId <restricted or limited role ID>",
+      "apply": "scripted",
+      "effortDays": 1,
+      "rollout": "safe",
+      "owner": "Identity admin",
+      "project": "20",
+      "queries": []
+    },
+    {
+      "id": "EXT-03",
+      "area": "EXT",
+      "title": "Microsoft 365 group and team creation is limited to a named group",
+      "severity": "Low",
+      "path": "entra.groupCreationRestricted",
+      "rule": {
+        "type": "eq",
+        "value": true
+      },
+      "expected": "EnableGroupCreation is False and an allowed group is set",
+      "why": "Unmanaged team sprawl is where oversharing starts.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.15"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.308(a)(4)"
+        ]
+      },
+      "fix": "Set the Group.Unified directory setting (EnableGroupCreation false, GroupCreationAllowedGroupId set)",
+      "apply": "manual",
+      "effortDays": 2,
+      "rollout": "safe",
+      "owner": "Identity admin",
+      "project": "29",
+      "queries": []
+    },
+    {
+      "id": "DEF-01",
+      "area": "DEF",
+      "title": "Security defaults or a Conditional Access MFA policy protects every user",
+      "severity": "Critical",
+      "path": "entra",
+      "rule": {
+        "type": "any_true",
+        "paths": [
+          "entra.securityDefaultsEnabled",
+          "entra.caMfaPolicyEnabled"
+        ]
+      },
+      "expected": "Security defaults are on, or an enabled Conditional Access policy requires MFA for all users",
+      "why": "Tenants with neither rely on passwords alone. If you use Conditional Access, turn security defaults off.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.5"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(d)"
+        ]
+      },
+      "fix": "Turn on security defaults, or build the baseline policy (project 18)",
+      "apply": "manual",
+      "effortDays": 3,
+      "rollout": "staged",
+      "owner": "Identity admin",
+      "project": "18",
+      "queries": []
+    },
+    {
+      "id": "DEF-02",
+      "area": "DEF",
+      "title": "Users can consent only to verified, low-risk apps",
+      "severity": "High",
+      "path": "entra.userConsent",
+      "rule": {
+        "type": "in",
+        "values": [
+          "none",
+          "verifiedLowRisk"
+        ]
+      },
+      "expected": "User consent is off or limited to verified publishers and low-risk permissions",
+      "why": "One consent to a malicious app gives it mail and file access without a password.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.19",
+          "A.8.9"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Update-MgPolicyAuthorizationPolicy with ManagePermissionGrantsForSelf.microsoft-user-default-low",
+      "apply": "scripted",
+      "effortDays": 2,
+      "rollout": "staged",
+      "owner": "Identity admin",
+      "project": "23,24",
+      "queries": []
+    },
+    {
+      "id": "DEF-03",
+      "area": "DEF",
+      "title": "An admin consent workflow is enabled",
+      "severity": "Medium",
+      "path": "entra.adminConsentWorkflowEnabled",
+      "rule": {
+        "type": "eq",
+        "value": true
+      },
+      "expected": "The admin consent request policy is enabled with named reviewers",
+      "why": "If users cannot consent, they need a way to ask, or they will find a workaround.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.19"
+        ],
+        "soc2": [
+          "CC6.2"
+        ],
+        "hipaa": [
+          "164.308(a)(4)"
+        ]
+      },
+      "fix": "Update-MgPolicyAdminConsentRequestPolicy -IsEnabled $true with reviewers",
+      "apply": "manual",
+      "effortDays": 1,
+      "rollout": "safe",
+      "owner": "Identity admin",
+      "project": "23",
+      "queries": []
+    },
+    {
+      "id": "AUD-01",
+      "area": "AUD",
+      "title": "Unified audit log ingestion is on",
+      "severity": "Critical",
+      "path": "audit.unifiedAuditLogEnabled",
+      "rule": {
+        "type": "eq",
+        "value": true
+      },
+      "expected": "UnifiedAuditLogIngestionEnabled is True",
+      "why": "Without it, there is nothing to investigate with after an incident.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.15"
+        ],
+        "soc2": [
+          "CC7.2"
+        ],
+        "hipaa": [
+          "164.312(b)"
+        ]
+      },
+      "fix": "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true",
+      "apply": "scripted",
+      "effortDays": 1,
+      "rollout": "safe",
+      "owner": "Security admin",
+      "project": "38",
+      "queries": [
+        "Q-05"
+      ]
+    },
+    {
+      "id": "AUD-02",
+      "area": "AUD",
+      "title": "No mailbox bypasses mailbox auditing",
+      "severity": "Medium",
+      "path": "audit.auditBypassMailboxes",
+      "rule": {
+        "type": "empty"
+      },
+      "expected": "No mailbox has AuditBypassEnabled set",
+      "why": "A bypassed account is invisible to a later investigation. Service accounts are the usual reason.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.15"
+        ],
+        "soc2": [
+          "CC7.2"
+        ],
+        "hipaa": [
+          "164.312(b)"
+        ]
+      },
+      "fix": "Set-MailboxAuditBypassAssociation -Identity <mailbox> -AuditBypassEnabled $false",
+      "apply": "scripted",
+      "effortDays": 1,
+      "rollout": "safe",
+      "owner": "Security admin",
+      "queries": []
+    },
+    {
+      "id": "AUD-03",
+      "area": "AUD",
+      "title": "Alert policies exist for forwarding rules, admin elevation and external file sharing",
+      "severity": "Medium",
+      "path": "audit.alertPolicies",
+      "rule": {
+        "type": "contains_all",
+        "values": [
+          "Creation of forwarding/redirect rule",
+          "Elevation of Exchange admin privilege",
+          "Unusual volume of external file sharing"
+        ]
+      },
+      "expected": "All three alert policies exist and are enabled, and someone reads them",
+      "why": "A setting that is changed or abused should raise a ticket, not wait for a review.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.16"
+        ],
+        "soc2": [
+          "CC7.2",
+          "CC7.3"
+        ],
+        "hipaa": [
+          "164.308(a)(1)"
+        ]
+      },
+      "fix": "Create the alert policies in the Purview or Defender portal, or send the audit data to Sentinel (project 34)",
+      "apply": "manual",
+      "effortDays": 2,
+      "rollout": "safe",
+      "owner": "Security admin",
+      "project": "34",
+      "queries": []
+    },
+    {
+      "id": "AUD-04",
+      "area": "AUD",
+      "title": "Audit records are kept for at least 180 days",
+      "severity": "Medium",
+      "path": "audit.retentionDays",
+      "rule": {
+        "type": "gte",
+        "value": 180
+      },
+      "expected": "Audit log retention is 180 days or more",
+      "why": "Investigations often start months after the first sign of trouble. Longer retention needs the right licence.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.15"
+        ],
+        "soc2": [
+          "CC7.2"
+        ],
+        "hipaa": [
+          "164.316(b)(2)"
+        ]
+      },
+      "fix": "Create an audit retention policy, or export to Log Analytics for longer retention",
+      "apply": "manual",
+      "effortDays": 2,
+      "rollout": "safe",
+      "owner": "Security admin",
+      "project": "33",
+      "queries": []
+    },
+    {
+      "id": "AUD-05",
+      "area": "AUD",
+      "title": "Entra sign-in and audit logs are sent to a Log Analytics workspace",
+      "severity": "Medium",
+      "path": "audit.signInLogsToWorkspace",
+      "rule": {
+        "type": "eq",
+        "value": true
+      },
+      "expected": "A diagnostic setting sends SigninLogs and AuditLogs to a workspace",
+      "why": "Portal retention is short. The queries in this folder need the workspace.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.15",
+          "A.8.16"
+        ],
+        "soc2": [
+          "CC7.2"
+        ],
+        "hipaa": [
+          "164.312(b)"
+        ]
+      },
+      "fix": "Add the diagnostic setting for SigninLogs and AuditLogs (project 34)",
+      "apply": "manual",
+      "effortDays": 1,
+      "rollout": "safe",
+      "owner": "Security admin",
+      "project": "34",
+      "queries": []
+    }
+  ]
+}

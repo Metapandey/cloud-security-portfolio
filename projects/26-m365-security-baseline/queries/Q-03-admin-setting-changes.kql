@@ -1,0 +1,10 @@
+// Q-03 Changes to the Exchange and audit settings this baseline checks, in the last 30 days. Drift evidence for
+// EXO-01 to EXO-03, EXO-06, AUD-01 and AUD-02. Not run against a workspace. Needs OfficeActivity.
+let watched = dynamic(["Set-HostedOutboundSpamFilterPolicy", "Set-TransportConfig", "Set-OrganizationConfig",
+    "Set-AdminAuditLogConfig", "New-TransportRule", "Set-TransportRule", "Enable-TransportRule", "Disable-TransportRule",
+    "Set-MailboxAuditBypassAssociation", "Set-OwaMailboxPolicy"]);
+OfficeActivity
+| where TimeGenerated > ago(30d)
+| where OfficeWorkload == "Exchange" and Operation in (watched)
+| project TimeGenerated, UserId, Operation, ClientIP, Parameters
+| order by TimeGenerated desc

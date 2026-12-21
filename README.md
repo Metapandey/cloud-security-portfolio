@@ -77,6 +77,7 @@ Set up, stack list and design decisions: [docs/terraform-workflow.md](docs/terra
 | Find every app registration and service principal, fix expiring secrets and unowned apps, and move workloads onto managed identities and federated credentials so no secret is left to leak | [23](projects/23-workload-identity-security) |
 | Detect a password spray, a risky app consent, a quiet admin role grant or a taken-over mailbox, and respond without any disruptive step running before an analyst approves it | [24](projects/24-identity-attack-detection-response) |
 | Find out how safe the identity setup really is: score Conditional Access, MFA, admin roles, reviews and guests with evidence, and get a ranked list of fixes | [25](projects/25-identity-posture-assessment) |
+| Set one security baseline for mail, sharing, Teams and audit logging across a Microsoft 365 tenant, roll it out without breaking users, and keep every exception owned and time-limited | [26](projects/26-m365-security-baseline) |
 
 New projects are added to this table as they are published.
 
@@ -133,8 +134,8 @@ Status: done = published in this repo, next = in progress, todo = not started, l
 
 | # | Project | Status |
 |---|---|---|
-| 26 | Microsoft 365 security baseline | next |
-| 27 | Classification and sensitivity labels | todo |
+| 26 | [Microsoft 365 security baseline](projects/26-m365-security-baseline) | done |
+| 27 | Classification and sensitivity labels | next |
 | 28 | Purview DLP, retention and oversharing reduction | todo |
 | 29 | Copilot data security and oversharing reduction | todo |
 | 30 | HIPAA-aligned Copilot rollout | todo |
