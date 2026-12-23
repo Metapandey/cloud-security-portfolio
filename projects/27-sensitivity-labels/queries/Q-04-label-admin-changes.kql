@@ -1,0 +1,13 @@
+// Q-04 Changes to labels, label policies and auto-labeling policies in the last 30 days, and who made them.
+// Drift evidence for TAX-03 and TAX-05, and a way to see a label that appeared outside the change process.
+// Not run against a workspace. Table: OfficeActivity (Microsoft Sentinel, Office 365 connector). Admin cmdlets in
+// Security and Compliance PowerShell are recorded as audit operations named after the cmdlet. Confirm in your data
+// whether they arrive in OfficeActivity or only in the unified audit log search, and change the table if needed.
+let watched = dynamic(["New-Label", "Set-Label", "Remove-Label", "New-LabelPolicy", "Set-LabelPolicy", "Remove-LabelPolicy",
+    "New-AutoSensitivityLabelPolicy", "Set-AutoSensitivityLabelPolicy", "Remove-AutoSensitivityLabelPolicy",
+    "New-AutoSensitivityLabelRule", "Set-AutoSensitivityLabelRule", "Remove-AutoSensitivityLabelRule"]);
+OfficeActivity
+| where TimeGenerated > ago(30d)
+| where Operation in (watched)
+| project TimeGenerated, UserId, Operation, ClientIP, Parameters
+| order by TimeGenerated desc

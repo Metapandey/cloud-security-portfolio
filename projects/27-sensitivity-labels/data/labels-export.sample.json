@@ -1,0 +1,365 @@
+{
+  "tenant": {
+    "name": "Contoso (synthetic)",
+    "id": "00000000-0000-0000-0000-000000000000",
+    "collected": "2026-12-14T09:00:00Z"
+  },
+  "tenantSettings": {
+    "officeFilesInSharePointOneDrive": true,
+    "containerLabelsEnabled": true,
+    "auditLogIngestion": true,
+    "superUserFeature": true,
+    "superUserRecoveryGroup": "SG-Label-Recovery"
+  },
+  "labels": [
+    {
+      "name": "Public",
+      "displayName": "Public",
+      "parent": null,
+      "priority": 0,
+      "tooltip": "Information that is approved for anyone to see, such as published web pages and press releases.",
+      "description": "Approved for public release. No handling limits.",
+      "contentTypes": [
+        "File",
+        "Email"
+      ],
+      "encryption": null,
+      "marking": {
+        "header": null,
+        "footer": null,
+        "watermark": null
+      },
+      "container": null
+    },
+    {
+      "name": "General",
+      "displayName": "General",
+      "parent": null,
+      "priority": 1,
+      "tooltip": "Everyday business information that is not sensitive. This is the default for new files and email.",
+      "description": "Default label. Internal business information with low impact if it leaks.",
+      "contentTypes": [
+        "File",
+        "Email"
+      ],
+      "encryption": null,
+      "marking": {
+        "header": null,
+        "footer": null,
+        "watermark": null
+      },
+      "container": null
+    },
+    {
+      "name": "Confidential",
+      "displayName": "Confidential",
+      "parent": null,
+      "priority": 2,
+      "tooltip": "Business information that would cause harm if it reached the wrong people. Pick one of the choices under this label.",
+      "description": "Parent label. It groups the two Confidential choices and cannot be applied on its own.",
+      "contentTypes": [
+        "File",
+        "Email"
+      ],
+      "encryption": null,
+      "marking": {
+        "header": null,
+        "footer": null,
+        "watermark": null
+      },
+      "container": null
+    },
+    {
+      "name": "Confidential-AllEmployees",
+      "displayName": "All Employees",
+      "parent": "Confidential",
+      "priority": 3,
+      "tooltip": "Confidential information for everyone who works here. Not for guests, partners or the public.",
+      "description": "Internal confidential. Contracts, pricing, plans and customer records that every employee may see.",
+      "contentTypes": [
+        "File",
+        "Email",
+        "Site",
+        "UnifiedGroup"
+      ],
+      "encryption": null,
+      "marking": {
+        "header": null,
+        "footer": null,
+        "watermark": null
+      },
+      "container": {
+        "privacy": "Private",
+        "guestAccess": false,
+        "externalSharing": "Disabled",
+        "unmanagedDeviceAccess": "Full"
+      }
+    },
+    {
+      "name": "Confidential-Partners",
+      "displayName": "Partners",
+      "parent": "Confidential",
+      "priority": 4,
+      "tooltip": "",
+      "description": "Confidential, encrypted for the company and one agreed partner domain.",
+      "contentTypes": [
+        "File",
+        "Email",
+        "Site",
+        "UnifiedGroup"
+      ],
+      "encryption": {
+        "enabled": true,
+        "type": "template",
+        "offlineDays": 14,
+        "expiresAfterDays": null,
+        "rights": [
+          {
+            "who": "contoso.example",
+            "rights": "VIEW,EDIT,PRINT"
+          },
+          {
+            "who": "partner.example",
+            "rights": "VIEW"
+          }
+        ]
+      },
+      "marking": {
+        "header": null,
+        "footer": "Confidential: shared with a named partner",
+        "watermark": null
+      },
+      "container": {
+        "privacy": "Private",
+        "guestAccess": true,
+        "externalSharing": "ExistingExternalUserSharingOnly",
+        "unmanagedDeviceAccess": "Limited"
+      }
+    },
+    {
+      "name": "HighlyConfidential",
+      "displayName": "Highly Confidential",
+      "parent": null,
+      "priority": 5,
+      "tooltip": "Information that would cause serious harm if it leaked, such as card data and board papers. Pick one of the choices under this label.",
+      "description": "Parent label. It groups the two Highly Confidential choices and cannot be applied on its own.",
+      "contentTypes": [
+        "File",
+        "Email"
+      ],
+      "encryption": null,
+      "marking": {
+        "header": null,
+        "footer": null,
+        "watermark": null
+      },
+      "container": null
+    },
+    {
+      "name": "HighlyConfidential-AllEmployees",
+      "displayName": "All Employees",
+      "parent": "HighlyConfidential",
+      "priority": 6,
+      "tooltip": "Highly confidential information that every employee may open. Encrypted. Cannot be shared outside the company.",
+      "description": "Encrypted for the company only. Applied automatically to card numbers.",
+      "contentTypes": [
+        "File",
+        "Email",
+        "Site",
+        "UnifiedGroup"
+      ],
+      "encryption": {
+        "enabled": true,
+        "type": "template",
+        "offlineDays": 90,
+        "expiresAfterDays": null,
+        "rights": [
+          {
+            "who": "contoso.example",
+            "rights": "VIEW,EDIT"
+          }
+        ]
+      },
+      "marking": {
+        "header": "Highly Confidential",
+        "footer": "Highly Confidential: Contoso employees only",
+        "watermark": "HIGHLY CONFIDENTIAL"
+      },
+      "container": {
+        "privacy": "Private",
+        "guestAccess": false,
+        "externalSharing": "Disabled",
+        "unmanagedDeviceAccess": "Blocked"
+      }
+    },
+    {
+      "name": "HighlyConfidential-NamedRecipients",
+      "displayName": "Named Recipients",
+      "parent": "HighlyConfidential",
+      "priority": 7,
+      "tooltip": "Highly confidential information for the people you name. You choose who can open it each time.",
+      "description": "Encrypted, with permissions chosen by the person who applies it.",
+      "contentTypes": [
+        "File",
+        "Email"
+      ],
+      "encryption": {
+        "enabled": true,
+        "type": "userDefined",
+        "offlineDays": 7,
+        "expiresAfterDays": null,
+        "rights": []
+      },
+      "marking": {
+        "header": "Highly Confidential",
+        "footer": "Highly Confidential: named recipients only",
+        "watermark": "HIGHLY CONFIDENTIAL"
+      },
+      "container": null
+    },
+    {
+      "name": "Internal-Use-Only-Legacy",
+      "displayName": "Internal Use Only (old)",
+      "parent": null,
+      "priority": 8,
+      "tooltip": "Old label.",
+      "description": "Replaced by General in 2025.",
+      "contentTypes": [
+        "File",
+        "Email"
+      ],
+      "encryption": null,
+      "marking": {
+        "header": null,
+        "footer": null,
+        "watermark": null
+      },
+      "container": null
+    }
+  ],
+  "policies": [
+    {
+      "name": "Contoso-Labels-Pilot",
+      "scope": {
+        "type": "Group",
+        "groups": [
+          "SG-Labels-Pilot"
+        ]
+      },
+      "labels": [
+        "Public",
+        "General",
+        "Confidential",
+        "Confidential-AllEmployees",
+        "Confidential-Partners",
+        "HighlyConfidential",
+        "HighlyConfidential-AllEmployees",
+        "HighlyConfidential-NamedRecipients"
+      ],
+      "defaultLabel": "General",
+      "mandatory": true,
+      "requireDowngradeJustification": true,
+      "emailInheritAttachmentLabel": true,
+      "helpUrl": "https://intranet.contoso.example/labels"
+    },
+    {
+      "name": "Contoso-Labels-AllStaff",
+      "scope": {
+        "type": "Group",
+        "groups": [
+          "SG-Labels-AllStaff"
+        ]
+      },
+      "labels": [
+        "Public",
+        "General",
+        "Confidential",
+        "Confidential-AllEmployees",
+        "Confidential-Partners",
+        "HighlyConfidential",
+        "HighlyConfidential-AllEmployees",
+        "HighlyConfidential-NamedRecipients"
+      ],
+      "defaultLabel": "General",
+      "mandatory": false,
+      "requireDowngradeJustification": true,
+      "emailInheritAttachmentLabel": false,
+      "helpUrl": "https://intranet.contoso.example/labels"
+    },
+    {
+      "name": "Contoso-Labels-Contractors",
+      "scope": {
+        "type": "Users",
+        "users": [
+          "user1@contoso.example",
+          "user2@contoso.example"
+        ]
+      },
+      "labels": [
+        "Public",
+        "General",
+        "Confidential",
+        "Confidential-Partners"
+      ],
+      "defaultLabel": "General",
+      "mandatory": true,
+      "requireDowngradeJustification": true,
+      "emailInheritAttachmentLabel": true,
+      "helpUrl": ""
+    }
+  ],
+  "autoLabelPolicies": [
+    {
+      "name": "AL-01 Payment cards",
+      "label": "HighlyConfidential-AllEmployees",
+      "mode": "Enable",
+      "modeSince": "2026-11-02",
+      "locations": [
+        "Exchange",
+        "SharePoint",
+        "OneDrive"
+      ],
+      "rules": [
+        {
+          "sit": "Payment card number",
+          "minCount": 1,
+          "minConfidence": 85
+        }
+      ]
+    },
+    {
+      "name": "AL-02 Customer account numbers",
+      "label": "Confidential-AllEmployees",
+      "mode": "Simulation",
+      "modeSince": "2026-09-02",
+      "locations": [
+        "Exchange",
+        "SharePoint",
+        "OneDrive"
+      ],
+      "rules": [
+        {
+          "sit": "Contoso customer account number",
+          "minCount": 3,
+          "minConfidence": 75
+        }
+      ]
+    },
+    {
+      "name": "AL-04 Contract numbers",
+      "label": "Confidential-AllEmployees",
+      "mode": "Enable",
+      "modeSince": "2026-11-02",
+      "locations": [
+        "Exchange"
+      ],
+      "rules": [
+        {
+          "sit": "Contoso contract number",
+          "minCount": 1,
+          "minConfidence": 65
+        }
+      ]
+    }
+  ]
+}

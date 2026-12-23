@@ -1,0 +1,5 @@
+exception_id,control_id,scope,reason,compensating_control,owner,approved_by,approved_on,expires_on,ticket
+EX-001,POL-03,Finance team with macro workbooks,The save prompt breaks scheduled macro workbooks until they are reworked,The default label General is applied and a weekly unlabelled files report goes to the team lead,Finance Systems,Head of IT (example),2026-10-01,2027-03-30,CHG-2041
+EX-002,PRO-02,Sales laptops used on long trips,Reps work offline for up to three months while visiting remote sites,"Laptops are encrypted and managed, and access is reviewed on return",Sales Operations,Head of IT (example),2026-04-05,2026-09-30,CHG-1977
+EX-003,TAX-02,Legal sublabels,Legal asked for extra sublabels under Confidential,Sublabels were kept to four,Legal Operations,Head of IT (example),2026-09-01,2027-02-01,CHG-2003
+EX-004,CON-03,Marketing project teams,The teams share large video files with an agency from personal laptops,Reviewed by the marketing manager,,Head of IT (example),2026-11-01,2027-02-01,CHG-2060

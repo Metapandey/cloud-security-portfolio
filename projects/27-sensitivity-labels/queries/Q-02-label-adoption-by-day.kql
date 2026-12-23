@@ -1,0 +1,13 @@
+// Q-02 How many times each label was applied per day over 30 days. Shows whether the default label and mandatory
+// labeling are working, and whether auto-labeling is applying anything. Evidence for POL-02, POL-03 and the AUT controls.
+// Not run against a workspace. Table: CloudAppEvents. See Q-01 for the table, time column and watchlist notes.
+// A day with many applications of the default label and very few of any other is a sign that people accept the
+// default and never choose.
+let labelNames = _GetWatchlist('SensitivityLabels') | project NewId = tostring(LabelId), LabelName = tostring(LabelName);
+CloudAppEvents
+| where Timestamp > ago(30d)
+| where ActionType in ("FileSensitivityLabelApplied", "SensitivityLabelApplied", "SensitivityLabelUpdated")
+| extend NewId = tostring(parse_json(RawEventData).SensitivityLabelEventData.SensitivityLabelId)
+| join kind=leftouter labelNames on NewId
+| summarize Applications = count() by Day = bin(Timestamp, 1d), Label = coalesce(LabelName, NewId)
+| order by Day desc, Applications desc

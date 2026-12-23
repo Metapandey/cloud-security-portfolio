@@ -1,0 +1,45 @@
+{
+  "id": "27",
+  "folder": "27-sensitivity-labels",
+  "title": "Classification and sensitivity labels",
+  "tagline": "One label scale with a standard, a publishing scope per group, an exception register that expires, user guidance and test cases that run before any user sees a label",
+  "tools": [
+    "Microsoft Purview",
+    "Sensitivity labels",
+    "Auto-labeling",
+    "PowerShell",
+    "Python"
+  ],
+  "steps": [
+    {
+      "title": "Agree the taxonomy",
+      "summary": "Scale, meanings, protection and owners",
+      "body": "Run the working session in `runbooks/01-agree-the-taxonomy.md` with security, compliance, legal and two or three business teams. Settle the labels, the handling rule for each and who owns the scale.\n\n```bash\npython3 scripts/validate_labels.py config/label-standard.json\n```\n\n**Done when:** the standard is signed off, every label has an owner and a handling rule, and the pilot group is named."
+    },
+    {
+      "title": "Build and test in a lab",
+      "summary": "Labels unpublished, cases run first",
+      "body": "Run the test cases against the standard, create the labels in a lab tenant (they stay unpublished), then run the same cases by hand. Follow `runbooks/02-build-and-test.md`.\n\n```bash\npython3 scripts/label_tests.py config/label-standard.json data/label-test-cases.sample.json\npython3 scripts/label_tests.py config/label-standard.json data/label-test-cases.sample.json --sheet templates/lab-test-sheet.md\n```\n\n```powershell\n./scripts/publish-labels.ps1 -OrgDomain contoso-lab.example -PartnerDomain fabrikam-lab.example          # preview\n./scripts/publish-labels.ps1 -OrgDomain contoso-lab.example -PartnerDomain fabrikam-lab.example -Apply   # create labels\n```\n\n**Done when:** every case passes in the lab, or has a known gap note with an owner."
+    },
+    {
+      "title": "Publish to the pilot ring",
+      "summary": "One policy, one group, a week of watching",
+      "body": "Publish the policy to the pilot group only. Send `templates/user-notice.md` and `templates/user-guide.md` first. Follow `runbooks/03-publish-by-ring.md`.\n\n```powershell\n./scripts/publish-labels.ps1 -Publish Pilot -PolicyGroup labels-pilot@contoso-lab.example -Apply\n```\n\n**Done when:** the pilot ring had no open label tickets for a week."
+    },
+    {
+      "title": "Switch on in steps",
+      "summary": "Default, reasons, mandatory, then auto-labeling",
+      "body": "Turn on the default label, then the downgrade reason, then mandatory labeling, then auto-labeling in simulation. Enforce an auto-labeling policy only after you have read its simulation matches.\n\n```powershell\n./scripts/publish-labels.ps1 -AutoLabel -Apply                   # simulation\n./scripts/publish-labels.ps1 -AutoLabel -EnforceAutoLabel -Apply # after review\n```\n\n**Done when:** the checker shows no High FAIL and the unlabelled share is below the agreed target."
+    },
+    {
+      "title": "Record exceptions",
+      "summary": "Owner, compensating control and an end date",
+      "body": "Anything the business must keep goes in the register, using `templates/exception-request.md` and `runbooks/04-handle-exceptions.md`.\n\n```bash\npython3 scripts/check_labels.py config/label-standard.json labels-export.json --exceptions exception-register.csv --fail-on High\n```\n\n**Done when:** every FAIL on a needed setting is an ACTIVE exception with an owner and a date, or has a dated fix."
+    },
+    {
+      "title": "Review monthly",
+      "summary": "Score, downgrades, adoption and exceptions",
+      "body": "Collect the tenant, check it, run the four queries and re-run the test cases. Follow `runbooks/05-monthly-review.md`.\n\n```powershell\n./scripts/export-label-config.ps1 -TenantName contoso -OutFile labels-export.json\n```\n\n**Done when:** every regression has an owner and an outcome, and the report is stored."
+    }
+  ]
+}

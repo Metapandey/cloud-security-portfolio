@@ -1,0 +1,19 @@
+// Q-01 Labels that were lowered or removed in the last 30 days, with the written reason. Evidence for POL-04 and OPS-02.
+// Not run against a workspace. Table: CloudAppEvents (Microsoft Defender XDR advanced hunting, or Microsoft Sentinel
+// when the Defender XDR connector sends it). The time column is Timestamp in advanced hunting and TimeGenerated in
+// Sentinel. The ActionType values and the SensitivityLabelEventData property names come from the unified audit log
+// schema. Check them against a downgrade you make yourself in a lab. Label IDs are GUIDs, so keep a watchlist
+// named SensitivityLabels with the columns LabelId and LabelName if you want names in the result.
+let labelNames = _GetWatchlist('SensitivityLabels') | project LabelId = tostring(LabelId), LabelName = tostring(LabelName);
+CloudAppEvents
+| where Timestamp > ago(30d)
+| where ActionType in ("FileSensitivityLabelChanged", "SensitivityLabelUpdated", "FileSensitivityLabelRemoved", "SensitivityLabelRemoved")
+| extend Raw = parse_json(RawEventData)
+| extend OldId = tostring(Raw.SensitivityLabelEventData.OldSensitivityLabelId),
+         NewId = tostring(Raw.SensitivityLabelEventData.SensitivityLabelId),
+         Justification = tostring(Raw.SensitivityLabelEventData.JustificationText),
+         Object = tostring(Raw.ObjectId)
+| join kind=leftouter (labelNames | project OldId = LabelId, OldLabel = LabelName) on OldId
+| join kind=leftouter (labelNames | project NewId = LabelId, NewLabel = LabelName) on NewId
+| project Timestamp, AccountDisplayName, ActionType, Object, OldLabel, NewLabel, Justification
+| order by Timestamp desc

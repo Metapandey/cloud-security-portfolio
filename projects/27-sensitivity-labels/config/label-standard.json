@@ -1,0 +1,1223 @@
+{
+  "version": "1.0",
+  "name": "Sensitivity label standard (generic)",
+  "areas": {
+    "TAX": "Taxonomy",
+    "POL": "Publishing and user policy",
+    "PRO": "Protection and marking",
+    "CON": "Teams, groups and sites",
+    "AUT": "Auto-labeling",
+    "OPS": "Audit and operations"
+  },
+  "tiers": {
+    "0": "Public",
+    "1": "General",
+    "2": "Confidential",
+    "3": "Highly Confidential"
+  },
+  "limits": {
+    "maxTopLevel": 5,
+    "maxSublabels": 4,
+    "maxOfflineDays": 30,
+    "minConfidence": 75,
+    "maxSimulationDays": 30,
+    "maxTooltipLength": 200
+  },
+  "scoring": {
+    "severityWeight": {
+      "Critical": 5,
+      "High": 3,
+      "Medium": 2,
+      "Low": 1
+    },
+    "ratings": [
+      {
+        "min": 90,
+        "label": "Strong"
+      },
+      {
+        "min": 75,
+        "label": "Good"
+      },
+      {
+        "min": 55,
+        "label": "Fair"
+      },
+      {
+        "min": 0,
+        "label": "Weak"
+      }
+    ]
+  },
+  "exceptionPolicy": {
+    "maxDays": 180,
+    "warnDays": 30,
+    "blockedSeverities": [
+      "Critical"
+    ],
+    "requiredFields": [
+      "exception_id",
+      "control_id",
+      "scope",
+      "reason",
+      "compensating_control",
+      "owner",
+      "approved_by",
+      "approved_on",
+      "expires_on"
+    ]
+  },
+  "requiredSensitiveInfoTypes": [
+    "Payment card number",
+    "Contoso customer account number",
+    "Contoso employee ID"
+  ],
+  "taxonomy": [
+    {
+      "name": "Public",
+      "displayName": "Public",
+      "parent": null,
+      "tier": 0,
+      "priority": 0,
+      "tooltip": "Information that is approved for anyone to see, such as published web pages and press releases.",
+      "description": "Approved for public release. No handling limits.",
+      "handling": "Share freely. Check that it really was approved for release.",
+      "contentTypes": [
+        "File",
+        "Email"
+      ],
+      "encryption": null,
+      "marking": {
+        "header": null,
+        "footer": null,
+        "watermark": null
+      },
+      "container": null
+    },
+    {
+      "name": "General",
+      "displayName": "General",
+      "parent": null,
+      "tier": 1,
+      "priority": 1,
+      "default": true,
+      "tooltip": "Everyday business information that is not sensitive. This is the default for new files and email.",
+      "description": "Default label. Internal business information with low impact if it leaks.",
+      "handling": "Share with colleagues and with named external people for a business reason. No anyone links.",
+      "contentTypes": [
+        "File",
+        "Email"
+      ],
+      "encryption": null,
+      "marking": {
+        "header": null,
+        "footer": null,
+        "watermark": null
+      },
+      "container": null
+    },
+    {
+      "name": "Confidential",
+      "displayName": "Confidential",
+      "parent": null,
+      "tier": 2,
+      "priority": 2,
+      "tooltip": "Business information that would cause harm if it reached the wrong people. Pick one of the choices under this label.",
+      "description": "Parent label. It groups the two Confidential choices and cannot be applied on its own.",
+      "handling": "Choose All Employees or Partners.",
+      "contentTypes": [
+        "File",
+        "Email"
+      ],
+      "encryption": null,
+      "marking": {
+        "header": null,
+        "footer": null,
+        "watermark": null
+      },
+      "container": null
+    },
+    {
+      "name": "Confidential-AllEmployees",
+      "displayName": "All Employees",
+      "parent": "Confidential",
+      "tier": 2,
+      "priority": 3,
+      "tooltip": "Confidential information for everyone who works here. Not for guests, partners or the public.",
+      "description": "Internal confidential. Contracts, pricing, plans and customer records that every employee may see.",
+      "handling": "Employees only. No external sharing. Web access only on unmanaged devices.",
+      "contentTypes": [
+        "File",
+        "Email",
+        "Site",
+        "UnifiedGroup"
+      ],
+      "encryption": null,
+      "marking": {
+        "header": null,
+        "footer": "Confidential: Contoso employees only",
+        "watermark": null
+      },
+      "container": {
+        "privacy": "Private",
+        "guestAccess": false,
+        "externalSharing": "Disabled",
+        "unmanagedDeviceAccess": "Limited"
+      }
+    },
+    {
+      "name": "Confidential-Partners",
+      "displayName": "Partners",
+      "parent": "Confidential",
+      "tier": 2,
+      "priority": 4,
+      "tooltip": "Confidential information that a named partner organisation needs to see. Opens only for Contoso and the partner domain.",
+      "description": "Confidential, encrypted for the company and one agreed partner domain.",
+      "handling": "Employees and the agreed partner domain only. Encrypted. No anyone links.",
+      "contentTypes": [
+        "File",
+        "Email",
+        "Site",
+        "UnifiedGroup"
+      ],
+      "encryption": {
+        "enabled": true,
+        "type": "template",
+        "offlineDays": 14,
+        "expiresAfterDays": null,
+        "rights": [
+          {
+            "who": "contoso.example",
+            "rights": "VIEW,EDIT,PRINT"
+          },
+          {
+            "who": "partner.example",
+            "rights": "VIEW"
+          }
+        ]
+      },
+      "marking": {
+        "header": null,
+        "footer": "Confidential: shared with a named partner",
+        "watermark": null
+      },
+      "container": {
+        "privacy": "Private",
+        "guestAccess": true,
+        "externalSharing": "ExistingExternalUserSharingOnly",
+        "unmanagedDeviceAccess": "Limited"
+      }
+    },
+    {
+      "name": "HighlyConfidential",
+      "displayName": "Highly Confidential",
+      "parent": null,
+      "tier": 3,
+      "priority": 5,
+      "tooltip": "Information that would cause serious harm if it leaked, such as card data and board papers. Pick one of the choices under this label.",
+      "description": "Parent label. It groups the two Highly Confidential choices and cannot be applied on its own.",
+      "handling": "Choose All Employees or Named Recipients.",
+      "contentTypes": [
+        "File",
+        "Email"
+      ],
+      "encryption": null,
+      "marking": {
+        "header": null,
+        "footer": null,
+        "watermark": null
+      },
+      "container": null
+    },
+    {
+      "name": "HighlyConfidential-AllEmployees",
+      "displayName": "All Employees",
+      "parent": "HighlyConfidential",
+      "tier": 3,
+      "priority": 6,
+      "tooltip": "Highly confidential information that every employee may open. Encrypted. Cannot be shared outside the company.",
+      "description": "Encrypted for the company only. Applied automatically to card numbers.",
+      "handling": "Employees only. Encrypted. Blocked on unmanaged devices. No external sharing.",
+      "contentTypes": [
+        "File",
+        "Email",
+        "Site",
+        "UnifiedGroup"
+      ],
+      "encryption": {
+        "enabled": true,
+        "type": "template",
+        "offlineDays": 7,
+        "expiresAfterDays": null,
+        "rights": [
+          {
+            "who": "contoso.example",
+            "rights": "VIEW,EDIT"
+          }
+        ]
+      },
+      "marking": {
+        "header": "Highly Confidential",
+        "footer": "Highly Confidential: Contoso employees only",
+        "watermark": "HIGHLY CONFIDENTIAL"
+      },
+      "container": {
+        "privacy": "Private",
+        "guestAccess": false,
+        "externalSharing": "Disabled",
+        "unmanagedDeviceAccess": "Blocked"
+      }
+    },
+    {
+      "name": "HighlyConfidential-NamedRecipients",
+      "displayName": "Named Recipients",
+      "parent": "HighlyConfidential",
+      "tier": 3,
+      "priority": 7,
+      "tooltip": "Highly confidential information for the people you name. You choose who can open it each time.",
+      "description": "Encrypted, with permissions chosen by the person who applies it.",
+      "handling": "Only the people named when the label is applied. Encrypted. Blocked on unmanaged devices.",
+      "contentTypes": [
+        "File",
+        "Email"
+      ],
+      "encryption": {
+        "enabled": true,
+        "type": "userDefined",
+        "offlineDays": 7,
+        "expiresAfterDays": null,
+        "rights": []
+      },
+      "marking": {
+        "header": "Highly Confidential",
+        "footer": "Highly Confidential: named recipients only",
+        "watermark": "HIGHLY CONFIDENTIAL"
+      },
+      "container": null
+    }
+  ],
+  "publishing": {
+    "allStaffPolicy": "Contoso-Labels-AllStaff",
+    "policies": [
+      {
+        "name": "Contoso-Labels-Pilot",
+        "ring": 0,
+        "group": "SG-Labels-Pilot",
+        "labels": "all",
+        "defaultLabel": "General",
+        "mandatory": true,
+        "requireDowngradeJustification": true,
+        "emailInheritAttachmentLabel": true,
+        "helpUrl": "https://intranet.contoso.example/labels"
+      },
+      {
+        "name": "Contoso-Labels-AllStaff",
+        "ring": 2,
+        "group": "SG-Labels-AllStaff",
+        "labels": "all",
+        "defaultLabel": "General",
+        "mandatory": true,
+        "requireDowngradeJustification": true,
+        "emailInheritAttachmentLabel": true,
+        "helpUrl": "https://intranet.contoso.example/labels"
+      },
+      {
+        "name": "Contoso-Labels-Contractors",
+        "ring": 2,
+        "group": "SG-Labels-Contractors",
+        "labels": [
+          "Public",
+          "General",
+          "Confidential",
+          "Confidential-Partners"
+        ],
+        "defaultLabel": "General",
+        "mandatory": true,
+        "requireDowngradeJustification": true,
+        "emailInheritAttachmentLabel": true,
+        "helpUrl": "https://intranet.contoso.example/labels"
+      }
+    ]
+  },
+  "sensitiveInfoTypes": [
+    {
+      "id": "SIT-CARD",
+      "name": "Payment card number",
+      "pattern": "\\b(?:\\d[ -]?){13,19}\\b",
+      "luhn": true,
+      "keywords": [
+        "card",
+        "visa",
+        "mastercard",
+        "expiry",
+        "cvv"
+      ]
+    },
+    {
+      "id": "SIT-CUSACCT",
+      "name": "Contoso customer account number",
+      "pattern": "\\bCUS-ACCT-\\d{8}\\b",
+      "luhn": false,
+      "keywords": [
+        "account",
+        "customer",
+        "statement"
+      ]
+    },
+    {
+      "id": "SIT-EMPID",
+      "name": "Contoso employee ID",
+      "pattern": "\\bEMP-\\d{6}\\b",
+      "luhn": false,
+      "keywords": [
+        "employee",
+        "payroll",
+        "salary",
+        "hr"
+      ]
+    },
+    {
+      "id": "SIT-CONTRACT",
+      "name": "Contoso contract number",
+      "pattern": "\\bCTR-\\d{4}-\\d{4}\\b",
+      "luhn": false,
+      "keywords": [
+        "contract",
+        "agreement",
+        "renewal"
+      ]
+    }
+  ],
+  "autoLabeling": [
+    {
+      "id": "AL-01",
+      "name": "AL-01 Payment cards",
+      "sit": "SIT-CARD",
+      "minCount": 1,
+      "minConfidence": 85,
+      "label": "HighlyConfidential-AllEmployees",
+      "locations": [
+        "Exchange",
+        "SharePoint",
+        "OneDrive"
+      ],
+      "mode": "Enable"
+    },
+    {
+      "id": "AL-02",
+      "name": "AL-02 Customer account numbers",
+      "sit": "SIT-CUSACCT",
+      "minCount": 3,
+      "minConfidence": 75,
+      "label": "Confidential-AllEmployees",
+      "locations": [
+        "Exchange",
+        "SharePoint",
+        "OneDrive"
+      ],
+      "mode": "Enable"
+    },
+    {
+      "id": "AL-03",
+      "name": "AL-03 Employee IDs with payroll terms",
+      "sit": "SIT-EMPID",
+      "minCount": 5,
+      "minConfidence": 85,
+      "label": "Confidential-AllEmployees",
+      "locations": [
+        "Exchange",
+        "SharePoint",
+        "OneDrive"
+      ],
+      "mode": "Enable"
+    },
+    {
+      "id": "AL-04",
+      "name": "AL-04 Contract numbers",
+      "sit": "SIT-CONTRACT",
+      "minCount": 1,
+      "minConfidence": 85,
+      "label": "Confidential-AllEmployees",
+      "locations": [
+        "Exchange",
+        "SharePoint",
+        "OneDrive"
+      ],
+      "mode": "Enable"
+    }
+  ],
+  "sharingRules": {
+    "anyoneLinkMaxTier": 0,
+    "externalRecipientMaxTier": 1,
+    "externalNamedDomainLabels": [
+      "Confidential-Partners"
+    ],
+    "unmanagedDevice": {
+      "0": "allow",
+      "1": "allow",
+      "2": "web_only",
+      "3": "block"
+    }
+  },
+  "controls": [
+    {
+      "id": "TAX-01",
+      "area": "TAX",
+      "title": "No more than 5 top-level labels",
+      "severity": "Medium",
+      "check": "tax_01",
+      "expected": "At most 5 labels have no parent",
+      "why": "People who face more than five choices stop choosing, and the default label ends up on everything.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.12"
+        ],
+        "soc2": [
+          "C1.1"
+        ],
+        "hipaa": [
+          "164.308(a)(1)"
+        ]
+      },
+      "fix": "Merge or retire labels in the Microsoft Purview portal under Information Protection",
+      "apply": "manual",
+      "effortDays": 1,
+      "rollout": "staged",
+      "owner": "Information Security",
+      "queries": []
+    },
+    {
+      "id": "TAX-02",
+      "area": "TAX",
+      "title": "No parent label has more than 4 sublabels",
+      "severity": "Low",
+      "check": "tax_02",
+      "expected": "Each parent has 4 sublabels or fewer",
+      "why": "A long sublabel list is a second taxonomy inside the first one.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.12"
+        ],
+        "soc2": [
+          "C1.1"
+        ],
+        "hipaa": [
+          "164.308(a)(1)"
+        ]
+      },
+      "fix": "Split the parent or retire sublabels in the Microsoft Purview portal",
+      "apply": "manual",
+      "effortDays": 1,
+      "rollout": "staged",
+      "owner": "Information Security",
+      "queries": []
+    },
+    {
+      "id": "TAX-03",
+      "area": "TAX",
+      "title": "Label order rises with sensitivity and priorities are unique",
+      "severity": "High",
+      "check": "tax_03",
+      "expected": "Priority numbers are unique, and a more sensitive tier never has a lower priority number than a less sensitive one",
+      "why": "Priority decides which label wins in auto-labeling and when a user lowers a label. A wrong order gives wrong answers in both.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.13"
+        ],
+        "soc2": [
+          "C1.1"
+        ],
+        "hipaa": [
+          "164.308(a)(1)"
+        ]
+      },
+      "fix": "Set-Label -Identity <name> -Priority <n>, or drag the label in the portal",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "safe",
+      "owner": "Information Security",
+      "queries": [
+        "Q-04"
+      ]
+    },
+    {
+      "id": "TAX-04",
+      "area": "TAX",
+      "title": "Every label has a tooltip and an admin description",
+      "severity": "Medium",
+      "check": "tax_04",
+      "expected": "Tooltip and description are filled in for every label, and the tooltip is 200 characters or fewer",
+      "why": "The tooltip is the only guidance a user sees when choosing. An empty one makes people guess.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.13",
+          "A.6.3"
+        ],
+        "soc2": [
+          "CC2.2"
+        ],
+        "hipaa": [
+          "164.308(a)(5)"
+        ]
+      },
+      "fix": "Set-Label -Identity <name> -Tooltip '<text>' -Comment '<text>'",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "safe",
+      "owner": "Information Security",
+      "queries": []
+    },
+    {
+      "id": "TAX-05",
+      "area": "TAX",
+      "title": "No label exists outside the standard",
+      "severity": "Medium",
+      "check": "tax_05",
+      "expected": "Every label in the tenant is in the taxonomy of the standard",
+      "why": "Old and test labels stay on content for years and nobody can say what they mean.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.9",
+          "A.5.12"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.316(b)(1)"
+        ]
+      },
+      "fix": "Unpublish the label, relabel content, then retire it. Do not delete a label that protects content",
+      "apply": "manual",
+      "effortDays": 2,
+      "rollout": "staged",
+      "owner": "Information Security",
+      "queries": [
+        "Q-02",
+        "Q-04"
+      ]
+    },
+    {
+      "id": "TAX-06",
+      "area": "TAX",
+      "title": "Every label in the standard exists in the tenant",
+      "severity": "Medium",
+      "check": "tax_06",
+      "expected": "No label of the standard is missing",
+      "why": "A missing label means a gap in the scale and a policy that cannot publish it.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.12"
+        ],
+        "soc2": [
+          "C1.1"
+        ],
+        "hipaa": [
+          "164.316(b)(1)"
+        ]
+      },
+      "fix": "./scripts/publish-labels.ps1 -TenantName contoso -Apply",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "safe",
+      "owner": "Information Security",
+      "queries": []
+    },
+    {
+      "id": "POL-01",
+      "area": "POL",
+      "title": "Every label is published to someone",
+      "severity": "Medium",
+      "check": "pol_01",
+      "expected": "Each label appears in at least one label policy",
+      "why": "An unpublished label is invisible, so content cannot be marked with it and auto-labeling cannot apply it.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.13"
+        ],
+        "soc2": [
+          "C1.1"
+        ],
+        "hipaa": [
+          "164.308(a)(1)"
+        ]
+      },
+      "fix": "Set-LabelPolicy -Identity <policy> -AddLabels <name>",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "staged",
+      "owner": "Information Security",
+      "queries": []
+    },
+    {
+      "id": "POL-02",
+      "area": "POL",
+      "title": "The all-staff policy sets General as the default label",
+      "severity": "High",
+      "check": "pol_02",
+      "expected": "defaultLabel of the all-staff policy equals the default label of the standard",
+      "why": "Without a default, new content is unlabelled. A default of a higher label makes users fight the tool.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.13"
+        ],
+        "soc2": [
+          "C1.1"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Set-LabelPolicy -Identity <policy> -Settings @{defaultlabelid='<guid>'}, or set it in the portal",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "staged",
+      "owner": "Information Security",
+      "queries": [
+        "Q-02"
+      ]
+    },
+    {
+      "id": "POL-03",
+      "area": "POL",
+      "title": "Labeling is mandatory in the all-staff policy",
+      "severity": "High",
+      "check": "pol_03",
+      "expected": "mandatory is on for files and email",
+      "why": "Mandatory labeling turns the label from an option into a habit, and the unlabelled share goes toward zero.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.13"
+        ],
+        "soc2": [
+          "C1.1"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Set-LabelPolicy -Identity <policy> -Settings @{mandatory='true'}",
+      "apply": "standard",
+      "effortDays": 1,
+      "rollout": "staged",
+      "owner": "Information Security",
+      "queries": [
+        "Q-02"
+      ]
+    },
+    {
+      "id": "POL-04",
+      "area": "POL",
+      "title": "Lowering a label needs a written justification",
+      "severity": "Medium",
+      "check": "pol_04",
+      "expected": "requireDowngradeJustification is on in every policy",
+      "why": "A justification is evidence, and it slows down the careless downgrade.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.13",
+          "A.5.10"
+        ],
+        "soc2": [
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Set-LabelPolicy -Identity <policy> -Settings @{requiredowngradejustification='true'}",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": [
+        "Q-01",
+        "Q-03"
+      ]
+    },
+    {
+      "id": "POL-05",
+      "area": "POL",
+      "title": "Email takes the highest label of its attachments",
+      "severity": "Medium",
+      "check": "pol_05",
+      "expected": "emailInheritAttachmentLabel is on in every policy",
+      "why": "A General email that carries a Highly Confidential file is a label that does not match its content.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.13",
+          "A.5.14"
+        ],
+        "soc2": [
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(e)(1)"
+        ]
+      },
+      "fix": "Set-LabelPolicy -Identity <policy> -AdvancedSettings @{AttachmentAction='Automatic'}",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "staged",
+      "owner": "Messaging",
+      "queries": []
+    },
+    {
+      "id": "POL-06",
+      "area": "POL",
+      "title": "Policies are scoped to groups and not to single users",
+      "severity": "Low",
+      "check": "pol_06",
+      "expected": "Every policy scope is a group",
+      "why": "Single-user scopes are not reviewed and are forgotten when people move.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.15"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Set-LabelPolicy -Identity <policy> with the group address in the locations",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "safe",
+      "owner": "Information Security",
+      "queries": []
+    },
+    {
+      "id": "PRO-01",
+      "area": "PRO",
+      "title": "Every Highly Confidential label applies encryption",
+      "severity": "High",
+      "check": "pro_01",
+      "expected": "Each applicable tier 3 label has encryption enabled",
+      "why": "Marking alone does not stop a copy from leaving. Encryption travels with the file.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.24",
+          "A.5.14"
+        ],
+        "soc2": [
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(e)(1)"
+        ]
+      },
+      "fix": "Set-Label -Identity <name> -EncryptionEnabled $true -EncryptionProtectionType Template -EncryptionRightsDefinitions '<rights>'",
+      "apply": "standard",
+      "effortDays": 1,
+      "rollout": "staged",
+      "owner": "Information Security",
+      "queries": [
+        "Q-02"
+      ]
+    },
+    {
+      "id": "PRO-02",
+      "area": "PRO",
+      "title": "Encrypted labels allow offline use for 30 days or less",
+      "severity": "Medium",
+      "check": "pro_02",
+      "expected": "offlineDays is set and at most 30 on every encrypting label",
+      "why": "A long offline period means access after a leaver or a revoked share still works for weeks.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.24"
+        ],
+        "soc2": [
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(e)(1)"
+        ]
+      },
+      "fix": "Set-Label -Identity <name> -EncryptionOfflineAccessDays <n>",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "staged",
+      "owner": "Information Security",
+      "queries": []
+    },
+    {
+      "id": "PRO-03",
+      "area": "PRO",
+      "title": "No label grants rights to any authenticated user",
+      "severity": "High",
+      "check": "pro_03",
+      "expected": "No rights entry names AuthenticatedUsers",
+      "why": "Rights for any authenticated user include every Microsoft account on the internet.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.15",
+          "A.8.24"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Set-Label -Identity <name> -EncryptionRightsDefinitions '<named domains or groups>'",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "safe",
+      "owner": "Information Security",
+      "queries": []
+    },
+    {
+      "id": "PRO-04",
+      "area": "PRO",
+      "title": "Labels at Confidential and above show a footer",
+      "severity": "Medium",
+      "check": "pro_04",
+      "expected": "Each applicable tier 2 or 3 label has footer text",
+      "why": "A visible marking tells a reader, and a printout, how to handle the page.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.13"
+        ],
+        "soc2": [
+          "CC2.2"
+        ],
+        "hipaa": [
+          "164.308(a)(5)"
+        ]
+      },
+      "fix": "Set-Label -Identity <name> -ApplyContentMarkingFooterEnabled $true -ApplyContentMarkingFooterText '<text>'",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "safe",
+      "owner": "Information Security",
+      "queries": []
+    },
+    {
+      "id": "PRO-05",
+      "area": "PRO",
+      "title": "The super user feature is on and has a recovery group",
+      "severity": "High",
+      "check": "pro_05",
+      "expected": "Super user feature enabled and a recovery group named",
+      "why": "Without it nobody can open encrypted files of a leaver, run eDiscovery or recover from a mistake.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.24",
+          "A.5.37"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.308(a)(7)"
+        ]
+      },
+      "fix": "Enable-AipServiceSuperUserFeature; Set-AipServiceSuperUserGroup -GroupEmailAddress <group address>",
+      "apply": "tenant",
+      "effortDays": 0.5,
+      "rollout": "safe",
+      "owner": "Information Security",
+      "queries": []
+    },
+    {
+      "id": "PRO-06",
+      "area": "PRO",
+      "title": "Labels work on Office files in SharePoint and OneDrive",
+      "severity": "High",
+      "check": "pro_06",
+      "expected": "Sensitivity labels for Office files in SharePoint and OneDrive are on",
+      "why": "Without it encrypted files cannot be opened in the browser or co-authored, and users strip the label to work.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.24",
+          "A.5.13"
+        ],
+        "soc2": [
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(e)(1)"
+        ]
+      },
+      "fix": "Set-SPOTenant -EnableAIPIntegration $true",
+      "apply": "tenant",
+      "effortDays": 0.5,
+      "rollout": "safe",
+      "owner": "Collaboration",
+      "queries": []
+    },
+    {
+      "id": "CON-01",
+      "area": "CON",
+      "title": "Labels can be applied to Teams, groups and sites",
+      "severity": "High",
+      "check": "con_01",
+      "expected": "Container labels are enabled in the tenant",
+      "why": "Without container labels a Highly Confidential team can be public.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.12"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Turn on EnableMIPLabels in the Group.Unified setting, then run Execute-AzureAdLabelSync",
+      "apply": "manual",
+      "effortDays": 0.5,
+      "rollout": "staged",
+      "owner": "Collaboration",
+      "queries": []
+    },
+    {
+      "id": "CON-02",
+      "area": "CON",
+      "title": "The most sensitive container label blocks guests and external sharing",
+      "severity": "High",
+      "check": "con_02",
+      "expected": "Highest container label has guestAccess off and external sharing Disabled",
+      "why": "A top-tier team that guests can join is not top tier.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.14",
+          "A.8.3"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Set-Label -Identity <name> -SiteAndGroupProtectionAllowAccessToGuestUsers $false -SiteExternalSharingControlType ExternalUserSharingOnly",
+      "apply": "standard",
+      "effortDays": 1,
+      "rollout": "staged",
+      "owner": "Collaboration",
+      "queries": []
+    },
+    {
+      "id": "CON-03",
+      "area": "CON",
+      "title": "Confidential and above containers are private and limit unmanaged devices",
+      "severity": "Medium",
+      "check": "con_03",
+      "expected": "Container labels of tier 2 and 3 are Private with Limited or Blocked unmanaged device access",
+      "why": "A private team that opens fully on a personal laptop leaks by download.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.3"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Set-Label -Identity <name> -SiteAndGroupProtectionPrivacy Private -SiteAndGroupProtectionAllowLimitedAccess $true",
+      "apply": "standard",
+      "effortDays": 1,
+      "rollout": "staged",
+      "owner": "Collaboration",
+      "queries": []
+    },
+    {
+      "id": "AUT-01",
+      "area": "AUT",
+      "title": "Each required type of sensitive data has an auto-labeling policy",
+      "severity": "High",
+      "check": "aut_01",
+      "expected": "Payment card number, customer account number and employee ID each appear in a policy rule",
+      "why": "Users forget. Content that is known to be sensitive should be labelled without them.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.12",
+          "A.8.12"
+        ],
+        "soc2": [
+          "C1.1"
+        ],
+        "hipaa": [
+          "164.308(a)(1)"
+        ]
+      },
+      "fix": "New-AutoSensitivityLabelPolicy and New-AutoSensitivityLabelRule, see scripts/publish-labels.ps1",
+      "apply": "standard",
+      "effortDays": 2,
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": [
+        "Q-02"
+      ]
+    },
+    {
+      "id": "AUT-02",
+      "area": "AUT",
+      "title": "No auto-labeling policy stays in simulation for more than 30 days",
+      "severity": "Medium",
+      "check": "aut_02",
+      "expected": "Simulation policies are 30 days old or less at the check date",
+      "why": "A policy that stays in simulation protects nothing and is forgotten.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.37",
+          "A.8.12"
+        ],
+        "soc2": [
+          "CC8.1"
+        ],
+        "hipaa": [
+          "164.308(a)(8)"
+        ]
+      },
+      "fix": "Review the simulation, then Set-AutoSensitivityLabelPolicy -Identity <name> -Mode Enable, or retire the policy",
+      "apply": "manual",
+      "effortDays": 1,
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": []
+    },
+    {
+      "id": "AUT-03",
+      "area": "AUT",
+      "title": "Enforcing policies need medium or higher confidence",
+      "severity": "Medium",
+      "check": "aut_03",
+      "expected": "Every rule of an enforcing policy has minConfidence of 75 or more",
+      "why": "A bare number with no supporting words is mostly noise, and noise labelled Confidential teaches users to ignore labels.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.12"
+        ],
+        "soc2": [
+          "C1.1"
+        ],
+        "hipaa": [
+          "164.308(a)(8)"
+        ]
+      },
+      "fix": "Edit the rule in the portal, or New-AutoSensitivityLabelRule with minconfidence 75 or higher",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": []
+    },
+    {
+      "id": "AUT-04",
+      "area": "AUT",
+      "title": "Enforcing policies cover Exchange, SharePoint and OneDrive",
+      "severity": "Medium",
+      "check": "aut_04",
+      "expected": "Every enforcing policy lists all three locations",
+      "why": "A policy that scans only mail leaves the same data in files untouched.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.12"
+        ],
+        "soc2": [
+          "C1.1"
+        ],
+        "hipaa": [
+          "164.312(e)(1)"
+        ]
+      },
+      "fix": "Set-AutoSensitivityLabelPolicy -Identity <name> -ExchangeLocation All -SharePointLocation All -OneDriveLocation All",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": []
+    },
+    {
+      "id": "OPS-01",
+      "area": "OPS",
+      "title": "Unified audit log ingestion is on",
+      "severity": "Critical",
+      "check": "ops_01",
+      "expected": "Audit log ingestion enabled",
+      "why": "Label activity is only evidence if it is recorded.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.15"
+        ],
+        "soc2": [
+          "CC7.2"
+        ],
+        "hipaa": [
+          "164.312(b)"
+        ]
+      },
+      "fix": "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true",
+      "apply": "tenant",
+      "effortDays": 0.1,
+      "rollout": "safe",
+      "owner": "Information Security",
+      "queries": []
+    },
+    {
+      "id": "OPS-02",
+      "area": "OPS",
+      "title": "Label activity reaches a Log Analytics workspace",
+      "severity": "Medium",
+      "check": "ops_02",
+      "expected": "Label activity export to the workspace is configured",
+      "why": "Downgrades and removals need to reach the same place as the rest of the detections.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.15",
+          "A.8.16"
+        ],
+        "soc2": [
+          "CC7.2"
+        ],
+        "hipaa": [
+          "164.312(b)"
+        ]
+      },
+      "fix": "Connect the Microsoft Purview Information Protection data connector in Microsoft Sentinel",
+      "apply": "manual",
+      "effortDays": 0.5,
+      "rollout": "safe",
+      "owner": "Security Operations",
+      "queries": [
+        "Q-01",
+        "Q-03"
+      ]
+    },
+    {
+      "id": "OPS-03",
+      "area": "OPS",
+      "title": "Every policy links to the user guide",
+      "severity": "Low",
+      "check": "ops_03",
+      "expected": "helpUrl is set on every policy",
+      "why": "A help link in the label bar answers the question where the user asks it.",
+      "frameworks": {
+        "iso27001": [
+          "A.6.3"
+        ],
+        "soc2": [
+          "CC2.2"
+        ],
+        "hipaa": [
+          "164.308(a)(5)"
+        ]
+      },
+      "fix": "Set the more information link in the policy settings in the Microsoft Purview portal",
+      "apply": "manual",
+      "effortDays": 0.1,
+      "rollout": "safe",
+      "owner": "Information Security",
+      "queries": []
+    }
+  ]
+}

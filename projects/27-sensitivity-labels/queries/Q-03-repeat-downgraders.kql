@@ -1,0 +1,14 @@
+// Q-03 People who lowered or removed labels most often in 30 days, and how many of those had no written reason.
+// Evidence for POL-04. Not run against a workspace. Table: CloudAppEvents. See Q-01 for the table notes.
+// A high count is a reason to ask, not proof of anything: a records clerk who releases approved files will
+// top this list. Read the justification text for the top ten before you draw a conclusion.
+CloudAppEvents
+| where Timestamp > ago(30d)
+| where ActionType in ("FileSensitivityLabelChanged", "SensitivityLabelUpdated", "FileSensitivityLabelRemoved", "SensitivityLabelRemoved")
+| extend Justification = tostring(parse_json(RawEventData).SensitivityLabelEventData.JustificationText)
+| summarize Changes = count(),
+            WithoutReason = countif(isempty(Justification)),
+            LastChange = max(Timestamp)
+    by AccountDisplayName
+| order by WithoutReason desc, Changes desc
+| take 20
