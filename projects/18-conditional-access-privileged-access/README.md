@@ -46,7 +46,7 @@ Not in this folder: any customer tenant, group names, policy names, user lists o
 
 - Five Conditional Access policy templates in `policies/`: a country block that covers all client app types and all apps (CA-18-01), legacy authentication block (CA-18-02), phishing-resistant MFA for eight admin roles (CA-18-03), a limited browser session for contractors (CA-18-04), and a compliant device or app protection requirement for contractors in desktop and mobile apps (CA-18-05). Each excludes the break-glass group and is created in report-only state
 - A named location template for the blocked countries
-- `render_policies.py`, which fills in your IDs, limits the all-user policies to a rollout ring, and refuses to write an enforced policy without a change record or a policy that lacks the break-glass exclusion
+- `render_policies.py`, which fills in your IDs, limits the all-user policies to a rollout ring, enforces one policy at a time, and refuses to write an enforced policy without a change record, a role or group policy below ring 3, or a policy that lacks the break-glass exclusion
 - `deploy-policies.sh`, a dry run by default, that creates or updates the policies through Graph and refuses enforced policies without `CHANGE_RECORD`
 - `policy_lint.py`, `geofence_gap.py`, `enforce_sim.py`, `rollout_gate.py`, `pim_check.py` and `contractor_check.py`
 - Nine KQL queries, six runbooks, three templates and `docs/geofencing-client-app-gap.md`
@@ -151,7 +151,7 @@ az rest --method post --url "https://graph.microsoft.com/v1.0/identity/condition
 
 The signed-in identity needs Microsoft Graph delegated or application permissions `Policy.ReadWrite.ConditionalAccess`, `Policy.Read.All` and `Application.Read.All`. The script does not create groups or manage their members. Add members through your HR feed, access packages or dynamic rules.
 
-Production behaviour is the default wherever it cannot break a lab: every policy excludes the emergency accounts, the country block covers all client app types and all apps, admins get the phishing-resistant strength, and contractors on personal devices get a limited browser session instead of a block. The one lab-safe position is the state itself, report-only, and `render_policies.py` will not write an enforced policy unless you pass `--state enabled --change-record`.
+Production behaviour is the default wherever it cannot break a lab: every policy excludes the emergency accounts, the country block covers all client app types and all apps, admins get the phishing-resistant strength, and contractors on personal devices get a limited browser session instead of a block. The one lab-safe position is the state itself, report-only, and `render_policies.py` will not write an enforced policy unless you pass `--state enabled --change-record` and exactly one `--policy`.
 
 Privileged Identity Management and access reviews are a runbook, not a script, because role settings, licences and approvers differ per tenant. Follow `runbooks/05-pim-eligible-roles-and-reviews.md`, then check the exports with `pim_check.py`. See project 19 for the full role design.
 
@@ -215,11 +215,11 @@ python3 scripts/pim_check.py exports/pim-assignments.json exports/pim-role-setti
 
 #### Step 6. Enforce ring by ring
 
-Follow `runbooks/06-enforce-without-lockouts.md`. Run the gate, fill the change record, enforce one ring in a staffed window and watch the first hour.
+Follow `runbooks/06-enforce-without-lockouts.md`. Run the gate, fill the change record, enforce one policy for one ring in a staffed window and watch the first hour. `CA-18-01` and `CA-18-02` go ring by ring. `CA-18-03`, `04` and `05` target admins or contractors, so they are enforced with `--ring 3` once every ring is GO.
 
 ```bash
 python3 scripts/rollout_gate.py exports/report-only-results.json config/baseline.json
-python3 scripts/render_policies.py params.json --ring 0 --state enabled --change-record CHG-0042 --out build
+python3 scripts/render_policies.py params.json --policy CA-18-01 --ring 0 --state enabled --change-record CHG-0042 --out build
 CHANGE_RECORD=CHG-0042 ./scripts/deploy-policies.sh build --apply
 ```
 

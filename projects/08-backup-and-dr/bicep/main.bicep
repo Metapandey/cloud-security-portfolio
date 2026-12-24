@@ -17,11 +17,11 @@ param storageRedundancy string = 'GeoRedundant'
 @description('Allow restore in the paired region. Only valid with GeoRedundant storage.')
 param enableCrossRegionRestore bool = true
 
-@description('Backup tiers. Keep in step with config/retention-tiers.json.')
+@description('Backup tiers. Keep in step with config/retention-tiers.json. frequencyHours is 24 for a daily policy, or 4, 6, 8 or 12 for an Enhanced (V2) policy that runs around the clock from runTime.')
 param tiers array = [
-  { name: 'gold', runTime: '2026-01-01T02:00:00Z', dailyDays: 30, weeklyWeeks: 12, monthlyMonths: 12, instantRestoreDays: 5 }
-  { name: 'silver', runTime: '2026-01-01T23:00:00Z', dailyDays: 14, weeklyWeeks: 8, monthlyMonths: 6, instantRestoreDays: 2 }
-  { name: 'bronze', runTime: '2026-01-01T23:30:00Z', dailyDays: 7, weeklyWeeks: 4, monthlyMonths: 0, instantRestoreDays: 2 }
+  { name: 'gold', runTime: '2026-01-01T02:00:00Z', frequencyHours: 4, dailyDays: 30, weeklyWeeks: 12, monthlyMonths: 12, instantRestoreDays: 5 }
+  { name: 'silver', runTime: '2026-01-01T23:00:00Z', frequencyHours: 24, dailyDays: 14, weeklyWeeks: 8, monthlyMonths: 6, instantRestoreDays: 2 }
+  { name: 'bronze', runTime: '2026-01-01T23:30:00Z', frequencyHours: 24, dailyDays: 7, weeklyWeeks: 4, monthlyMonths: 0, instantRestoreDays: 2 }
 ]
 
 resource vault 'Microsoft.RecoveryServices/vaults@2024-04-01' = {
@@ -64,9 +64,18 @@ resource policies 'Microsoft.RecoveryServices/vaults/backupPolicies@2023-04-01' 
   name: 'vm-${t.name}'
   properties: {
     backupManagementType: 'AzureIaasVM'
+    policyType: t.frequencyHours < 24 ? 'V2' : 'V1'
     instantRpRetentionRangeInDays: t.instantRestoreDays
     timeZone: 'UTC'
-    schedulePolicy: {
+    schedulePolicy: t.frequencyHours < 24 ? {
+      schedulePolicyType: 'SimpleSchedulePolicyV2'
+      scheduleRunFrequency: 'Hourly'
+      hourlySchedule: {
+        interval: t.frequencyHours
+        scheduleWindowStartTime: t.runTime
+        scheduleWindowDuration: 24
+      }
+    } : {
       schedulePolicyType: 'SimpleSchedulePolicy'
       scheduleRunFrequency: 'Daily'
       scheduleRunTimes: [ t.runTime ]

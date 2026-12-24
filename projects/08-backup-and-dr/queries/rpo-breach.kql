@@ -1,9 +1,24 @@
-// Backup items with no successful backup inside the window set below (hours).
-let rpoHours = 26;
-AddonAzureBackupJobs
-| where TimeGenerated > ago(14d)
-| where JobOperation == "Backup" and JobStatus == "Completed"
-| summarize LastGood = max(JobStartDateTime) by BackupItemUniqueId
-| where LastGood < ago(rpoHours * 1h)
-| extend HoursSinceGood = datetime_diff('hour', now(), LastGood)
+// Protected items with no successful backup inside the RPO of their policy, including items that never had one.
+// Keep the hours in step with rpoHours in config/retention-tiers.json. One hour is added for the job itself.
+// Not run against a workspace. Microsoft 365 is in a third party product, so it is not in these tables.
+let rpo = datatable(PolicyName: string, RpoHours: int) [
+    "vm-gold", 4,
+    "vm-silver", 24,
+    "vm-bronze", 48
+];
+let graceHours = 1;
+let items = CoreAzureBackup
+    | where TimeGenerated > ago(3d) and isnotempty(BackupItemUniqueId) and isnotempty(PolicyName)
+    | summarize arg_max(TimeGenerated, BackupItemFriendlyName, PolicyName, BackupItemProtectionState) by BackupItemUniqueId
+    | where BackupItemProtectionState !has "Stopped";
+let good = AddonAzureBackupJobs
+    | where TimeGenerated > ago(14d)
+    | where JobOperation == "Backup" and JobStatus == "Completed"
+    | summarize LastGood = max(JobStartDateTime) by BackupItemUniqueId;
+items
+| join kind=leftouter good on BackupItemUniqueId
+| lookup kind=leftouter rpo on PolicyName
+| extend RpoHours = coalesce(RpoHours, 24)
+| where isnull(LastGood) or LastGood < ago((RpoHours + graceHours) * 1h)
+| project BackupItemFriendlyName, PolicyName, RpoHours, LastGood, HoursSinceGood = datetime_diff('hour', now(), LastGood)
 | order by HoursSinceGood desc

@@ -3,7 +3,7 @@
   "contentVersion": "1.0.0.0",
   "parameters": {
     "allowedLocations": { "value": ["westeurope", "northeurope"] },
-    "requiredTagName": { "value": "costCenter" },
+    "requiredTagName": { "value": "cost_centre" },
     "enforcementMode": { "value": "DoNotEnforce" },
     "regulatoryInitiativeIds": {
       "value": [

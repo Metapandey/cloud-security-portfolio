@@ -3,8 +3,8 @@
   Read-only collector. Writes the settings export that check_baseline.py reads.
 
 .DESCRIPTION
-  Connects to Exchange Online, SharePoint Online, Microsoft Teams and Microsoft Graph with read access and
-  changes nothing. The output has the same shape as data/m365-settings.sample.json: tenant, exchange,
+  Connects to Exchange Online, SharePoint Online, Microsoft Teams, Microsoft Graph and Security & Compliance
+  PowerShell with read access and changes nothing. The output has the same shape as data/m365-settings.sample.json: tenant, exchange,
   sharepoint, teams, entra and audit.
 
   Things Graph and the admin modules cannot tell you are passed in as parameters, and a setting you do not
@@ -125,8 +125,12 @@ $entra = [ordered]@{
 }
 
 # Audit and logging
+# Read these two before Connect-IPPSSession. Security & Compliance PowerShell has its own
+# Get-AdminAuditLogConfig, and there UnifiedAuditLogIngestionEnabled is always False.
 $auditCfg = Get-AdminAuditLogConfig
 $bypass = @(Get-MailboxAuditBypassAssociation -ResultSize Unlimited | Where-Object AuditBypassEnabled | ForEach-Object { $_.Name })
+# Get-ProtectionAlert exists only in Security & Compliance PowerShell.
+Connect-IPPSSession -ShowBanner:$false
 $alerts = @(Get-ProtectionAlert | Where-Object { -not $_.Disabled } | ForEach-Object { $_.Name })
 $audit = [ordered]@{
     unifiedAuditLogEnabled = [bool]$auditCfg.UnifiedAuditLogIngestionEnabled

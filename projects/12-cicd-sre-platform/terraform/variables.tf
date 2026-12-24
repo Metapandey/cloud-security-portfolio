@@ -32,3 +32,15 @@ variable "service" {
   type    = string
   default = "checkout"
 }
+
+variable "tags" {
+  description = "Tags for every resource. The policy gate in project 11 blocks a plan without owner, environment and cost_centre."
+  type        = map(string)
+  default = {
+    customer    = "contoso"
+    environment = "prod"
+    owner       = "platform@contoso.example"
+    cost_centre = "CC-1001"
+    application = "slo-alerts"
+  }
+}

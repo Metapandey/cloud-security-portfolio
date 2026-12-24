@@ -4,8 +4,9 @@ locals {
     customer    = var.customer_code
     environment = var.environment
     owner       = var.owner
-    cost-centre = var.cost_centre
-    managed-by  = "terraform"
+    cost_centre = var.cost_centre
+    application = "customer-baseline"
+    managed_by  = "terraform"
   }
 }
 
@@ -32,6 +33,7 @@ module "storage" {
   resource_group_name        = azurerm_resource_group.workload.name
   location                   = var.location
   replication_type           = var.environment == "prod" ? "ZRS" : "LRS"
+  public_network_access      = var.environment != "prod" # rule AZ-STG-004 blocks a public production account
   log_analytics_workspace_id = var.log_analytics_workspace_id
   tags                       = local.tags
 }

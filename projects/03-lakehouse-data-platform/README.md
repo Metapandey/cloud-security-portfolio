@@ -145,9 +145,9 @@ terraform apply tfplan
 
 #### Step 3. Run the pilot notebook
 
-In Databricks, create a storage credential from the `databricks_access_connector_id` output, then external locations for `bronze`, `silver` and `gold`. Import `databricks/medallion_pipeline.py`, set the `storage_account` widget and run it. The synthetic rows include a duplicate, a bad quantity and a bad date, so you can see the quality rules work before real data arrives.
+In Databricks, create a storage credential from the `databricks_access_connector_id` output, then external locations for `bronze`, `silver` and `gold`. Import `databricks/medallion_pipeline.py`, set the `storage_account` widget and run it. The synthetic rows include a duplicate, a negative quantity, a quantity that is not a number and a bad date, so you can see the quality rules work before real data arrives.
 
-**Done when:** the quarantine table holds two rows and `daily_sales` shows EMEA on 2026-01-05 with 2 orders and APAC on 2026-01-06 with 1 order.
+**Done when:** the quarantine table holds three rows and `daily_sales` shows EMEA on 2026-01-05 with 2 orders and APAC on 2026-01-06 with 1 order.
 
 #### Step 4. Verify private access
 
@@ -190,7 +190,7 @@ az storage fs file list -f gold   --account-name <account> --auth-mode login   #
 az storage fs file list -f silver --account-name <account> --auth-mode login   # as an analyst: denied
 ```
 
-After running the notebook on the synthetic rows, the quarantine table should hold two rows (the negative quantity and the invalid date). The duplicate order is dropped in silver, so `daily_sales` should show two rows: EMEA on 2026-01-05 with 2 orders, and APAC on 2026-01-06 with 1 order.
+After running the notebook on the synthetic rows, the quarantine table should hold three rows (the negative quantity, the quantity that is not a number and the invalid date). Run the notebook twice: the counts stay the same. The duplicate order is dropped in silver, so `daily_sales` should show two rows: EMEA on 2026-01-05 with 2 orders, and APAC on 2026-01-06 with 1 order.
 
 ## Design decisions
 

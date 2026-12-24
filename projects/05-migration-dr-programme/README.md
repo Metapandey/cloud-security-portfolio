@@ -185,7 +185,7 @@ Follow `runbooks/00-assessment.md`, then one copy of `runbooks/01-cutover.md` pe
 
 ### Deploy with Terraform
 
-Goes further than the Bicep: besides the vault and replication policy it creates the source and target fabrics, protection containers, the container mapping, an optional network mapping and the cache storage account, and protects any VMs listed in `replicated_vms`. Apply it once with an empty list (wave zero), then add VMs wave by wave.
+Goes further than the Bicep: besides the vault and replication policy it creates the source and target fabrics, protection containers, the container mapping, an optional network mapping and the cache storage account, and protects any VMs listed in `replicated_vms`. Apply it once with an empty list (wave zero), then add VMs wave by wave. List every data disk of a VM in `data_disks`: Site Recovery replicates only the disks it is given.
 
 ```bash
 cd terraform
@@ -224,7 +224,7 @@ python3 scripts/wave_planner.py \
 
 #### Step 3. Deploy the vault
 
-Copy `bicep/recovery-vault.parameters.example.json` to `bicep/recovery-vault.parameters.json` and set the workspace ID. The template's policy is for Azure to Azure replication. On-premises, AWS and Google Cloud sources need a different provider and an appliance, set up from the portal or provider documentation. With Terraform, apply once with an empty `replicated_vms` list, then add VMs wave by wave.
+Copy `bicep/recovery-vault.parameters.example.json` to `bicep/recovery-vault.parameters.json` and set the workspace ID. The template's policy is for Azure to Azure replication. On-premises, AWS and Google Cloud sources need a different provider and an appliance, set up from the portal or provider documentation. With Terraform, apply once with an empty `replicated_vms` list, then add VMs wave by wave. List every data disk of a VM in `data_disks`: Site Recovery replicates only the disks it is given.
 
 ```bash
 az group create -n rg-contoso-dr -l northeurope

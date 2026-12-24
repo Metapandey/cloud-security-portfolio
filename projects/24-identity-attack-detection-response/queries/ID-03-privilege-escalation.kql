@@ -3,6 +3,8 @@
 // the wanted path and do not alert. Run every 15 minutes over 1 hour.
 // The let values below must match config/detection-standard.json. scripts/check_detections.py checks that.
 // Not run against a workspace. Needs the IdentityInfo table (UEBA) for account age and user type.
+// A PIM activation also writes "Add member to role", with the app MS-PIM as the initiator. Those rows are
+// left out here. A permanent assignment made in PIM has its own "(permanent)" operation and still alerts.
 // The operation names are the ones Entra ID writes at the time of writing. Confirm them in your tenant.
 let lookback = 1h;
 let newAccountDays = 7;
@@ -16,6 +18,7 @@ AuditLogs
 | where TimeGenerated > ago(lookback)
 | where Category == "RoleManagement" and Result == "success"
 | extend AssignmentType = case(
+    OperationName == "Add member to role" and tostring(InitiatedBy.app.displayName) == "MS-PIM", "activation",
     OperationName == "Add member to role", "permanent",
     OperationName == "Add member to role in PIM completed (permanent)", "permanent",
     OperationName has "eligible member to role", "eligible",

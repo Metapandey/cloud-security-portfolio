@@ -24,7 +24,7 @@ variable "profile_share_gib" {
 }
 
 variable "user_group_object_id" {
-  description = "Entra ID group allowed to use the desktop."
+  description = "Entra ID group allowed to use the desktop. It also gets read and write access to the profile share."
   type        = string
   default     = "00000000-0000-0000-0000-000000000000"
 }
@@ -51,9 +51,13 @@ variable "scaling_time_zone" {
 }
 
 variable "tags" {
-  type = map(string)
+  description = "Tags for every resource. The policy gate in project 11 blocks a plan without owner, environment and cost_centre."
+  type        = map(string)
   default = {
-    costCenter = "end-user-computing"
-    workload   = "avd"
+    customer    = "contoso"
+    environment = "dev"
+    owner       = "platform@contoso.example"
+    cost_centre = "CC-1001"
+    application = "avd"
   }
 }

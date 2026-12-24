@@ -15,7 +15,7 @@ Rules that keep shared modules safe to reuse across many customers.
 
 ## Tags
 
-Every resource gets `customer`, `environment`, `owner`, `cost-centre` and `managed-by`. Cost reporting (project 13) and drift checks (project 11) depend on them.
+Every resource gets `customer`, `environment`, `owner`, `cost_centre`, `application` and `managed_by`. Cost reporting (project 13) and drift checks (project 11) depend on them.
 
 ## Versions and change
 

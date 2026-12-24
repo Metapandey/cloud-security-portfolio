@@ -10,7 +10,7 @@ Each rule has an ID so that findings, exceptions and reports can refer to it. Th
 | AZ-STG-004 | Storage account | Public network access off when tagged `environment = prod` | Production data reached only through private endpoints |
 | AZ-NSG-001 | NSG and NSG rules | No inbound allow from any or Internet to SSH (22) or RDP (3389) | Management ports open to the internet are scanned within minutes |
 | AZ-KV-001 | Key Vault | Purge protection on | Deleted secrets and keys stay recoverable, even from an admin |
-| AZ-TAG-001 | Anything with tags | `owner`, `environment` and `cost-centre` present | Ownership, drift triage and cost reporting depend on them |
+| AZ-TAG-001 | Any `azurerm` resource that supports tags | `owner`, `environment` and `cost_centre` present | Ownership, drift triage and cost reporting depend on them. Same names as the tagging standard in project 13 |
 | AZ-DEL-001 | Stateful resources | Destroy or replace of storage, Key Vault, SQL database or Recovery Services vault | Data loss. Needs an approved exception for that address |
 
 ## Exceptions

@@ -11,5 +11,8 @@ replicated_vms = {
   #   os_disk_type       = "Premium_LRS"
   #   nic_id             = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-app/providers/Microsoft.Network/networkInterfaces/vm-app-01-nic"
   #   target_subnet_name = "snet-app"
+  #   data_disks = [ # every data disk, or [] when the VM has none
+  #     { id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-app/providers/Microsoft.Compute/disks/vm-app-01-data-0", type = "Premium_LRS" },
+  #   ]
   # }
 }

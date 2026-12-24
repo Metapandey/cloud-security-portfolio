@@ -28,7 +28,7 @@ variable "allowed_subnet_ids" {
 }
 
 variable "public_network_access" {
-  description = "Set false once private endpoints exist. Kept true by default so a lab plan works end to end."
+  description = "Set false for production, where the account is reached through a private endpoint. True by default so a lab plan works end to end."
   type        = bool
   default     = true
 }

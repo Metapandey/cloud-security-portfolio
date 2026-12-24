@@ -69,6 +69,13 @@ variable "vlan_id" {
   default = 100
 }
 
+variable "peering_shared_key" {
+  description = "BGP MD5 key for private peering, up to 25 letters and digits. Must match the AZURE neighbor password on the router. Pass with TF_VAR_peering_shared_key, never in a file. Null means no MD5, then remove the password line on the router too."
+  type        = string
+  sensitive   = true
+  default     = null
+}
+
 variable "deploy_connection" {
   description = "Connect the gateway to the circuit. Leave false until the provider reports the circuit as Provisioned."
   type        = bool
@@ -82,9 +89,13 @@ variable "log_analytics_workspace_id" {
 }
 
 variable "tags" {
-  type = map(string)
+  description = "Tags for every resource. The policy gate in project 11 blocks a plan without owner, environment and cost_centre."
+  type        = map(string)
   default = {
-    costCenter = "network"
-    workload   = "hybrid-connectivity"
+    customer    = "contoso"
+    environment = "prod"
+    owner       = "platform@contoso.example"
+    cost_centre = "CC-1001"
+    application = "hybrid-connectivity"
   }
 }

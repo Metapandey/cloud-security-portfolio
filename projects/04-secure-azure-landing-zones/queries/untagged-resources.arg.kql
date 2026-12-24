@@ -1,5 +1,5 @@
 // Azure Resource Graph. Resources missing the cost tag, across all subscriptions in scope.
 resources
-| where isnull(tags['costCenter']) or tags['costCenter'] == ""
+| where isnull(tags['cost_centre']) or tags['cost_centre'] == ""
 | summarize untagged = count() by type
 | order by untagged desc

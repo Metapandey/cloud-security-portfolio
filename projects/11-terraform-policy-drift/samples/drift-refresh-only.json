@@ -15,7 +15,7 @@
           "tags": {
             "owner": "platform-team",
             "environment": "prod",
-            "cost-centre": "CC-1001"
+            "cost_centre": "CC-1001"
           }
         },
         "after": {
@@ -24,7 +24,7 @@
           "tags": {
             "owner": "platform-team",
             "environment": "prod",
-            "cost-centre": "CC-1001"
+            "cost_centre": "CC-1001"
           }
         }
       }
@@ -41,7 +41,7 @@
           "tags": {
             "owner": "platform-team",
             "environment": "prod",
-            "cost-centre": "CC-1001"
+            "cost_centre": "CC-1001"
           }
         },
         "after": {
@@ -57,7 +57,7 @@
           "tags": {
             "owner": "platform-team",
             "environment": "prod",
-            "cost-centre": "CC-1001"
+            "cost_centre": "CC-1001"
           }
         }
       }
@@ -73,14 +73,14 @@
           "tags": {
             "owner": "platform-team",
             "environment": "prod",
-            "cost-centre": "CC-1001"
+            "cost_centre": "CC-1001"
           }
         },
         "after": {
           "tags": {
             "owner": "platform-team",
             "environment": "prod",
-            "cost-centre": "CC-1001",
+            "cost_centre": "CC-1001",
             "project": "migration-wave-2"
           }
         }

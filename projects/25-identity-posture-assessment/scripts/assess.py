@@ -312,11 +312,17 @@ def guests(ctx):
 
 def guest_stale(ctx, p):
     rows = guests(ctx)
-    stale = [u["upn"] for u in rows if (ctx.now - parse_time(u["lastSignIn"])).days >= p["days"]]
-    value = pct(len(stale), len(rows))
-    return band(value, p["pass"], p["partial"], higher_is_better=False), \
-        f"{len(stale)} of {len(rows)} guests inactive for {p['days']} days or more ({value:.1f}%)", \
-        [f"stale: {short(stale)}"] if stale else ["none"]
+    if rows and not any(u.get("lastSignIn") for u in rows):
+        # No date on any guest means the collector could not read sign-in activity, not that all are stale.
+        raise KeyError("guest lastSignIn")
+    never = [u["upn"] for u in rows if not u.get("lastSignIn")]
+    stale = [u["upn"] for u in rows if u.get("lastSignIn") and (ctx.now - parse_time(u["lastSignIn"])).days >= p["days"]]
+    value = pct(len(stale) + len(never), len(rows))
+    detail = f"{len(stale) + len(never)} of {len(rows)} guests inactive for {p['days']} days or more ({value:.1f}%)"
+    if never:
+        detail += f", {len(never)} with no sign-in on record"
+    evidence = ([f"stale: {short(stale)}"] if stale else []) + ([f"no sign-in on record: {short(never)}"] if never else [])
+    return band(value, p["pass"], p["partial"], higher_is_better=False), detail, evidence or ["none"]
 
 
 def guest_sponsor(ctx, p):

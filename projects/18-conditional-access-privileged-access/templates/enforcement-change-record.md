@@ -11,7 +11,7 @@
 | Simulation | `enforce_sim.py` run attached, no mismatch |
 | Break-glass check | Both accounts excluded, alert tested on (date) |
 | Known failures and decisions | user, cause, owner, date to fix |
-| Rollback | Render the same ring with `--state report-only` and apply. Who does it: name |
+| Rollback | Render the same `--policy` and ring with `--state report-only` and apply. Who does it: name |
 | Communication | Message sent to the ring on (date) |
 
 ## First hour result

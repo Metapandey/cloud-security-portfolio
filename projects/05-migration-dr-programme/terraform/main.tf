@@ -107,12 +107,16 @@ resource "azurerm_site_recovery_replicated_vm" "vm" {
   target_recovery_protection_container_id   = azurerm_site_recovery_protection_container.target.id
   target_network_id                         = var.target_network_id
 
-  managed_disk {
-    disk_id                    = each.value.os_disk_id
-    staging_storage_account_id = azurerm_storage_account.cache.id
-    target_resource_group_id   = azurerm_resource_group.dr.id
-    target_disk_type           = each.value.os_disk_type
-    target_replica_disk_type   = each.value.os_disk_type
+  # The OS disk and every data disk. Site Recovery replicates only the disks listed here.
+  dynamic "managed_disk" {
+    for_each = concat([{ id = each.value.os_disk_id, type = each.value.os_disk_type }], each.value.data_disks)
+    content {
+      disk_id                    = managed_disk.value.id
+      staging_storage_account_id = azurerm_storage_account.cache.id
+      target_resource_group_id   = azurerm_resource_group.dr.id
+      target_disk_type           = managed_disk.value.type
+      target_replica_disk_type   = managed_disk.value.type
+    }
   }
 
   network_interface {

@@ -11,7 +11,7 @@ import datetime
 import json
 import sys
 
-REQUIRED_TAGS = ("owner", "environment", "cost-centre")
+REQUIRED_TAGS = ("owner", "environment", "cost_centre")
 STATEFUL = {
     "azurerm_storage_account",
     "azurerm_key_vault",
@@ -76,7 +76,8 @@ def evaluate(plan):
         if rtype == "azurerm_key_vault" and after.get("purge_protection_enabled") is not True:
             findings.append(("AZ-KV-001", addr, "purge protection is off"))
 
-        if "tags" in after:
+        # AWS and Google Cloud stacks use provider default tags and labels, which are not in this field.
+        if rtype.startswith("azurerm_") and "tags" in after:
             missing = [t for t in REQUIRED_TAGS if t not in (after.get("tags") or {})]
             if missing:
                 findings.append(("AZ-TAG-001", addr, "missing tags: " + ", ".join(missing)))

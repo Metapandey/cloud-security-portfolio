@@ -1,4 +1,8 @@
-// Feeds rollout_gate.py "failures": who would fail, and why. Review each row for a business need.
+// Feeds rollout_gate.py "failures": one row per sign-in that would fail, who it was and why.
+// Remove the rows with no business need before you run the gate. Not run against a workspace.
+// Watchlists: rollout-rings (UserPrincipalName, Ring) and admin-accounts (UserPrincipalName).
+let breakglass = dynamic(["breakglass01@contoso.example", "breakglass02@contoso.example"]);   // same list as breakglass-signins.kql
+let admins = _GetWatchlist('admin-accounts') | project UserPrincipalName = tolower(UserPrincipalName);
 let rings = _GetWatchlist('rollout-rings') | project UserPrincipalName = tolower(UserPrincipalName), Ring = toint(Ring);
 SigninLogs
 | where TimeGenerated > ago(21d)
@@ -6,6 +10,7 @@ SigninLogs
 | where tostring(policy.displayName) startswith "CA-18-" and tostring(policy.result) == "reportOnlyFailure"
 | extend upn = tolower(UserPrincipalName)
 | join kind=leftouter rings on $left.upn == $right.UserPrincipalName
-| summarize SignIns = count(), LastSeen = max(TimeGenerated)
-    by upn, policy = tostring(policy.displayName), ring = coalesce(Ring, 3), ClientAppUsed, Compliant = tostring(DeviceDetail.isCompliant), Country = Location
-| order by SignIns desc
+| extend userType = case(upn in~ (breakglass), "breakglass", upn in (admins), "admin", "member")
+| extend reason = strcat(ClientAppUsed, ", compliant device: ", iff(tobool(DeviceDetail.isCompliant), "yes", "no"), ", country: ", Location)
+| project date = format_datetime(TimeGenerated, "yyyy-MM-dd"), policy = tostring(policy.displayName), ring = coalesce(Ring, 3), upn, userType, reason
+| order by policy asc, ring asc, date asc

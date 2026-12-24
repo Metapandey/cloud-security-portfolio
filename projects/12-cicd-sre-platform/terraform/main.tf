@@ -1,12 +1,14 @@
 resource "azurerm_resource_group" "monitor" {
   name     = var.resource_group_name
   location = var.location
+  tags     = var.tags
 }
 
 resource "azurerm_monitor_action_group" "page" {
   name                = "ag-${var.service}-page"
   resource_group_name = azurerm_resource_group.monitor.name
   short_name          = "${substr(var.service, 0, 6)}pg"
+  tags                = var.tags
 
   webhook_receiver {
     name                    = "oncall-pager"
@@ -19,6 +21,7 @@ resource "azurerm_monitor_action_group" "ticket" {
   name                = "ag-${var.service}-ticket"
   resource_group_name = azurerm_resource_group.monitor.name
   short_name          = "${substr(var.service, 0, 6)}tk"
+  tags                = var.tags
 
   email_receiver {
     name                    = "team-queue"
@@ -63,6 +66,7 @@ resource "azurerm_monitor_scheduled_query_rules_alert_v2" "burn" {
   evaluation_frequency    = each.value.frequency
   window_duration         = each.value.window
   auto_mitigation_enabled = true
+  tags                    = var.tags
 
   criteria {
     query                   = each.value.query

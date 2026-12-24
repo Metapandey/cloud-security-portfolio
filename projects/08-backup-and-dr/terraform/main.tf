@@ -25,11 +25,14 @@ resource "azurerm_backup_policy_vm" "tier" {
   resource_group_name            = azurerm_resource_group.backup.name
   recovery_vault_name            = azurerm_recovery_services_vault.this.name
   timezone                       = "UTC"
+  policy_type                    = each.value.frequency_hours < 24 ? "V2" : "V1"
   instant_restore_retention_days = each.value.instant_restore_ds
 
   backup {
-    frequency = "Daily"
-    time      = each.value.run_time
+    frequency     = each.value.frequency_hours < 24 ? "Hourly" : "Daily"
+    time          = each.value.run_time
+    hour_interval = each.value.frequency_hours < 24 ? each.value.frequency_hours : null
+    hour_duration = each.value.frequency_hours < 24 ? 24 : null
   }
 
   retention_daily {

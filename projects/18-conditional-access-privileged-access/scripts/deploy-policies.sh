@@ -5,7 +5,8 @@
 #   ./deploy-policies.sh build --apply    calls Microsoft Graph through az rest
 #
 # Files come from render_policies.py. Enforced policies are refused unless CHANGE_RECORD is set,
-# for example CHANGE_RECORD=CHG-0042. Needs `az login` with Policy.ReadWrite.ConditionalAccess
+# for example CHANGE_RECORD=CHG-0042. So is turning an enforced policy back to report-only, which
+# would drop protection without a record. Needs `az login` with Policy.ReadWrite.ConditionalAccess
 # consent for --apply. The dry run needs nothing but Python 3.
 set -euo pipefail
 
@@ -18,8 +19,8 @@ field() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))[sys.ar
 
 existing='{}'
 if $apply; then
-  existing=$(az rest --method get --url "$base" --query "value[].{id:id,name:displayName}" --output json |
-    python3 -c 'import json,sys; print(json.dumps({r["name"]: r["id"] for r in json.load(sys.stdin)}))')
+  existing=$(az rest --method get --url "$base" --query "value[].{id:id,name:displayName,state:state}" --output json |
+    python3 -c 'import json,sys; print(json.dumps({r["name"]: r for r in json.load(sys.stdin)}))')
 fi
 
 shopt -s nullglob
@@ -37,7 +38,12 @@ for f in "${files[@]}"; do
     echo "dry run: would create or update '$name' ($state)"
     continue
   fi
-  id=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get(sys.argv[2], ""))' "$existing" "$name")
+  live() { python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get(sys.argv[2], {}).get(sys.argv[3], ""))' "$existing" "$name" "$1"; }
+  id=$(live id)
+  if [[ "$(live state)" == "enabled" && "$state" != "enabled" && -z "${CHANGE_RECORD:-}" ]]; then
+    echo "refusing $name: it is enforced in the tenant and this file would set it to $state. Set CHANGE_RECORD to roll back" >&2
+    exit 1
+  fi
   if [[ -n "$id" ]]; then
     az rest --method patch --url "$base/$id" --headers "Content-Type=application/json" --body "@$f" > /dev/null
     echo "updated '$name' ($state)"

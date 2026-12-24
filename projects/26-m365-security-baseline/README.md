@@ -49,7 +49,7 @@ Not in this folder: any customer tenant, setting, mailbox, domain, site, user, e
 ## What it builds
 
 - `config/baseline-standard.json`, the standard: 34 controls with the setting path, rule, reason, ISO 27001 / SOC 2 / HIPAA references, fix command, scripted or manual, rollout type, owner, effort and the project that explains more, plus severity weights, rating bands and the exception policy
-- `scripts/export-settings.ps1`, a read-only collector for Exchange Online, SharePoint, Teams and Microsoft Graph that writes the export (not run)
+- `scripts/export-settings.ps1`, a read-only collector for Exchange Online, SharePoint, Teams, Microsoft Graph and Security & Compliance PowerShell that writes the export (not run)
 - `scripts/check_baseline.py`, which scores an export, applies the exception register and writes a text table, JSON and a Markdown report
 - `scripts/apply-baseline.ps1`, which prints the command for each scripted control and runs it only with `-Apply` (not run)
 - `scripts/compare_exports.py`, which compares two exports and lists regressed, improved and changed controls

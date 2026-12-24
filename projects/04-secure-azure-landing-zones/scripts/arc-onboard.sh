@@ -24,6 +24,6 @@ azcmagent connect \
   --subscription-id "$ARC_SUBSCRIPTION_ID" \
   --resource-group "$RESOURCE_GROUP" \
   --location "$LOCATION" \
-  --tags "costCenter=platform,environment=prod"
+  --tags "customer=contoso,environment=prod,owner=platform@contoso.example,cost_centre=CC-1001,application=arc-servers"
 
 azcmagent show

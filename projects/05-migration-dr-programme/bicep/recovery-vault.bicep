@@ -22,8 +22,11 @@ param crashConsistentFrequencyMinutes int = 5
 param appConsistentFrequencyMinutes int = 60
 
 param tags object = {
-  costCenter: 'platform'
-  workload: 'migration-and-dr'
+  customer: 'contoso'
+  environment: 'dev'
+  owner: 'platform@contoso.example'
+  cost_centre: 'CC-1001'
+  application: 'migration-and-dr'
 }
 
 resource vault 'Microsoft.RecoveryServices/vaults@2023-04-01' = {

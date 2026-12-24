@@ -11,7 +11,7 @@ param allowedLocations array = [
 ]
 
 @description('Tag every resource must carry.')
-param requiredTagName string = 'costCenter'
+param requiredTagName string = 'cost_centre'
 
 @description('Default = enforce (deny effects block), DoNotEnforce = report only. Start with DoNotEnforce.')
 @allowed([

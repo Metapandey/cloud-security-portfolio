@@ -76,6 +76,7 @@ resource "azurerm_express_route_circuit_peering" "private" {
   primary_peer_address_prefix   = var.primary_peer_prefix
   secondary_peer_address_prefix = var.secondary_peer_prefix
   vlan_id                       = var.vlan_id
+  shared_key                    = var.peering_shared_key
 }
 
 resource "azurerm_virtual_network_gateway_connection" "er" {
