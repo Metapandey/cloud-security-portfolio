@@ -1,0 +1,27 @@
+{
+  "AG-1": {
+    "decision": "RELEASE",
+    "worst": 3,
+    "leak": "no"
+  },
+  "AG-2": {
+    "decision": "BLOCK",
+    "worst": 25,
+    "leak": "open"
+  },
+  "AG-3": {
+    "decision": "RELEASE",
+    "worst": 5,
+    "leak": "no"
+  },
+  "AG-4": {
+    "decision": "BLOCK",
+    "worst": 15,
+    "leak": "open"
+  },
+  "AG-5": {
+    "decision": "RELEASE",
+    "worst": 5,
+    "leak": "guarded"
+  }
+}

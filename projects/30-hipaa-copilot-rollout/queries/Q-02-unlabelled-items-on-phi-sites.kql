@@ -1,0 +1,12 @@
+// Q-02 Items with no label that Copilot read on sites that hold PHI. These files are outside rule CR-1.
+// Evidence for LBL-03: the list should shrink every month.
+// Table: CopilotActivity (Microsoft Sentinel, Copilot data connector). Not run against a workspace.
+// Field names inside LLMEventData come from the audit schema. Check them against one event of your own.
+let PhiSites = dynamic(["https://contoso.sharepoint.example/sites/clinic"]);
+CopilotActivity
+| where TimeGenerated > ago(30d) and RecordType == "CopilotInteraction"
+| mv-expand Item = LLMEventData.AccessedResources
+| extend Site = tostring(Item.SiteUrl)
+| where Site has_any (PhiSites) and isempty(tostring(Item.SensitivityLabelId))
+| summarize Reads = count(), Users = dcount(ActorName), Last = max(TimeGenerated) by Site, FileName = tostring(Item.Name)
+| order by Reads desc

@@ -1,0 +1,5 @@
+ring,name,users,days_in_ring,lab_cases_failed,phi_leaks,open_high_findings,prompt_blocks_reviewed_pct,trained_pct,support_tickets_open
+R0,Lab and IT,12,21,0,0,0,100,100,0
+R1,"Back office, no PHI role",60,16,0,0,0,100,98,2
+R2,Billing and scheduling,140,9,0,0,2,74,91,6
+R3,Clinical staff,380,0,0,0,2,0,61,0
