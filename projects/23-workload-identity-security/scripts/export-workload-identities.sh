@@ -12,11 +12,25 @@ graph="https://graph.microsoft.com"
 
 command -v az >/dev/null || { echo "az CLI not found" >&2; exit 1; }
 
+get_all() { # get_all URL FILE : follows @odata.nextLink, so a large tenant is exported in full
+  local url="$1" page
+  echo '{"value": []}' > "$2"
+  while [[ -n "$url" ]]; do
+    page=$(az rest --method get --url "$url" --output json)
+    url=$(printf '%s' "$page" | python3 -c '
+import json, sys
+page, target = json.load(sys.stdin), sys.argv[1]
+rows = json.load(open(target, encoding="utf-8"))["value"] + page["value"]
+json.dump({"value": rows}, open(target, "w", encoding="utf-8"))
+sys.stdout.write(page.get("@odata.nextLink", ""))' "$2")
+  done
+}
+
 echo "applications"
-az rest --method get --url "$graph/v1.0/applications?\$select=id,appId,displayName,signInAudience,createdDateTime,tags,passwordCredentials,keyCredentials,requiredResourceAccess&\$expand=owners(\$select=id,userPrincipalName,accountEnabled)&\$top=100" > "$out/applications.json"
+get_all "$graph/v1.0/applications?\$select=id,appId,displayName,signInAudience,createdDateTime,tags,passwordCredentials,keyCredentials,requiredResourceAccess&\$expand=owners(\$select=id,userPrincipalName,accountEnabled)&\$top=100" "$out/applications.json"
 
 echo "sign-in activity (beta)"
-az rest --method get --url "$graph/beta/reports/servicePrincipalSignInActivities?\$top=500" > "$out/signin-activity.json"
+get_all "$graph/beta/reports/servicePrincipalSignInActivities?\$top=500" "$out/signin-activity.json"
 
 echo "Microsoft Graph app roles"
 az rest --method get --url "$graph/v1.0/servicePrincipals(appId='00000003-0000-0000-c000-000000000000')?\$select=appRoles" \

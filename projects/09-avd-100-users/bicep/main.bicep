@@ -26,7 +26,7 @@ param privateEndpointSubnetId string = ''
 @description('Resource ID of the privatelink.file.core.windows.net DNS zone. Needed with a private endpoint.')
 param filePrivateDnsZoneId string = ''
 
-@description('Entra ID group object ID that may use the desktop.')
+@description('Entra ID group object ID that may use the desktop. It also gets read and write access to the profile share.')
 param userGroupObjectId string = '00000000-0000-0000-0000-000000000000'
 
 var hostPoolName = '${prefix}-hp'
@@ -157,6 +157,18 @@ resource profileShare 'Microsoft.Storage/storageAccounts/fileServices/shares@202
   properties: {
     shareQuota: profileShareGiB
     enabledProtocols: 'SMB'
+  }
+}
+
+// Role: Storage File Data SMB Share Contributor. Without it nobody can open the share, and the
+// FSLogix settings then block sign-in. Folder permissions (NTFS) are set once by hand, see the README.
+resource profileAccess 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(storage.id, userGroupObjectId, 'smb-contributor')
+  scope: storage
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '0c867c2a-1d8c-454a-a3db-ab2ea1bdc8bb')
+    principalId: userGroupObjectId
+    principalType: 'Group'
   }
 }
 

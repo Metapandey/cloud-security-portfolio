@@ -4,7 +4,7 @@ variable "subscription_id" {
 }
 
 variable "name_prefix" {
-  description = "Short lowercase prefix, for example contosodata."
+  description = "Short lowercase prefix, 3 to 10 characters, for example contoso."
   type        = string
 
   validation {
@@ -49,6 +49,12 @@ variable "analyst_group_id" {
 }
 
 variable "tags" {
-  type    = map(string)
-  default = {}
+  description = "Tags for every resource. The policy gate in project 11 blocks a plan without owner, environment and cost_centre."
+  type        = map(string)
+  default = {
+    customer    = "contoso"
+    owner       = "platform@contoso.example"
+    cost_centre = "CC-1001"
+    application = "lakehouse"
+  }
 }

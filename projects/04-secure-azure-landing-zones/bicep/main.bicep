@@ -29,8 +29,11 @@ param logRetentionDays int = 90
 
 @description('Tags applied to the resource group and every resource in the module.')
 param tags object = {
-  costCenter: 'platform'
+  customer: 'contoso'
   environment: 'prod'
+  owner: 'platform@contoso.example'
+  cost_centre: 'CC-1001'
+  application: 'landing-zone'
 }
 
 resource rg 'Microsoft.Resources/resourceGroups@2022-09-01' = {

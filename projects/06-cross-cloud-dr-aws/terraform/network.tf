@@ -149,6 +149,16 @@ resource "aws_vpc_security_group_egress_rule" "app_to_primary" {
 }
 
 # Database
+# The AWS database is the subscriber, so it opens the replication connection to the primary.
+resource "aws_vpc_security_group_egress_rule" "db_to_primary" {
+  security_group_id = aws_security_group.db.id
+  description       = "Logical replication from the primary over the VPN"
+  from_port         = 5432
+  to_port           = 5432
+  ip_protocol       = "tcp"
+  cidr_ipv4         = var.primary_site_cidr
+}
+
 resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
   security_group_id            = aws_security_group.db.id
   description                  = "PostgreSQL from the application tier"

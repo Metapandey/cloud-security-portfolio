@@ -14,9 +14,18 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 RAW="$OUT/raw"
 mkdir -p "$RAW"
 
-get() { # get URL FILE : writes the first page of results (up to 999 rows). Page further for a large tenant.
-  az rest --method get --url "$1" --headers "ConsistencyLevel=eventual" --output json \
-    | python3 -c 'import json,sys; d=json.load(sys.stdin); json.dump(d.get("value", d), open(sys.argv[1], "w"))' "$2"
+get() { # get URL FILE : writes every row, following @odata.nextLink. A single object is written as it is.
+  local url="$1" page
+  echo '[]' > "$2"
+  while [[ -n "$url" ]]; do
+    page=$(az rest --method get --url "$url" --headers "ConsistencyLevel=eventual" --output json)
+    url=$(printf '%s' "$page" | python3 -c '
+import json, sys
+page, target = json.load(sys.stdin), sys.argv[1]
+rows = json.load(open(target, encoding="utf-8")) + page["value"] if "value" in page else page
+json.dump(rows, open(target, "w", encoding="utf-8"))
+sys.stdout.write(page.get("@odata.nextLink", ""))' "$2")
+  done
 }
 
 echo "Conditional Access policies"
@@ -32,7 +41,8 @@ get "$GRAPH/servicePrincipals(appId='00000003-0000-0000-c000-000000000000')?\$se
 
 SINCE="$(date -u -d "-${DAYS} days" +%Y-%m-%dT00:00:00Z)"
 echo "Sign-ins since $SINCE (this can take a while)"
-get "$GRAPH/auditLogs/signIns?\$filter=createdDateTime ge $SINCE&\$top=999" "$RAW/signins.json" || echo "Sign-in export failed. Check the P1 licence and the AuditLog.Read.All permission."
+# authenticationDetails, which shows the MFA method used, is only in the beta version of this endpoint.
+get "${GRAPH/v1.0/beta}/auditLogs/signIns?\$filter=createdDateTime ge $SINCE&\$top=999" "$RAW/signins.json" || echo "Sign-in export failed. Check the P1 licence and the AuditLog.Read.All permission."
 
 python3 "$HERE/normalise_exports.py" "$RAW" "$OUT"
 echo "Done. Files in $OUT"

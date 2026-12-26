@@ -109,9 +109,10 @@ az deployment group create -g rg-avd -f bicep/main.bicep \
 Replace the placeholder object IDs and workspace ID first. With a subnet passed, the storage account turns off public access and session hosts reach the share through the private endpoint. Without one (a quick lab), the share keeps its public endpoint and relies on Kerberos authentication only, which is not a production setting. Then:
 
 1. Build the session host image and add hosts to the pool with a registration token from your own process.
-2. Run `fslogix/Set-FslogixConfig.ps1 -WhatIf` on the image, then without `-WhatIf`, or push the same values from Intune.
-3. Create the Conditional Access policy in report-only mode with Microsoft Graph, using the JSON file after replacing the group IDs.
-4. Run the pilot and `runbooks/go-live-validation.md`.
+2. Prepare the profile share. The template gives the user group the Storage File Data SMB Share Contributor role. Three steps are left to an administrator: grant admin consent to the storage account's app registration in Entra ID, exclude that app from Conditional Access policies that require MFA, and set the folder permissions (NTFS) on the share so each user can open only their own profile folder. Until these are done, users cannot sign in, because the FSLogix settings refuse a temporary profile.
+3. Copy `fslogix/redirections.xml` to a folder on the image. Run `fslogix/Set-FslogixConfig.ps1 -WhatIf` with `-RedirectionsFolder` set to that folder, then without `-WhatIf`, or push the same values from Intune. Restart the host.
+4. Create the Conditional Access policy in report-only mode with Microsoft Graph, using the JSON file after replacing the group IDs.
+5. Run the pilot and `runbooks/go-live-validation.md`.
 
 ### Deploy with Terraform
 
@@ -157,7 +158,7 @@ az deployment group create -g rg-avd -f bicep/main.bicep \
 
 #### Step 3. Prepare hosts and access
 
-Build the session host image and add hosts with a registration token from your own process. Run `fslogix/Set-FslogixConfig.ps1 -WhatIf` on the image, then without it, or push the same values from Intune. Create `conditional-access/avd-require-mfa-compliant.json` in report-only mode with Microsoft Graph after replacing the group IDs, keeping the break glass group excluded. `docs/intune-and-access.md` lists the Intune policy areas.
+Build the session host image and add hosts with a registration token from your own process. Finish the profile share (admin consent, MFA exclusion for the storage app and folder permissions, see Deploy), then run `fslogix/Set-FslogixConfig.ps1 -WhatIf` on the image, then without it, or push the same values from Intune. Create `conditional-access/avd-require-mfa-compliant.json` in report-only mode with Microsoft Graph after replacing the group IDs, keeping the break glass group excluded. `docs/intune-and-access.md` lists the Intune policy areas.
 
 **Done when:** a pilot user signs in and a VHDX appears in the profile share.
 

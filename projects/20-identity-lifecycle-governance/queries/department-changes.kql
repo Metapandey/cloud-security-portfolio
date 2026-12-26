@@ -7,7 +7,7 @@ AuditLogs
 | where tostring(prop.displayName) == "Department"
 | project TimeGenerated,
           UserPrincipalName = tostring(TargetResources[0].userPrincipalName),
-          OldDepartment = trim('"[] ', tostring(prop.oldValue)),
-          NewDepartment = trim('"[] ', tostring(prop.newValue)),
+          OldDepartment = trim(@'[\[\]"\s]+', tostring(prop.oldValue)),
+          NewDepartment = trim(@'[\[\]"\s]+', tostring(prop.newValue)),
           Actor = tostring(InitiatedBy.user.userPrincipalName)
 | order by TimeGenerated desc

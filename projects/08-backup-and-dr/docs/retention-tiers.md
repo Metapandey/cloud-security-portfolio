@@ -11,6 +11,8 @@ A tier is a promise: how much data you can lose (RPO), how long recovery takes (
 
 These numbers are synthetic examples. Real values come from the business impact analysis, legal hold and retention rules, and the budget. `scripts/validate-retention.py` catches contradictions such as an RPO shorter than the backup interval.
 
+The gold tier uses an Enhanced (V2) VM backup policy, because a Standard policy runs once a day at most. The 4 hourly points are snapshots kept with the VM's region, and Azure Backup copies to the vault less often. So the 4 hour RPO covers a deleted file or a bad change. Loss of the whole region is covered by the Site Recovery replica, not by the vault copy. A VM that moves to an Enhanced policy cannot go back to a Standard one. `queries/rpo-breach.kql` checks each item against the RPO of its own tier.
+
 ## Why the layers differ
 
 - Azure Backup gives point in time copies of VMs and files inside a vault with soft delete. It is the layer for "someone deleted something" and for ransomware recovery.

@@ -131,6 +131,14 @@ resource "azurerm_storage_share" "profiles" {
   enabled_protocol   = "SMB"
 }
 
+# Without this role nobody can open the share, and the FSLogix settings then block sign-in.
+# Folder permissions (NTFS) are set once by hand, see the README.
+resource "azurerm_role_assignment" "profile_users" {
+  scope                = azurerm_storage_account.profiles.id
+  role_definition_name = "Storage File Data SMB Share Contributor"
+  principal_id         = var.user_group_object_id
+}
+
 resource "azurerm_private_endpoint" "files" {
   count               = local.use_private_endpoint ? 1 : 0
   name                = "${local.storage_name}-file-pe"

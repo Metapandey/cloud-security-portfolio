@@ -1,5 +1,7 @@
-# Copy to .github/CODEOWNERS. Policy and exception changes need a security owner.
-/policy/                    @contoso/security-owners
-/policy/exceptions.json     @contoso/security-owners
-/terraform/modules/         @contoso/platform-owners
-/terraform/customers/       @contoso/platform-owners
+# Copy to .github/CODEOWNERS. Policy, checker and exception changes need a security owner.
+# The paths match the set up in the README: this folder is copied to policy-tools/.
+/policy-tools/                        @contoso/security-owners
+/policy-tools/policy/exceptions.json  @contoso/security-owners
+/terraform/modules/                   @contoso/platform-owners
+/terraform/customers/                 @contoso/platform-owners
+/.github/workflows/                   @contoso/security-owners

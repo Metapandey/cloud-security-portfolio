@@ -7,7 +7,7 @@ Usage:
 
 Input columns: date, customer, environment, cost_centre, meter_category, cost.
 The forecast is a simple run rate: month to date divided by days elapsed, times days in the
-month. An anomaly is a day where one customer, environment and meter category costs more than
+month. When the data ends on the last day of a month, that closed month is reported. An anomaly is a day where one customer, environment and meter category costs more than
 the mean plus N standard deviations of the previous days, and at least min_increase above the
 mean. Days already flagged are left out of later baselines so a multi-day incident keeps firing.
 Exit code 1 when a forecast is over budget or an anomaly is found.
@@ -43,6 +43,9 @@ def main(argv):
     cfg = yaml.safe_load(open(argv[2], encoding="utf-8"))
     last = max(r[0] for r in rows)
     today = today or last + timedelta(days=1)
+    if not any(month_key(r[0]) == month_key(today) for r in rows):
+        # On the first day of a month there is no cost data for it yet, so report the month that just closed.
+        today = last
     cur = month_key(today)
     prev = cur - 1
     days_in_month = calendar.monthrange(today.year, today.month)[1]

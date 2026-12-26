@@ -7,5 +7,6 @@ output "replication_policy_id" {
 }
 
 output "protected_vms" {
-  value = keys(azurerm_site_recovery_replicated_vm.vm)
+  description = "Replicated disks per VM. Compare the count with the disks on the source VM."
+  value       = { for name, vm in var.replicated_vms : name => 1 + length(vm.data_disks) }
 }

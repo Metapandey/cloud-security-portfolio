@@ -31,6 +31,9 @@ on:
           - P09_AVD
           - P10_CUSTOMER_BASELINE
           - P12_SLO_ALERTS
+          - P13_FINOPS
+          - P16_GCP_SECURITY
+          - P17_ZT_IDENTITY
       action:
         description: plan only, or plan then apply after approval
         required: true

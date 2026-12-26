@@ -115,12 +115,13 @@ Azure:
 
 ```bash
 az group create -n rg-hub-network -l westeurope
-az deployment group create -g rg-hub-network -f azure/main.bicep
+az deployment group create -g rg-hub-network -f azure/main.bicep -p peeringSharedKey="$BGP_KEY_AZURE"
+az network express-route show -g rg-hub-network -n contoso-hub-er --query serviceKey -o tsv
 # After the provider reports the circuit as Provisioned:
-az deployment group create -g rg-hub-network -f azure/main.bicep -p deployConnection=true
+az deployment group create -g rg-hub-network -f azure/main.bicep -p deployConnection=true peeringSharedKey="$BGP_KEY_AZURE"
 ```
 
-Give the `circuitServiceKey` output to the connectivity provider.
+Give the service key from the second command to the connectivity provider. It is a secret, so the template does not output it. `BGP_KEY_AZURE` must match the `AZURE` neighbor password in `router/frr-transit.conf`.
 
 AWS:
 
@@ -181,7 +182,7 @@ Review `docs/bgp-route-policy.md` and `docs/firewall-zones.md` with the network 
 
 #### Step 3. Build gateways and order
 
-Deploy the Azure hub and circuit from `azure/terraform/` (or `azure/main.bicep`) with `deploy_connection = false`, then the AWS side from `aws/` and Google Cloud from `gcp/`. Give the circuit service key and the pairing key to the providers. Leave `dx_connection_id` empty until the Direct Connect connection exists, and pass the BGP key with `TF_VAR_vif_bgp_auth_key`.
+Deploy the Azure hub and circuit from `azure/terraform/` (or `azure/main.bicep`) with `deploy_connection = false`, then the AWS side from `aws/` and Google Cloud from `gcp/`. Give the circuit service key and the pairing key to the providers. Leave `dx_connection_id` empty until the Direct Connect connection exists, and pass the BGP keys with `TF_VAR_vif_bgp_auth_key` (AWS) and `TF_VAR_peering_shared_key` (Azure). Each one must match the neighbor password on the router.
 
 ```bash
 cd azure/terraform

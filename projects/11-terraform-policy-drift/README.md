@@ -46,7 +46,7 @@ Not in this folder: the real rule set and exception register, the repositories a
 | AZ-STG-001 to 004 | Storage without HTTPS only, TLS below 1.2, public blob access, or public network access in production |
 | AZ-NSG-001 | Inbound SSH or RDP from any or Internet, including port ranges such as `20-25` |
 | AZ-KV-001 | Key Vault without purge protection |
-| AZ-TAG-001 | Missing `owner`, `environment` or `cost-centre` tags |
+| AZ-TAG-001 | Missing `owner`, `environment` or `cost_centre` tags |
 | AZ-DEL-001 | Destroying or replacing storage, Key Vault, SQL databases or Recovery Services vaults |
 
 Full rule text and the reason for each is in `policy/rules.md`.

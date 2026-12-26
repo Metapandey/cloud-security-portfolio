@@ -312,7 +312,7 @@ On a real workspace, a rule is working when it deploys without a query error, re
 | Consent matches approved apps by application ID | Anyone can name an app "Calendar Sync". The ID cannot be copied. |
 | Admin consent is escalated | It grants the permission to every user in the tenant, not one. |
 | Severity and escalate are separate columns | Sentinel has no level above High. `Escalate` is a custom detail the on-call rota can page on. |
-| Tier 0 runs on its own, tier 1 never does | Reading is cheap and fast. Revoking or disabling the wrong account is an outage. The planner and the playbook both enforce it. |
+| Tier 0 runs on its own, tier 1 never does | Reading is cheap and fast. Revoking or disabling the wrong account is an outage. The planner enforces the tiers. The sample playbook only waits for one emailed approval, so run the planner first. |
 | Approvals expire after 240 minutes and need a ticket and a different approver | An old approval was given for a situation that has changed. A ticket gives an audit trail. Self-approval is not approval. |
 | Break-glass accounts are refused, not asked about | Their purpose is to work when everything else is locked. An automatic or rushed action on them removes the way back in. |
 | Privileged accounts need a second approver | They are the accounts an attacker most wants, and the ones where a wrong disable hurts most. |

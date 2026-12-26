@@ -62,7 +62,7 @@ resource watchlists 'Microsoft.SecurityInsights/watchlists@2023-02-01' = [for li
 
 // Rule severity is read from the AlertSeverity column of each query, and the Escalate column is
 // kept as a custom detail so the on-call rota can page on it.
-resource rules 'Microsoft.SecurityInsights/alertRules@2023-02-01' = [for det in standard.detections: {
+resource rules 'Microsoft.SecurityInsights/alertRules@2025-10-01-preview' = [for det in standard.detections: {
   scope: workspace
   name: guid(workspace.id, det.id)
   kind: 'Scheduled'
@@ -82,7 +82,9 @@ resource rules 'Microsoft.SecurityInsights/alertRules@2023-02-01' = [for det in 
     suppressionEnabled: false
     suppressionDuration: 'PT1H'
     tactics: det.tactics
-    techniques: det.techniques
+    // Sentinel takes parent techniques (T1110) and sub-techniques (T1110.003) in two separate lists.
+    techniques: union(map(det.techniques, t => split(t, '.')[0]), [])
+    subTechniques: filter(det.techniques, t => contains(t, '.'))
     entityMappings: det.entities
     alertDetailsOverride: {
       alertSeverityColumnName: 'AlertSeverity'

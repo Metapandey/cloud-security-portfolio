@@ -23,7 +23,7 @@
           "tags": {
             "owner": "platform-team",
             "environment": "prod",
-            "cost-centre": "CC-1001"
+            "cost_centre": "CC-1001"
           }
         }
       }
@@ -63,7 +63,7 @@
           "tags": {
             "owner": "platform-team",
             "environment": "prod",
-            "cost-centre": "CC-1001"
+            "cost_centre": "CC-1001"
           },
           "security_rule": [
             {
@@ -100,7 +100,7 @@
           "tags": {
             "owner": "platform-team",
             "environment": "prod",
-            "cost-centre": "CC-1001"
+            "cost_centre": "CC-1001"
           }
         }
       }

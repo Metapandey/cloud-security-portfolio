@@ -5,13 +5,18 @@
 
 .DESCRIPTION
   Nothing is changed. The script reads labels, label policies and auto-labeling policies from Security and
-  Compliance PowerShell, and a few tenant settings from SharePoint, Microsoft Graph and the AIPService module.
+  Compliance PowerShell, and a few tenant settings from Exchange Online, SharePoint, Microsoft Graph and the
+  AIPService module.
   Connect first, then run it:
 
     Connect-IPPSSession
+    Connect-ExchangeOnline -Prefix ExOnline
     Connect-SPOService -Url https://contoso-admin.sharepoint.com
     Connect-MgGraph -Scopes Directory.Read.All
     Connect-AipService
+
+  Keep the ExOnline prefix. Both Exchange Online and Security and Compliance PowerShell have a
+  Get-AdminAuditLogConfig cmdlet, and the second one always reports the audit log as off.
 
   A setting that cannot be read is left out of the file, and the checker then reports NOT CHECKED, which
   is better than a wrong PASS. Label activity export to a workspace cannot be read by any cmdlet, so pass
@@ -204,7 +209,7 @@ try {
     }
     $settings.containerLabelsEnabled = $flag
 } catch { Write-Warning "Container label setting not read: $($_.Exception.Message)" }
-try { $settings.auditLogIngestion = [bool](Get-AdminAuditLogConfig).UnifiedAuditLogIngestionEnabled } catch { Write-Warning "Audit setting not read: $($_.Exception.Message)" }
+try { $settings.auditLogIngestion = [bool](Get-ExOnlineAdminAuditLogConfig).UnifiedAuditLogIngestionEnabled } catch { Write-Warning "Audit setting not read: $($_.Exception.Message)" }
 try {
     $settings.superUserFeature = ([string](Get-AipServiceSuperUserFeature)).ToLower() -eq 'enabled'
     $settings.superUserRecoveryGroup = [string](Get-AipServiceSuperUserGroup)

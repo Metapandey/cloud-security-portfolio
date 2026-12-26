@@ -60,13 +60,14 @@ foreach ($u in (Get-All '/v1.0/users?$select=id,userPrincipalName,userType,accou
     $r = $reg[$upn.ToLower()]
     $sponsor = $null
     if ($u.userType -eq 'Guest') {
-        $s = Get-All "/v1.0/users/$($u.id)/sponsors?`$select=userPrincipalName"
+        # @() keeps a single sponsor as a list. Without it PowerShell unrolls it and $s[0] is empty.
+        $s = @(Get-All "/v1.0/users/$($u.id)/sponsors?`$select=userPrincipalName")
         if ($s.Count -gt 0) { $sponsor = $s[0].userPrincipalName }
     }
     $users += [ordered]@{
         upn = $upn; userType = $u.userType.ToLower(); enabled = [bool]$u.accountEnabled
         dedicatedAdmin = $false   # set by hand or by your naming rule, Graph has no such flag
-        mfaRegistered = [bool]($r.registered); methods = @($r.methods)
+        mfaRegistered = [bool]($r.registered); methods = @($r.methods | Where-Object { $_ })
         lastSignIn = Iso $u.signInActivity.lastSignInDateTime; sponsor = $sponsor
     }
 }
@@ -97,22 +98,25 @@ $policies = foreach ($p in (Get-All '/v1.0/identity/conditionalAccess/policies')
     }
 }
 
-# Role assignments: permanent (active) and eligible, with the role name and the principal type.
+# Role assignments with the role name and the principal type. Schedule instances (PIM, Entra ID P2) tell a
+# standing assignment from a PIM activation. An activation is skipped, because its eligible assignment is
+# already listed. An active assignment with an end date is "timeBound", one without is "permanent".
 $roleNames = @{}; foreach ($d in (Get-All '/v1.0/roleManagement/directory/roleDefinitions')) { $roleNames[$d.id] = $d.displayName }
 $guestUpns = @($users | Where-Object { $_.userType -eq 'guest' } | ForEach-Object { $_.upn })
 function Add-Assignments($uri, $kind) {
     foreach ($a in (Get-All $uri)) {
+        if ($a.assignmentType -eq 'Activated') { continue }
         $type = ($a.principal.'@odata.type' -replace '#microsoft.graph.', '')
         $name = if ($a.principal.userPrincipalName) { $a.principal.userPrincipalName } else { $a.principal.displayName }
         [ordered]@{
             role = $roleNames[$a.roleDefinitionId]; principal = $name; principalType = $type
             principalUserType = if ($type -eq 'user') { if ($guestUpns -contains $name) { 'guest' } else { 'member' } } else { $null }
-            assignment = $kind
+            assignment = if ($kind -eq 'permanent' -and $a.endDateTime) { 'timeBound' } else { $kind }
         }
     }
 }
 $assignments = @()
-$assignments += Add-Assignments '/v1.0/roleManagement/directory/roleAssignments?$expand=principal' 'permanent'
+$assignments += Add-Assignments '/v1.0/roleManagement/directory/roleAssignmentScheduleInstances?$expand=principal' 'permanent'
 $assignments += Add-Assignments '/v1.0/roleManagement/directory/roleEligibilitySchedules?$expand=principal' 'eligible'
 
 # PIM role settings: MFA, justification, approval and maximum window for each directory role.
@@ -150,7 +154,7 @@ $reviews = foreach ($d in (Get-All '/v1.0/identityGovernance/accessReviews/defin
 # External collaboration settings.
 $auth = Get-Raw '/v1.0/policies/authorizationPolicy'
 $inviteMap = @{ everyone = 'everyone'; adminsGuestInvitersAndAllMembers = 'membersAndGuestInviters'; adminsAndGuestInviters = 'adminsAndGuestInviters'; none = 'none' }
-$roleMap = @{ '10dae51f-b6af-4016-8d66-8c2a99b929b3' = 'limited'; '2af84b1e-32c8-42b7-82bc-daa82404023b' = 'restricted'; 'a0b1b346-4d3e-4e8b-98f8-753987be4488' = 'sameAsMember' }
+$roleMap = @{ '10dae51f-b6af-4016-8d66-8c2a99b929b3' = 'limited'; '2af84b1e-32c8-42b7-82bc-daa82404023b' = 'restricted'; 'a0b1b346-4d3e-4e8b-98f8-753987be4970' = 'sameAsMember' }
 $external = [ordered]@{ guestInvitePolicy = $inviteMap[$auth.allowInvitesFrom]; guestUserRole = $roleMap[$auth.guestUserRoleId] }
 # The B2B domain allow or deny list has no stable v1.0 endpoint, so it is passed in. Left out, GST-05 is NOT ASSESSED.
 if ($DomainRestrictionMode) { $external.domainRestrictionMode = $DomainRestrictionMode; $external.domains = @() }

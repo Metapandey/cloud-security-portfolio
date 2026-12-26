@@ -237,7 +237,7 @@ After a pipeline run, each customer has a `plan-<customer>-<env>` artifact with 
 | Plan every customer on every change | A module change that breaks one customer shows up in review, not in production. |
 | Apply the saved plan, not a new one | What gets applied is exactly what the approver read. A stale plan fails instead of doing something new. |
 | Workload identity federation | No client secret exists to leak or rotate. |
-| Public network access stays on by default for storage and vault | A lab plan works end to end. Production variable files turn it off once private endpoints exist. |
+| Public network access is off for production storage and on elsewhere | A lab plan works end to end. The stack turns it off when `environment` is `prod`, which rule AZ-STG-004 in project 11 also checks. This folder has no private endpoint, so add one before anything uses the production account. |
 | ARM kept for Data Factory | Data Factory publishing produces ARM, so the template follows the service. New resources are written in Bicep. |
 
 ## Checklist
@@ -249,7 +249,7 @@ After a pipeline run, each customer has a `plan-<customer>-<env>` artifact with 
 - [ ] `terraform fmt`, `validate` and Bicep lint pass in the pipeline
 - [ ] Every customer environment has a plan artifact on every run
 - [ ] Provider and Terraform versions pinned
-- [ ] Production variable files turn off public network access once private endpoints exist
+- [ ] Every production storage account has a private endpoint, because the stack turns off its public access
 
 ## Going further
 

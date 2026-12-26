@@ -37,6 +37,10 @@ param secondaryPeerPrefix string = '198.51.100.4/30'
 @description('VLAN ID for private peering.')
 param vlanId int = 100
 
+@description('BGP MD5 key for private peering, up to 25 letters and digits. Must match the AZURE neighbor password on the router. Leave empty for no MD5, then remove the password line on the router too.')
+@secure()
+param peeringSharedKey string = ''
+
 @description('Create the gateway connection. Set true only after the provider shows the circuit as Provisioned.')
 param deployConnection bool = false
 
@@ -134,6 +138,7 @@ resource privatePeering 'Microsoft.Network/expressRouteCircuits/peerings@2023-09
     primaryPeerAddressPrefix: primaryPeerPrefix
     secondaryPeerAddressPrefix: secondaryPeerPrefix
     vlanId: vlanId
+    sharedKey: empty(peeringSharedKey) ? null : peeringSharedKey
   }
 }
 
@@ -187,6 +192,8 @@ resource gatewayDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' 
   }
 }
 
-output circuitServiceKey string = circuit.properties.serviceKey
+// The service key is a secret, so it is not an output: outputs stay readable in the deployment history.
+// Read it with: az network express-route show -g <group> -n <circuit> --query serviceKey -o tsv
+output circuitName string = circuit.name
 output hubVnetId string = hubVnet.id
 output gatewayId string = erGateway.id

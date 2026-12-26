@@ -37,7 +37,7 @@ variable "allowed_locations" {
 
 variable "required_tag_name" {
   type    = string
-  default = "costCenter"
+  default = "cost_centre"
 }
 
 variable "policy_enforce" {
@@ -79,9 +79,13 @@ variable "log_retention_days" {
 }
 
 variable "tags" {
-  type = map(string)
+  description = "Tags for every resource. The policy gate in project 11 blocks a plan without owner, environment and cost_centre."
+  type        = map(string)
   default = {
-    costCenter  = "platform"
+    customer    = "contoso"
     environment = "prod"
+    owner       = "platform@contoso.example"
+    cost_centre = "CC-1001"
+    application = "landing-zone"
   }
 }

@@ -46,6 +46,13 @@ jobs:
           python3 policy-tools/scripts/drift_report.py drift.json --markdown > drift.md
           echo "exit=$?" >> "$GITHUB_OUTPUT"
 
+      # 0 is no drift and 2 is drift. Anything else means the report itself failed, so do not look green.
+      - name: Fail when the report did not run
+        if: steps.report.outputs.exit != '0' && steps.report.outputs.exit != '2'
+        run: |
+          echo "drift_report.py ended with exit code ${{ steps.report.outputs.exit }}"
+          exit 1
+
       - name: Open an issue for the owners
         if: steps.report.outputs.exit == '2'
         uses: actions/github-script@v7

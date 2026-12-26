@@ -4,7 +4,7 @@ AuditLogs
 | where Category == "RoleManagement"
 | where OperationName has "PIM activation" and OperationName has "completed"
 | extend Hour = datetime_part("hour", TimeGenerated), Day = dayofweek(TimeGenerated) / 1d
-| where Hour < 6 or Hour >= 19 or Day >= 5
+| where Hour < 6 or Hour >= 19 or Day in (0, 6)   // dayofweek: 0 is Sunday, 6 is Saturday
 | extend Actor = tostring(InitiatedBy.user.userPrincipalName)
 | extend Role = tostring(TargetResources[0].displayName)
 | project TimeGenerated, Actor, Role, Reason = tostring(ResultReason)

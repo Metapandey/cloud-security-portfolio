@@ -1,7 +1,11 @@
-// Alert rule query: two or more failed backup jobs for one item in 24 hours.
+// Alert rule query: a failed backup job in the last 24 hours with no good backup of the same item after it.
+// Silver and bronze run once a day, so waiting for a second failure would already miss their RPO.
 // Evaluate every hour, threshold greater than 0 results, route to the on-call action group.
 AddonAzureBackupJobs
 | where TimeGenerated > ago(24h)
-| where JobOperation == "Backup" and JobStatus == "Failed"
-| summarize Failures = count() by BackupItemUniqueId, JobFailureCode
-| where Failures >= 2
+| where JobOperation == "Backup" and JobStatus in ("Failed", "Completed")
+| summarize LastFailure = maxif(JobStartDateTime, JobStatus == "Failed"),
+    LastGood = maxif(JobStartDateTime, JobStatus == "Completed"),
+    Failures = countif(JobStatus == "Failed"),
+    FailureCodes = make_set_if(JobFailureCode, JobStatus == "Failed") by BackupItemUniqueId
+| where isnotnull(LastFailure) and (isnull(LastGood) or LastGood < LastFailure)

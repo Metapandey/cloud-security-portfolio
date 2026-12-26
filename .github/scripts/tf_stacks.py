@@ -10,7 +10,8 @@ Usage:
 Prints JSON: {"include": [...], "count": N}. A change under .github/ or to
 .tflint.hcl selects every stack, because it can affect all of them.
 Also checks the registry: unique IDs, valid secret-style IDs, paths that exist
-and contain .tf files, and Terraform root folders that are missing from it.
+and contain .tf files, Terraform root folders that are missing from it, and that
+the stack menu of the terraform-deploy workflow lists every stack.
 """
 import json
 import os
@@ -19,6 +20,7 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 REGISTRY = os.path.join(ROOT, ".github", "terraform-stacks.json")
+DEPLOY = os.path.join(ROOT, ".github", "workflows", "terraform-deploy.yml")
 
 
 def load():
@@ -35,13 +37,18 @@ def load():
             problems.append(f"{s['id']}: {s['path']} has no .tf files")
         if s["cloud"] not in ("azure", "aws", "gcp"):
             problems.append(f"{s['id']}: unknown cloud {s['cloud']}")
-    known = {os.path.normpath(s["path"]) for s in stacks}
+    known = {os.path.normpath(s["path"]).replace(os.sep, "/") for s in stacks}
     for dirpath, _, files in os.walk(os.path.join(ROOT, "projects")):
-        rel = os.path.normpath(os.path.relpath(dirpath, ROOT))
+        rel = os.path.normpath(os.path.relpath(dirpath, ROOT)).replace(os.sep, "/")
         if "/modules/" in rel + "/" or "/.terraform" in rel:
             continue
         if any(f.endswith(".tf") for f in files) and rel not in known:
             problems.append(f"{rel} has .tf files but is not in the registry")
+    menu = set(re.findall(r"^ {10}- ([A-Z0-9_]+)$", open(DEPLOY, encoding="utf-8").read(), re.M))
+    for missing in sorted(set(ids) - menu):
+        problems.append(f"{missing} is not in the stack menu of terraform-deploy.yml")
+    for extra in sorted(menu - set(ids)):
+        problems.append(f"{extra} is in the stack menu of terraform-deploy.yml but not in the registry")
     if problems:
         for p in problems:
             print("PROBLEM:", p, file=sys.stderr)

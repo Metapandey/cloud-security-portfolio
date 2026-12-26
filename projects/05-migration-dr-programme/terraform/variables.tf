@@ -48,21 +48,29 @@ variable "target_network_id" {
 }
 
 variable "replicated_vms" {
-  description = "VMs to protect. Leave empty to build only the vault, policy and mappings first (wave zero)."
+  description = "VMs to protect. Leave empty to build only the vault, policy and mappings first (wave zero). List every data disk: a disk that is not listed is not replicated and is missing after a failover. Use data_disks = [] only for a VM that has none."
   type = map(object({
     vm_id              = string
     os_disk_id         = string
     os_disk_type       = string
     nic_id             = string
     target_subnet_name = string
+    data_disks = list(object({
+      id   = string
+      type = string
+    }))
   }))
   default = {}
 }
 
 variable "tags" {
-  type = map(string)
+  description = "Tags for every resource. The policy gate in project 11 blocks a plan without owner, environment and cost_centre."
+  type        = map(string)
   default = {
-    costCenter = "platform"
-    workload   = "migration-and-dr"
+    customer    = "contoso"
+    environment = "dev"
+    owner       = "platform@contoso.example"
+    cost_centre = "CC-1001"
+    application = "migration-and-dr"
   }
 }

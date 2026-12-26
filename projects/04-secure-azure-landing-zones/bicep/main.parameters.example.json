@@ -11,7 +11,8 @@
     "logRetentionDays": { "value": 90 },
     "tags": {
       "value": {
-        "costCenter": "platform",
+        "owner": "platform@contoso.example",
+        "cost_centre": "CC-1001",
         "environment": "prod"
       }
     }

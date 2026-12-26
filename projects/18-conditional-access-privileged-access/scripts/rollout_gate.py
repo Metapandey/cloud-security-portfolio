@@ -4,9 +4,9 @@
 Usage: rollout_gate.py RESULTS.json BASELINE.json
 Exit code 1 when any policy has a STOP or HOLD ring.
 
-RESULTS.json has two lists, the shape the KQL in queries/report-only-by-ring.kql returns:
-  daily     one row per day, policy and ring with the number of sign-ins evaluated
-  failures  one row per user who would fail and had a business need to sign in
+RESULTS.json has two lists, the shape two queries return:
+  daily     queries/report-only-daily-by-ring.kql: one row per day, policy and ring with the number of sign-ins evaluated
+  failures  queries/report-only-failures-by-ring.kql: one row per sign-in that would fail. Remove rows with no business need first
 
 Rules (from baseline gate): at least min_days of data, at least min_applied sign-ins,
 failure rate at or below max_failure_rate_pct. A break-glass failure is always STOP.
