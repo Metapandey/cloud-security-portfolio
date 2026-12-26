@@ -10,7 +10,7 @@ import sys
 from collections import Counter
 from datetime import timedelta
 
-from dclib import ROLES, load_csv, load_json, os_year, parse_time, report, split_roles, yes
+from dclib import ROLES, load_csv, load_json, os_year, parse_time, report, split_roles, unread, yes
 
 
 def check(inventory, target, now):
@@ -27,11 +27,14 @@ def check(inventory, target, now):
             findings.append(("INFO", name, f"{dc['os']} is below the target OS {min_year}, plan to demote"))
         if dc["sysvol_repl"].strip().upper() == "FRS":
             findings.append(("BLOCKER", name, "SYSVOL still replicates with FRS, migrate to DFSR before adding new DCs"))
+        missing = unread(dc)
+        if missing:
+            findings.append(("BLOCKER", name, f"could not read {' and '.join(missing)}, so its state is unknown"))
         failures = int(dc["repl_failures"] or 0)
         age = now - parse_time(dc["last_repl_success"])
         if failures:
             findings.append(("BLOCKER", name, f"{failures} replication failure(s), fix before any change"))
-        if age > max_age:
+        if age > max_age and "replication" not in missing:
             hours = int(age.total_seconds() // 3600)
             findings.append(("BLOCKER", name, f"last successful replication {hours} hours ago, limit is {target['max_hours_since_replication']}"))
         if yes(dc["dhcp_server"]):

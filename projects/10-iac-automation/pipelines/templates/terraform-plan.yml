@@ -5,8 +5,14 @@ parameters:
     type: string
   - name: serviceConnection
     type: string
+  - name: tfVersion
+    type: string
 
 steps:
+  - template: install-terraform.yml
+    parameters:
+      tfVersion: ${{ parameters.tfVersion }}
+
   - task: AzureCLI@2
     displayName: Plan ${{ parameters.customer }}
     inputs:

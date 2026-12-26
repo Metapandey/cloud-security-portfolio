@@ -51,7 +51,7 @@ Not in this folder: any customer tenant, setting, mailbox, domain, site, user, e
 - `config/baseline-standard.json`, the standard: 34 controls with the setting path, rule, reason, ISO 27001 / SOC 2 / HIPAA references, fix command, scripted or manual, rollout type, owner, effort and the project that explains more, plus severity weights, rating bands and the exception policy
 - `scripts/export-settings.ps1`, a read-only collector for Exchange Online, SharePoint, Teams, Microsoft Graph and Security & Compliance PowerShell that writes the export (not run)
 - `scripts/check_baseline.py`, which scores an export, applies the exception register and writes a text table, JSON and a Markdown report
-- `scripts/apply-baseline.ps1`, which prints the command for each scripted control and runs it only with `-Apply` (not run)
+- `scripts/apply-baseline.ps1`, which prints the command for each scripted control and runs it only with `-Apply`, after saving the old value to an undo file (run against stand-in commands only, not a tenant)
 - `scripts/compare_exports.py`, which compares two exports and lists regressed, improved and changed controls
 - `scripts/validate_baseline.py`, which fails when the standard, collector, apply script, queries, sample data and README disagree
 - `scripts/make_sample_data.py`, which regenerates the synthetic export, the previous export and the exception register
@@ -334,7 +334,7 @@ On a real tenant, the baseline is working when each evidence line matches the ad
 | `data/expected-results.json` | The statuses the checker must give on the sample data |
 | `queries/Q-01` to `Q-06` | Forwarding rules, external sharing, admin setting changes, guest invitations, audit ingestion gaps and legacy protocol use |
 | `scripts/export-settings.ps1` | Read-only collector. Not run |
-| `scripts/apply-baseline.ps1` | Preview-first apply script. Not run |
+| `scripts/apply-baseline.ps1` | Preview-first apply script. Saves old values and puts them back with `-Undo`. Not run against a tenant |
 | `scripts/check_baseline.py` | Scores an export and applies the exception register |
 | `scripts/compare_exports.py` | Month-to-month drift comparison |
 | `scripts/validate_baseline.py` | Keeps the standard, scripts, queries, sample data and README in step |

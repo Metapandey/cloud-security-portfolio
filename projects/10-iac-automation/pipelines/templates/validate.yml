@@ -7,11 +7,9 @@ parameters:
 jobs:
   - job: Validate
     steps:
-      - bash: |
-          set -euo pipefail
-          curl -sSLo tf.zip "https://releases.hashicorp.com/terraform/${{ parameters.tfVersion }}/terraform_${{ parameters.tfVersion }}_linux_amd64.zip"
-          unzip -oq tf.zip -d "$HOME/bin" && echo "##vso[task.prependpath]$HOME/bin"
-        displayName: Install Terraform
+      - template: install-terraform.yml
+        parameters:
+          tfVersion: ${{ parameters.tfVersion }}
 
       - bash: |
           set -euo pipefail

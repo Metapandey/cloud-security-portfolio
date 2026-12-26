@@ -227,6 +227,8 @@ def main():
     if os.path.isdir(a.out):
         if not os.path.exists(os.path.join(a.out, "manifest.json")):
             sys.exit(f"error: {a.out} exists and is not a build folder")
+        if os.path.exists(os.path.join(a.out, "applied.json")):
+            sys.exit(f"error: {a.out} was applied at least partly and applied.json holds the IDs. Render into a new folder.")
         shutil.rmtree(a.out)
     os.makedirs(a.out)
     b = Build(a.out)

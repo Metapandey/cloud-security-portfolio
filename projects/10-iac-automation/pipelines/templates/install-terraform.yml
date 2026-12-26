@@ -1,0 +1,18 @@
+# Every job runs on a fresh agent, so every job that calls terraform installs the pinned version first.
+parameters:
+  - name: tfVersion
+    type: string
+
+steps:
+  - bash: |
+      set -euo pipefail
+      cd "$(Agent.TempDirectory)"
+      base="https://releases.hashicorp.com/terraform/${{ parameters.tfVersion }}"
+      zip="terraform_${{ parameters.tfVersion }}_linux_amd64.zip"
+      curl -fsSLO "$base/$zip"
+      curl -fsSLO "$base/terraform_${{ parameters.tfVersion }}_SHA256SUMS"
+      grep " $zip\$" "terraform_${{ parameters.tfVersion }}_SHA256SUMS" | sha256sum -c -
+      unzip -oq "$zip" -d "$HOME/bin"
+      "$HOME/bin/terraform" version
+      echo "##vso[task.prependpath]$HOME/bin"
+    displayName: Install Terraform ${{ parameters.tfVersion }}

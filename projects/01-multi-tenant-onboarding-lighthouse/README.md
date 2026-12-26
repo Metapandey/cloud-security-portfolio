@@ -115,11 +115,12 @@ Same offer as the Bicep: standing read-only roles plus optional just-in-time Con
 cd terraform
 cp terraform.tfvars.example terraform.tfvars   # fill in real values, never commit this file
 terraform init
+terraform workspace select -or-create contoso   # one workspace for each customer, so each keeps its own state
 terraform plan -out tfplan
 terraform apply tfplan
 ```
 
-Through GitHub Actions: run the `terraform-deploy` workflow with stack `P01_LIGHTHOUSE`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
+Through GitHub Actions: run the `terraform-deploy` workflow with stack `P01_LIGHTHOUSE` and the customer name, for example `CONTOSO`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
 
 <!-- rollout:start -->
 ### Real-world rollout, step by step
@@ -168,7 +169,7 @@ python3 scripts/check-delegations.py data/expected-customers.csv accounts.json <
 
 #### Step 5. Roll out per customer
 
-Onboard real customers one at a time, each with its approved offer. Through GitHub Actions, run the `terraform-deploy` workflow with stack `P01_LIGHTHOUSE`: it plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. Re-running is safe because names come from `guid()`, so the same offer is updated, not duplicated. See `docs/terraform-workflow.md` at the repository root.
+Onboard real customers one at a time, each with its approved offer. Through GitHub Actions, run the `terraform-deploy` workflow with stack `P01_LIGHTHOUSE` and the customer name, for example `CONTOSO`: it plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. Re-running is safe because names come from `guid()`, so the same offer is updated, not duplicated. See `docs/terraform-workflow.md` at the repository root.
 
 **Done when:** each customer is in `expected-customers.csv`, the check passes and monitoring and security reporting are confirmed from the provider tenant.
 

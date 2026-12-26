@@ -97,6 +97,8 @@ Key Vault purge protection is on, so a deleted vault name stays reserved for 90 
 
 Covers the same scope as the three Bicep files in one stack: management groups and the policy baseline (set `deploy_management_groups = false` if you lack tenant level rights), hub and spoke with optional firewall, central logging, Key Vault with a private endpoint, Defender plans and the activity log export.
 
+With `deploy_firewall = true` all outbound spoke traffic goes through the firewall, which allows only Microsoft Entra ID, Azure Monitor, Azure Resource Manager, Windows Update and the host names in `allowed_egress_fqdns` (`allowedEgressFqdns` in Bicep). Everything else is blocked and logged to Log Analytics. Add what your workloads need before you switch it on, and expect to add a few more after reading the log.
+
 ```bash
 cd terraform
 cp terraform.tfvars.example terraform.tfvars   # fill in real values, never commit this file

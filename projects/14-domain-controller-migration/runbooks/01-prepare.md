@@ -4,7 +4,7 @@ Goal: know exactly what you have, fix what is broken, and be able to go back bef
 
 ## Steps
 
-1. Export the inventory: `scripts/Get-DcInventory.ps1 -OutFile dc-inventory.csv`.
+1. Export the inventory: `scripts/Get-DcInventory.ps1 -OutFile dc-inventory.csv`. If it warns that a DC could not be read fully, fix access to that DC and run it again. The readiness check blocks on it.
 2. Run `python3 scripts/dc_readiness.py dc-inventory.csv config/target.json <now>`. Every BLOCKER must be cleared. Warnings need an owner and a date.
 3. Find what points at the old DCs. Fill `data/dependencies.sample.csv` (copy it) from DHCP scope options, static DNS settings, application configs, firewall rules and the queries in `queries/`. Run `scripts/dependency_report.py`. Every row needs an owner.
 4. Check the health of the forest with the commands in `docs/command-reference.md`: replication summary, DNS test, SYSVOL state, time source.

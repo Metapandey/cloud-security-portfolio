@@ -49,6 +49,7 @@ stages:
               root: $(root)
               customer: $(customer)
               serviceConnection: $(serviceConnection)
+              tfVersion: $(tfVersion)
 
   # Apply runs only from main, after a named approver signs off on the environment.
   - stage: Apply
@@ -73,3 +74,4 @@ stages:
               root: $(root)
               customer: $(customer)
               serviceConnection: $(serviceConnection)
+              tfVersion: $(tfVersion)

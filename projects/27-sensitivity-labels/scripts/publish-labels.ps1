@@ -14,6 +14,12 @@
   The standard holds the example domains contoso.example and partner.example in the rights of encrypted
   labels. With -Apply the script stops unless you pass -OrgDomain and -PartnerDomain to replace them.
 
+  Running it again is safe. What already exists is reported as EXISTS and left alone. Add -UpdateExisting to
+  bring existing labels, the published policy and the auto-labeling rules in line with the standard. Preview it
+  first: a change to encryption or markings reaches every new file that gets the label. Labels missing from a
+  published policy are added, labels and groups are never removed. -EnforceAutoLabel turns on the auto-labeling
+  policies that the simulation run created.
+
   Tenant settings are separate and run only when named: -TenantControls PRO-05,PRO-06,OPS-01
 
   Written from the cmdlet documentation and not run. Check each parameter in a lab tenant first. The policy
@@ -29,6 +35,7 @@
   ./publish-labels.ps1 -OrgDomain contoso-lab.example -PartnerDomain fabrikam-lab.example -Apply                # create labels
   ./publish-labels.ps1 -Publish Pilot -PolicyGroup labels-pilot@contoso-lab.example -Apply              # publish to the pilot group
   ./publish-labels.ps1 -AutoLabel -Apply                                                        # auto-labeling in simulation
+  ./publish-labels.ps1 -OrgDomain contoso-lab.example -PartnerDomain fabrikam-lab.example -UpdateExisting       # preview changes to existing labels
 #>
 [CmdletBinding()]
 param(
@@ -39,6 +46,7 @@ param(
     [string]$PartnerDomain,
     [switch]$AutoLabel,
     [switch]$EnforceAutoLabel,
+    [switch]$UpdateExisting,
     [ValidateSet('PRO-05', 'PRO-06', 'OPS-01')][string[]]$TenantControls,
     [string]$SuperUserGroup,
     [switch]$Apply
@@ -56,12 +64,23 @@ function Show-Step {
 function Invoke-Step {
     param([string]$Cmdlet, [hashtable]$Params)
     if ($Apply) {
-        Write-Host "APPLY   $Cmdlet $($Params['Name'])"
+        Write-Host "APPLY   $Cmdlet $($Params['Name'])$($Params['Identity'])"
         & $Cmdlet @Params
     } else {
         Write-Host -NoNewline 'PREVIEW '
         Show-Step $Cmdlet $Params
     }
+}
+
+# Existing objects by name. The cmdlets only exist after Connect-IPPSSession, so a preview without a
+# connection shows everything as new. A failed read stops the script: it must not look like an empty tenant.
+function Get-Existing {
+    param([string]$Cmdlet)
+    $found = @{}
+    if ($Apply -or (Get-Command $Cmdlet -ErrorAction SilentlyContinue)) {
+        foreach ($o in @(& $Cmdlet)) { if ($o) { $found[[string]$o.Name] = $o } }
+    }
+    return $found
 }
 
 function Resolve-Domain {
@@ -77,12 +96,15 @@ function Resolve-Domain {
 
 # ---------------------------------------------------------------- 1. labels from the taxonomy (never published here)
 Write-Host '== Labels'
-$existing = @{}
-if ($Apply -or (Get-Command Get-Label -ErrorAction SilentlyContinue)) {
-    foreach ($l in @(Get-Label -ErrorAction SilentlyContinue)) { $existing[$l.Name] = $l }
+# The standard holds placeholder domains. Writing those into an existing encrypted label would take away
+# everyone's access to newly protected files, so an update needs the real ones.
+if ($UpdateExisting -and -not ($OrgDomain -and $PartnerDomain)) {
+    throw '-UpdateExisting needs -OrgDomain and -PartnerDomain, so encryption rights keep the real domains.'
 }
+$existing = Get-Existing 'Get-Label'
 foreach ($l in $std.taxonomy) {
-    if ($existing.ContainsKey($l.name)) { Write-Host "EXISTS  $($l.name)"; continue }
+    $update = $existing.ContainsKey($l.name)
+    if ($update -and -not $UpdateExisting) { Write-Host "EXISTS  $($l.name)"; continue }
     $p = @{
         Name        = $l.name
         DisplayName = $l.displayName
@@ -118,7 +140,24 @@ foreach ($l in $std.taxonomy) {
             'Blocked' { $p.SiteAndGroupProtectionBlockAccess = $true }
         }
     }
-    Invoke-Step 'New-Label' $p
+    if ($update) {
+        # Set-Label keeps whatever is not named, so what the standard no longer has is switched off by name.
+        # A label is not moved to another parent here.
+        $p.Remove('Name'); $p.Remove('ParentId')
+        $p.Identity = $l.name
+        foreach ($off in 'ApplyContentMarkingFooterEnabled', 'ApplyContentMarkingHeaderEnabled', 'ApplyWaterMarkingEnabled',
+                         'EncryptionEnabled', 'SiteAndGroupProtectionEnabled') {
+            if (-not $p.ContainsKey($off)) { $p[$off] = $false }
+        }
+        if ($l.container) {
+            foreach ($off in 'SiteAndGroupProtectionAllowFullAccess', 'SiteAndGroupProtectionAllowLimitedAccess', 'SiteAndGroupProtectionBlockAccess') {
+                if (-not $p.ContainsKey($off)) { $p[$off] = $false }
+            }
+        }
+        Invoke-Step 'Set-Label' $p
+    } else {
+        Invoke-Step 'New-Label' $p
+    }
 }
 
 # ---------------------------------------------------------------- 2. publishing: one policy, one group, only when asked
@@ -145,7 +184,20 @@ if ($Publish -ne 'None') {
         Settings         = $settings
         AdvancedSettings = $advanced
     }
-    Invoke-Step 'New-LabelPolicy' $p
+    $current = (Get-Existing 'Get-LabelPolicy')[$pol.name]
+    if (-not $current) {
+        Invoke-Step 'New-LabelPolicy' $p
+    } elseif (-not $UpdateExisting) {
+        Write-Host "EXISTS  $($pol.name). Nothing changed. Add -UpdateExisting to bring it in line with the standard."
+    } else {
+        $u = @{ Identity = $pol.name; Settings = $settings; AdvancedSettings = $advanced }
+        $have = @($current.Labels | ForEach-Object { [string]$_ })
+        # The policy may list its labels by name or by GUID.
+        $add = @($labelNames | Where-Object { $have -notcontains $_ -and $have -notcontains [string]$existing[$_].Guid })
+        if ($add) { $u.AddLabels = $add }
+        Invoke-Step 'Set-LabelPolicy' $u
+        Write-Host "The policy keeps the groups it has. $PolicyGroup was not added."
+    }
     Write-Host 'Add the policy help link (the standard helpUrl) in the portal. Labels reach clients within 24 hours.'
 }
 
@@ -154,6 +206,8 @@ if ($AutoLabel) {
     Write-Host '== Auto-labeling'
     $mode = 'TestWithoutNotifications'
     if ($EnforceAutoLabel) { $mode = 'Enable' }
+    $livePolicies = Get-Existing 'Get-AutoSensitivityLabelPolicy'
+    $liveRules = Get-Existing 'Get-AutoSensitivityLabelRule'
     $workloads = @{ Exchange = 'Exchange'; SharePoint = 'SharePoint'; OneDrive = 'OneDriveForBusiness' }
     foreach ($a in $std.autoLabeling) {
         $sit = $std.sensitiveInfoTypes | Where-Object { $_.id -eq $a.sit }
@@ -165,7 +219,16 @@ if ($AutoLabel) {
         if ($a.locations -contains 'Exchange')   { $p.ExchangeLocation = 'All' }
         if ($a.locations -contains 'SharePoint') { $p.SharePointLocation = 'All' }
         if ($a.locations -contains 'OneDrive')   { $p.OneDriveLocation = 'All' }
-        Invoke-Step 'New-AutoSensitivityLabelPolicy' $p
+        $current = $livePolicies[$a.name]
+        if (-not $current) {
+            Invoke-Step 'New-AutoSensitivityLabelPolicy' $p
+        } else {
+            $u = @{ Identity = $a.name }
+            # Only ever from simulation to on. Without -EnforceAutoLabel a live policy is left as it is.
+            if ($EnforceAutoLabel -and [string]$current.Mode -ne 'Enable') { $u.Mode = 'Enable' }
+            if ($UpdateExisting) { $u.ApplySensitivityLabel = $a.label }
+            if ($u.Count -gt 1) { Invoke-Step 'Set-AutoSensitivityLabelPolicy' $u } else { Write-Host "EXISTS  $($a.name)" }
+        }
         foreach ($loc in $a.locations) {
             $r = @{
                 Name     = "$($a.id) $loc"
@@ -173,7 +236,14 @@ if ($AutoLabel) {
                 Workload = $workloads[$loc]
                 ContentContainsSensitiveInformation = @{ name = $sit.name; mincount = [string]$a.minCount; minconfidence = [string]$a.minConfidence }
             }
-            Invoke-Step 'New-AutoSensitivityLabelRule' $r
+            if (-not $liveRules.ContainsKey($r.Name)) {
+                Invoke-Step 'New-AutoSensitivityLabelRule' $r
+            } elseif ($UpdateExisting) {
+                Invoke-Step 'Set-AutoSensitivityLabelRule' @{
+                    Identity = $r.Name; Workload = $r.Workload
+                    ContentContainsSensitiveInformation = $r.ContentContainsSensitiveInformation
+                }
+            } else { Write-Host "EXISTS  $($r.Name)" }
         }
     }
 }

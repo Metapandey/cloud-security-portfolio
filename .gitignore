@@ -8,3 +8,6 @@ ci.auto.tfvars
 backend_override.tf
 terraform.tfvars
 __pycache__/
+baseline-undo-*.json
+applied.json
+params.json

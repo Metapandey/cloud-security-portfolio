@@ -222,7 +222,7 @@ Then run a drill with `runbooks/failover.md` and fill in `runbooks/dr-test-repor
 | DNS failover with a 60 second TTL | Clients move quickly, and Route 53 can switch on its own or be forced. |
 | Health check is not the only trigger | A failed check can be a network blip. A person confirms before the database is promoted. |
 | No internet route and no SSH | Servers are reached through Session Manager and talk only to the VPC and the primary over the VPN. |
-| Master password in Secrets Manager | No password in code or Terraform state. |
+| Master password in Secrets Manager | No password in code or Terraform state. The app servers may read that one secret, through a private endpoint. For production, create a database user with only the rights the app needs and pass its secret as `app_db_secret_arn`. |
 | Standalone security group rule resources | Inline and standalone rules together make Terraform overwrite rules. |
 | Sequence fix in the runbook | Logical replication copies rows but not sequence values, so new rows could reuse old ids. |
 

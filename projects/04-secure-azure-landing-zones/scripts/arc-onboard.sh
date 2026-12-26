@@ -17,9 +17,17 @@ if ! command -v azcmagent >/dev/null 2>&1; then
   exit 1
 fi
 
+# Every user on the server can read the arguments of a running command, so the secret goes to
+# azcmagent in a file only this user can read. The file is removed on exit, also after an error.
+umask 077
+config=$(mktemp)
+trap 'rm -f "$config"' EXIT
+secret=${ARC_SP_SECRET//\\/\\\\}
+secret=${secret//\"/\\\"}
+printf '{"service-principal-id": "%s", "service-principal-secret": "%s"}\n' "$ARC_SP_ID" "$secret" > "$config"
+
 azcmagent connect \
-  --service-principal-id "$ARC_SP_ID" \
-  --service-principal-secret "$ARC_SP_SECRET" \
+  --config "$config" \
   --tenant-id "$ARC_TENANT_ID" \
   --subscription-id "$ARC_SUBSCRIPTION_ID" \
   --resource-group "$RESOURCE_GROUP" \

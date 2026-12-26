@@ -31,6 +31,11 @@ def split_roles(text):
     return [part.strip() for part in (text or "").split(";") if part.strip()]
 
 
+def unread(dc):
+    """Facts Get-DcInventory.ps1 could not read from this DC. Inventories without the column count as complete."""
+    return split_roles(dc.get("collect_errors"))
+
+
 def yes(value):
     return str(value).strip().lower() in ("yes", "true", "1", "y")
 

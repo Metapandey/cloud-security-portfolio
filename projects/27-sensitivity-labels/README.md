@@ -137,6 +137,7 @@ Production values are the default, and nothing is written until you ask. The bui
 ```powershell
 ./scripts/publish-labels.ps1 -OrgDomain contoso-lab.example -PartnerDomain fabrikam-lab.example                              # preview the labels
 ./scripts/publish-labels.ps1 -OrgDomain contoso-lab.example -PartnerDomain fabrikam-lab.example -Apply                       # create them, unpublished
+./scripts/publish-labels.ps1 -OrgDomain contoso-lab.example -PartnerDomain fabrikam-lab.example -UpdateExisting              # preview changes to labels that exist
 ./scripts/publish-labels.ps1 -Publish Pilot -PolicyGroup labels-lab@contoso-lab.example -Apply                        # publish to a lab group
 ./scripts/publish-labels.ps1 -AutoLabel -Apply                                                                # auto-labeling in simulation
 ./scripts/publish-labels.ps1 -TenantControls PRO-06,OPS-01 -Apply                                             # two tenant settings
@@ -393,7 +394,7 @@ On a real tenant, the scheme is working when each evidence line matches the Purv
 | `data/label-test-cases.sample.json` | 31 test cases with steps and expected results |
 | `queries/Q-01` to `Q-04` | Lowered or removed labels, adoption per day, repeat downgraders, label and policy changes |
 | `scripts/export-label-config.ps1` | Read-only collector. Not run |
-| `scripts/publish-labels.ps1` | Preview-first build, publish and auto-labeling script. Not run |
+| `scripts/publish-labels.ps1` | Preview-first build, update, publish and auto-labeling script. Not run against a tenant |
 | `scripts/check_labels.py` | Scores an export and applies the exception register |
 | `scripts/label_tests.py` | Runs the test cases against the standard and writes the lab sheet |
 | `scripts/validate_labels.py` | Keeps the standard, scripts, queries, sample data, test cases and README in step |

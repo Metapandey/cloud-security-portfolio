@@ -24,6 +24,20 @@ resource "aws_iam_role_policy_attachment" "ssm" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }
 
+# The app reads its database login at start up. Only this one secret, and only read.
+data "aws_iam_policy_document" "app_db_secret" {
+  statement {
+    actions   = ["secretsmanager:GetSecretValue", "secretsmanager:DescribeSecret"]
+    resources = [coalesce(var.app_db_secret_arn, aws_db_instance.dr.master_user_secret[0].secret_arn)]
+  }
+}
+
+resource "aws_iam_role_policy" "app_db_secret" {
+  name   = "read-db-secret"
+  role   = aws_iam_role.app.id
+  policy = data.aws_iam_policy_document.app_db_secret.json
+}
+
 resource "aws_iam_instance_profile" "app" {
   name = "profile-${local.name}-app"
   role = aws_iam_role.app.name
