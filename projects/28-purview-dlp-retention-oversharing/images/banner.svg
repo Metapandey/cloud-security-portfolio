@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-labelledby="t d" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+<title id="t">Project 28: Purview DLP, retention and oversharing reduction</title>
+<desc id="d">DLP that starts in test mode and reaches enforcement ring by ring, retention with named reviewers, a ranked list of overshared sites and a repeatable guest access investigation</desc>
+
+<defs>
+  <linearGradient id="bgb28" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1120"/><stop offset="1" stop-color="#122340"/></linearGradient>
+  <linearGradient id="acb28" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+  <radialGradient id="glowb28" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#34d399" stop-opacity="0.35"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient>
+  <pattern id="gridb28" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/></pattern>
+</defs>
+<rect width="1280" height="380" rx="22" fill="url(#bgb28)"/>
+<rect width="1280" height="380" rx="22" fill="url(#gridb28)"/>
+<circle cx="1110" cy="90" r="260" fill="url(#glowb28)"/>
+<rect x="0" y="0" width="1280" height="6" fill="url(#acb28)"/>
+<text x="64" y="66" font-size="16" font-weight="700" letter-spacing="2.5" fill="#34d399">PROJECT 28 OF 52   ·   MICROSOFT 365</text>
+<text x="62" y="128" font-size="44" font-weight="700" fill="#f2f6fc">Purview DLP, retention</text>
+<text x="62" y="180" font-size="44" font-weight="700" fill="#f2f6fc">and oversharing reduction</text>
+<text x="64" y="236" font-size="22" fill="#a9b7cf">DLP that starts in test mode and reaches enforcement ring by</text>
+<text x="64" y="267" font-size="22" fill="#a9b7cf">ring, retention with named reviewers, a ranked list of</text>
+<text x="64" y="298" font-size="22" fill="#a9b7cf">overshared sites and a repeatable guest access investigation</text>
+<rect x="64" y="304" width="186" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#34d399" stroke-opacity="0.55"/><text x="157" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Microsoft Purview</text>
+<rect x="260" y="304" width="58" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#34d399" stroke-opacity="0.55"/><text x="289" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">DLP</text>
+<rect x="328" y="304" width="113" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#34d399" stroke-opacity="0.55"/><text x="384" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Retention</text>
+<rect x="450" y="304" width="122" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#34d399" stroke-opacity="0.55"/><text x="511" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">eDiscovery</text>
+<rect x="582" y="304" width="122" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#34d399" stroke-opacity="0.55"/><text x="643" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">PowerShell</text>
+<rect x="714" y="304" width="85" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#34d399" stroke-opacity="0.55"/><text x="756" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Python</text>
+<rect x="950" y="42" width="270" height="296" rx="18" fill="#000000" fill-opacity="0.28" stroke="#24395e"/>
+<text x="972" y="128" font-size="92" font-weight="800" fill="url(#acb28)">28</text>
+<text x="974" y="176" font-size="28" font-weight="700" fill="#f2f6fc">8</text><text x="1026" y="174" font-size="18" fill="#a9b7cf">scripts</text>
+<text x="974" y="210" font-size="28" font-weight="700" fill="#f2f6fc">9</text><text x="1026" y="208" font-size="18" fill="#a9b7cf">queries and policies</text>
+<text x="974" y="244" font-size="28" font-weight="700" fill="#f2f6fc">14</text><text x="1026" y="242" font-size="18" fill="#a9b7cf">runbooks and docs</text>
+<text x="974" y="320" font-size="15" fill="#6b7c99">38 files, synthetic data only</text>
+</svg>

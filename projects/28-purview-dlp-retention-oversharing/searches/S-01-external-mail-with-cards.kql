@@ -1,0 +1,5 @@
+// S-01 Content search (Microsoft Purview eDiscovery, KQL query for a search condition). Not a Log Analytics query.
+// Mail sent to an outside domain that holds a payment card number, in a date window. Replace the domain and dates.
+// Not run in a tenant. The property names (kind, sent, participants, sensitivetype) are the documented search
+// properties. Check that the sensitive type name matches the one in your tenant before you rely on the result.
+kind:email AND sent>=2026-10-01 AND sent<=2026-10-31 AND participants:"@fabrikam-lab.example" AND sensitivetype:"Credit Card Number"

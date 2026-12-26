@@ -1,0 +1,5 @@
+exception_id,control_id,scope,reason,compensating_control,owner,approved_by,approved_on,expires_on,ticket
+EX-001,DLP-08,Customer PII policy for the contact centre group,Scripts used by the contact centre send account numbers to a partner and need rework before the policy covers everyone,"The group is covered, the audit log is searched weekly for matches outside it and the rework is planned",Contact Centre Operations,Head of IT (example),2026-10-01,2027-03-30,CHG-3110
+EX-002,SHR-02,Campaign sites in the marketing area,Campaign pages link to files with company-wide links until the asset library moves,Only the marketing area is affected and the sites hold no labelled files,Marketing Operations,Head of IT (example),2026-04-05,2026-09-30,CHG-2987
+EX-003,RET-06,Chat export retention,A short deletion window was asked for the chat export library,The window was set to 365 days,Compliance Operations,Head of IT (example),2026-09-01,2027-02-01,CHG-3042
+EX-004,SHR-04,Supplier guests,Supplier guests need access for a long project,Reviewed by the project lead,,Head of IT (example),2026-11-01,2027-02-01,CHG-3150

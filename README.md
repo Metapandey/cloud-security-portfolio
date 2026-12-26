@@ -79,6 +79,7 @@ Set up, stack list and design decisions: [docs/terraform-workflow.md](docs/terra
 | Find out how safe the identity setup really is: score Conditional Access, MFA, admin roles, reviews and guests with evidence, and get a ranked list of fixes | [25](projects/25-identity-posture-assessment) |
 | Set one security baseline for mail, sharing, Teams and audit logging across a Microsoft 365 tenant, roll it out without breaking users, and keep every exception owned and time-limited | [26](projects/26-m365-security-baseline) |
 | Give the tenant one small scale of sensitivity labels that people can choose from, publish it ring by ring, test it before users see it, and keep every exception owned and time-limited | [27](projects/27-sensitivity-labels) |
+| Stop card numbers, customer records and patient details leaving by mail, chat or shared links, set how long mail and chat are kept, and rank the sites that more people can reach than should | [28](projects/28-purview-dlp-retention-oversharing) |
 
 New projects are added to this table as they are published.
 
@@ -137,8 +138,8 @@ Status: done = published in this repo, next = in progress, todo = not started, l
 |---|---|---|
 | 26 | [Microsoft 365 security baseline](projects/26-m365-security-baseline) | done |
 | 27 | [Classification and sensitivity labels](projects/27-sensitivity-labels) | done |
-| 28 | Purview DLP, retention and oversharing reduction | next |
-| 29 | Copilot data security and oversharing reduction | todo |
+| 28 | [Purview DLP, retention and oversharing reduction](projects/28-purview-dlp-retention-oversharing) | done |
+| 29 | Copilot data security and oversharing reduction | next |
 | 30 | HIPAA-aligned Copilot rollout | todo |
 | 31 | Tenant and mail migration | todo |
 | 32 | Intune and endpoint management | todo |

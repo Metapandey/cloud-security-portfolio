@@ -1,0 +1,21 @@
+// Q-01 DLP rule matches per policy, rule and day for the last 30 days, with how many users and how many were blocked.
+// Evidence for DLP-02 (read the matches before you leave test mode), DLP-03, DLP-04 and DLP-07.
+// Not run against a workspace. Table: CloudAppEvents (Microsoft Defender XDR advanced hunting, or Microsoft Sentinel
+// when the Defender XDR connector sends it). The time column is Timestamp in advanced hunting and TimeGenerated in
+// Sentinel. The ActionType values and the PolicyDetails property names come from the unified audit log schema for
+// DLP events. Check them against a match you create yourself in a lab, because they differ by workload.
+CloudAppEvents
+| where Timestamp > ago(30d)
+| where ActionType in ("DlpRuleMatch", "DLPRuleMatch", "DlpRuleUndo")
+| extend Raw = parse_json(RawEventData)
+| mv-expand Policy = Raw.PolicyDetails
+| mv-expand Rule = Policy.Rules
+| extend PolicyName = tostring(Policy.PolicyName),
+         RuleName = tostring(Rule.RuleName),
+         Actions = tostring(Rule.Actions),
+         Workload = tostring(Raw.Workload)
+| summarize Matches = count(),
+            Users = dcount(AccountObjectId),
+            Blocked = countif(Actions has "BlockAccess" or Actions has "Block")
+            by Day = bin(Timestamp, 1d), PolicyName, RuleName, Workload
+| order by Day desc, Matches desc

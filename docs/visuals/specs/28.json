@@ -1,0 +1,46 @@
+{
+  "id": "28",
+  "folder": "28-purview-dlp-retention-oversharing",
+  "title": "Purview DLP, retention and oversharing reduction",
+  "tagline": "DLP that starts in test mode and reaches enforcement ring by ring, retention with named reviewers, a ranked list of overshared sites and a repeatable guest access investigation",
+  "tools": [
+    "Microsoft Purview",
+    "DLP",
+    "Retention",
+    "eDiscovery",
+    "PowerShell",
+    "Python"
+  ],
+  "steps": [
+    {
+      "title": "Find the sensitive data",
+      "summary": "Types, Content Explorer, a site inventory",
+      "body": "Agree the data types, test the custom types in a lab and use Content Explorer to see where the hits are. Build the sharing inventory and rank it. Follow `runbooks/01-find-the-sensitive-data.md`.\n\n```bash\npython3 scripts/oversharing_report.py config/dlp-standard.json sharing-inventory.csv --top 15\n```\n\n**Done when:** the types are tested in the lab, the sites with the most hits are known and the inventory file is built for the real tenant."
+    },
+    {
+      "title": "Build and simulate",
+      "summary": "Test mode, lab cases, read the matches",
+      "body": "Run the model, write the lab sheet, create the policies in test mode and run every case with a test user. Follow `runbooks/02-build-and-simulate.md`.\n\n```bash\npython3 scripts/dlp_tests.py config/dlp-standard.json data/dlp-test-cases.sample.json\npython3 scripts/dlp_tests.py config/dlp-standard.json data/dlp-test-cases.sample.json --sheet templates/lab-test-sheet.md\n```\n\n```powershell\n./scripts/publish-dlp.ps1 -Policies DLP-P1,DLP-P2,DLP-P3 -AlertAddress soc@contoso-lab.example          # preview\n./scripts/publish-dlp.ps1 -Policies DLP-P1,DLP-P2,DLP-P3 -AlertAddress soc@contoso-lab.example -Apply   # test mode\n```\n\n**Done when:** every lab case passes or has a known gap note with an owner, and two weeks of matches in test mode were read and tuned."
+    },
+    {
+      "title": "Enforce ring by ring",
+      "summary": "Pilot group, then everyone, one policy a week",
+      "body": "Send the user notice, switch one policy to enforce for the pilot group, watch for a week, then widen. Patient data and top labels go first. Follow `runbooks/03-enforce-by-ring.md`.\n\n```powershell\n./scripts/publish-dlp.ps1 -Policies DLP-P3 -PilotGroup dlp-lab@contoso-lab.example -AlertAddress soc@contoso-lab.example -Enforce -Apply\n```\n\n**Done when:** every policy is in Enable mode for all users, or has an active exception with an owner and a date."
+    },
+    {
+      "title": "Reduce oversharing",
+      "summary": "Critical sites first, then the tenant defaults",
+      "body": "Send each owner the first action from the report, work the Critical and High tiers, then set the tenant defaults so the problem does not grow back. Follow `runbooks/04-reduce-oversharing.md`.\n\n```powershell\n./scripts/publish-dlp.ps1 -TenantControls SHR-02,SHR-03,SHR-04 -Apply\n./scripts/publish-dlp.ps1 -TenantControls SHR-01 -Apply     # existing Anyone links stop working\n```\n\n**Done when:** no Critical site is open, every High site has an owner and a date, and the tenant defaults are set."
+    },
+    {
+      "title": "Investigate sharing",
+      "summary": "Guests, links, searches and a case note",
+      "body": "Open a case note, run the guest and link queries, search for what was shared, check what DLP saw and decide the action. Follow `runbooks/05-investigate-sharing.md`.\n\n```text\nqueries/Q-04-guest-invites-and-external-shares.kql\nsearches/S-02-site-files-with-customer-accounts.kql\n```\n\n**Done when:** the question is answered with saved evidence, every action has an owner and a date, and the case is closed or on the review list."
+    },
+    {
+      "title": "Review monthly",
+      "summary": "Score, sites, overrides and exceptions",
+      "body": "Collect the tenant, check it, rebuild the inventory, run the five queries and re-run the test cases. Record exceptions with an owner and an end date. Follow `runbooks/06-exceptions-and-monthly-review.md`.\n\n```powershell\n./scripts/export-dlp-config.ps1 -TenantName contoso -OutFile dlp-export.json\n```\n\n**Done when:** every regression has an owner and an outcome, and the report is stored."
+    }
+  ]
+}

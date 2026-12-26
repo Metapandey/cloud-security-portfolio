@@ -1,0 +1,4 @@
+// S-03 Content search for Teams messages that carry a patient reference number, in a date window.
+// Use it for the review after a DLP block in a guest chat. Replace the dates.
+// Not run in a tenant. kind:im covers Teams chat and channel messages. Run it against a test team first.
+kind:im AND "PAT-" AND sent>=2026-10-01 AND sent<=2026-10-31

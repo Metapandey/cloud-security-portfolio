@@ -1,0 +1,14 @@
+// Q-03 Anyone links created in the last 30 days, by site and by creator.
+// Evidence for SHR-01 and SHR-02. Run it before you turn Anyone links off, to see who will notice.
+// Not run against a workspace. Table: OfficeActivity (Microsoft Sentinel, Office 365 connector). The operation
+// name AnonymousLinkCreated comes from the SharePoint audit schema. Check it against a link you create in a lab.
+OfficeActivity
+| where TimeGenerated > ago(30d)
+| where OfficeWorkload in ("SharePoint", "OneDrive")
+| where Operation in ("AnonymousLinkCreated", "AnonymousLinkUsed")
+| summarize Created = countif(Operation == "AnonymousLinkCreated"),
+            Used = countif(Operation == "AnonymousLinkUsed"),
+            Creators = dcount(UserId),
+            LastSeen = max(TimeGenerated)
+            by Site_Url
+| order by Created desc

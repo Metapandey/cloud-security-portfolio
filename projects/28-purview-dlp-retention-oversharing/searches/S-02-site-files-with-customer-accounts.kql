@@ -1,0 +1,5 @@
+// S-02 Content search for files on one site that hold customer account numbers, changed in a date window.
+// Use it to scope a cleanup or an incident. Replace the site path and dates.
+// Not run in a tenant. The path and lastmodifiedtime properties are documented search properties. The text
+// match depends on the number format, so test it first on a file you created.
+path:"https://contoso.example/sites/customer-onboarding-2024*" AND "CUS-ACCT-" AND lastmodifiedtime>=2026-10-01

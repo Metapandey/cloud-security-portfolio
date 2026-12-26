@@ -1,0 +1,278 @@
+{
+  "tenant": {
+    "name": "Contoso (synthetic)",
+    "id": "00000000-0000-0000-0000-000000000000",
+    "collected": "2026-12-14T09:00:00Z"
+  },
+  "tenantSettings": {
+    "auditLogIngestion": true,
+    "sharePointSharingCapability": "ExternalUserAndGuestSharing",
+    "anyoneLinkExpireDays": 0,
+    "defaultSharingLinkType": "Internal",
+    "showEveryoneExceptExternalUsersClaim": false,
+    "externalUserExpirationRequired": true,
+    "externalUserExpireInDays": 180,
+    "sharingDomainRestrictionMode": "AllowList"
+  },
+  "dlpPolicies": [
+    {
+      "name": "Contoso-DLP-Payment-Cards",
+      "mode": "Enable",
+      "modeSince": "2026-11-02",
+      "locations": [
+        "Exchange",
+        "SharePoint",
+        "OneDrive",
+        "Teams"
+      ],
+      "scope": {
+        "type": "All"
+      },
+      "helpUrl": "https://intranet.contoso.example/data-protection",
+      "rules": [
+        {
+          "name": "Cards to outsiders, block with override",
+          "minCount": 1,
+          "maxCount": 9,
+          "minConfidence": 85,
+          "audience": "external",
+          "action": "block_override",
+          "notifyUser": true,
+          "overrideRequiresJustification": true,
+          "alert": true,
+          "severity": "Medium",
+          "sit": "Payment card number"
+        },
+        {
+          "name": "Ten or more cards to outsiders, block",
+          "minCount": 10,
+          "minConfidence": 85,
+          "audience": "external",
+          "action": "block",
+          "notifyUser": true,
+          "overrideRequiresJustification": false,
+          "alert": true,
+          "severity": "High",
+          "sit": "Payment card number"
+        },
+        {
+          "name": "Cards inside the company, tip only",
+          "minCount": 1,
+          "minConfidence": 85,
+          "audience": "internal",
+          "action": "tip",
+          "notifyUser": true,
+          "overrideRequiresJustification": false,
+          "alert": false,
+          "severity": "Low",
+          "sit": "Payment card number"
+        }
+      ]
+    },
+    {
+      "name": "Contoso-DLP-Customer-PII",
+      "mode": "Enable",
+      "modeSince": "2026-11-02",
+      "locations": [
+        "Exchange",
+        "SharePoint"
+      ],
+      "scope": {
+        "type": "Group",
+        "groups": [
+          "SG-Contact-Centre"
+        ]
+      },
+      "helpUrl": "https://intranet.contoso.example/data-protection",
+      "rules": [
+        {
+          "name": "Three or more customer accounts to outsiders",
+          "minCount": 3,
+          "minConfidence": 65,
+          "audience": "external",
+          "action": "block_override",
+          "notifyUser": true,
+          "overrideRequiresJustification": true,
+          "alert": true,
+          "severity": "Medium",
+          "sit": "Contoso customer account number"
+        },
+        {
+          "name": "National ID to outsiders",
+          "minCount": 1,
+          "minConfidence": 85,
+          "audience": "external",
+          "action": "block_override",
+          "notifyUser": true,
+          "overrideRequiresJustification": true,
+          "alert": true,
+          "severity": "High",
+          "sit": "Contoso national ID number"
+        }
+      ]
+    },
+    {
+      "name": "Contoso-DLP-Patient-Information",
+      "mode": "TestWithNotifications",
+      "modeSince": "2026-09-15",
+      "locations": [
+        "Exchange",
+        "SharePoint",
+        "OneDrive",
+        "Teams"
+      ],
+      "scope": {
+        "type": "All"
+      },
+      "helpUrl": "https://intranet.contoso.example/data-protection",
+      "rules": [
+        {
+          "name": "Patient reference to outsiders, block",
+          "minCount": 1,
+          "minConfidence": 75,
+          "audience": "external",
+          "action": "block",
+          "notifyUser": true,
+          "overrideRequiresJustification": false,
+          "alert": true,
+          "severity": "High",
+          "sit": "Contoso patient reference number"
+        },
+        {
+          "name": "Patient reference inside the company, tip only",
+          "minCount": 1,
+          "minConfidence": 75,
+          "audience": "internal",
+          "action": "tip",
+          "notifyUser": true,
+          "overrideRequiresJustification": false,
+          "alert": false,
+          "severity": "Low",
+          "sit": "Contoso patient reference number"
+        }
+      ]
+    },
+    {
+      "name": "Contoso-DLP-Labelled-Content",
+      "mode": "Enable",
+      "modeSince": "2026-11-02",
+      "locations": [
+        "Exchange",
+        "SharePoint",
+        "OneDrive",
+        "Teams"
+      ],
+      "scope": {
+        "type": "All"
+      },
+      "helpUrl": "",
+      "rules": [
+        {
+          "name": "Highly Confidential to outsiders, block",
+          "label": "HighlyConfidential-AllEmployees",
+          "audience": "external",
+          "action": "block",
+          "notifyUser": true,
+          "overrideRequiresJustification": false,
+          "alert": true,
+          "severity": "High"
+        },
+        {
+          "name": "Named Recipients to outsiders, block",
+          "label": "HighlyConfidential-NamedRecipients",
+          "audience": "external",
+          "action": "block",
+          "notifyUser": true,
+          "overrideRequiresJustification": false,
+          "alert": true,
+          "severity": "High"
+        }
+      ]
+    }
+  ],
+  "retentionPolicies": [
+    {
+      "name": "Contoso-Retention-Teams-Messages",
+      "locations": [
+        "TeamsChat"
+      ],
+      "durationDays": 730,
+      "action": "Delete"
+    },
+    {
+      "name": "Contoso-Retention-Mailboxes",
+      "locations": [
+        "Exchange"
+      ],
+      "durationDays": 2555,
+      "action": "KeepAndDelete"
+    },
+    {
+      "name": "Contoso-Retention-Documents",
+      "locations": [
+        "SharePoint",
+        "OneDrive"
+      ],
+      "durationDays": 1095,
+      "action": "Keep"
+    }
+  ],
+  "retentionLabels": [
+    {
+      "name": "Contract-Record",
+      "durationDays": 2555,
+      "action": "KeepAndDelete",
+      "record": true,
+      "dispositionReview": true,
+      "published": true
+    },
+    {
+      "name": "Finance-Record",
+      "durationDays": 2555,
+      "action": "KeepAndDelete",
+      "record": true,
+      "dispositionReview": false,
+      "published": true
+    },
+    {
+      "name": "Patient-Record",
+      "durationDays": 3650,
+      "action": "KeepAndDelete",
+      "record": true,
+      "dispositionReview": true,
+      "published": false
+    },
+    {
+      "name": "Short-Lived",
+      "durationDays": 365,
+      "action": "Delete",
+      "record": false,
+      "dispositionReview": false,
+      "published": true
+    }
+  ],
+  "cases": [
+    {
+      "name": "Case 2026 supplier dispute",
+      "status": "Active",
+      "createdOn": "2026-09-01",
+      "lastReviewed": "2026-11-20"
+    },
+    {
+      "name": "Case 2025 HR inquiry",
+      "status": "Active",
+      "createdOn": "2025-08-12",
+      "lastReviewed": null
+    }
+  ],
+  "roleGroups": [
+    {
+      "name": "Content Explorer Content Viewer",
+      "members": 3
+    },
+    {
+      "name": "eDiscovery Manager",
+      "members": 9
+    }
+  ]
+}

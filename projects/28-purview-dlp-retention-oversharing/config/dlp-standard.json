@@ -1,0 +1,1114 @@
+{
+  "version": "1.0",
+  "name": "Purview DLP, retention and oversharing standard (generic)",
+  "areas": {
+    "DLP": "Data loss prevention policies",
+    "RET": "Retention",
+    "SHR": "Sharing and oversharing",
+    "DSC": "Discovery and investigation",
+    "OPS": "Audit and operations"
+  },
+  "limits": {
+    "maxSimulationDays": 30,
+    "minConfidence": 75,
+    "maxTeamsRetentionDays": 730,
+    "minDeleteDays": 365,
+    "maxAnyoneLinkExpiryDays": 30,
+    "maxGuestExpiryDays": 90,
+    "maxCaseAgeDays": 365,
+    "maxCaseReviewDays": 180,
+    "maxContentViewers": 5,
+    "maxDiscoveryManagers": 5
+  },
+  "scoring": {
+    "severityWeight": {
+      "Critical": 5,
+      "High": 3,
+      "Medium": 2,
+      "Low": 1
+    },
+    "ratings": [
+      {
+        "min": 90,
+        "label": "Strong"
+      },
+      {
+        "min": 75,
+        "label": "Good"
+      },
+      {
+        "min": 55,
+        "label": "Fair"
+      },
+      {
+        "min": 0,
+        "label": "Weak"
+      }
+    ]
+  },
+  "exceptionPolicy": {
+    "maxDays": 180,
+    "warnDays": 30,
+    "blockedSeverities": [
+      "Critical"
+    ],
+    "requiredFields": [
+      "exception_id",
+      "control_id",
+      "scope",
+      "reason",
+      "compensating_control",
+      "owner",
+      "approved_by",
+      "approved_on",
+      "expires_on"
+    ]
+  },
+  "requiredSensitiveInfoTypes": [
+    "Payment card number",
+    "Contoso customer account number",
+    "Contoso national ID number",
+    "Contoso patient reference number"
+  ],
+  "mustBlockExternal": [
+    "Payment card number",
+    "Contoso patient reference number"
+  ],
+  "sensitiveInfoTypes": [
+    {
+      "id": "SIT-CARD",
+      "name": "Payment card number",
+      "kind": "PII",
+      "pattern": "\\b(?:\\d[ -]?){13,19}\\b",
+      "luhn": true,
+      "keywords": [
+        "card",
+        "visa",
+        "mastercard",
+        "expiry",
+        "cvv"
+      ]
+    },
+    {
+      "id": "SIT-CUSACCT",
+      "name": "Contoso customer account number",
+      "kind": "PII",
+      "pattern": "\\bCUS-ACCT-\\d{8}\\b",
+      "luhn": false,
+      "keywords": [
+        "account",
+        "customer",
+        "statement"
+      ]
+    },
+    {
+      "id": "SIT-NATID",
+      "name": "Contoso national ID number",
+      "kind": "PII",
+      "pattern": "\\bNID-\\d{9}\\b",
+      "luhn": false,
+      "keywords": [
+        "national",
+        "identity",
+        "passport",
+        "tax"
+      ]
+    },
+    {
+      "id": "SIT-PATIENT",
+      "name": "Contoso patient reference number",
+      "kind": "PHI",
+      "pattern": "\\bPAT-\\d{7}\\b",
+      "luhn": false,
+      "keywords": [
+        "patient",
+        "diagnosis",
+        "clinic",
+        "treatment"
+      ]
+    }
+  ],
+  "dlpPolicies": [
+    {
+      "id": "DLP-P1",
+      "name": "Contoso-DLP-Payment-Cards",
+      "locations": [
+        "Exchange",
+        "SharePoint",
+        "OneDrive",
+        "Teams"
+      ],
+      "mode": "Enable",
+      "scope": "All",
+      "helpUrl": "https://intranet.contoso.example/data-protection",
+      "rules": [
+        {
+          "id": "P1-R1",
+          "name": "Cards to outsiders, block with override",
+          "sit": "SIT-CARD",
+          "minCount": 1,
+          "maxCount": 9,
+          "minConfidence": 85,
+          "audience": "external",
+          "action": "block_override",
+          "notifyUser": true,
+          "overrideRequiresJustification": true,
+          "alert": true,
+          "severity": "Medium"
+        },
+        {
+          "id": "P1-R2",
+          "name": "Ten or more cards to outsiders, block",
+          "sit": "SIT-CARD",
+          "minCount": 10,
+          "minConfidence": 85,
+          "audience": "external",
+          "action": "block",
+          "notifyUser": true,
+          "overrideRequiresJustification": false,
+          "alert": true,
+          "severity": "High"
+        },
+        {
+          "id": "P1-R3",
+          "name": "Cards inside the company, tip only",
+          "sit": "SIT-CARD",
+          "minCount": 1,
+          "minConfidence": 85,
+          "audience": "internal",
+          "action": "tip",
+          "notifyUser": true,
+          "overrideRequiresJustification": false,
+          "alert": false,
+          "severity": "Low"
+        }
+      ]
+    },
+    {
+      "id": "DLP-P2",
+      "name": "Contoso-DLP-Customer-PII",
+      "locations": [
+        "Exchange",
+        "SharePoint",
+        "OneDrive",
+        "Teams"
+      ],
+      "mode": "Enable",
+      "scope": "All",
+      "helpUrl": "https://intranet.contoso.example/data-protection",
+      "rules": [
+        {
+          "id": "P2-R1",
+          "name": "Three or more customer accounts to outsiders",
+          "sit": "SIT-CUSACCT",
+          "minCount": 3,
+          "minConfidence": 75,
+          "audience": "external",
+          "action": "block_override",
+          "notifyUser": true,
+          "overrideRequiresJustification": true,
+          "alert": true,
+          "severity": "Medium"
+        },
+        {
+          "id": "P2-R2",
+          "name": "National ID to outsiders",
+          "sit": "SIT-NATID",
+          "minCount": 1,
+          "minConfidence": 85,
+          "audience": "external",
+          "action": "block_override",
+          "notifyUser": true,
+          "overrideRequiresJustification": true,
+          "alert": true,
+          "severity": "High"
+        }
+      ]
+    },
+    {
+      "id": "DLP-P3",
+      "name": "Contoso-DLP-Patient-Information",
+      "locations": [
+        "Exchange",
+        "SharePoint",
+        "OneDrive",
+        "Teams"
+      ],
+      "mode": "Enable",
+      "scope": "All",
+      "helpUrl": "https://intranet.contoso.example/data-protection",
+      "rules": [
+        {
+          "id": "P3-R1",
+          "name": "Patient reference to outsiders, block",
+          "sit": "SIT-PATIENT",
+          "minCount": 1,
+          "minConfidence": 75,
+          "audience": "external",
+          "action": "block",
+          "notifyUser": true,
+          "overrideRequiresJustification": false,
+          "alert": true,
+          "severity": "High"
+        },
+        {
+          "id": "P3-R2",
+          "name": "Patient reference inside the company, tip only",
+          "sit": "SIT-PATIENT",
+          "minCount": 1,
+          "minConfidence": 75,
+          "audience": "internal",
+          "action": "tip",
+          "notifyUser": true,
+          "overrideRequiresJustification": false,
+          "alert": false,
+          "severity": "Low"
+        }
+      ]
+    },
+    {
+      "id": "DLP-P4",
+      "name": "Contoso-DLP-Labelled-Content",
+      "locations": [
+        "Exchange",
+        "SharePoint",
+        "OneDrive",
+        "Teams"
+      ],
+      "mode": "Enable",
+      "scope": "All",
+      "helpUrl": "https://intranet.contoso.example/data-protection",
+      "rules": [
+        {
+          "id": "P4-R1",
+          "name": "Highly Confidential to outsiders, block",
+          "label": "HighlyConfidential-AllEmployees",
+          "audience": "external",
+          "action": "block",
+          "notifyUser": true,
+          "overrideRequiresJustification": false,
+          "alert": true,
+          "severity": "High"
+        },
+        {
+          "id": "P4-R2",
+          "name": "Named Recipients to outsiders, block",
+          "label": "HighlyConfidential-NamedRecipients",
+          "audience": "external",
+          "action": "block",
+          "notifyUser": true,
+          "overrideRequiresJustification": false,
+          "alert": true,
+          "severity": "High"
+        }
+      ]
+    }
+  ],
+  "retention": {
+    "policies": [
+      {
+        "id": "RP-01",
+        "name": "Contoso-Retention-Teams-Messages",
+        "locations": [
+          "TeamsChat",
+          "TeamsChannel"
+        ],
+        "durationDays": 730,
+        "action": "Delete"
+      },
+      {
+        "id": "RP-02",
+        "name": "Contoso-Retention-Mailboxes",
+        "locations": [
+          "Exchange"
+        ],
+        "durationDays": 2555,
+        "action": "KeepAndDelete"
+      },
+      {
+        "id": "RP-03",
+        "name": "Contoso-Retention-Documents",
+        "locations": [
+          "SharePoint",
+          "OneDrive"
+        ],
+        "durationDays": 1095,
+        "action": "Keep"
+      }
+    ],
+    "labels": [
+      {
+        "id": "RL-01",
+        "name": "Contract-Record",
+        "durationDays": 2555,
+        "action": "KeepAndDelete",
+        "record": true,
+        "dispositionReview": true,
+        "published": true
+      },
+      {
+        "id": "RL-02",
+        "name": "Finance-Record",
+        "durationDays": 2555,
+        "action": "KeepAndDelete",
+        "record": true,
+        "dispositionReview": true,
+        "published": true
+      },
+      {
+        "id": "RL-03",
+        "name": "Patient-Record",
+        "durationDays": 3650,
+        "action": "KeepAndDelete",
+        "record": true,
+        "dispositionReview": true,
+        "published": true
+      },
+      {
+        "id": "RL-04",
+        "name": "Short-Lived",
+        "durationDays": 365,
+        "action": "Delete",
+        "record": false,
+        "dispositionReview": false,
+        "published": true
+      }
+    ]
+  },
+  "oversharing": {
+    "weights": {
+      "anyoneLinks": 30,
+      "anyoneLinksWithSensitive": 10,
+      "everyoneGroup": 25,
+      "companyLinks": 10,
+      "guestsAny": 8,
+      "guestsMany": 12,
+      "sensitiveShareMax": 30,
+      "unlabelled": 8,
+      "noOwner": 10,
+      "stale": 5
+    },
+    "manyGuests": 10,
+    "staleDays": 180,
+    "sensitiveFullRatio": 0.25,
+    "sensitiveMinRatio": 0.05,
+    "openLabels": [
+      "Public"
+    ],
+    "cap": 100,
+    "tiers": [
+      {
+        "min": 70,
+        "label": "Critical"
+      },
+      {
+        "min": 50,
+        "label": "High"
+      },
+      {
+        "min": 30,
+        "label": "Medium"
+      },
+      {
+        "min": 0,
+        "label": "Low"
+      }
+    ],
+    "actions": {
+      "anyoneLinks": "Remove Anyone links and re-share to named people",
+      "everyoneGroup": "Replace Everyone except external users with a named group",
+      "companyLinks": "Turn company-wide links into specific-people links",
+      "guests": "Run a guest access review and remove idle guests",
+      "unlabelled": "Apply a sensitivity label to the site and its files",
+      "noOwner": "Name two site owners",
+      "stale": "Archive or delete the site after the owner confirms"
+    }
+  },
+  "controls": [
+    {
+      "id": "DLP-01",
+      "area": "DLP",
+      "title": "Every required type of sensitive data has a policy on Exchange, SharePoint, OneDrive and Teams",
+      "severity": "High",
+      "check": "dlp_01",
+      "expected": "Each type in requiredSensitiveInfoTypes appears in a rule of a policy that covers all four locations",
+      "why": "A policy that covers mail but not Teams leaves the easiest route for the same data open.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.12"
+        ],
+        "soc2": [
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(e)(1)"
+        ]
+      },
+      "fix": "publish-dlp.ps1 -Policies DLP-P1,DLP-P2,DLP-P3 -Apply",
+      "apply": "standard",
+      "effortDays": 1,
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": []
+    },
+    {
+      "id": "DLP-02",
+      "area": "DLP",
+      "title": "No policy stays in test mode for more than 30 days",
+      "severity": "High",
+      "check": "dlp_02",
+      "expected": "Every policy is in Enable mode, or has been in test mode for 30 days or fewer",
+      "why": "A policy that only audits protects nobody, and a forgotten test mode looks like coverage in a report.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.12"
+        ],
+        "soc2": [
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(e)(1)"
+        ]
+      },
+      "fix": "Set-DlpCompliancePolicy -Identity <policy> -Mode Enable (after reading the simulation matches)",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": [
+        "Q-01"
+      ]
+    },
+    {
+      "id": "DLP-03",
+      "area": "DLP",
+      "title": "Enforcing rules need a confidence of 75 or more",
+      "severity": "Medium",
+      "check": "dlp_03",
+      "expected": "Every enforcing rule that uses a sensitive information type has minConfidence of at least 75",
+      "why": "A low confidence rule blocks harmless mail, and users learn to ignore every block.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.12"
+        ],
+        "soc2": [
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(e)(1)"
+        ]
+      },
+      "fix": "Set-DlpComplianceRule -Identity <rule> -ContentContainsSensitiveInformation @{...minconfidence=75}",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": [
+        "Q-01"
+      ]
+    },
+    {
+      "id": "DLP-04",
+      "area": "DLP",
+      "title": "Cards and patient data are blocked or held for override when sent outside",
+      "severity": "High",
+      "check": "dlp_04",
+      "expected": "An enforcing rule with an external audience and a block or block with override action exists for each type in mustBlockExternal",
+      "why": "Audit-only rules for the two most damaging types give evidence after the loss, not before it.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.12",
+          "A.5.14"
+        ],
+        "soc2": [
+          "CC6.7",
+          "C1.1"
+        ],
+        "hipaa": [
+          "164.312(e)(1)"
+        ]
+      },
+      "fix": "publish-dlp.ps1 -Policies DLP-P1,DLP-P3 -Enforce -Apply",
+      "apply": "standard",
+      "effortDays": 1,
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": [
+        "Q-01"
+      ]
+    },
+    {
+      "id": "DLP-05",
+      "area": "DLP",
+      "title": "An override needs a written justification",
+      "severity": "Medium",
+      "check": "dlp_05",
+      "expected": "Every rule with the block_override action requires a justification",
+      "why": "A justification is evidence, and it slows down the careless override.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.14"
+        ],
+        "soc2": [
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(e)(1)"
+        ]
+      },
+      "fix": "Set-DlpComplianceRule -Identity <rule> -NotifyAllowOverride WithJustification",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "safe",
+      "owner": "Compliance",
+      "queries": [
+        "Q-02"
+      ]
+    },
+    {
+      "id": "DLP-06",
+      "area": "DLP",
+      "title": "Enforcing rules tell the user with a policy tip",
+      "severity": "Medium",
+      "check": "dlp_06",
+      "expected": "Every enforcing rule that blocks or tips has notifyUser on",
+      "why": "A silent block looks like a broken system and fills the help desk queue.",
+      "frameworks": {
+        "iso27001": [
+          "A.6.3"
+        ],
+        "soc2": [
+          "CC2.2"
+        ],
+        "hipaa": [
+          "164.308(a)(5)"
+        ]
+      },
+      "fix": "Set-DlpComplianceRule -Identity <rule> -NotifyUser Owner",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "safe",
+      "owner": "Compliance",
+      "queries": []
+    },
+    {
+      "id": "DLP-07",
+      "area": "DLP",
+      "title": "Enforcing rules that block raise an alert for the compliance team",
+      "severity": "Medium",
+      "check": "dlp_07",
+      "expected": "Every enforcing rule with the block or block_override action has alert on",
+      "why": "A block nobody reads is a missed incident. The alert is how a pattern of attempts gets noticed.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.25",
+          "A.8.16"
+        ],
+        "soc2": [
+          "CC7.2"
+        ],
+        "hipaa": [
+          "164.308(a)(6)"
+        ]
+      },
+      "fix": "Set-DlpComplianceRule -Identity <rule> -GenerateAlert <address> -ReportSeverityLevel Medium",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "safe",
+      "owner": "Security Operations",
+      "queries": [
+        "Q-01"
+      ]
+    },
+    {
+      "id": "DLP-08",
+      "area": "DLP",
+      "title": "Enforcing policies cover all users, not a pilot group",
+      "severity": "High",
+      "check": "dlp_08",
+      "expected": "Every policy in Enable mode has scope All",
+      "why": "A policy that stayed on its pilot group protects the pilot group.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.12"
+        ],
+        "soc2": [
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(e)(1)"
+        ]
+      },
+      "fix": "Set-DlpCompliancePolicy -Identity <policy> -ExchangeLocation All -SharePointLocation All -OneDriveLocation All -TeamsLocation All",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": []
+    },
+    {
+      "id": "RET-01",
+      "area": "RET",
+      "title": "Teams chats and channel messages have a retention policy of 730 days or less",
+      "severity": "High",
+      "check": "ret_01",
+      "expected": "A policy covers TeamsChat and TeamsChannel and deletes after at most 730 days",
+      "why": "Chat that is never deleted becomes a store of customer data that nobody classified. Chat that is deleted too early cannot be searched.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.10",
+          "A.5.33"
+        ],
+        "soc2": [
+          "C1.2"
+        ],
+        "hipaa": [
+          "164.316(b)(2)"
+        ]
+      },
+      "fix": "publish-dlp.ps1 -Retention -Apply",
+      "apply": "standard",
+      "effortDays": 1,
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": []
+    },
+    {
+      "id": "RET-02",
+      "area": "RET",
+      "title": "Mailboxes have a retention policy",
+      "severity": "High",
+      "check": "ret_02",
+      "expected": "A retention policy covers Exchange",
+      "why": "Without one, mail is kept or deleted by whatever each user does.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.33"
+        ],
+        "soc2": [
+          "C1.2"
+        ],
+        "hipaa": [
+          "164.316(b)(2)"
+        ]
+      },
+      "fix": "publish-dlp.ps1 -Retention -Apply",
+      "apply": "standard",
+      "effortDays": 1,
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": []
+    },
+    {
+      "id": "RET-03",
+      "area": "RET",
+      "title": "Every retention label has a period and an action",
+      "severity": "Medium",
+      "check": "ret_03",
+      "expected": "Each retention label has durationDays above 0 and an action of Keep, Delete or KeepAndDelete",
+      "why": "A label with no period is a label that means nothing to the people who apply it.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.33"
+        ],
+        "soc2": [
+          "C1.2"
+        ],
+        "hipaa": [
+          "164.316(b)(2)"
+        ]
+      },
+      "fix": "New-ComplianceTag -Name <label> -RetentionDuration <days> -RetentionAction KeepAndDelete",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "safe",
+      "owner": "Records Management",
+      "queries": []
+    },
+    {
+      "id": "RET-04",
+      "area": "RET",
+      "title": "Record labels that delete go through a disposition review",
+      "severity": "Medium",
+      "check": "ret_04",
+      "expected": "Every label with record on and a delete action has dispositionReview on",
+      "why": "Records should not disappear on a timer alone. A person confirms that nothing is on hold or still needed.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.33",
+          "A.8.10"
+        ],
+        "soc2": [
+          "C1.2"
+        ],
+        "hipaa": [
+          "164.316(b)(2)"
+        ]
+      },
+      "fix": "Set-ComplianceTag -Identity <label> -ReviewerEmail <reviewers>",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "staged",
+      "owner": "Records Management",
+      "queries": []
+    },
+    {
+      "id": "RET-05",
+      "area": "RET",
+      "title": "Every retention label is published or applied automatically",
+      "severity": "Medium",
+      "check": "ret_05",
+      "expected": "Each retention label has published on",
+      "why": "A label that nobody can pick protects nothing.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.33"
+        ],
+        "soc2": [
+          "C1.2"
+        ],
+        "hipaa": [
+          "164.316(b)(2)"
+        ]
+      },
+      "fix": "New-RetentionComplianceRule -Policy <policy> -PublishComplianceTag <label>",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "safe",
+      "owner": "Records Management",
+      "queries": []
+    },
+    {
+      "id": "RET-06",
+      "area": "RET",
+      "title": "Nothing is deleted sooner than 365 days",
+      "severity": "Medium",
+      "check": "ret_06",
+      "expected": "No retention policy or label with a delete action has durationDays below 365",
+      "why": "Short deletion windows destroy the evidence an investigation needs. A year is the floor the standard accepts.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.10",
+          "A.5.28"
+        ],
+        "soc2": [
+          "C1.2"
+        ],
+        "hipaa": [
+          "164.316(b)(2)"
+        ]
+      },
+      "fix": "Edit the period in the portal or with Set-RetentionComplianceRule",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": []
+    },
+    {
+      "id": "SHR-01",
+      "area": "SHR",
+      "title": "Anyone links are off, or expire within 30 days",
+      "severity": "High",
+      "check": "shr_01",
+      "expected": "SharePoint sharing is not set to Anyone, or anyoneLinkExpireDays is between 1 and 30",
+      "why": "An Anyone link works for whoever has it, with no sign-in. Forwarded once, it is out of your hands.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.14",
+          "A.8.3"
+        ],
+        "soc2": [
+          "CC6.1",
+          "CC6.6"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Set-SPOTenant -SharingCapability ExternalUserSharingOnly (or -RequireAnonymousLinksExpireInDays 30)",
+      "apply": "tenant",
+      "effortDays": 0.5,
+      "rollout": "staged",
+      "owner": "Collaboration",
+      "queries": [
+        "Q-03"
+      ]
+    },
+    {
+      "id": "SHR-02",
+      "area": "SHR",
+      "title": "The default sharing link goes to specific people",
+      "severity": "High",
+      "check": "shr_02",
+      "expected": "defaultSharingLinkType is Direct",
+      "why": "A default of company-wide links is how a file meant for one person ends up readable by everyone, and by every assistant that searches.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.15",
+          "A.8.3"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Set-SPOTenant -DefaultSharingLinkType Direct",
+      "apply": "tenant",
+      "effortDays": 0.5,
+      "rollout": "staged",
+      "owner": "Collaboration",
+      "queries": [
+        "Q-03"
+      ]
+    },
+    {
+      "id": "SHR-03",
+      "area": "SHR",
+      "title": "Everyone except external users is not offered in the people picker",
+      "severity": "High",
+      "check": "shr_03",
+      "expected": "showEveryoneExceptExternalUsersClaim is off",
+      "why": "That group is the quickest way to share with the whole company, and the commonest cause of oversharing.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.15",
+          "A.5.18"
+        ],
+        "soc2": [
+          "CC6.3"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Set-SPOTenant -ShowEveryoneExceptExternalUsersClaim $false",
+      "apply": "tenant",
+      "effortDays": 0.5,
+      "rollout": "staged",
+      "owner": "Collaboration",
+      "queries": []
+    },
+    {
+      "id": "SHR-04",
+      "area": "SHR",
+      "title": "Guest access expires within 90 days",
+      "severity": "Medium",
+      "check": "shr_04",
+      "expected": "externalUserExpirationRequired is on and externalUserExpireInDays is 90 or fewer",
+      "why": "Guests added for one project keep their access for years unless something ends it.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.18"
+        ],
+        "soc2": [
+          "CC6.2",
+          "CC6.3"
+        ],
+        "hipaa": [
+          "164.308(a)(3)"
+        ]
+      },
+      "fix": "Set-SPOTenant -ExternalUserExpirationRequired $true -ExternalUserExpireInDays 90",
+      "apply": "tenant",
+      "effortDays": 0.5,
+      "rollout": "staged",
+      "owner": "Collaboration",
+      "queries": [
+        "Q-04"
+      ]
+    },
+    {
+      "id": "SHR-05",
+      "area": "SHR",
+      "title": "External sharing is limited to a list of domains",
+      "severity": "Low",
+      "check": "shr_05",
+      "expected": "sharingDomainRestrictionMode is AllowList or BlockList",
+      "why": "Without a list, people can invite any address, personal mail included.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.14"
+        ],
+        "soc2": [
+          "CC6.6"
+        ],
+        "hipaa": [
+          "164.312(e)(1)"
+        ]
+      },
+      "fix": "Set-SPOTenant -SharingDomainRestrictionMode AllowList -SharingAllowedDomainList <domains>",
+      "apply": "tenant",
+      "effortDays": 0.5,
+      "rollout": "staged",
+      "owner": "Collaboration",
+      "queries": [
+        "Q-04"
+      ]
+    },
+    {
+      "id": "DSC-01",
+      "area": "DSC",
+      "title": "No eDiscovery case stays open for a year without a review",
+      "severity": "Medium",
+      "check": "dsc_01",
+      "expected": "Each active case is under 365 days old or was reviewed within 180 days",
+      "why": "A forgotten case keeps holds in place, and held content is exempt from deletion.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.28"
+        ],
+        "soc2": [
+          "CC7.4"
+        ],
+        "hipaa": [
+          "164.308(a)(6)"
+        ]
+      },
+      "fix": "Review the case in the Microsoft Purview portal, then close it or record the review",
+      "apply": "manual",
+      "effortDays": 0.5,
+      "rollout": "safe",
+      "owner": "Legal",
+      "queries": []
+    },
+    {
+      "id": "DSC-02",
+      "area": "DSC",
+      "title": "Few people can open Content Explorer",
+      "severity": "Medium",
+      "check": "dsc_02",
+      "expected": "The Content Explorer Content Viewer role group has 5 members or fewer",
+      "why": "Content Explorer shows the text of sensitive files. Keep the group small and named.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.15",
+          "A.8.3"
+        ],
+        "soc2": [
+          "CC6.3"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Remove members in the Microsoft Purview portal under Roles and scopes",
+      "apply": "manual",
+      "effortDays": 0.5,
+      "rollout": "safe",
+      "owner": "Compliance",
+      "queries": []
+    },
+    {
+      "id": "DSC-03",
+      "area": "DSC",
+      "title": "Few people can run eDiscovery searches",
+      "severity": "Medium",
+      "check": "dsc_03",
+      "expected": "The eDiscovery Manager role group has 5 members or fewer",
+      "why": "A search can read any mailbox and site. The group should be as small as the legal team.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.15",
+          "A.8.3"
+        ],
+        "soc2": [
+          "CC6.3"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Remove members in the Microsoft Purview portal under Roles and scopes",
+      "apply": "manual",
+      "effortDays": 0.5,
+      "rollout": "safe",
+      "owner": "Legal",
+      "queries": []
+    },
+    {
+      "id": "OPS-01",
+      "area": "OPS",
+      "title": "Unified audit log ingestion is on",
+      "severity": "Critical",
+      "check": "ops_01",
+      "expected": "auditLogIngestion is true",
+      "why": "Every investigation of sharing, guests or DLP overrides starts from the audit log. Without it there is nothing to search.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.15"
+        ],
+        "soc2": [
+          "CC7.2"
+        ],
+        "hipaa": [
+          "164.312(b)"
+        ]
+      },
+      "fix": "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true",
+      "apply": "tenant",
+      "effortDays": 0.5,
+      "rollout": "safe",
+      "owner": "Security Operations",
+      "queries": [
+        "Q-05"
+      ]
+    },
+    {
+      "id": "OPS-02",
+      "area": "OPS",
+      "title": "DLP alerts reach a Log Analytics workspace",
+      "severity": "Medium",
+      "check": "ops_02",
+      "expected": "dlpAlertsToWorkspace is true",
+      "why": "Alerts that stay in one portal are seen by one team. In a workspace they sit next to the sign-in and endpoint data.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.16"
+        ],
+        "soc2": [
+          "CC7.2"
+        ],
+        "hipaa": [
+          "164.308(a)(1)"
+        ]
+      },
+      "fix": "Turn on the Microsoft 365 Defender or Office 365 connector in Microsoft Sentinel and confirm DLP alerts arrive",
+      "apply": "manual",
+      "effortDays": 1,
+      "rollout": "safe",
+      "owner": "Security Operations",
+      "queries": [
+        "Q-01"
+      ]
+    },
+    {
+      "id": "OPS-03",
+      "area": "OPS",
+      "title": "Every DLP policy links to the user guidance",
+      "severity": "Low",
+      "check": "ops_03",
+      "expected": "Every policy has a helpUrl",
+      "why": "A policy tip with no next step sends the user to the help desk.",
+      "frameworks": {
+        "iso27001": [
+          "A.6.3"
+        ],
+        "soc2": [
+          "CC2.2"
+        ],
+        "hipaa": [
+          "164.308(a)(5)"
+        ]
+      },
+      "fix": "Add the help link in the policy tip settings",
+      "apply": "standard",
+      "effortDays": 0.5,
+      "rollout": "safe",
+      "owner": "Compliance",
+      "queries": []
+    }
+  ]
+}

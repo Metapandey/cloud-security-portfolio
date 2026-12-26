@@ -1,0 +1,16 @@
+// Q-04 New guests and files shared with outside people in the last 30 days, per site.
+// Evidence for SHR-04 and SHR-05, and the starting point for a guest access investigation (runbook 05).
+// Not run against a workspace. Tables: OfficeActivity and AuditLogs (Microsoft Sentinel). The operation names
+// SharingInvitationCreated and SecureLinkCreated come from the SharePoint audit schema, and "Invite external
+// user" comes from the Entra audit log. Check them against an invite you send in a lab.
+let invites = AuditLogs
+    | where TimeGenerated > ago(30d)
+    | where OperationName == "Invite external user"
+    | extend Inviter = tostring(InitiatedBy.user.userPrincipalName), Guest = tostring(TargetResources[0].userPrincipalName)
+    | project TimeGenerated, Kind = "GuestInvited", Actor = Inviter, Target = Guest, Where = "Entra ID";
+let shares = OfficeActivity
+    | where TimeGenerated > ago(30d)
+    | where Operation in ("SharingInvitationCreated", "SecureLinkCreated", "AddedToSecureLink")
+    | project TimeGenerated, Kind = Operation, Actor = UserId, Target = TargetUserOrGroupName, Where = Site_Url;
+union invites, shares
+| order by TimeGenerated desc

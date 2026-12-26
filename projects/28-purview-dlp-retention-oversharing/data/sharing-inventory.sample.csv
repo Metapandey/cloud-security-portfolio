@@ -1,0 +1,21 @@
+site_url,site_name,primary_owner,items,sensitive_items,label,anyone_links,company_links,everyone_group,guests,last_activity_days
+https://contoso.example/sites/finance-reporting,Finance Reporting,Finance Operations,5200,640,Confidential-AllEmployees,0,3,0,0,2
+https://contoso.example/sites/customer-onboarding-2024,Customer Onboarding 2024,Customer Operations,3100,910,,14,40,1,12,9
+https://contoso.example/sites/hr-case-files,HR Case Files,People Operations,800,400,HighlyConfidential-AllEmployees,0,0,0,0,3
+https://contoso.example/sites/marketing-assets,Marketing Assets,Marketing Operations,12000,15,,220,150,1,3,4
+https://contoso.example/sites/clinic-referrals,Clinic Referrals,Clinical Administration,2400,1100,,0,9,1,0,6
+https://contoso.example/sites/legacy-projects-2019,Legacy Projects 2019,,4300,40,,2,12,1,0,640
+https://contoso.example/sites/intranet-news,Intranet News,Communications,900,0,Public,5,0,1,0,1
+https://contoso.example/sites/vendor-collaboration,Vendor Collaboration,Procurement,1800,120,General,0,2,0,28,12
+https://contoso.example/sites/payroll-archive,Payroll Archive,Finance Operations,650,520,Confidential-AllEmployees,0,0,0,0,200
+https://contoso.example/sites/project-atlas,Project Atlas,Programme Office,2100,30,General,3,4,0,5,7
+https://contoso.example/sites/it-runbooks,IT Runbooks,IT Operations,700,0,General,0,0,0,0,11
+https://contoso.example/sites/board-papers,Board Papers,Company Secretary,120,60,HighlyConfidential-NamedRecipients,0,0,0,2,15
+https://contoso.example/sites/sales-proposals,Sales Proposals,Sales Operations,3300,480,,18,60,0,9,5
+https://contoso.example/sites/branch-forms,Branch Forms,Retail Operations,1500,20,General,0,25,1,0,30
+https://contoso.example/sites/audit-evidence,Audit Evidence,Internal Audit,950,110,Confidential-AllEmployees,0,0,0,3,14
+https://contoso.example/sites/old-merger-room,Old Merger Room,,410,190,,0,0,0,14,400
+https://contoso.example/sites/events-2025,Events 2025,Marketing Operations,600,5,,40,10,0,0,260
+https://contoso.example/sites/legal-contracts,Legal Contracts,Legal Operations,3900,1300,Confidential-Partners,1,5,0,6,8
+https://contoso.example/sites/training-materials,Training Materials,Learning and Development,2200,0,General,0,8,1,0,20
+https://contoso.example/sites/supplier-onboarding,Supplier Onboarding,Procurement,780,210,General,6,12,0,11,18

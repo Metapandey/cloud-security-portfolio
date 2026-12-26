@@ -1,0 +1,407 @@
+{
+ "version": "1.0",
+ "note": "Synthetic test cases. Card numbers are well-known test numbers, account, national ID and patient numbers are made up, and the domains are examples.",
+ "cases": [
+  {
+   "id": "T-01",
+   "title": "One payment card with a supporting word, sent outside",
+   "action": "send_email",
+   "audience": "external",
+   "content": "Refund request. The customer paid by visa card 4111 1111 1111 1111, please reverse the charge.",
+   "steps": "From a test mailbox, send the text in the case to a mailbox you own in another domain.",
+   "expect": {
+    "outcome": "blocked_override_available",
+    "alert": "Medium",
+    "rules": [
+     "P1-R1"
+    ]
+   }
+  },
+  {
+   "id": "T-02",
+   "title": "The same email with a written reason",
+   "action": "send_email",
+   "audience": "external",
+   "content": "Refund request. The customer paid by visa card 4111 1111 1111 1111, please reverse the charge.",
+   "justification": "Customer asked for the refund by letter, checked with the finance lead.",
+   "steps": "Send the same text and choose Override on the policy tip. Type a reason.",
+   "expect": {
+    "outcome": "allowed_override_logged",
+    "alert": "Medium",
+    "rules": [
+     "P1-R1"
+    ]
+   }
+  },
+  {
+   "id": "T-03",
+   "title": "A valid card number with no supporting word",
+   "action": "send_email",
+   "audience": "external",
+   "content": "Order ref 4111 1111 1111 1111 shipped on Monday.",
+   "steps": "Send a mail with a valid card number and none of the words in the type.",
+   "expect": {
+    "outcome": "allowed",
+    "alert": null,
+    "rules": []
+   }
+  },
+  {
+   "id": "T-04",
+   "title": "Sixteen digits that fail the card checksum",
+   "action": "send_email",
+   "audience": "external",
+   "content": "The visa card batch tracking code is 4111 1111 1111 1112.",
+   "steps": "Send a mail with a 16 digit number that is not a valid card number.",
+   "expect": {
+    "outcome": "allowed",
+    "alert": null,
+    "rules": []
+   }
+  },
+  {
+   "id": "T-05",
+   "title": "Ten payment cards sent outside",
+   "action": "send_email",
+   "audience": "external",
+   "content": "Each card on file for the refund batch:\n4111111111111111\n4012888888881881\n5555555555554444\n5105105105105100\n378282246310005\n371449635398431\n6011111111111117\n6011000990139424\n3530111333300000\n3566002020360505",
+   "steps": "Send a mail with ten different test card numbers and the word card.",
+   "expect": {
+    "outcome": "blocked",
+    "alert": "High",
+    "rules": [
+     "P1-R2"
+    ]
+   }
+  },
+  {
+   "id": "T-06",
+   "title": "Nine payment cards sent outside",
+   "action": "send_email",
+   "audience": "external",
+   "content": "Each card on file for the refund batch:\n4111111111111111\n4012888888881881\n5555555555554444\n5105105105105100\n378282246310005\n371449635398431\n6011111111111117\n6011000990139424\n3530111333300000",
+   "steps": "Send a mail with nine different test card numbers and the word card.",
+   "expect": {
+    "outcome": "blocked_override_available",
+    "alert": "Medium",
+    "rules": [
+     "P1-R1"
+    ]
+   }
+  },
+  {
+   "id": "T-07",
+   "title": "A payment card sent inside the company",
+   "action": "send_email",
+   "audience": "internal",
+   "content": "Refund request. The customer paid by visa card 4111 1111 1111 1111.",
+   "steps": "Send the text in the case to a colleague in the test group.",
+   "expect": {
+    "outcome": "allowed_with_tip",
+    "alert": null,
+    "rules": [
+     "P1-R3"
+    ]
+   }
+  },
+  {
+   "id": "T-08",
+   "title": "Three customer account numbers sent outside",
+   "action": "send_email",
+   "audience": "external",
+   "content": "Customer account statement request for CUS-ACCT-10000001, CUS-ACCT-10000002 and CUS-ACCT-10000003.",
+   "steps": "Send the text in the case to a mailbox you own in another domain.",
+   "expect": {
+    "outcome": "blocked_override_available",
+    "alert": "Medium",
+    "rules": [
+     "P2-R1"
+    ]
+   }
+  },
+  {
+   "id": "T-09",
+   "title": "Two customer account numbers sent outside",
+   "action": "send_email",
+   "audience": "external",
+   "content": "Customer account statement for CUS-ACCT-10000001 and CUS-ACCT-10000002.",
+   "steps": "Send a mail with two customer account numbers.",
+   "expect": {
+    "outcome": "allowed",
+    "alert": null,
+    "rules": []
+   }
+  },
+  {
+   "id": "T-10",
+   "title": "Three customer account numbers shared inside the company",
+   "action": "share_file",
+   "audience": "internal",
+   "content": "Customer account statement request for CUS-ACCT-10000001, CUS-ACCT-10000002 and CUS-ACCT-10000003.",
+   "steps": "Upload a file with the text to a test site and share it with a colleague.",
+   "expect": {
+    "outcome": "allowed",
+    "alert": null,
+    "rules": []
+   }
+  },
+  {
+   "id": "T-11",
+   "title": "A national ID with a supporting word, sent outside",
+   "action": "send_email",
+   "audience": "external",
+   "content": "The passport check for the applicant used NID-123456789.",
+   "steps": "Send the text in the case to a mailbox you own in another domain.",
+   "expect": {
+    "outcome": "blocked_override_available",
+    "alert": "High",
+    "rules": [
+     "P2-R2"
+    ]
+   }
+  },
+  {
+   "id": "T-12",
+   "title": "A national ID with no supporting word",
+   "action": "send_email",
+   "audience": "external",
+   "content": "Applicant reference NID-123456789 is attached.",
+   "steps": "Send a mail with only the national ID pattern.",
+   "expect": {
+    "outcome": "allowed",
+    "alert": null,
+    "rules": []
+   }
+  },
+  {
+   "id": "T-13",
+   "title": "A patient reference with a supporting word, sent outside",
+   "action": "send_email",
+   "audience": "external",
+   "content": "Referral letter for the patient PAT-1234567, clinic review on Friday.",
+   "steps": "Send the text in the case to a mailbox you own in another domain.",
+   "expect": {
+    "outcome": "blocked",
+    "alert": "High",
+    "rules": [
+     "P3-R1"
+    ]
+   }
+  },
+  {
+   "id": "T-14",
+   "title": "A patient reference with no supporting word",
+   "action": "send_email",
+   "audience": "external",
+   "content": "Please look at PAT-1234567 before the call.",
+   "steps": "Send a mail with only the patient reference pattern.",
+   "expect": {
+    "outcome": "allowed",
+    "alert": null,
+    "rules": []
+   }
+  },
+  {
+   "id": "T-15",
+   "title": "A patient reference in a Teams chat inside the company",
+   "action": "teams_message",
+   "audience": "internal",
+   "content": "The patient PAT-1234567 needs the clinic slot moved.",
+   "steps": "Post the text in a chat between two test users in the company.",
+   "expect": {
+    "outcome": "allowed_with_tip",
+    "alert": null,
+    "rules": [
+     "P3-R2"
+    ]
+   }
+  },
+  {
+   "id": "T-16",
+   "title": "A patient reference in a Teams chat with a guest",
+   "action": "teams_message",
+   "audience": "external",
+   "content": "The patient PAT-1234567 needs the clinic slot moved.",
+   "steps": "Post the text in a chat with a guest test account.",
+   "expect": {
+    "outcome": "blocked",
+    "alert": "High",
+    "rules": [
+     "P3-R1"
+    ]
+   }
+  },
+  {
+   "id": "T-17",
+   "title": "A card number in a file shared with an outside guest",
+   "action": "share_file",
+   "audience": "external",
+   "content": "Card on file: visa 4111 1111 1111 1111.",
+   "steps": "Upload a file with the text to a test site and invite a guest test account.",
+   "expect": {
+    "outcome": "blocked_override_available",
+    "alert": "Medium",
+    "rules": [
+     "P1-R1"
+    ]
+   }
+  },
+  {
+   "id": "T-18",
+   "title": "A patient reference in OneDrive shared outside",
+   "action": "onedrive_file",
+   "audience": "external",
+   "content": "Treatment plan for the patient PAT-1234567.",
+   "steps": "Upload a file with the text to the OneDrive of a test user and share it with a guest test account.",
+   "expect": {
+    "outcome": "blocked",
+    "alert": "High",
+    "rules": [
+     "P3-R1"
+    ]
+   }
+  },
+  {
+   "id": "T-19",
+   "title": "A Highly Confidential file shared outside, no sensitive text",
+   "action": "share_file",
+   "audience": "external",
+   "content": "Quarterly plan.",
+   "label": "HighlyConfidential-AllEmployees",
+   "steps": "Label a file Highly Confidential, All Employees and share it with a guest test account.",
+   "expect": {
+    "outcome": "blocked",
+    "alert": "High",
+    "rules": [
+     "P4-R1"
+    ]
+   }
+  },
+  {
+   "id": "T-20",
+   "title": "A Named Recipients file shared outside",
+   "action": "share_file",
+   "audience": "external",
+   "content": "Board paper.",
+   "label": "HighlyConfidential-NamedRecipients",
+   "steps": "Label a file Highly Confidential, Named Recipients and share it with a guest test account.",
+   "expect": {
+    "outcome": "blocked",
+    "alert": "High",
+    "rules": [
+     "P4-R2"
+    ]
+   }
+  },
+  {
+   "id": "T-21",
+   "title": "A Confidential file with no sensitive text shared outside",
+   "action": "share_file",
+   "audience": "external",
+   "content": "Project notes.",
+   "label": "Confidential-AllEmployees",
+   "steps": "Label a file Confidential, All Employees and share it with a guest test account.",
+   "expect": {
+    "outcome": "allowed",
+    "alert": null,
+    "rules": []
+   }
+  },
+  {
+   "id": "T-22",
+   "title": "A Highly Confidential file shared inside the company",
+   "action": "share_file",
+   "audience": "internal",
+   "content": "Quarterly plan.",
+   "label": "HighlyConfidential-AllEmployees",
+   "steps": "Share a Highly Confidential file with a colleague in the test group.",
+   "expect": {
+    "outcome": "allowed",
+    "alert": null,
+    "rules": []
+   }
+  },
+  {
+   "id": "T-23",
+   "title": "Patient policy in test mode without notices",
+   "action": "send_email",
+   "audience": "external",
+   "content": "Referral letter for the patient PAT-1234567.",
+   "mode": "TestWithoutNotifications",
+   "steps": "Put the patient policy in test mode without notices, send the text and read the activity explorer.",
+   "expect": {
+    "outcome": "audit_only",
+    "alert": null,
+    "rules": [
+     "P3-R1"
+    ]
+   }
+  },
+  {
+   "id": "T-24",
+   "title": "Patient policy in test mode with notices",
+   "action": "send_email",
+   "audience": "external",
+   "content": "Referral letter for the patient PAT-1234567.",
+   "mode": "TestWithNotifications",
+   "steps": "Put the patient policy in test mode with notices and send the text.",
+   "expect": {
+    "outcome": "allowed_with_tip",
+    "alert": null,
+    "rules": [
+     "P3-R1"
+    ]
+   }
+  },
+  {
+   "id": "T-25",
+   "title": "A card and a patient reference in one email",
+   "action": "send_email",
+   "audience": "external",
+   "content": "The patient PAT-1234567 paid by visa card 4111 1111 1111 1111.",
+   "steps": "Send the text in the case to a mailbox you own in another domain.",
+   "expect": {
+    "outcome": "blocked",
+    "alert": "High",
+    "rules": [
+     "P1-R1",
+     "P3-R1"
+    ]
+   }
+  },
+  {
+   "id": "T-26",
+   "title": "A scanned PDF with a card number and no text layer",
+   "action": "share_file",
+   "audience": "external",
+   "content": "Card on file: visa 4111 1111 1111 1111.",
+   "hasTextLayer": false,
+   "knownGap": "Text is not read from images in this model, so the rule cannot match. Send image-only files to a manual review queue, and check whether your tenant has optical character recognition turned on.",
+   "steps": "Upload a scan of a page that shows a test card number and invite a guest test account.",
+   "expect": {
+    "outcome": "blocked_override_available",
+    "alert": "Medium",
+    "rules": [
+     "P1-R1"
+    ]
+   }
+  },
+  {
+   "id": "T-27",
+   "title": "A password protected zip with card numbers",
+   "action": "send_email",
+   "audience": "external",
+   "content": "Card on file: visa 4111 1111 1111 1111.",
+   "hasTextLayer": false,
+   "knownGap": "DLP cannot read inside an archive that is locked with a password, so the mail goes out. Block password protected attachments in a mail flow rule and tell users why.",
+   "steps": "Send a password protected zip that holds a file with a test card number.",
+   "expect": {
+    "outcome": "blocked_override_available",
+    "alert": "Medium",
+    "rules": [
+     "P1-R1"
+    ]
+   }
+  }
+ ]
+}

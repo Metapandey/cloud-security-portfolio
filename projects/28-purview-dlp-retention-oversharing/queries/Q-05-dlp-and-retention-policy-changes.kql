@@ -1,0 +1,12 @@
+// Q-05 Changes to DLP, retention and eDiscovery settings in the last 30 days, by who and what.
+// Evidence for OPS-01 and the monthly review. A policy that moves from Enable to test mode, a retention rule
+// that is switched off, or a new member of the eDiscovery Manager group should all have a ticket.
+// Not run against a workspace. Table: OfficeActivity (Microsoft Sentinel, Office 365 connector), which carries
+// Security and Compliance administration cmdlets as operations. Check the operation names in your workspace.
+OfficeActivity
+| where TimeGenerated > ago(30d)
+| where Operation startswith "Set-DlpCompliance" or Operation startswith "New-DlpCompliance" or Operation startswith "Remove-DlpCompliance"
+    or Operation startswith "Set-RetentionCompliance" or Operation startswith "New-RetentionCompliance" or Operation startswith "Remove-RetentionCompliance"
+    or Operation startswith "Add-RoleGroupMember" or Operation startswith "New-ComplianceSearch"
+| project TimeGenerated, UserId, Operation, Parameters, ClientIP
+| order by TimeGenerated desc

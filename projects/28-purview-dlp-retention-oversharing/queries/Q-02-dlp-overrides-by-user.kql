@@ -1,0 +1,15 @@
+// Q-02 People who overrode a DLP block in the last 30 days, with the written reason.
+// Evidence for DLP-05 and for the monthly review: a reason that says "ok" or "asked by boss" is a coaching case.
+// Not run against a workspace. Table: CloudAppEvents (Defender XDR advanced hunting or Sentinel). The override
+// shows as a policy override event with the justification text in the event data. Property names come from the
+// unified audit log schema. Check them against an override you make yourself in a lab.
+CloudAppEvents
+| where Timestamp > ago(30d)
+| where ActionType in ("DlpRuleMatch", "DLPRuleMatch")
+| extend Raw = parse_json(RawEventData)
+| mv-expand Policy = Raw.PolicyDetails
+| mv-expand Rule = Policy.Rules
+| extend Override = tostring(Rule.OverrideReason), PolicyName = tostring(Policy.PolicyName), RuleName = tostring(Rule.RuleName)
+| where isnotempty(Override)
+| summarize Overrides = count(), Reasons = make_set(Override, 5), Rules = make_set(RuleName, 5) by AccountDisplayName, PolicyName
+| order by Overrides desc
