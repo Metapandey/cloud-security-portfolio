@@ -666,7 +666,7 @@
           "164.316(b)(2)"
         ]
       },
-      "fix": "publish-dlp.ps1 -Retention -Apply",
+      "fix": "publish-dlp.ps1 -Retention -EnableRetention -Apply",
       "apply": "standard",
       "effortDays": 1,
       "rollout": "staged",
@@ -692,7 +692,7 @@
           "164.316(b)(2)"
         ]
       },
-      "fix": "publish-dlp.ps1 -Retention -Apply",
+      "fix": "publish-dlp.ps1 -Retention -EnableRetention -Apply",
       "apply": "standard",
       "effortDays": 1,
       "rollout": "staged",

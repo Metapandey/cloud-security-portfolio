@@ -25,4 +25,5 @@ rm -rf "$out"
 echo
 echo "== apply-policy.sh (dry run and refusal)"
 ./scripts/apply-policy.sh policies/app-management-policy.json
-./scripts/apply-policy.sh policies/CA-23-01-workload-identities-trusted-locations.json
+# This one is refused on purpose, so its exit code is not a failure of the checks.
+./scripts/apply-policy.sh policies/CA-23-01-workload-identities-trusted-locations.json || true

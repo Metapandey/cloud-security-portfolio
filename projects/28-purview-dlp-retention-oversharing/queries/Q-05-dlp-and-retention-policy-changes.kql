@@ -1,12 +1,15 @@
 // Q-05 Changes to DLP, retention and eDiscovery settings in the last 30 days, by who and what.
 // Evidence for OPS-01 and the monthly review. A policy that moves from Enable to test mode, a retention rule
 // that is switched off, or a new member of the eDiscovery Manager group should all have a ticket.
-// Not run against a workspace. Table: OfficeActivity (Microsoft Sentinel, Office 365 connector), which carries
-// Security and Compliance administration cmdlets as operations. Check the operation names in your workspace.
-OfficeActivity
-| where TimeGenerated > ago(30d)
+// Not run against a workspace. Table: CloudAppEvents (Defender XDR advanced hunting or Sentinel).
+// OfficeActivity is not used: it holds Exchange, SharePoint and Teams events only. Make one policy change in a lab
+// and check that it shows up here. If it does not, search the Purview audit log for the same cmdlet names.
+CloudAppEvents
+| where Timestamp > ago(30d)
+| extend Raw = parse_json(RawEventData)
+| extend Operation = tostring(Raw.Operation)
 | where Operation startswith "Set-DlpCompliance" or Operation startswith "New-DlpCompliance" or Operation startswith "Remove-DlpCompliance"
     or Operation startswith "Set-RetentionCompliance" or Operation startswith "New-RetentionCompliance" or Operation startswith "Remove-RetentionCompliance"
     or Operation startswith "Add-RoleGroupMember" or Operation startswith "New-ComplianceSearch"
-| project TimeGenerated, UserId, Operation, Parameters, ClientIP
-| order by TimeGenerated desc
+| project Timestamp, UserId = tostring(Raw.UserId), Operation, Parameters = tostring(Raw.Parameters), IPAddress
+| order by Timestamp desc

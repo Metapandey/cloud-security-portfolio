@@ -69,6 +69,16 @@ You only need this for `terraform-deploy` and `terraform-drift`. The CI workflow
 5. **Secrets per stack:** `TFVARS_<STACK_ID>`, for example `TFVARS_P09_AVD`, holding the real `terraform.tfvars` content. Real IDs never go in the repository. Secret inputs such as the paging webhook for P12 go in as `TF_VAR_` style lines in the same secret. P01 and P10 are deployed once per customer, so they need one secret for each: `TFVARS_P01_LIGHTHOUSE_CONTOSO`.
 6. **Environments:** `plan` with no reviewers, and `production` with required reviewers who are not the people running the plan.
 
+## Checks for the rest of the code
+
+The `code-checks` workflow runs on every pull request and on `main`. It needs no cloud credentials and deploys nothing:
+
+- **Bicep:** compiles every file. An error fails the check, a linter warning is listed.
+- **PowerShell:** parses every script and runs PSScriptAnalyzer. Errors fail the check, warnings are listed.
+- **Samples:** runs the sample checks of every project that has them, and fails on a crash or a failed self-check.
+
+The scripts are in `.github/scripts`. They show that the code is well formed, not that it works in a tenant.
+
 ## Running a deployment
 
 1. Actions, `terraform-deploy`, Run workflow.

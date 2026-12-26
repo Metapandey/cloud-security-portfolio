@@ -197,6 +197,7 @@
         "TeamsChat"
       ],
       "durationDays": 730,
+      "enabled": true,
       "action": "Delete"
     },
     {
@@ -205,6 +206,7 @@
         "Exchange"
       ],
       "durationDays": 2555,
+      "enabled": true,
       "action": "KeepAndDelete"
     },
     {
@@ -214,6 +216,7 @@
         "OneDrive"
       ],
       "durationDays": 1095,
+      "enabled": true,
       "action": "Keep"
     }
   ],

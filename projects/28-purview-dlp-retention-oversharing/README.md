@@ -211,7 +211,7 @@ python3 scripts/dlp_tests.py config/dlp-standard.json data/dlp-test-cases.sample
 
 #### Step 3. Enforce ring by ring
 
-Send the user notice, switch one policy to enforce for the pilot group, watch for a week, then widen. Patient data and top labels go first. Follow `runbooks/03-enforce-by-ring.md`.
+Send the user notice, enforce a separate pilot policy for the pilot group, watch for a week, then enforce the full policy and remove the pilot one. Patient data and top labels go first. Follow `runbooks/03-enforce-by-ring.md`.
 
 ```powershell
 ./scripts/publish-dlp.ps1 -Policies DLP-P3 -PilotGroup dlp-lab@contoso-lab.example -AlertAddress soc@contoso-lab.example -Enforce -Apply
