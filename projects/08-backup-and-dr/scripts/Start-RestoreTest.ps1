@@ -18,7 +18,9 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $vault = Get-AzRecoveryServicesVault -ResourceGroupName $VaultResourceGroup -Name $VaultName
-$container = Get-AzRecoveryServicesBackupContainer -VaultId $vault.ID -ContainerType AzureVM -FriendlyName $VmName
+$container = Get-AzRecoveryServicesBackupContainer -VaultId $vault.ID -ContainerType AzureVM `
+    -FriendlyName $VmName -ResourceGroupName $VmResourceGroup
+if (@($container).Count -ne 1 -or -not $container) { throw "Expected one backup container for $VmName in $VmResourceGroup, found $(@($container | Where-Object { $_ }).Count)." }
 $item = Get-AzRecoveryServicesBackupItem -VaultId $vault.ID -Container $container -WorkloadType AzureVM
 $point = Get-AzRecoveryServicesBackupRecoveryPoint -VaultId $vault.ID -Item $item `
     -StartDate (Get-Date).AddDays(-7).ToUniversalTime() -EndDate (Get-Date).ToUniversalTime() |

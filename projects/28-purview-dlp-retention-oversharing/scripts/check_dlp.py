@@ -123,6 +123,8 @@ def ret_01(std, export, as_of):
     lim = std["limits"]["maxTeamsRetentionDays"]
     for p in export["retentionPolicies"]:
         if {"TeamsChat", "TeamsChannel"} <= set(p["locations"]):
+            if p.get("enabled") is False:
+                return "FAIL", f"{p['name']} is disabled, so it deletes nothing"
             if p["action"] in DELETING and p["durationDays"] <= lim:
                 return "PASS", f"{p['name']} deletes after {p['durationDays']} days"
             return "FAIL", f"{p['name']} is {p['action']} for {p['durationDays']} days (needs a delete action and {lim} days or fewer)"
@@ -130,13 +132,13 @@ def ret_01(std, export, as_of):
 
 
 def ret_02(std, export, as_of):
-    hit = [p["name"] for p in export["retentionPolicies"] if "Exchange" in p["locations"]]
-    return ("PASS" if hit else "FAIL"), (f"mailbox policy: {names(hit)}" if hit else "no retention policy covers Exchange")
+    hit = [p["name"] for p in export["retentionPolicies"] if "Exchange" in p["locations"] and p.get("enabled") is not False]
+    return ("PASS" if hit else "FAIL"), (f"mailbox policy: {names(hit)}" if hit else "no enabled retention policy covers Exchange")
 
 
 def ret_03(std, export, as_of):
     bad = [l["name"] for l in export["retentionLabels"]
-           if not (isinstance(l.get("durationDays"), int) and l["durationDays"] > 0) or l.get("action") not in ("Keep", "Delete", "KeepAndDelete")]
+           if not (l.get("durationDays") == "unlimited" or (isinstance(l.get("durationDays"), int) and l["durationDays"] > 0)) or l.get("action") not in ("Keep", "Delete", "KeepAndDelete")]
     return ("FAIL" if bad else "PASS"), ("incomplete: " + names(bad)) if bad else f"{len(export['retentionLabels'])} labels have a period and an action"
 
 
