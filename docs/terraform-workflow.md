@@ -66,7 +66,7 @@ You only need this for `terraform-deploy` and `terraform-drift`. The CI workflow
 2. **Azure identity.** Create an app registration or user-assigned managed identity with a federated credential for this repository (subject `repo:<owner>/<repo>:environment:plan` and another for `environment:production`). Give it `Storage Blob Data Contributor` on the state container and the rights each stack needs on its target scope. Stack 17 manages Microsoft Entra ID, so its identity also needs Microsoft Graph application permissions (`Policy.ReadWrite.ConditionalAccess`, `Policy.Read.All`, `Group.ReadWrite.All`, `Application.ReadWrite.All`, `Directory.Read.All`) with admin consent, instead of an Azure role on a subscription.
 3. **AWS and Google Cloud (only for stacks 06, 07 and 16).** An IAM role trusted for GitHub OIDC, and a Google workload identity provider and service account.
 4. **Repository variables:** `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `TFSTATE_RESOURCE_GROUP`, `TFSTATE_STORAGE_ACCOUNT`, and when used `AWS_ROLE_ARN`, `AWS_REGION`, `GCP_WIF_PROVIDER`, `GCP_SERVICE_ACCOUNT`.
-5. **Secrets per stack:** `TFVARS_<STACK_ID>`, for example `TFVARS_P09_AVD`, holding the real `terraform.tfvars` content. Real IDs never go in the repository. Secret inputs such as the paging webhook for P12 go in as `TF_VAR_` style lines in the same secret.
+5. **Secrets per stack:** `TFVARS_<STACK_ID>`, for example `TFVARS_P09_AVD`, holding the real `terraform.tfvars` content. Real IDs never go in the repository. Secret inputs such as the paging webhook for P12 go in as `TF_VAR_` style lines in the same secret. P01 and P10 are deployed once per customer, so they need one secret for each: `TFVARS_P01_LIGHTHOUSE_CONTOSO`.
 6. **Environments:** `plan` with no reviewers, and `production` with required reviewers who are not the people running the plan.
 
 ## Running a deployment
@@ -74,7 +74,7 @@ You only need this for `terraform-deploy` and `terraform-drift`. The CI workflow
 1. Actions, `terraform-deploy`, Run workflow.
 2. Pick the stack and `plan`. Read the plan and the policy table in the run summary.
 3. Run again with `apply`. The apply job waits for a reviewer on the `production` environment, then applies exactly the plan from that run.
-4. After the first successful apply, set `"drift": true` for the stack in `.github/terraform-stacks.json` so the weekly drift check covers it.
+4. After the first successful apply, set `"drift": true` for the stack in `.github/terraform-stacks.json` so the weekly drift check covers it. For P01 and P10, also add the customer to `customers`.
 
 ## Run the same checks locally
 
@@ -103,3 +103,4 @@ Paths to `.tflint.hcl` and the policy checker depend on how deep the stack folde
 | Policy gate before the plan is saved | An insecure plan never reaches the approval step. |
 | Drift is reported, not fixed | An automatic revert could undo an emergency change. A person decides. |
 | Concurrency per stack | Two runs cannot change the same state at the same time. |
+| One state file per customer for P01 and P10 | With a shared state, onboarding a second customer would replace the first. The workflow refuses to run these stacks without a customer name. |

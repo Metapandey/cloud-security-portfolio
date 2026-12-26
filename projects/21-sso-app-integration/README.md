@@ -128,6 +128,8 @@ The signed-in identity needs consent for `Application.ReadWrite.All`, `Policy.Re
 
 Production behaviour is the default wherever it cannot break a lab. A request with no group, with one owner, with an http or wildcard redirect or with no notification mailbox stops the render. With `--lab` the renderer switches user assignment off for an application that has no group, allows `http://localhost` redirects and writes a `LAB` marker into the build, so a lab with one person can try the whole flow. A build made from the example IDs carries an `EXAMPLE_IDS` marker and the apply step refuses it. The apply step also refuses when a SCIM token variable is missing and when an application with the same display name already exists. If a call fails part way, the IDs created so far are printed so they can be removed by hand.
 
+The apply step writes `applied.json` into the build folder after every finished call. If one fails, fix the cause and run the same command again: it continues from there and creates nothing twice. Keep the file until every step is done. It holds object IDs, no secrets.
+
 Two things are left out on purpose. SCIM jobs are created but not started, so you test one user on demand first (runbook 3). Blocking inbound B2B by default is a separate file that is only written with `--block-default-inbound`, and runbook 4 says when it is safe to apply: after every active partner has a policy. Credentials are not created for OIDC applications. Add a certificate or a federated credential, and use a client secret only when nothing else works.
 
 ### Plan an AD FS exit
@@ -359,7 +361,7 @@ You should see the enterprise application with `saml` as its mode and assignment
 | `scripts/scim_check.py` | Provisioning checks `SC-01` to `SC-08` and a log summary |
 | `scripts/b2b_audit.py` | Guest and partner checks `GB-01` to `GB-08` |
 | `scripts/render_apps.py` | Request checks, Graph bodies, lab mode and markers |
-| `scripts/apply_build.py` | Runs a build in order, captures IDs, fills secrets from the environment |
+| `scripts/apply_build.py` | Runs a build in order, captures IDs, fills secrets from the environment, continues where it stopped after a failure |
 | `scripts/deploy-apps.sh` | Dry run by default, `--apply` runs `apply_build.py` |
 | `scripts/ssolib.py` | Shared helpers |
 | `scripts/run-sample-checks.sh` | Runs everything on the sample data |

@@ -7,12 +7,15 @@ Usage:
 Writes, under DIR:
   catalog.json                      the entitlement management catalog
   packages/<id>/package.json        one access package per entry in the standard
+  packages/<id>/resource.json       the group whose membership the package grants
   packages/<id>/policy.json         its assignment policy: who, approval, expiry, access review
   workflows/<name>.json             Lifecycle Workflows for joiner, mover and leaver steps
+  incompatible.json                 pairs of packages nobody may hold together, in both directions
   manifest.json                     the order deploy-lifecycle.sh calls them in
 
 Production behaviour is the default. A package that needs approval stops the render when its
-approver group is missing. --lab switches approval off for those packages instead and writes a LAB
+approver group is missing, and so does a package with no entry in package_groups, because it would
+grant nothing. --lab leaves the group out, switches approval off for those packages instead and writes a LAB
 marker. Workflows are rendered with scheduling off (run on demand and test first). --schedule
 renders them with scheduling on. If any group ID in PARAMS is an all-zero example, an EXAMPLE_IDS
 marker is written and deploy-lifecycle.sh refuses to apply the build.
@@ -48,6 +51,18 @@ def needs_for(pkg):
     if pkg["reviewer"] == "owner":
         need.add("security_approver_group_id")
     return need
+
+
+def incompatible_pairs(packages):
+    """Entra ID checks one direction per entry, so every pair is written both ways."""
+    pairs = set()
+    for pkg in packages:
+        for other in pkg.get("incompatible_with", []):
+            pairs.update({(pkg["id"], other), (other, pkg["id"])})
+    unknown = {p for pair in pairs for p in pair} - {pkg["id"] for pkg in packages}
+    if unknown:
+        raise SystemExit("error: incompatible_with names unknown package(s): " + ", ".join(sorted(unknown)))
+    return [{"package": a, "incompatibleWith": b} for a, b in sorted(pairs)]
 
 
 def approval_settings(pkg, params, approval_on):
@@ -222,10 +237,15 @@ def main(argv=None):
         approval_on[pkg["id"]] = not lacking
         if lacking:
             missing.append((pkg["id"], lacking))
-    if missing and not args.lab:
+    groups = params.get("package_groups") or {}
+    no_group = [pkg["id"] for pkg in standard["packages"] if not groups.get(pkg["id"])]
+    pairs = incompatible_pairs(standard["packages"])
+    if (missing or no_group) and not args.lab:
         for pid, lacking in missing:
             print(f"error: {pid} needs {', '.join(lacking)} in the params file", file=sys.stderr)
-        print("fix the params, or use --lab to switch approval off for these packages", file=sys.stderr)
+        for pid in no_group:
+            print(f"error: {pid} grants nothing, put its group in package_groups in the params file", file=sys.stderr)
+        print("fix the params, or use --lab to switch approval off and leave the groups out for these packages", file=sys.stderr)
         return 2
 
     os.makedirs(args.out, exist_ok=True)
@@ -246,20 +266,35 @@ def main(argv=None):
                     "isHidden": pkg["kind"] in ("baseline", "department"), "catalog": {"id": PLACEHOLDER_CATALOG}})
         write_json(os.path.join(args.out, folder, "policy.json"),
                    render_policy(pkg, standard, params, start, approval_on[pkg["id"]]))
-        order += [f"{folder}/package.json", f"{folder}/policy.json"]
+        order.append(f"{folder}/package.json")
+        # The group goes in before the policy: a policy with a rule starts assigning people at once.
+        resource = os.path.join(args.out, folder, "resource.json")
+        if groups.get(pkg["id"]):
+            write_json(resource, {"originId": groups[pkg["id"]], "originSystem": "AadGroup"})
+            order.append(f"{folder}/resource.json")
+        elif os.path.exists(resource):
+            os.remove(resource)  # left over from an earlier render into the same folder
+        order.append(f"{folder}/policy.json")
+    write_json(os.path.join(args.out, "incompatible.json"), pairs)
+    order.append("incompatible.json")
     for name, body in render_workflows(standard, params, args.schedule).items():
         write_json(os.path.join(args.out, "workflows", f"{name}.json"), body)
         order.append(f"workflows/{name}.json")
     write_json(os.path.join(args.out, "manifest.json"), {"order": order})
 
     notes = []
-    if args.lab and missing:
-        open(os.path.join(args.out, "LAB"), "w").write("approval switched off for: " + ", ".join(p for p, _ in missing) + "\n")
-        notes.append("LAB build, approval is off for: " + ", ".join(p for p, _ in missing))
-    if any(str(v).startswith(EXAMPLE_PREFIX) for v in params.values()):
+    lab = []
+    if missing:
+        lab.append("approval is off for: " + ", ".join(p for p, _ in missing))
+    if no_group:
+        lab.append("no group, so nothing is granted by: " + ", ".join(no_group))
+    if lab:
+        open(os.path.join(args.out, "LAB"), "w").write("; ".join(lab) + "\n")
+        notes.append("LAB build, " + "; ".join(lab))
+    if any(str(v).startswith(EXAMPLE_PREFIX) for v in [*params.values(), *groups.values()]):
         open(os.path.join(args.out, "EXAMPLE_IDS"), "w").write("params hold example IDs\n")
         notes.append("params still hold the example IDs, the build cannot be applied")
-    print(f"rendered catalog, {len(standard['packages'])} access package(s) with policies and {len(render_workflows(standard, params, False))} workflow(s) into {args.out}")
+    print(f"rendered catalog, {len(standard['packages'])} access package(s) with groups and policies, {len(pairs)} incompatible rule(s) and {len(render_workflows(standard, params, False))} workflow(s) into {args.out}")
     for n in notes:
         print("note: " + n)
     if not args.schedule:

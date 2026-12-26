@@ -7,7 +7,7 @@ Exit code 1 when any blocker is found, 0 otherwise.
 import sys
 from datetime import timedelta
 
-from dclib import ROLES, load_csv, load_json, os_year, parse_time, report, split_roles, yes
+from dclib import ROLES, load_csv, load_json, os_year, parse_time, report, split_roles, unread, yes
 
 
 def check(inventory, target, now):
@@ -27,9 +27,12 @@ def check(inventory, target, now):
         name, new = dc["name"], os_year(dc["os"]) >= min_year
         if dc["sysvol_repl"].strip().upper() != "DFSR":
             findings.append(("BLOCKER", name, "SYSVOL is not on DFSR"))
+        missing = unread(dc)
+        if missing:
+            findings.append(("BLOCKER", name, f"could not read {' and '.join(missing)}, so its state is unknown"))
         if int(dc["repl_failures"] or 0):
             findings.append(("BLOCKER", name, "replication failures present"))
-        if now - parse_time(dc["last_repl_success"]) > max_age:
+        if "replication" not in missing and now - parse_time(dc["last_repl_success"]) > max_age:
             findings.append(("BLOCKER", name, "replication is stale"))
         if not new:
             roles = split_roles(dc["fsmo_roles"])

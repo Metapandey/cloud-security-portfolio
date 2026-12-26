@@ -91,6 +91,12 @@ variable "db_allocated_storage" {
   default = 50
 }
 
+variable "app_db_secret_arn" {
+  description = "Secrets Manager secret with the application's own database login. Leave null in a lab to let the app read the master login instead."
+  type        = string
+  default     = null
+}
+
 # ---------------------------------------------------------------- DNS and TLS
 
 variable "route53_zone_id" {

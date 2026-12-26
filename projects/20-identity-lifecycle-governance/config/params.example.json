@@ -2,5 +2,17 @@
   "approver_group_id": "00000000-0000-0000-0000-000000000001",
   "security_approver_group_id": "00000000-0000-0000-0000-000000000002",
   "reviewer_group_id": "00000000-0000-0000-0000-000000000003",
-  "workflow_scope_rule": "(userType eq 'Member')"
+  "workflow_scope_rule": "(userType eq 'Member')",
+  "package_groups": {
+    "baseline-employee": "00000000-0000-0000-0000-000000000101",
+    "baseline-contractor": "00000000-0000-0000-0000-000000000102",
+    "dept-finance": "00000000-0000-0000-0000-000000000103",
+    "dept-engineering": "00000000-0000-0000-0000-000000000104",
+    "dept-sales": "00000000-0000-0000-0000-000000000105",
+    "dept-hr": "00000000-0000-0000-0000-000000000106",
+    "app-erp-finance": "00000000-0000-0000-0000-000000000107",
+    "app-erp-approver": "00000000-0000-0000-0000-000000000108",
+    "sharepoint-legal-matters": "00000000-0000-0000-0000-000000000109",
+    "guest-project-collab": "00000000-0000-0000-0000-000000000110"
+  }
 }

@@ -12,6 +12,8 @@ Goal: a new application signs people in with the standard settings, and only the
    ./scripts/deploy-apps.sh build --apply
    ```
 
+   If a step fails, fix the cause and run the same command again. It continues after the last finished step.
+
 4. SAML: download the federation metadata from the enterprise application and give it to the vendor. The certificate is created with a three year life. Put the expiry date in the record and in `runbooks/06`.
 5. OIDC: the script creates the registration without any credential. A web application that needs one gets a certificate or a federated credential. Use a client secret only when nothing else works, and keep it to 180 days.
 6. Test with one member of the group and one person outside it. The person outside the group must see an assignment error (AADSTS50105), not the application.

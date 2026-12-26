@@ -31,13 +31,14 @@ Goal: create the catalog, access packages, policies and Lifecycle Workflows in a
    ./scripts/deploy-lifecycle.sh build --apply
    ```
 
-4. Add the resources to each package (a group, a SharePoint site, an application role). The script does not do this, because the objects are different in every tenant. Do it in the portal, one package at a time, and record it in the package record.
+4. Give each group in `package_groups` its access (the SharePoint site, the application role) and record it in the package record. The script has already added the group to its package. If it stops because a group did not appear in the catalog, check that the group exists and that you may manage it. Groups synced from on-premises Active Directory cannot be used.
 5. Run each workflow on demand against one test account: joiner, mover, then the three leaver workflows. Check the audit log (`queries/lifecycle-workflow-runs.kql`).
 6. Only then render again with `--schedule` and update the workflows.
 
 ## Done when
 
-- each package has its resources and a test assignment that worked
+- each package has its group and a test assignment that worked
+- a test user with `app-erp-finance` cannot request `app-erp-approver`, and the other way round
 - each workflow ran once on demand against a test account, and the result was checked
 - no workflow is scheduled until step 6
 

@@ -1,12 +1,12 @@
-# The private subnets have no internet route, so the Systems Manager agent reaches its
-# service through interface endpoints. This is what makes Session Manager work.
+# The private subnets have no internet route, so AWS services are reached through interface
+# endpoints: Systems Manager for Session Manager, Secrets Manager for the database login.
 
 locals {
-  ssm_services = ["ssm", "ssmmessages", "ec2messages"]
+  endpoint_services = ["ssm", "ssmmessages", "ec2messages", "secretsmanager"]
 }
 
 resource "aws_vpc_endpoint" "ssm" {
-  for_each = toset(local.ssm_services)
+  for_each = toset(local.endpoint_services)
 
   vpc_id              = aws_vpc.dr.id
   service_name        = "com.amazonaws.${var.aws_region}.${each.key}"

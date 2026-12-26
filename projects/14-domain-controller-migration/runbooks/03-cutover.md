@@ -11,7 +11,7 @@ Goal: new DCs carry the load, the five FSMO roles sit on them, and DNS, DHCP, ti
 
 ## B. Move the FSMO roles
 
-1. Dry run: `scripts/Move-FsmoRoles.ps1 -WhatIf`.
+1. Dry run: `scripts/Move-FsmoRoles.ps1 -WhatIf`. It asks every DC for replication failures first and stops if one does not answer.
 2. Run it for real. It transfers, it never seizes.
 3. Confirm with `netdom query fsmo` and run `python3 scripts/post_cutover_check.py` on a fresh inventory. All five roles must sit on the planned DCs.
 4. Set the new PDC emulator to take time from a reliable external source, and let every other DC and member follow the domain hierarchy (see `docs/command-reference.md`).

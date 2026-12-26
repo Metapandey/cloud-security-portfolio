@@ -47,7 +47,7 @@ Not in this folder: any customer tenant, user, group, application or HR system, 
 - `config/lifecycle-standard.json`, the standard: three people types, the leaver clock, ten access packages (two baseline, four department, one requested, two sensitive, one guest) with approval, expiry, review frequency, reviewer and incompatible pairs
 - `lifecycle_audit.py`, which compares a directory export, access package assignments and review status with the standard (checks `LG-01` to `LG-12`)
 - `jml_plan.py`, which reads an HR feed export and gives each joiner, mover and leaver a status (READY, LATE, BLOCKED, HOLD or DONE) with a reason, and can write a dated task list for each row it can act on
-- `render_lifecycle.py` and `deploy-lifecycle.sh`, which write the Graph request bodies for the catalog, the access packages, their assignment policies and five Lifecycle Workflows, and create them after a dry run
+- `render_lifecycle.py` and `deploy-lifecycle.sh`, which write the Graph request bodies for the catalog, the access packages, the group each one grants, the pairs nobody may hold together, their assignment policies and five Lifecycle Workflows, and create them after a dry run
 - Six KQL queries, six runbooks, three templates and `docs/lifecycle-notes.md`
 
 ## Architecture
@@ -116,14 +116,14 @@ az login
 cp config/params.example.json params.json      # put your group IDs in this copy, never commit it
 python3 scripts/render_lifecycle.py config/lifecycle-standard.json params.json --out build
 ./scripts/deploy-lifecycle.sh build             # dry run, calls nothing
-./scripts/deploy-lifecycle.sh build --apply     # creates the catalog, packages, policies and workflows
+./scripts/deploy-lifecycle.sh build --apply     # creates the catalog, packages, groups, policies and workflows
 ```
 
 The signed-in identity needs consent for `EntitlementManagement.ReadWrite.All` and `LifecycleWorkflows.ReadWrite.All`, and an administrator role for each (Identity Governance Administrator and Lifecycle Workflows Administrator).
 
 Production behaviour is the default wherever it cannot break a lab. A package that needs approval stops the render when its approver group is missing. With `--lab` the renderer switches approval off for those packages instead, writes a `LAB` marker into the build and carries on, so a lab with one person can still try the whole flow. Workflows are rendered with scheduling off, so they run on demand first and nothing disables an account until you test it. `--schedule` renders them with scheduling on. A build made from the example IDs carries an `EXAMPLE_IDS` marker and `deploy-lifecycle.sh` refuses to apply it. The apply step also refuses to run when a catalog with the same name already exists.
 
-The scripts do not add resources (groups, sites, application roles) to the packages, because those objects differ in every tenant. Runbook 2 covers it.
+Each package grants membership of one group. Put the group's ID next to the package in `package_groups`, and give the group access to the site or application. The render stops when a package has no group, because it would grant nothing (`--lab` continues and says so). Pairs in `incompatible_with` are set in Entra ID in both directions, so a person who holds one package cannot request the other. That does not stop an administrator from assigning both directly, which is why `lifecycle_audit.py` still checks for it.
 
 ### Plan one week of HR events
 
@@ -160,7 +160,7 @@ python3 scripts/lifecycle_audit.py config/lifecycle-standard.json exports/users.
 
 #### Step 3. Deploy to a lab, test on demand
 
-Follow `runbooks/02-deploy-packages-and-workflows.md`. Put your group IDs in a copy of `config/params.example.json`, render, read the dry run, apply, add the resources to each package and run each workflow once on a test account.
+Follow `runbooks/02-deploy-packages-and-workflows.md`. Put your group IDs in a copy of `config/params.example.json`, render, read the dry run, apply and run each workflow once on a test account.
 
 ```bash
 cp config/params.example.json params.json
@@ -258,11 +258,12 @@ DATE        EVENT   USER                         STATUS   NOTE
 The renderer, and the first lines of the deploy script dry run:
 
 ```text
-rendered catalog, 10 access package(s) with policies and 5 workflow(s) into build
+rendered catalog, 10 access package(s) with groups and policies, 2 incompatible rule(s) and 5 workflow(s) into build
 note: params still hold the example IDs, the build cannot be applied
 note: workflows are rendered with scheduling off, run them on demand first (runbook 02)
 dry run: POST https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/catalogs  <- catalog.json (Contoso access catalog)
 dry run: POST https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/accessPackages  <- packages/baseline-employee/package.json (Baseline for employees)
+dry run: POST https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/resourceRequests, then accessPackages/{id}/resourceRoleScopes  <- packages/baseline-employee/resource.json (member of group 00000000-0000-0000-0000-000000000101)
 dry run: POST https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentPolicies  <- packages/baseline-employee/policy.json
 ```
 
@@ -286,7 +287,7 @@ You should see ten access packages and five workflows, all with `scheduled` fals
 | `data/` | Synthetic users, access package assignments, review status and an HR feed |
 | `scripts/lifecycle_audit.py` | Directory, assignment and review checks `LG-01` to `LG-12` |
 | `scripts/jml_plan.py` | HR feed planner with status per row and optional task lists |
-| `scripts/render_lifecycle.py` | Graph bodies for the catalog, packages, policies and workflows, lab mode and markers |
+| `scripts/render_lifecycle.py` | Graph bodies for the catalog, packages, their groups, policies and workflows, lab mode and markers |
 | `scripts/deploy-lifecycle.sh` | Dry run by default, creates everything through `az rest` |
 | `scripts/lifelib.py` | Shared helpers |
 | `scripts/run-sample-checks.sh` | Runs everything on the sample data |
@@ -307,7 +308,7 @@ You should see ten access packages and five workflows, all with `scheduled` fals
 | The leave date workflow removes every package at once, not through the grace period | The department rule would keep access for the mover grace period. A leaver must not get it. |
 | Day 0, day 30 and day 90 as three separate workflows | Each step is small, can be tested alone and can be switched off without touching the others. |
 | Workflows rendered with scheduling off | A workflow that disables and deletes accounts must run on a test account first. |
-| Separation of duties as a list of incompatible packages | The check is simple, visible and owned by the business, not hidden in an approver's memory. |
+| Separation of duties as a list of incompatible packages | The rule is simple, visible and owned by the business, not hidden in an approver's memory. Entra ID blocks the request and the audit catches direct assignments. |
 | Guests need a sponsor and show up in the audit | A guest with nobody behind them is the one nobody reviews. |
 | Tools read exports, not live APIs | They run anywhere, they are testable on sample data and the export is evidence you can keep. |
 | Graph bodies, not Terraform | Packages and workflows are created once and changed rarely, and the standard file is the source of truth. Project 17 holds the Terraform baseline for the policies around it. |

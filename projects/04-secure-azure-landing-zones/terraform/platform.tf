@@ -143,6 +143,68 @@ resource "azurerm_firewall_policy" "hub" {
   tags                     = var.tags
 }
 
+# The firewall blocks everything that no rule allows. Without these rules the default route
+# below would cut every spoke server off from updates, sign-in and monitoring.
+resource "azurerm_firewall_policy_rule_collection_group" "egress" {
+  count              = var.deploy_firewall ? 1 : 0
+  name               = "rcg-spoke-egress"
+  firewall_policy_id = azurerm_firewall_policy.hub[0].id
+  priority           = 500
+
+  network_rule_collection {
+    name     = "azure-platform"
+    priority = 100
+    action   = "Allow"
+
+    rule {
+      name                  = "azure-services"
+      protocols             = ["TCP"]
+      source_addresses      = [var.spoke_address_space]
+      destination_addresses = ["AzureActiveDirectory", "AzureMonitor", "AzureResourceManager"]
+      destination_ports     = ["443"]
+    }
+  }
+
+  application_rule_collection {
+    name     = "updates"
+    priority = 200
+    action   = "Allow"
+
+    rule {
+      name                  = "windows-update"
+      source_addresses      = [var.spoke_address_space]
+      destination_fqdn_tags = ["WindowsUpdate"]
+
+      protocols {
+        type = "Http"
+        port = 80
+      }
+      protocols {
+        type = "Https"
+        port = 443
+      }
+    }
+
+    dynamic "rule" {
+      for_each = length(var.allowed_egress_fqdns) > 0 ? [1] : []
+      content {
+        name              = "allowed-hosts"
+        source_addresses  = [var.spoke_address_space]
+        destination_fqdns = var.allowed_egress_fqdns
+
+        protocols {
+          type = "Http"
+          port = 80
+        }
+        protocols {
+          type = "Https"
+          port = 443
+        }
+      }
+    }
+  }
+}
+
 resource "azurerm_firewall" "hub" {
   count               = var.deploy_firewall ? 1 : 0
   name                = "afw-${var.prefix}-hub"
@@ -158,6 +220,20 @@ resource "azurerm_firewall" "hub" {
     name                 = "ipconfig"
     subnet_id            = azurerm_subnet.firewall.id
     public_ip_address_id = azurerm_public_ip.firewall[0].id
+  }
+
+  depends_on = [azurerm_firewall_policy_rule_collection_group.egress]
+}
+
+# Blocked requests show up here, which is how the allow list is maintained.
+resource "azurerm_monitor_diagnostic_setting" "firewall" {
+  count                      = var.deploy_firewall ? 1 : 0
+  name                       = "fw-to-law"
+  target_resource_id         = azurerm_firewall.hub[0].id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.platform.id
+
+  enabled_log {
+    category_group = "allLogs"
   }
 }
 
@@ -181,4 +257,7 @@ resource "azurerm_subnet_route_table_association" "spoke" {
   for_each       = var.deploy_firewall ? azurerm_subnet.spoke : {}
   subnet_id      = each.value.id
   route_table_id = azurerm_route_table.spoke[0].id
+
+  # Send traffic to the firewall only once it runs and has its rules.
+  depends_on = [azurerm_firewall.hub]
 }

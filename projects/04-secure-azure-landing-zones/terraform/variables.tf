@@ -68,6 +68,12 @@ variable "deploy_firewall" {
   default     = false
 }
 
+variable "allowed_egress_fqdns" {
+  description = "Public host names the spokes may reach through the firewall on ports 80 and 443. Everything not listed is blocked."
+  type        = list(string)
+  default     = ["packages.microsoft.com", "azure.archive.ubuntu.com", "archive.ubuntu.com", "security.ubuntu.com"]
+}
+
 variable "defender_plans" {
   type    = list(string)
   default = ["VirtualMachines", "StorageAccounts", "KeyVaults", "Arm"]

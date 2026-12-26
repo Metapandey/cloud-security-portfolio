@@ -139,7 +139,7 @@ terraform plan -var-file=../../customers/contoso-prod.tfvars -out tfplan
 terraform apply tfplan
 ```
 
-Through GitHub Actions: run the `terraform-deploy` workflow with stack `P10_CUSTOMER_BASELINE`. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
+Through GitHub Actions: run the `terraform-deploy` workflow with stack `P10_CUSTOMER_BASELINE` and the customer name. It plans with OIDC and remote state, checks the plan against the project 11 policy rules, and applies the saved plan only after a reviewer approves. The repository CI runs `terraform fmt` and `terraform validate` on this stack on every change. See `docs/terraform-workflow.md` at the repository root.
 
 <!-- rollout:start -->
 ### Real-world rollout, step by step
@@ -189,7 +189,7 @@ az deployment group what-if -g rg-contoso-prod-data -f arm/data-factory/azuredep
 
 #### Step 5. Wire the gated pipeline
 
-In Azure DevOps, create the `sc-iac-federated` service connection with workload identity federation and only the rights it needs. Create the `iac-customers` environment with an Approvals check whose approvers are not the authors. Create the pipeline from `pipelines/azure-pipelines.yml`, set it as build validation on main and block direct pushes. The `terraform-deploy` GitHub Actions workflow with stack `P10_CUSTOMER_BASELINE` does the same job.
+In Azure DevOps, create the `sc-iac-federated` service connection with workload identity federation and only the rights it needs. Create the `iac-customers` environment with an Approvals check whose approvers are not the authors. Create the pipeline from `pipelines/azure-pipelines.yml`, set it as build validation on main and block direct pushes. The `terraform-deploy` GitHub Actions workflow with stack `P10_CUSTOMER_BASELINE` and the customer name does the same job.
 
 **Done when:** a pull request gets a plan for every customer and apply waits for approval.
 
@@ -221,7 +221,7 @@ After a pipeline run, each customer has a `plan-<customer>-<env>` artifact with 
 | `terraform/customers/` | Generated variable files and backend config |
 | `bicep/` | Key Vault module, example caller, analyser rules |
 | `arm/data-factory/` | Data Factory template with dev and prod parameters |
-| `pipelines/` | Main pipeline, validate, plan and apply templates, generated matrix |
+| `pipelines/` | Main pipeline, templates to install Terraform, validate, plan and apply, generated matrix |
 | `scripts/new_customer.py` | Customer list checker and file generator |
 | `data/customers.csv` | Synthetic customer list |
 | `docs/module-standards.md` | Module, naming, tagging and tool choice rules |

@@ -17,6 +17,8 @@ Goal: show that the standard behaves as signed off before any real user sees a l
    ./scripts/publish-labels.ps1 -OrgDomain contoso-lab.example -PartnerDomain fabrikam-lab.example -Apply
    ```
 
+   Labels that exist are left alone. After a change to the standard, add `-UpdateExisting` and read the preview before `-Apply`: a change to encryption or markings applies to every new use of the label.
+
 5. Publish the labels to a lab group and the auto-labeling policies in simulation.
 
    ```powershell

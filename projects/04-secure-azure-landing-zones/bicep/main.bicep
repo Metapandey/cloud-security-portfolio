@@ -14,6 +14,14 @@ param prefix string = 'contoso'
 @description('Deploy Azure Firewall in the hub and route spoke traffic through it. Costs money, so it is off by default.')
 param deployFirewall bool = false
 
+@description('Public host names the spokes may reach through the firewall on ports 80 and 443. Everything not listed is blocked.')
+param allowedEgressFqdns array = [
+  'packages.microsoft.com'
+  'azure.archive.ubuntu.com'
+  'archive.ubuntu.com'
+  'security.ubuntu.com'
+]
+
 @description('Defender for Cloud plans to turn on at the Standard tier.')
 param defenderPlans array = [
   'VirtualMachines'
@@ -49,6 +57,7 @@ module platform 'modules/platform.bicep' = {
     location: location
     prefix: prefix
     deployFirewall: deployFirewall
+    allowedEgressFqdns: allowedEgressFqdns
     logRetentionDays: logRetentionDays
     tags: tags
   }

@@ -6,7 +6,8 @@
 #   Repository variables: AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID,
 #                         TFSTATE_RESOURCE_GROUP, TFSTATE_STORAGE_ACCOUNT,
 #                         AWS_ROLE_ARN, AWS_REGION (AWS stacks), GCP_WIF_PROVIDER, GCP_SERVICE_ACCOUNT (GCP stacks)
-#   Secrets:   TFVARS_<STACK_ID> holding the real terraform.tfvars content for that stack
+#   Secrets:   TFVARS_<STACK_ID> holding the real terraform.tfvars content for that stack,
+#              or TFVARS_<STACK_ID>_<CUSTOMER> for a stack that is deployed once per customer
 #   Environments: "plan" (no reviewers) and "production" (required reviewers)
 name: terraform-deploy
 
@@ -34,6 +35,11 @@ on:
           - P13_FINOPS
           - P16_GCP_SECURITY
           - P17_ZT_IDENTITY
+      customer:
+        description: "Only for P01 and P10: customer name in upper case, for example CONTOSO"
+        required: false
+        type: string
+        default: ""
       action:
         description: plan only, or plan then apply after approval
         required: true
@@ -50,7 +56,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: terraform-${{ inputs.stack }}
+  group: terraform-${{ inputs.stack }}-${{ inputs.customer }}
   cancel-in-progress: false
 
 env:
@@ -68,6 +74,7 @@ jobs:
     outputs:
       path: ${{ steps.stack.outputs.path }}
       cloud: ${{ steps.stack.outputs.cloud }}
+      state: ${{ steps.stack.outputs.state }}
       changes: ${{ steps.plan.outputs.changes }}
     steps:
       - uses: actions/checkout@v4
@@ -76,9 +83,13 @@ jobs:
         id: stack
         run: |
           set -euo pipefail
-          python3 .github/scripts/tf_stacks.py one "${{ inputs.stack }}" > stack.json
+          python3 .github/scripts/tf_stacks.py one "$STACK" "$CUSTOMER" > stack.json
           echo "path=$(python3 -c 'import json; print(json.load(open("stack.json"))["include"][0]["path"])')" >> "$GITHUB_OUTPUT"
           echo "cloud=$(python3 -c 'import json; print(json.load(open("stack.json"))["include"][0]["cloud"])')" >> "$GITHUB_OUTPUT"
+          echo "state=$(python3 -c 'import json; print(json.load(open("stack.json"))["include"][0]["state"])')" >> "$GITHUB_OUTPUT"
+        env:
+          STACK: ${{ inputs.stack }}
+          CUSTOMER: ${{ inputs.customer }}
 
       - name: Check set up
         run: |
@@ -87,14 +98,14 @@ jobs:
             [ -n "$(eval echo \${$v:-})" ] || missing="$missing $v"
           done
           if [ -n "$missing" ]; then echo "Missing repository variables:$missing. See docs/terraform-workflow.md"; exit 1; fi
-          if [ -z "$TFVARS" ]; then echo "Secret TFVARS_${{ inputs.stack }} is not set. Add the stack's real tfvars as that secret."; exit 1; fi
+          if [ -z "$TFVARS" ]; then echo "Secret TFVARS_${{ steps.stack.outputs.state }} is not set. Add the stack's real tfvars as that secret."; exit 1; fi
         env:
           AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
           AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
           AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
           TFSTATE_RESOURCE_GROUP: ${{ vars.TFSTATE_RESOURCE_GROUP }}
           TFSTATE_STORAGE_ACCOUNT: ${{ vars.TFSTATE_STORAGE_ACCOUNT }}
-          TFVARS: ${{ secrets[format('TFVARS_{0}', inputs.stack)] }}
+          TFVARS: ${{ secrets[format('TFVARS_{0}', steps.stack.outputs.state)] }}
 
       # State always lives in Azure storage, so the Azure login runs for every stack.
       - uses: azure/login@v2
@@ -127,7 +138,7 @@ jobs:
           printf 'terraform {\n  backend "azurerm" {}\n}\n' > backend_override.tf
           printf '%s\n' "$TFVARS" > ci.auto.tfvars
         env:
-          TFVARS: ${{ secrets[format('TFVARS_{0}', inputs.stack)] }}
+          TFVARS: ${{ secrets[format('TFVARS_{0}', steps.stack.outputs.state)] }}
 
       - name: terraform init
         working-directory: ${{ steps.stack.outputs.path }}
@@ -136,7 +147,7 @@ jobs:
             -backend-config="resource_group_name=${{ vars.TFSTATE_RESOURCE_GROUP }}" \
             -backend-config="storage_account_name=${{ vars.TFSTATE_STORAGE_ACCOUNT }}" \
             -backend-config="container_name=tfstate" \
-            -backend-config="key=${{ inputs.stack }}.tfstate" \
+            -backend-config="key=${{ steps.stack.outputs.state }}.tfstate" \
             -backend-config="use_oidc=true" \
             -backend-config="use_azuread_auth=true"
 
@@ -169,7 +180,7 @@ jobs:
         working-directory: ${{ steps.stack.outputs.path }}
         run: |
           {
-            echo "### ${{ inputs.stack }}: ${{ inputs.destroy && 'destroy ' || '' }}plan"
+            echo "### ${{ steps.stack.outputs.state }}: ${{ inputs.destroy && 'destroy ' || '' }}plan"
             echo '```'; grep -E "^Plan:|No changes" plan.txt 2>/dev/null || echo "plan did not finish"; echo '```'
             echo "#### Policy"; cat policy.md 2>/dev/null || echo "not run"
           } >> "$GITHUB_STEP_SUMMARY"
@@ -177,7 +188,7 @@ jobs:
       # The plan file can hold sensitive values, so it is kept for one day only.
       - uses: actions/upload-artifact@v4
         with:
-          name: tfplan-${{ inputs.stack }}
+          name: tfplan-${{ steps.stack.outputs.state }}
           path: |
             ${{ steps.stack.outputs.path }}/tfplan
             ${{ steps.stack.outputs.path }}/tfplan.json
@@ -217,7 +228,7 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: tfplan-${{ inputs.stack }}
+          name: tfplan-${{ needs.plan.outputs.state }}
           path: ${{ needs.plan.outputs.path }}
 
       - name: Apply the reviewed plan
@@ -230,10 +241,10 @@ jobs:
             -backend-config="resource_group_name=${{ vars.TFSTATE_RESOURCE_GROUP }}" \
             -backend-config="storage_account_name=${{ vars.TFSTATE_STORAGE_ACCOUNT }}" \
             -backend-config="container_name=tfstate" \
-            -backend-config="key=${{ inputs.stack }}.tfstate" \
+            -backend-config="key=${{ needs.plan.outputs.state }}.tfstate" \
             -backend-config="use_oidc=true" \
             -backend-config="use_azuread_auth=true"
           # A saved plan refuses to apply if state changed after it was made.
           terraform apply -input=false -no-color tfplan
         env:
-          TFVARS: ${{ secrets[format('TFVARS_{0}', inputs.stack)] }}
+          TFVARS: ${{ secrets[format('TFVARS_{0}', needs.plan.outputs.state)] }}

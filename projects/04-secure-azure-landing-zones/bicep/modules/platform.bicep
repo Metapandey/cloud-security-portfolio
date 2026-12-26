@@ -4,6 +4,7 @@ targetScope = 'resourceGroup'
 param location string
 param prefix string
 param deployFirewall bool
+param allowedEgressFqdns array
 param logRetentionDays int
 param tags object
 
@@ -178,7 +179,61 @@ resource fwPolicy 'Microsoft.Network/firewallPolicies@2023-05-01' = if (deployFi
   tags: tags
   properties: {
     sku: { tier: 'Standard' }
-    threatIntelMode: 'Alert'
+    threatIntelMode: 'Deny'
+  }
+}
+
+var webProtocols = [
+  { protocolType: 'Http', port: 80 }
+  { protocolType: 'Https', port: 443 }
+]
+var windowsUpdateRule = {
+  ruleType: 'ApplicationRule'
+  name: 'windows-update'
+  sourceAddresses: [ spokeAddressSpace ]
+  fqdnTags: [ 'WindowsUpdate' ]
+  protocols: webProtocols
+}
+var allowedHostsRule = {
+  ruleType: 'ApplicationRule'
+  name: 'allowed-hosts'
+  sourceAddresses: [ spokeAddressSpace ]
+  targetFqdns: allowedEgressFqdns
+  protocols: webProtocols
+}
+
+// The firewall blocks everything that no rule allows. Without these rules the default route
+// would cut every spoke server off from updates, sign-in and monitoring.
+resource fwRules 'Microsoft.Network/firewallPolicies/ruleCollectionGroups@2023-05-01' = if (deployFirewall) {
+  parent: fwPolicy
+  name: 'rcg-spoke-egress'
+  properties: {
+    priority: 500
+    ruleCollections: [
+      {
+        ruleCollectionType: 'FirewallPolicyFilterRuleCollection'
+        name: 'azure-platform'
+        priority: 100
+        action: { type: 'Allow' }
+        rules: [
+          {
+            ruleType: 'NetworkRule'
+            name: 'azure-services'
+            ipProtocols: [ 'TCP' ]
+            sourceAddresses: [ spokeAddressSpace ]
+            destinationAddresses: [ 'AzureActiveDirectory', 'AzureMonitor', 'AzureResourceManager' ]
+            destinationPorts: [ '443' ]
+          }
+        ]
+      }
+      {
+        ruleCollectionType: 'FirewallPolicyFilterRuleCollection'
+        name: 'updates'
+        priority: 200
+        action: { type: 'Allow' }
+        rules: empty(allowedEgressFqdns) ? [ windowsUpdateRule ] : [ windowsUpdateRule, allowedHostsRule ]
+      }
+    ]
   }
 }
 
@@ -199,6 +254,22 @@ resource fw 'Microsoft.Network/azureFirewalls@2023-05-01' = if (deployFirewall) 
           subnet: { id: '${hub.id}/subnets/AzureFirewallSubnet' }
           publicIPAddress: { id: fwPip.id }
         }
+      }
+    ]
+  }
+  dependsOn: [ fwRules ]
+}
+
+// Blocked requests show up here, which is how the allow list is maintained.
+resource fwDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = if (deployFirewall) {
+  name: 'fw-to-law'
+  scope: fw
+  properties: {
+    workspaceId: law.id
+    logs: [
+      {
+        categoryGroup: 'allLogs'
+        enabled: true
       }
     ]
   }
