@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-labelledby="t d" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+<title id="t">Project 30: HIPAA-aligned Copilot rollout</title>
+<desc id="d">Give staff Microsoft 365 Copilot while labelled patient data stays out of it, with two layers of protection, tested cases and a gate between every group</desc>
+
+<defs>
+  <linearGradient id="bgb30" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1120"/><stop offset="1" stop-color="#122340"/></linearGradient>
+  <linearGradient id="acb30" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+  <radialGradient id="glowb30" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#34d399" stop-opacity="0.35"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient>
+  <pattern id="gridb30" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/></pattern>
+</defs>
+<rect width="1280" height="380" rx="22" fill="url(#bgb30)"/>
+<rect width="1280" height="380" rx="22" fill="url(#gridb30)"/>
+<circle cx="1110" cy="90" r="260" fill="url(#glowb30)"/>
+<rect x="0" y="0" width="1280" height="6" fill="url(#acb30)"/>
+<text x="64" y="66" font-size="16" font-weight="700" letter-spacing="2.5" fill="#34d399">PROJECT 30 OF 52   ·   MICROSOFT 365</text>
+<text x="62" y="134" font-size="50" font-weight="700" fill="#f2f6fc">HIPAA-aligned Copilot rollout</text>
+<text x="64" y="196" font-size="22" fill="#a9b7cf">Give staff Microsoft 365 Copilot while labelled patient data</text>
+<text x="64" y="227" font-size="22" fill="#a9b7cf">stays out of it, with two layers of protection, tested cases</text>
+<text x="64" y="258" font-size="22" fill="#a9b7cf">and a gate between every group</text>
+<rect x="64" y="304" width="223" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#34d399" stroke-opacity="0.55"/><text x="175" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Microsoft 365 Copilot</text>
+<rect x="297" y="304" width="186" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#34d399" stroke-opacity="0.55"/><text x="390" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Microsoft Purview</text>
+<rect x="493" y="304" width="195" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#34d399" stroke-opacity="0.55"/><text x="590" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Conditional Access</text>
+<rect x="698" y="304" width="103" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#34d399" stroke-opacity="0.55"/><text x="750" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Sentinel</text>
+<rect x="950" y="42" width="270" height="296" rx="18" fill="#000000" fill-opacity="0.28" stroke="#24395e"/>
+<text x="972" y="128" font-size="92" font-weight="800" fill="url(#acb30)">30</text>
+<text x="974" y="176" font-size="28" font-weight="700" fill="#f2f6fc">8</text><text x="1026" y="174" font-size="18" fill="#a9b7cf">scripts</text>
+<text x="974" y="210" font-size="28" font-weight="700" fill="#f2f6fc">5</text><text x="1026" y="208" font-size="18" fill="#a9b7cf">queries and policies</text>
+<text x="974" y="244" font-size="28" font-weight="700" fill="#f2f6fc">13</text><text x="1026" y="242" font-size="18" fill="#a9b7cf">runbooks and docs</text>
+<text x="974" y="320" font-size="15" fill="#6b7c99">33 files, synthetic data only</text>
+</svg>

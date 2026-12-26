@@ -1,0 +1,13 @@
+// Q-05 Published agents with no use in 60 days. Evidence for TH-09. Ask the owner, then switch them off.
+// Tables: AgentsInfo and CopilotActivity. They meet only where Defender and Sentinel share one portal.
+// Not run against a tenant. Names are not unique, so check the agent id before you remove anything.
+let Used = CopilotActivity
+| where TimeGenerated > ago(60d) and isnotempty(AgentName)
+| distinct AgentName;
+AgentsInfo
+| where Timestamp > ago(7d)
+| summarize arg_max(Timestamp, *) by AgentId
+| where LifecycleStatus == "Active" and PublishedStatus == "Published" and CreatedDateTime < ago(60d)
+| join kind=leftanti Used on AgentName
+| project AgentName, AgentId, Platform, Owners, LastPublishedDateTime, LastUpdatedDateTime
+| order by LastUpdatedDateTime asc

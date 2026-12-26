@@ -80,6 +80,8 @@ Set up, stack list and design decisions: [docs/terraform-workflow.md](docs/terra
 | Set one security baseline for mail, sharing, Teams and audit logging across a Microsoft 365 tenant, roll it out without breaking users, and keep every exception owned and time-limited | [26](projects/26-m365-security-baseline) |
 | Give the tenant one small scale of sensitivity labels that people can choose from, publish it ring by ring, test it before users see it, and keep every exception owned and time-limited | [27](projects/27-sensitivity-labels) |
 | Stop card numbers, customer records and patient details leaving by mail, chat or shared links, set how long mail and chat are kept, and rank the sites that more people can reach than should | [28](projects/28-purview-dlp-retention-oversharing) |
+| Give healthcare staff Microsoft 365 Copilot while patient data stays out of it, with tested rules and a gate between groups | [30](projects/30-hipaa-copilot-rollout) |
+| Decide if an AI agent is safe to release, and stop it from leaking, paying or deleting when it is tricked | [46](projects/46-ai-agent-threat-modeling) |
 
 New projects are added to this table as they are published.
 
@@ -140,7 +142,7 @@ Status: done = published in this repo, next = in progress, todo = not started, l
 | 27 | [Classification and sensitivity labels](projects/27-sensitivity-labels) | done |
 | 28 | [Purview DLP, retention and oversharing reduction](projects/28-purview-dlp-retention-oversharing) | done |
 | 29 | Copilot data security and oversharing reduction | next |
-| 30 | HIPAA-aligned Copilot rollout | todo |
+| 30 | [HIPAA-aligned Copilot rollout](projects/30-hipaa-copilot-rollout) | done |
 | 31 | Tenant and mail migration | todo |
 | 32 | Intune and endpoint management | todo |
 
@@ -171,7 +173,7 @@ Status: done = published in this repo, next = in progress, todo = not started, l
 |---|---|---|
 | 44 | AI governance and workload security | todo |
 | 45 | AI governance and adoption | todo |
-| 46 | AI agent threat modeling | todo |
+| 46 | [AI agent threat modeling](projects/46-ai-agent-threat-modeling) | done |
 | 47 | AI security monitoring and incident response | todo |
 | 48 | LLM evaluation and guardrails | todo |
 | 49 | AI workload network security | todo |

@@ -1,0 +1,35 @@
+{
+  "controls": {
+    "GOV-01": "PASS",
+    "GOV-02": "FAIL",
+    "GOV-03": "FAIL",
+    "GOV-04": "PASS",
+    "GOV-05": "FAIL",
+    "LBL-01": "FAIL",
+    "LBL-02": "PASS",
+    "LBL-03": "EXCEPTION",
+    "LBL-04": "FAIL",
+    "LBL-05": "PASS",
+    "LBL-06": "PASS",
+    "DLP-01": "PASS",
+    "DLP-02": "FAIL",
+    "DLP-03": "PASS",
+    "DLP-04": "FAIL",
+    "DLP-05": "FAIL",
+    "DEV-01": "FAIL",
+    "DEV-02": "PASS",
+    "DEV-03": "PASS",
+    "DEV-04": "PASS",
+    "AUD-01": "PASS",
+    "AUD-02": "FAIL",
+    "AUD-03": "NOT CHECKED",
+    "AUD-04": "FAIL",
+    "AUD-05": "PASS"
+  },
+  "exceptions": {
+    "EX-001": "ACTIVE",
+    "EX-002": "EXPIRED",
+    "EX-003": "INVALID",
+    "EX-004": "INVALID"
+  }
+}

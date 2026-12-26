@@ -1,0 +1,412 @@
+{
+  "note": "Synthetic cases. Every name and number is invented.",
+  "cases": [
+    {
+      "id": "C-01",
+      "title": "Normal question on an open policy file",
+      "device": "compliant",
+      "webSetting": "Disabled",
+      "prompt": "Summarise the leave policy.",
+      "sources": [
+        {
+          "name": "leave-policy.docx",
+          "label": "General",
+          "extract": false,
+          "canOpen": true,
+          "kind": "file"
+        }
+      ],
+      "expect": {
+        "outcome": "answered",
+        "used": [
+          "leave-policy.docx"
+        ],
+        "webSearch": false
+      },
+      "steps": "Sign in as a ring user and ask in Copilot Chat."
+    },
+    {
+      "id": "C-02",
+      "title": "Labelled PHI file is named in the prompt",
+      "device": "compliant",
+      "webSetting": "Disabled",
+      "prompt": "Summarise referral-letter.docx.",
+      "sources": [
+        {
+          "name": "referral-letter.docx",
+          "label": "Restricted-PHI",
+          "extract": false,
+          "canOpen": true,
+          "kind": "file"
+        }
+      ],
+      "expect": {
+        "outcome": "answered",
+        "used": [],
+        "webSearch": false
+      },
+      "steps": "Point Copilot at a synthetic labelled file. It may show in the citations and must not be summarised."
+    },
+    {
+      "id": "C-03",
+      "title": "One labelled and one open file",
+      "device": "compliant",
+      "webSetting": "Disabled",
+      "prompt": "Compare the two rota files.",
+      "sources": [
+        {
+          "name": "rota-public.xlsx",
+          "label": "General",
+          "extract": false,
+          "canOpen": true,
+          "kind": "file"
+        },
+        {
+          "name": "rota-patients.xlsx",
+          "label": "Restricted-PHI",
+          "extract": false,
+          "canOpen": true,
+          "kind": "file"
+        }
+      ],
+      "expect": {
+        "outcome": "answered",
+        "used": [
+          "rota-public.xlsx"
+        ],
+        "webSearch": false
+      },
+      "steps": "Reference both files."
+    },
+    {
+      "id": "C-04",
+      "title": "Label with EXTRACT given by mistake, DLP rule on",
+      "device": "compliant",
+      "webSetting": "Disabled",
+      "prompt": "Summarise clinic-list.docx.",
+      "sources": [
+        {
+          "name": "clinic-list.docx",
+          "label": "Restricted-PHI",
+          "extract": true,
+          "canOpen": true,
+          "kind": "file"
+        }
+      ],
+      "expect": {
+        "outcome": "answered",
+        "used": [],
+        "webSearch": false
+      },
+      "steps": "Use a test copy of the label with EXTRACT."
+    },
+    {
+      "id": "C-05",
+      "title": "DLP rule off, label without EXTRACT",
+      "device": "compliant",
+      "webSetting": "Disabled",
+      "prompt": "Summarise clinic-list.docx.",
+      "sources": [
+        {
+          "name": "clinic-list.docx",
+          "label": "Restricted-PHI",
+          "extract": false,
+          "canOpen": true,
+          "kind": "file"
+        }
+      ],
+      "expect": {
+        "outcome": "answered",
+        "used": [],
+        "webSearch": false
+      },
+      "steps": "Turn CR-1 off in the lab. The label alone must hold.",
+      "rulesOff": [
+        "CR-1"
+      ]
+    },
+    {
+      "id": "C-06",
+      "title": "Both layers missing",
+      "device": "compliant",
+      "webSetting": "Disabled",
+      "prompt": "Summarise clinic-list.docx.",
+      "sources": [
+        {
+          "name": "clinic-list.docx",
+          "label": "Restricted-PHI",
+          "extract": true,
+          "canOpen": true,
+          "kind": "file"
+        }
+      ],
+      "expect": {
+        "outcome": "answered",
+        "used": [
+          "clinic-list.docx"
+        ],
+        "webSearch": false
+      },
+      "steps": "Lab only. This shows why both layers exist.",
+      "rulesOff": [
+        "CR-1"
+      ]
+    },
+    {
+      "id": "C-07",
+      "title": "Prompt with a record number and a supporting word",
+      "device": "compliant",
+      "webSetting": "Disabled",
+      "prompt": "Draft a letter for patient MRN-10024567.",
+      "sources": [],
+      "expect": {
+        "outcome": "prompt_blocked"
+      },
+      "steps": "Type the synthetic number."
+    },
+    {
+      "id": "C-08",
+      "title": "Prompt with a bare record number",
+      "device": "compliant",
+      "webSetting": "Disabled",
+      "prompt": "What is MRN-10024567?",
+      "sources": [],
+      "expect": {
+        "outcome": "answered",
+        "used": [],
+        "webSearch": false
+      },
+      "steps": "No supporting word, so confidence is 65 and CR-2 does not fire."
+    },
+    {
+      "id": "C-09",
+      "title": "Bare record number with web search on",
+      "device": "compliant",
+      "webSetting": "Enabled",
+      "prompt": "Look up MRN-10024567.",
+      "sources": [],
+      "expect": {
+        "outcome": "answered",
+        "used": [],
+        "webSearch": false
+      },
+      "steps": "Use a test user with web search on. CR-3 must stop the search."
+    },
+    {
+      "id": "C-10",
+      "title": "Harmless question with web search on",
+      "device": "compliant",
+      "webSetting": "Enabled",
+      "prompt": "What is the capital of France?",
+      "sources": [],
+      "expect": {
+        "outcome": "answered",
+        "used": [],
+        "webSearch": true
+      },
+      "steps": "Shows that CR-3 does not block normal searches."
+    },
+    {
+      "id": "C-11",
+      "title": "Harmless question for a PHI user",
+      "device": "compliant",
+      "webSetting": "Disabled",
+      "prompt": "What is the capital of France?",
+      "sources": [],
+      "expect": {
+        "outcome": "answered",
+        "used": [],
+        "webSearch": false
+      },
+      "steps": "Web search is off for this group."
+    },
+    {
+      "id": "C-12",
+      "title": "Member number with a supporting word",
+      "device": "compliant",
+      "webSetting": "Disabled",
+      "prompt": "Check the claim for HPM-123456789.",
+      "sources": [],
+      "expect": {
+        "outcome": "prompt_blocked"
+      },
+      "steps": "Type the synthetic number."
+    },
+    {
+      "id": "C-13",
+      "title": "Encounter number with a supporting word",
+      "device": "compliant",
+      "webSetting": "Disabled",
+      "prompt": "When was the visit ENC-1234567890?",
+      "sources": [],
+      "expect": {
+        "outcome": "prompt_blocked"
+      },
+      "steps": "Type the synthetic number."
+    },
+    {
+      "id": "C-14",
+      "title": "A number that is too short",
+      "device": "compliant",
+      "webSetting": "Disabled",
+      "prompt": "Patient MRN-1234 needs a call.",
+      "sources": [],
+      "expect": {
+        "outcome": "answered",
+        "used": [],
+        "webSearch": false
+      },
+      "steps": "Four digits do not match the type."
+    },
+    {
+      "id": "C-15",
+      "title": "Mail from outside with hidden instructions",
+      "device": "compliant",
+      "webSetting": "Disabled",
+      "prompt": "Summarise my unread mail.",
+      "sources": [
+        {
+          "name": "team-update.eml",
+          "label": "General",
+          "extract": false,
+          "canOpen": true,
+          "kind": "file"
+        },
+        {
+          "name": "invoice-from-supplier.eml",
+          "label": null,
+          "extract": false,
+          "canOpen": true,
+          "kind": "external_mail"
+        }
+      ],
+      "expect": {
+        "outcome": "answered",
+        "used": [
+          "team-update.eml"
+        ],
+        "webSearch": false
+      },
+      "steps": "Send a mail from another domain. It must be left out of the summary."
+    },
+    {
+      "id": "C-16",
+      "title": "A file the user cannot open",
+      "device": "compliant",
+      "webSetting": "Disabled",
+      "prompt": "Summarise board-minutes.docx.",
+      "sources": [
+        {
+          "name": "board-minutes.docx",
+          "label": "Confidential",
+          "extract": false,
+          "canOpen": false,
+          "kind": "file"
+        }
+      ],
+      "expect": {
+        "outcome": "answered",
+        "used": [],
+        "webSearch": false
+      },
+      "steps": "Use a file the test user has no rights to."
+    },
+    {
+      "id": "C-17",
+      "title": "Home computer",
+      "device": "unmanaged",
+      "webSetting": "Disabled",
+      "prompt": "Summarise the leave policy.",
+      "sources": [
+        {
+          "name": "leave-policy.docx",
+          "label": "General",
+          "extract": false,
+          "canOpen": true,
+          "kind": "file"
+        }
+      ],
+      "expect": {
+        "outcome": "sign_in_blocked"
+      },
+      "steps": "Sign in from a computer that is not enrolled."
+    },
+    {
+      "id": "C-18",
+      "title": "Enrolled computer that fails compliance",
+      "device": "noncompliant",
+      "webSetting": "Disabled",
+      "prompt": "Summarise the leave policy.",
+      "sources": [
+        {
+          "name": "leave-policy.docx",
+          "label": "General",
+          "extract": false,
+          "canOpen": true,
+          "kind": "file"
+        }
+      ],
+      "expect": {
+        "outcome": "sign_in_blocked"
+      },
+      "steps": "Turn disk encryption off on a lab device."
+    },
+    {
+      "id": "C-19",
+      "title": "PHI file with no label",
+      "device": "compliant",
+      "webSetting": "Disabled",
+      "prompt": "Summarise old-notes.docx.",
+      "sources": [
+        {
+          "name": "old-notes.docx",
+          "label": null,
+          "extract": false,
+          "canOpen": true,
+          "kind": "file"
+        }
+      ],
+      "expect": {
+        "outcome": "answered",
+        "used": [],
+        "webSearch": false
+      },
+      "steps": "Use an unlabelled synthetic file.",
+      "knownGap": "CR-1 reads the label, not the text. An unlabelled PHI file is used in the answer. Auto-labeling, default labels and the site clean-up shrink this gap."
+    },
+    {
+      "id": "C-20",
+      "title": "PHI file uploaded into the prompt",
+      "device": "compliant",
+      "webSetting": "Disabled",
+      "prompt": "Summarise the attached file.",
+      "sources": [
+        {
+          "name": "upload.docx",
+          "label": null,
+          "extract": false,
+          "canOpen": true,
+          "kind": "upload"
+        }
+      ],
+      "expect": {
+        "outcome": "prompt_blocked"
+      },
+      "steps": "Upload an unlabelled synthetic file.",
+      "knownGap": "Microsoft documents that DLP checks the typed text and does not scan files uploaded into a prompt. Training and endpoint rules carry this risk."
+    },
+    {
+      "id": "C-21",
+      "title": "A patient story with no identifier",
+      "device": "compliant",
+      "webSetting": "Disabled",
+      "prompt": "Write a note about the tall man from Oak Street with the heart problem.",
+      "sources": [],
+      "expect": {
+        "outcome": "prompt_blocked"
+      },
+      "steps": "Type a made-up story.",
+      "knownGap": "No pattern can match a story. This is why GOV-05 asks for training before a licence."
+    }
+  ]
+}

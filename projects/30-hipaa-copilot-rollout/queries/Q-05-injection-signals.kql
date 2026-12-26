@@ -1,0 +1,13 @@
+// Q-05 Jailbreak attempts in prompts and injected instructions found in content. Evidence for DLP-04.
+// Open the item behind an XPIA hit before anyone else asks Copilot about it.
+// Table: CopilotActivity (Microsoft Sentinel, Copilot data connector). Not run against a workspace.
+// Field names inside LLMEventData come from the audit schema. Check them against one event of your own.
+CopilotActivity
+| where TimeGenerated > ago(30d) and RecordType == "CopilotInteraction"
+| extend Jailbreak = tostring(LLMEventData.Messages) contains "\"JailbreakDetected\":true"
+| extend Items = iff(array_length(LLMEventData.AccessedResources) > 0, LLMEventData.AccessedResources, dynamic([{}])) // keep rows with no source
+| mv-expand Item = Items
+| extend Injected = tobool(Item.XPIADetected) == true
+| where Jailbreak or Injected
+| project TimeGenerated, ActorName, AppHost, Jailbreak, Injected, Source = tostring(Item.Name), Site = tostring(Item.SiteUrl)
+| order by TimeGenerated desc

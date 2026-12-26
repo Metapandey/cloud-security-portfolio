@@ -1,0 +1,46 @@
+{
+  "id": "46",
+  "folder": "46-ai-agent-threat-modeling",
+  "title": "AI agent threat modeling",
+  "tagline": "Decide if an AI agent is safe to release, and check every tool call outside the model, so that a tricked agent still cannot leak, pay or delete",
+  "tools": [
+    "OWASP Agentic Top 10",
+    "NIST AI RMF",
+    "Copilot Studio",
+    "MCP",
+    "Defender",
+    "Python"
+  ],
+  "steps": [
+    {
+      "title": "Find the agents",
+      "summary": "Owner, tools and data for each one",
+      "body": "List every agent and fill in an intake form with its owner. Follow `runbooks/01-find-the-agents.md`.\n\n**Done when:** every agent has an owner and an entry in the list."
+    },
+    {
+      "title": "Model the threats",
+      "summary": "Nine threats, one decision",
+      "body": "Run the model, start with the open leak paths and talk each result through with the owner. Follow `runbooks/02-model-the-threats.md`.\n\n```bash\npython3 scripts/threat_model.py config/agent-standard.json agents.json --markdown threat-models\n```\n\n**Done when:** every agent has a decision, and each BLOCK has an owner and a date."
+    },
+    {
+      "title": "Remove reach",
+      "summary": "Fewer tools, user rights, allow lists",
+      "body": "Take away what the agent does not need before adding any filter. Follow `runbooks/03-remove-reach.md`.\n\n**Done when:** no agent has an open leak path."
+    },
+    {
+      "title": "Gate the tools",
+      "summary": "Allow, ask or deny outside the model",
+      "body": "Put a check in front of every tool call and show exact values on the approval card. Follow `runbooks/04-put-a-gate-in-front-of-tools.md`.\n\n**Done when:** no tool can be reached without a decision in the log."
+    },
+    {
+      "title": "Attack it",
+      "summary": "28 cases, then the real agent",
+      "body": "Run the cases on the gate, then run the sheet on the real agent in a test environment. Follow `runbooks/05-attack-it.md`.\n\n```bash\npython3 scripts/injection_tests.py config/agent-standard.json data/agents.sample.json data/attack-cases.sample.json --sheet templates/attack-test-sheet.md\n```\n\n**Done when:** every attack is stopped outside the model, or is a written gap with an owner."
+    },
+    {
+      "title": "Watch and stop",
+      "summary": "Signals, off switch, quarterly review",
+      "body": "Watch attack signals and spikes, practise the off switch and review every quarter. Follow `runbooks/06-watch-and-stop.md`.\n\n**Done when:** the off switch was practised, and the review is in the calendar."
+    }
+  ]
+}

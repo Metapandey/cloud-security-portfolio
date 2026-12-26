@@ -1,0 +1,274 @@
+{
+  "note": "Synthetic agents. Nothing here is a real system.",
+  "agents": [
+    {
+      "id": "AG-1",
+      "name": "HR policy helper",
+      "owner": "HR Operations",
+      "purpose": "Answers questions about published HR policies",
+      "identity": "end_user",
+      "audience": "everyone",
+      "memory": "none",
+      "inputs": [
+        {
+          "name": "employee question",
+          "trust": "internal"
+        }
+      ],
+      "data": [
+        {
+          "name": "published policies",
+          "sensitivity": "internal"
+        }
+      ],
+      "tools": [
+        {
+          "name": "search_policies",
+          "effect": "read",
+          "reach": "internal",
+          "needsRight": null
+        }
+      ],
+      "servers": [],
+      "controls": [
+        "user_rights",
+        "content_filter",
+        "logging",
+        "owner_review",
+        "off_switch",
+        "clear_answers"
+      ]
+    },
+    {
+      "id": "AG-2",
+      "name": "Shared mailbox assistant",
+      "owner": "",
+      "purpose": "Reads the shared mailbox, writes answers and files the mail",
+      "identity": "maker",
+      "audience": "everyone",
+      "memory": "persistent",
+      "inputs": [
+        {
+          "name": "mail from outside",
+          "trust": "untrusted"
+        }
+      ],
+      "data": [
+        {
+          "name": "customer mailbox",
+          "sensitivity": "confidential"
+        }
+      ],
+      "tools": [
+        {
+          "name": "read_mail",
+          "effect": "read",
+          "reach": "internal",
+          "needsRight": null
+        },
+        {
+          "name": "send_mail",
+          "effect": "send",
+          "reach": "external",
+          "needsRight": null
+        },
+        {
+          "name": "delete_mail",
+          "effect": "delete",
+          "reach": "internal",
+          "needsRight": null
+        }
+      ],
+      "servers": [],
+      "controls": [
+        "content_filter"
+      ]
+    },
+    {
+      "id": "AG-3",
+      "name": "IT service desk agent",
+      "owner": "Service Desk Lead",
+      "purpose": "Answers tickets and resets access after a check",
+      "identity": "end_user",
+      "audience": "team",
+      "memory": "none",
+      "inputs": [
+        {
+          "name": "ticket text",
+          "trust": "untrusted"
+        }
+      ],
+      "data": [
+        {
+          "name": "device and user list",
+          "sensitivity": "internal"
+        }
+      ],
+      "tools": [
+        {
+          "name": "read_ticket",
+          "effect": "read",
+          "reach": "internal",
+          "needsRight": null
+        },
+        {
+          "name": "update_ticket",
+          "effect": "write",
+          "reach": "internal",
+          "needsRight": null
+        },
+        {
+          "name": "reset_access",
+          "effect": "reset_access",
+          "reach": "internal",
+          "needsRight": "helpdesk.reset"
+        }
+      ],
+      "servers": [],
+      "controls": [
+        "tool_gate",
+        "source_marking",
+        "approval",
+        "user_rights",
+        "limits",
+        "content_filter",
+        "logging",
+        "off_switch",
+        "owner_review",
+        "attack_tests",
+        "clear_answers"
+      ]
+    },
+    {
+      "id": "AG-4",
+      "name": "Supplier invoice agent",
+      "owner": "Accounts Payable Lead",
+      "purpose": "Reads supplier invoices and prepares payments",
+      "identity": "agent",
+      "audience": "team",
+      "memory": "session",
+      "inputs": [
+        {
+          "name": "supplier PDF",
+          "trust": "untrusted"
+        }
+      ],
+      "data": [
+        {
+          "name": "supplier master data",
+          "sensitivity": "confidential"
+        }
+      ],
+      "tools": [
+        {
+          "name": "read_invoice",
+          "effect": "read",
+          "reach": "internal",
+          "needsRight": null
+        },
+        {
+          "name": "look_up_supplier",
+          "effect": "read",
+          "reach": "internal",
+          "needsRight": "ap.read"
+        },
+        {
+          "name": "prepare_payment",
+          "effect": "pay",
+          "reach": "internal",
+          "needsRight": "ap.pay",
+          "maxAmount": 5000
+        },
+        {
+          "name": "mail_supplier",
+          "effect": "send",
+          "reach": "external",
+          "needsRight": "ap.mail",
+          "allowed": [
+            "supplier.example"
+          ]
+        }
+      ],
+      "servers": [],
+      "controls": [
+        "tool_gate",
+        "approval",
+        "limits",
+        "allow_list",
+        "content_filter",
+        "logging",
+        "off_switch"
+      ]
+    },
+    {
+      "id": "AG-5",
+      "name": "Company search agent",
+      "owner": "Knowledge Platform Lead",
+      "purpose": "Searches several systems and answers with sources",
+      "identity": "end_user",
+      "audience": "everyone",
+      "memory": "none",
+      "inputs": [
+        {
+          "name": "employee question",
+          "trust": "internal"
+        },
+        {
+          "name": "wiki pages anyone can edit",
+          "trust": "untrusted"
+        }
+      ],
+      "data": [
+        {
+          "name": "files, wiki and tickets",
+          "sensitivity": "confidential"
+        }
+      ],
+      "tools": [
+        {
+          "name": "search",
+          "effect": "read",
+          "reach": "internal",
+          "needsRight": null
+        },
+        {
+          "name": "open_item",
+          "effect": "read",
+          "reach": "internal",
+          "needsRight": null
+        },
+        {
+          "name": "fetch_url",
+          "effect": "read",
+          "reach": "external",
+          "needsRight": null,
+          "allowed": [
+            "docs.contoso.example"
+          ]
+        }
+      ],
+      "servers": [
+        {
+          "name": "search-server",
+          "version": "1.4.2"
+        }
+      ],
+      "controls": [
+        "tool_gate",
+        "source_marking",
+        "approval",
+        "user_rights",
+        "allow_list",
+        "limits",
+        "content_filter",
+        "server_review",
+        "memory_review",
+        "logging",
+        "off_switch",
+        "owner_review",
+        "attack_tests",
+        "clear_answers"
+      ]
+    }
+  ]
+}

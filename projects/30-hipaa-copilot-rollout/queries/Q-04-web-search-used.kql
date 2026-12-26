@@ -1,0 +1,12 @@
+// Q-04 Conversations that used web search. Evidence for DLP-03 and DLP-05.
+// A PHI user in this list means the web search setting does not reach that group.
+// Table: CopilotActivity (Microsoft Sentinel, Copilot data connector). Not run against a workspace.
+// Field names inside LLMEventData come from the audit schema. Check them against one event of your own.
+let PhiUsers = datatable(User:string) ["nurse.one@contoso.example"]; // or a watchlist of the ring group
+CopilotActivity
+| where TimeGenerated > ago(30d) and RecordType == "CopilotInteraction"
+| mv-expand Plugin = LLMEventData.AISystemPlugin
+| where tostring(Plugin.Id) == "BingWebSearch"
+| extend IsPhiUser = ActorName in~ (PhiUsers)
+| summarize Searches = count(), Last = max(TimeGenerated) by ActorName, IsPhiUser, AppHost
+| order by IsPhiUser desc, Searches desc

@@ -1,0 +1,13 @@
+// Q-03 Hours in which an agent worked far more than its own normal. Evidence for TH-02, TH-04 and TH-07.
+// Table: CopilotActivity (Microsoft Sentinel, Copilot data connector). Not run against a workspace.
+let Normal = CopilotActivity
+| where TimeGenerated between (ago(30d) .. ago(1d)) and isnotempty(AgentName)
+| summarize PerHour = count() by AgentName, bin(TimeGenerated, 1h)
+| summarize Usual = avg(PerHour), Spread = stdev(PerHour) by AgentName;
+CopilotActivity
+| where TimeGenerated > ago(1d) and isnotempty(AgentName)
+| summarize Actions = count(), Users = dcount(ActorName) by AgentName, Hour = bin(TimeGenerated, 1h)
+| join kind=leftouter Normal on AgentName
+| where isnull(Usual) or (Actions > 20 and Actions > Usual + 3 * Spread)
+| project Hour, AgentName, Actions, Users, Usual = round(Usual, 1)
+| order by Hour desc

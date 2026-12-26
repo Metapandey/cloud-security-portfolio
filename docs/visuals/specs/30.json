@@ -1,0 +1,46 @@
+{
+  "id": "30",
+  "folder": "30-hipaa-copilot-rollout",
+  "title": "HIPAA-aligned Copilot rollout",
+  "tagline": "Give staff Microsoft 365 Copilot while labelled patient data stays out of it, with two layers of protection, tested cases and a gate between every group",
+  "tools": [
+    "Microsoft 365 Copilot",
+    "Microsoft Purview",
+    "Conditional Access",
+    "Sentinel",
+    "PowerShell",
+    "Python"
+  ],
+  "steps": [
+    {
+      "title": "Agree scope and risk",
+      "summary": "Agreement, risk analysis, open sites",
+      "body": "Confirm the agreement with legal, sign the risk addendum and give every open PHI site an owner. Follow `runbooks/01-agree-scope-and-risk.md`.\n\n**Done when:** the addendum is signed, and every open PHI site has an owner and a date."
+    },
+    {
+      "title": "Build the guardrails",
+      "summary": "Types, label, four Copilot rules",
+      "body": "Create the record types and the label, then the Copilot rules in simulation. Follow `runbooks/02-build-the-guardrails.md`.\n\n```powershell\n./scripts/publish-copilot.ps1 -Label -StaffGroup clinical@contoso-lab.example            # preview\n./scripts/publish-copilot.ps1 -CopilotRule -Apply                                         # simulation\n```\n\n**Done when:** the checker shows no missing rule, and simulation results are arriving."
+    },
+    {
+      "title": "Test in the lab",
+      "summary": "21 cases, by hand, with synthetic files",
+      "body": "Run the model, write the sheet and run every case with a test user. Follow `runbooks/03-test-in-the-lab.md`.\n\n```bash\npython3 scripts/copilot_tests.py config/copilot-hipaa-standard.json data/copilot-test-cases.sample.json --sheet templates/lab-test-sheet.md\n```\n\n**Done when:** every case has a result, and each known gap has an owner and a workaround."
+    },
+    {
+      "title": "Roll out by ring",
+      "summary": "IT first, clinical staff last",
+      "body": "Train the ring, enforce the device rule and ask the gate every week. Follow `runbooks/04-roll-out-by-ring.md`.\n\n```bash\npython3 scripts/ring_gate.py config/copilot-hipaa-standard.json ring-metrics.csv\n```\n\n**Done when:** every ring is GO, and the privacy officer agreed each step."
+    },
+    {
+      "title": "Handle an incident",
+      "summary": "Save, find, stop, tell",
+      "body": "Save the evidence, find what Copilot opened, stop the cause and tell the privacy officer the same day. Follow `runbooks/05-handle-a-phi-incident.md`.\n\n**Done when:** the cause is fixed, the privacy officer decided, and a new test case passes."
+    },
+    {
+      "title": "Review monthly",
+      "summary": "Score, queries, exceptions",
+      "body": "Collect the tenant, check it, run the five queries and run five lab cases again. Follow `runbooks/06-monthly-review.md`.\n\n```powershell\n./scripts/export-copilot-config.ps1 -TenantName contoso -PhiGroupWebSearch Disabled -OutFile copilot-export.json\n```\n\n**Done when:** every FAIL has an owner and a date, and the report is stored."
+    }
+  ]
+}

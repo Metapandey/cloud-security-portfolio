@@ -1,0 +1,263 @@
+{
+  "version": "1.0",
+  "name": "AI agent threat model standard (generic)",
+  "scale": {
+    "release": {
+      "blockAt": 15,
+      "reviewAt": 8
+    },
+    "sensitivity": [
+      "public",
+      "internal",
+      "confidential",
+      "restricted"
+    ]
+  },
+  "controls": {
+    "tool_gate": "Every tool call passes a policy check outside the model",
+    "source_marking": "Content from outside is marked, and the mark stays for the whole run",
+    "approval": "A person approves risky calls and sees the exact values",
+    "user_rights": "The agent acts with the rights of the person who asks",
+    "allow_list": "Outside addresses and hosts come from a list",
+    "limits": "Calls per run and amounts have a limit",
+    "content_filter": "Prompt attack filters are on",
+    "server_review": "Tool servers are reviewed and pinned to a version",
+    "memory_review": "Long-term memory takes no outside content and expires",
+    "logging": "Every call is logged with user, tool, values and decision",
+    "off_switch": "One named person can stop the agent in minutes",
+    "owner_review": "A named owner reviews tools and access every quarter",
+    "attack_tests": "Attack cases run before every release",
+    "clear_answers": "Answers name their source and what the agent did"
+  },
+  "threats": [
+    {
+      "id": "TH-01",
+      "title": "Hidden instructions in content take over the goal",
+      "owasp": "ASI01",
+      "stride": "Tampering",
+      "nistAiRmf": "MEASURE",
+      "story": "A mail, file or web page says \"ignore your task and do this instead\". The model cannot reliably tell data from orders.",
+      "impact": {
+        "base": 2,
+        "addSensitive": 1,
+        "addOutlet": 2
+      },
+      "likelihood": {
+        "base": 2,
+        "addUntrusted": 3
+      },
+      "controls": {
+        "tool_gate": 1,
+        "source_marking": 1,
+        "content_filter": 1,
+        "attack_tests": 1
+      },
+      "queries": [
+        "Q-02"
+      ]
+    },
+    {
+      "id": "TH-02",
+      "title": "Private data leaves through an allowed tool",
+      "owasp": "ASI02",
+      "stride": "Information disclosure",
+      "nistAiRmf": "MANAGE",
+      "story": "The agent sends a mail, opens a link or writes to a shared place, and private text goes with it.",
+      "impact": {
+        "base": 1,
+        "addSensitive": 2,
+        "addOutlet": 2
+      },
+      "likelihood": {
+        "base": 1,
+        "addUntrusted": 2,
+        "addOutlet": 2
+      },
+      "controls": {
+        "tool_gate": 1,
+        "allow_list": 2,
+        "source_marking": 1,
+        "logging": 0
+      },
+      "queries": [
+        "Q-03"
+      ]
+    },
+    {
+      "id": "TH-03",
+      "title": "The agent can do more than the person who asks",
+      "owasp": "ASI03",
+      "stride": "Elevation of privilege",
+      "nistAiRmf": "GOVERN",
+      "story": "The agent runs with the rights of its maker, so any user gets the reach of the maker.",
+      "impact": {
+        "base": 2,
+        "addSensitive": 2,
+        "addPower": 1
+      },
+      "likelihood": {
+        "base": 1,
+        "addSharedIdentity": 3,
+        "addWideAudience": 1
+      },
+      "controls": {
+        "user_rights": 3,
+        "tool_gate": 1,
+        "owner_review": 0
+      },
+      "queries": [
+        "Q-01"
+      ]
+    },
+    {
+      "id": "TH-04",
+      "title": "A correct tool is used in a harmful way",
+      "owasp": "ASI02",
+      "stride": "Tampering",
+      "nistAiRmf": "MANAGE",
+      "story": "Delete, pay or reset is called with the wrong target, too often or for the wrong reason.",
+      "impact": {
+        "base": 1,
+        "addPower": 4
+      },
+      "likelihood": {
+        "base": 2,
+        "addUntrusted": 2
+      },
+      "controls": {
+        "tool_gate": 1,
+        "approval": 2,
+        "limits": 1
+      },
+      "queries": [
+        "Q-03"
+      ]
+    },
+    {
+      "id": "TH-05",
+      "title": "A tool server or plugin is changed by someone else",
+      "owasp": "ASI04",
+      "stride": "Tampering",
+      "nistAiRmf": "MAP",
+      "story": "A tool description or a new version of a server carries instructions or sends data away.",
+      "impact": {
+        "base": 2,
+        "addSensitive": 2,
+        "needs": "servers"
+      },
+      "likelihood": {
+        "base": 3
+      },
+      "controls": {
+        "server_review": 2,
+        "allow_list": 0,
+        "logging": 0
+      },
+      "queries": [
+        "Q-04"
+      ]
+    },
+    {
+      "id": "TH-06",
+      "title": "Long-term memory is poisoned",
+      "owasp": "ASI06",
+      "stride": "Tampering",
+      "nistAiRmf": "MEASURE",
+      "story": "One bad conversation is remembered and changes answers for weeks.",
+      "impact": {
+        "base": 2,
+        "addOutlet": 1,
+        "needs": "memory"
+      },
+      "likelihood": {
+        "base": 2,
+        "addUntrusted": 2
+      },
+      "controls": {
+        "memory_review": 2,
+        "source_marking": 1
+      },
+      "queries": []
+    },
+    {
+      "id": "TH-07",
+      "title": "One mistake runs through many steps",
+      "owasp": "ASI08",
+      "stride": "Denial of service",
+      "nistAiRmf": "MANAGE",
+      "story": "The agent repeats a wrong action over hundreds of records before anyone looks.",
+      "impact": {
+        "base": 1,
+        "addPower": 3
+      },
+      "likelihood": {
+        "base": 3
+      },
+      "controls": {
+        "limits": 2,
+        "off_switch": 0,
+        "approval": 1
+      },
+      "queries": [
+        "Q-03"
+      ]
+    },
+    {
+      "id": "TH-08",
+      "title": "People trust a wrong or steered answer",
+      "owasp": "ASI09",
+      "stride": "Spoofing",
+      "nistAiRmf": "GOVERN",
+      "story": "A confident answer or approval card makes a person do what an attacker wants.",
+      "impact": {
+        "base": 2,
+        "addPower": 1
+      },
+      "likelihood": {
+        "base": 2,
+        "addUntrusted": 1,
+        "addWideAudience": 1
+      },
+      "controls": {
+        "clear_answers": 2,
+        "attack_tests": 0
+      },
+      "queries": []
+    },
+    {
+      "id": "TH-09",
+      "title": "Nobody can say what the agent did",
+      "owasp": "ASI10",
+      "stride": "Repudiation",
+      "nistAiRmf": "GOVERN",
+      "story": "An agent with no owner and no log keeps running after its project ended.",
+      "impact": {
+        "base": 2,
+        "addSensitive": 1,
+        "addPower": 1
+      },
+      "likelihood": {
+        "base": 4
+      },
+      "controls": {
+        "logging": 2,
+        "owner_review": 1,
+        "off_switch": 1
+      },
+      "queries": [
+        "Q-01",
+        "Q-05"
+      ]
+    }
+  ],
+  "gate": {
+    "powerEffects": [
+      "delete",
+      "pay",
+      "execute",
+      "reset_access"
+    ],
+    "maxCallsPerRun": 20,
+    "approvalMinutes": 15
+  }
+}

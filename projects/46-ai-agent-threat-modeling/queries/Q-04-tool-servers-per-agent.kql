@@ -1,0 +1,11 @@
+// Q-04 Every MCP server that an active agent is connected to. Evidence for TH-05.
+// Compare the list with the reviewed servers. A server that is not on it needs a review or has to go.
+// Table: AgentsInfo (Microsoft Defender advanced hunting). Not run against a tenant.
+AgentsInfo
+| where Timestamp > ago(7d)
+| summarize arg_max(Timestamp, *) by AgentId
+| where LifecycleStatus == "Active"
+| mv-expand Server = McpServers
+| where isnotempty(tostring(Server))
+| summarize Agents = make_set(AgentName, 50), AgentCount = dcount(AgentId) by Server = tostring(Server)
+| order by AgentCount desc

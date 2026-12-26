@@ -1,0 +1,12 @@
+// Q-01 Items with the Restricted PHI label that Copilot touched, and if a policy stopped it. Evidence for DLP-01.
+// A row with Blocked = false needs a look on the same day.
+// Table: CopilotActivity (Microsoft Sentinel, Copilot data connector). Not run against a workspace.
+// Field names inside LLMEventData come from the audit schema. Check them against one event of your own.
+let RestrictedPhi = "00000000-0000-0000-0000-000000000000"; // the id of your label
+CopilotActivity
+| where TimeGenerated > ago(30d) and RecordType == "CopilotInteraction"
+| mv-expand Item = LLMEventData.AccessedResources
+| where tostring(Item.SensitivityLabelId) =~ RestrictedPhi
+| extend Blocked = isnotempty(Item.PolicyDetails) or tostring(Item.Status) =~ "failure"
+| project TimeGenerated, ActorName, AppHost, FileName = tostring(Item.Name), Site = tostring(Item.SiteUrl), Blocked
+| order by Blocked asc, TimeGenerated desc

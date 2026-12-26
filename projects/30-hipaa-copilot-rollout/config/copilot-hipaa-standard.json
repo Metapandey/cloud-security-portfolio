@@ -1,0 +1,889 @@
+{
+  "version": "1.0",
+  "name": "HIPAA-aligned Microsoft 365 Copilot rollout standard (generic)",
+  "areas": {
+    "GOV": "Agreements, access and people",
+    "LBL": "PHI types and the restricted label",
+    "DLP": "DLP for Copilot",
+    "DEV": "Devices and sign-in",
+    "AUD": "Audit and retention"
+  },
+  "scoring": {
+    "severityWeight": {
+      "Critical": 5,
+      "High": 3,
+      "Medium": 2,
+      "Low": 1
+    },
+    "ratings": [
+      {
+        "min": 90,
+        "label": "Strong"
+      },
+      {
+        "min": 75,
+        "label": "Good"
+      },
+      {
+        "min": 55,
+        "label": "Fair"
+      },
+      {
+        "min": 0,
+        "label": "Weak"
+      }
+    ]
+  },
+  "exceptionPolicy": {
+    "maxDays": 90,
+    "warnDays": 21,
+    "blockedSeverities": [
+      "Critical"
+    ],
+    "requiredFields": [
+      "exception_id",
+      "control_id",
+      "scope",
+      "reason",
+      "compensating_control",
+      "owner",
+      "approved_by",
+      "approved_on",
+      "expires_on"
+    ]
+  },
+  "sensitiveInfoTypes": [
+    {
+      "id": "SIT-MRN",
+      "name": "Contoso medical record number",
+      "pattern": "\\bMRN-?\\d{8}\\b",
+      "keywords": [
+        "patient",
+        "chart",
+        "medical record",
+        "diagnosis"
+      ]
+    },
+    {
+      "id": "SIT-MEMBER",
+      "name": "Contoso health plan member number",
+      "pattern": "\\bHPM-?\\d{9}\\b",
+      "keywords": [
+        "member",
+        "insurance",
+        "claim",
+        "plan"
+      ]
+    },
+    {
+      "id": "SIT-ENC",
+      "name": "Contoso encounter number",
+      "pattern": "\\bENC-?\\d{10}\\b",
+      "keywords": [
+        "visit",
+        "encounter",
+        "admission",
+        "appointment"
+      ]
+    }
+  ],
+  "label": {
+    "name": "Restricted-PHI",
+    "displayName": "Restricted PHI",
+    "encryption": true,
+    "staffRights": [
+      "VIEW",
+      "VIEWRIGHTSDATA",
+      "DOCEDIT",
+      "EDIT",
+      "REPLY",
+      "REPLYALL",
+      "OBJMODEL"
+    ],
+    "forbiddenRights": [
+      "EXTRACT",
+      "OWNER"
+    ]
+  },
+  "copilotRules": [
+    {
+      "id": "CR-1",
+      "name": "Restricted PHI items are not processed",
+      "condition": "label",
+      "label": "Restricted-PHI",
+      "action": "exclude_content",
+      "build": "script"
+    },
+    {
+      "id": "CR-2",
+      "name": "Prompts with a PHI identifier are not answered",
+      "condition": "prompt_sit",
+      "minConfidence": 85,
+      "action": "block_prompt",
+      "build": "portal"
+    },
+    {
+      "id": "CR-3",
+      "name": "Prompts that may hold an identifier never reach web search",
+      "condition": "prompt_sit",
+      "minConfidence": 65,
+      "action": "block_web",
+      "build": "portal"
+    },
+    {
+      "id": "CR-4",
+      "name": "Mail from outside is not used for grounding",
+      "condition": "external_mail",
+      "action": "exclude_content",
+      "build": "portal",
+      "preview": true
+    }
+  ],
+  "ringGates": {
+    "minDaysInRing": 14,
+    "maxLabCasesFailed": 0,
+    "maxPhiLeaks": 0,
+    "maxOpenHighFindings": 0,
+    "minPromptBlocksReviewedPct": 95,
+    "minTrainedPct": 95,
+    "maxSupportTicketsOpen": 5
+  },
+  "controls": [
+    {
+      "id": "GOV-01",
+      "area": "GOV",
+      "title": "A business associate agreement covers the tenant",
+      "severity": "Critical",
+      "test": {
+        "path": "agreements.baaConfirmed",
+        "op": "is",
+        "value": true
+      },
+      "why": "Without the agreement no protected health information belongs in the service at all.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.20"
+        ],
+        "soc2": [
+          "CC9.2"
+        ],
+        "hipaa": [
+          "164.308(b)(1)"
+        ]
+      },
+      "fix": "Confirm the agreement and the covered services with legal",
+      "apply": "manual",
+      "rollout": "safe",
+      "owner": "Privacy",
+      "queries": []
+    },
+    {
+      "id": "GOV-02",
+      "area": "GOV",
+      "title": "The risk analysis is newer than 365 days and names Copilot",
+      "severity": "High",
+      "test": {
+        "path": "agreements.riskAnalysisAgeDays",
+        "op": "max",
+        "value": 365
+      },
+      "why": "A new way to read every file changes the risk picture. An old analysis does not cover it.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.8"
+        ],
+        "soc2": [
+          "CC3.2"
+        ],
+        "hipaa": [
+          "164.308(a)(1)(ii)(A)"
+        ]
+      },
+      "fix": "Use templates/risk-analysis-addendum.md",
+      "apply": "manual",
+      "rollout": "safe",
+      "owner": "Privacy",
+      "queries": []
+    },
+    {
+      "id": "GOV-03",
+      "area": "GOV",
+      "title": "No site with PHI is open to everyone",
+      "severity": "High",
+      "test": {
+        "path": "access.openPhiSites",
+        "op": "max",
+        "value": 0
+      },
+      "why": "Copilot answers from anything the user can open. An open site becomes easy to find.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.15",
+          "A.8.3"
+        ],
+        "soc2": [
+          "CC6.1",
+          "CC6.3"
+        ],
+        "hipaa": [
+          "164.308(a)(4)",
+          "164.502(b)"
+        ]
+      },
+      "fix": "Clean up with the oversharing report of project 28",
+      "apply": "manual",
+      "rollout": "staged",
+      "owner": "Site owners",
+      "queries": []
+    },
+    {
+      "id": "GOV-04",
+      "area": "GOV",
+      "title": "Copilot licences are given by group",
+      "severity": "Medium",
+      "test": {
+        "path": "access.licensedByGroup",
+        "op": "is",
+        "value": true
+      },
+      "why": "A group per ring makes the rollout reversible and shows who has access.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.18"
+        ],
+        "soc2": [
+          "CC6.2"
+        ],
+        "hipaa": [
+          "164.308(a)(4)"
+        ]
+      },
+      "fix": "Assign the licence to the ring groups",
+      "apply": "manual",
+      "rollout": "safe",
+      "owner": "Identity",
+      "queries": []
+    },
+    {
+      "id": "GOV-05",
+      "area": "GOV",
+      "title": "At least 95 percent of licensed users are trained",
+      "severity": "Medium",
+      "test": {
+        "path": "people.trainedPercent",
+        "op": "min",
+        "value": 95
+      },
+      "why": "Rules catch identifiers, not a story about a patient typed from memory. Only people can stop that.",
+      "frameworks": {
+        "iso27001": [
+          "A.6.3"
+        ],
+        "soc2": [
+          "CC1.4"
+        ],
+        "hipaa": [
+          "164.308(a)(5)(i)"
+        ]
+      },
+      "fix": "Send templates/user-notice.md and record who finished",
+      "apply": "manual",
+      "rollout": "safe",
+      "owner": "Training",
+      "queries": []
+    },
+    {
+      "id": "LBL-01",
+      "area": "LBL",
+      "title": "Every custom PHI type exists",
+      "severity": "High",
+      "test": {
+        "path": "infoTypes.created",
+        "op": "has_types",
+        "value": null
+      },
+      "why": "A record number in a local format is invisible to the built-in types.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.12"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Create the types listed in docs/copilot-notes.md",
+      "apply": "manual",
+      "rollout": "safe",
+      "owner": "Compliance",
+      "queries": []
+    },
+    {
+      "id": "LBL-02",
+      "area": "LBL",
+      "title": "The Restricted PHI label exists and encrypts",
+      "severity": "Critical",
+      "test": {
+        "path": "label.encryption",
+        "op": "is",
+        "value": true
+      },
+      "why": "The label is what the Copilot rule reads, and encryption keeps the file protected when it leaves.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.13",
+          "A.8.24"
+        ],
+        "soc2": [
+          "CC6.1",
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(a)(2)(iv)"
+        ]
+      },
+      "fix": "publish-copilot.ps1 -Label -Apply",
+      "apply": "script",
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": []
+    },
+    {
+      "id": "LBL-03",
+      "area": "LBL",
+      "title": "Auto-labeling for PHI is enforcing",
+      "severity": "High",
+      "test": {
+        "path": "label.autoLabelMode",
+        "op": "is",
+        "value": "Enable"
+      },
+      "why": "People forget to label. A file with no label is outside rule CR-1.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.13"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Read the simulation, then turn the policy on in the portal",
+      "apply": "manual",
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": [
+        "Q-02"
+      ]
+    },
+    {
+      "id": "LBL-04",
+      "area": "LBL",
+      "title": "Staff rights on the label leave out EXTRACT",
+      "severity": "High",
+      "test": {
+        "path": "label.staffRights",
+        "op": "lacks",
+        "value": [
+          "EXTRACT",
+          "OWNER"
+        ]
+      },
+      "why": "Copilot needs VIEW and EXTRACT to use encrypted content. Without EXTRACT the file stays out even if the DLP rule is off.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.3"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(a)(1)",
+          "164.502(b)"
+        ]
+      },
+      "fix": "publish-copilot.ps1 -Label -Apply",
+      "apply": "script",
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": []
+    },
+    {
+      "id": "LBL-05",
+      "area": "LBL",
+      "title": "Sites that hold PHI have a default label",
+      "severity": "Medium",
+      "test": {
+        "path": "label.phiSitesDefaultLabelled",
+        "op": "is",
+        "value": true
+      },
+      "why": "A default label covers new files from the first save.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.13"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Set the default label on each library",
+      "apply": "manual",
+      "rollout": "safe",
+      "owner": "Site owners",
+      "queries": []
+    },
+    {
+      "id": "LBL-06",
+      "area": "LBL",
+      "title": "Sensitivity labels are turned on for SharePoint and OneDrive",
+      "severity": "High",
+      "test": {
+        "path": "label.sharePointLabelsEnabled",
+        "op": "is",
+        "value": true
+      },
+      "why": "Without it the service cannot read the label inside an encrypted file.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.13"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Turn on labels for Office files in SharePoint",
+      "apply": "manual",
+      "rollout": "safe",
+      "owner": "Compliance",
+      "queries": []
+    },
+    {
+      "id": "DLP-01",
+      "area": "DLP",
+      "title": "CR-1 keeps labelled PHI out of Copilot for all users",
+      "severity": "Critical",
+      "test": {
+        "path": "copilotDlp.CR-1",
+        "op": "enforced",
+        "value": 0
+      },
+      "why": "This is the main rule of the rollout.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.12"
+        ],
+        "soc2": [
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(a)(1)",
+          "164.502(b)"
+        ]
+      },
+      "fix": "publish-copilot.ps1 -CopilotRule -Apply, then -Enforce",
+      "apply": "script",
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": [
+        "Q-01"
+      ]
+    },
+    {
+      "id": "DLP-02",
+      "area": "DLP",
+      "title": "CR-2 blocks prompts that hold a PHI identifier",
+      "severity": "High",
+      "test": {
+        "path": "copilotDlp.CR-2",
+        "op": "enforced",
+        "value": 75
+      },
+      "why": "A pasted record number should not become part of a stored conversation.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.12"
+        ],
+        "soc2": [
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "Create the rule in the portal, runbook 02",
+      "apply": "manual",
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": [
+        "Q-03"
+      ]
+    },
+    {
+      "id": "DLP-03",
+      "area": "DLP",
+      "title": "CR-3 blocks web search for prompts that may hold an identifier",
+      "severity": "High",
+      "test": {
+        "path": "copilotDlp.CR-3",
+        "op": "enforced",
+        "value": 65
+      },
+      "why": "Search queries leave the service boundary that the agreement covers.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.12"
+        ],
+        "soc2": [
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(e)(1)"
+        ]
+      },
+      "fix": "Create the rule in the portal, runbook 02",
+      "apply": "manual",
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": [
+        "Q-04"
+      ]
+    },
+    {
+      "id": "DLP-04",
+      "area": "DLP",
+      "title": "CR-4 keeps outside mail out of grounding",
+      "severity": "Medium",
+      "test": {
+        "path": "copilotDlp.CR-4",
+        "op": "enforced",
+        "value": 0
+      },
+      "why": "Outside mail can carry hidden instructions for the assistant. The rule is in preview.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.7"
+        ],
+        "soc2": [
+          "CC6.8"
+        ],
+        "hipaa": [
+          "164.308(a)(5)(ii)(B)"
+        ]
+      },
+      "fix": "Create the rule in the portal, runbook 02",
+      "apply": "manual",
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": [
+        "Q-05"
+      ]
+    },
+    {
+      "id": "DLP-05",
+      "area": "DLP",
+      "title": "Web search is off for users who work with PHI",
+      "severity": "High",
+      "test": {
+        "path": "webSearch.phiUsers",
+        "op": "is",
+        "value": "Disabled"
+      },
+      "why": "Microsoft states that HIPAA compliance does not apply to the generated search queries.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.23"
+        ],
+        "soc2": [
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.312(e)(1)",
+          "164.308(b)(1)"
+        ]
+      },
+      "fix": "Set Allow web search in Copilot to disabled for the group in Cloud Policy",
+      "apply": "manual",
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": [
+        "Q-04"
+      ]
+    },
+    {
+      "id": "DEV-01",
+      "area": "DEV",
+      "title": "Copilot users need a compliant device",
+      "severity": "High",
+      "test": {
+        "path": "conditionalAccess.copilotDeviceState",
+        "op": "is",
+        "value": "enabled"
+      },
+      "why": "An answer about a patient should not land on a home computer.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.1"
+        ],
+        "soc2": [
+          "CC6.1",
+          "CC6.7"
+        ],
+        "hipaa": [
+          "164.310(c)",
+          "164.312(a)(1)"
+        ]
+      },
+      "fix": "publish-copilot.ps1 -DeviceRule -Apply, read the report, then -Enforce",
+      "apply": "script",
+      "rollout": "staged",
+      "owner": "Endpoint",
+      "queries": []
+    },
+    {
+      "id": "DEV-02",
+      "area": "DEV",
+      "title": "The device rule asks for compliance, not only for a known device",
+      "severity": "High",
+      "test": {
+        "path": "conditionalAccess.copilotDeviceGrant",
+        "op": "has",
+        "value": [
+          "compliantDevice"
+        ]
+      },
+      "why": "A registered device can still have no disk encryption.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.1"
+        ],
+        "soc2": [
+          "CC6.8"
+        ],
+        "hipaa": [
+          "164.310(d)(1)"
+        ]
+      },
+      "fix": "publish-copilot.ps1 -DeviceRule -Apply",
+      "apply": "script",
+      "rollout": "staged",
+      "owner": "Endpoint",
+      "queries": []
+    },
+    {
+      "id": "DEV-03",
+      "area": "DEV",
+      "title": "Emergency accounts are excluded from the device rule",
+      "severity": "Critical",
+      "test": {
+        "path": "conditionalAccess.breakGlassExcluded",
+        "op": "is",
+        "value": true
+      },
+      "why": "One wrong device setting could lock every admin out.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.15"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(a)(2)(ii)"
+        ]
+      },
+      "fix": "publish-copilot.ps1 -DeviceRule needs the group id",
+      "apply": "script",
+      "rollout": "staged",
+      "owner": "Identity",
+      "queries": []
+    },
+    {
+      "id": "DEV-04",
+      "area": "DEV",
+      "title": "Multifactor authentication is enforced",
+      "severity": "High",
+      "test": {
+        "path": "conditionalAccess.mfaState",
+        "op": "is",
+        "value": "enabled"
+      },
+      "why": "A stolen password would otherwise come with an assistant that can search everything.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.5"
+        ],
+        "soc2": [
+          "CC6.1"
+        ],
+        "hipaa": [
+          "164.312(d)"
+        ]
+      },
+      "fix": "Use the policies of project 18",
+      "apply": "manual",
+      "rollout": "staged",
+      "owner": "Identity",
+      "queries": []
+    },
+    {
+      "id": "AUD-01",
+      "area": "AUD",
+      "title": "The unified audit log is on",
+      "severity": "Critical",
+      "test": {
+        "path": "audit.unifiedAuditLog",
+        "op": "is",
+        "value": true
+      },
+      "why": "Without it nobody can say what Copilot opened.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.15"
+        ],
+        "soc2": [
+          "CC7.2"
+        ],
+        "hipaa": [
+          "164.312(b)"
+        ]
+      },
+      "fix": "Turn on auditing in Microsoft Purview",
+      "apply": "manual",
+      "rollout": "safe",
+      "owner": "Security",
+      "queries": [
+        "Q-01"
+      ]
+    },
+    {
+      "id": "AUD-02",
+      "area": "AUD",
+      "title": "Copilot audit records are kept for 2192 days or more",
+      "severity": "High",
+      "test": {
+        "path": "audit.copilotRecordRetentionDays",
+        "op": "min",
+        "value": 2192
+      },
+      "why": "Six years matches the HIPAA documentation period. Confirm with legal whether it applies to these records.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.33"
+        ],
+        "soc2": [
+          "CC7.3"
+        ],
+        "hipaa": [
+          "164.312(b)",
+          "164.316(b)(2)(i)"
+        ]
+      },
+      "fix": "publish-copilot.ps1 -Audit -Apply",
+      "apply": "script",
+      "rollout": "safe",
+      "owner": "Security",
+      "queries": []
+    },
+    {
+      "id": "AUD-03",
+      "area": "AUD",
+      "title": "Copilot records reach the security workspace",
+      "severity": "Medium",
+      "test": {
+        "path": "audit.copilotToWorkspace",
+        "op": "is",
+        "value": true
+      },
+      "why": "Queries and alerts need the records in one place.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.16"
+        ],
+        "soc2": [
+          "CC7.2"
+        ],
+        "hipaa": [
+          "164.308(a)(1)(ii)(D)"
+        ]
+      },
+      "fix": "Connect the Copilot data connector in Microsoft Sentinel",
+      "apply": "manual",
+      "rollout": "safe",
+      "owner": "Security",
+      "queries": []
+    },
+    {
+      "id": "AUD-04",
+      "area": "AUD",
+      "title": "Copilot has its own retention policy",
+      "severity": "High",
+      "test": {
+        "path": "retention.copilotLocationPolicy",
+        "op": "is",
+        "value": true
+      },
+      "why": "From 15 January 2027 the older combined Teams and Copilot policies stop covering Copilot.",
+      "frameworks": {
+        "iso27001": [
+          "A.5.33"
+        ],
+        "soc2": [
+          "CC6.5"
+        ],
+        "hipaa": [
+          "164.316(b)(2)(i)"
+        ]
+      },
+      "fix": "publish-copilot.ps1 -Retention -Apply",
+      "apply": "script",
+      "rollout": "staged",
+      "owner": "Compliance",
+      "queries": []
+    },
+    {
+      "id": "AUD-05",
+      "area": "AUD",
+      "title": "Copilot activity is reviewed every 31 days or sooner",
+      "severity": "Medium",
+      "test": {
+        "path": "people.daysSinceLogReview",
+        "op": "max",
+        "value": 31
+      },
+      "why": "A log nobody reads protects nobody.",
+      "frameworks": {
+        "iso27001": [
+          "A.8.16"
+        ],
+        "soc2": [
+          "CC4.1"
+        ],
+        "hipaa": [
+          "164.308(a)(1)(ii)(D)"
+        ]
+      },
+      "fix": "Follow runbooks/06-monthly-review.md",
+      "apply": "manual",
+      "rollout": "safe",
+      "owner": "Security",
+      "queries": [
+        "Q-01",
+        "Q-02",
+        "Q-03",
+        "Q-04",
+        "Q-05"
+      ]
+    }
+  ]
+}

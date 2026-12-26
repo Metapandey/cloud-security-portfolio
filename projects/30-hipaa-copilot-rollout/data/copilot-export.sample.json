@@ -1,0 +1,83 @@
+{
+  "tenant": {
+    "name": "Contoso Health (synthetic)",
+    "id": "00000000-0000-0000-0000-000000000000",
+    "collected": "2026-12-14T09:00:00Z"
+  },
+  "agreements": {
+    "baaConfirmed": true,
+    "riskAnalysisAgeDays": 430
+  },
+  "infoTypes": {
+    "created": [
+      "Contoso medical record number",
+      "Contoso health plan member number"
+    ]
+  },
+  "label": {
+    "exists": true,
+    "encryption": true,
+    "staffRights": [
+      "VIEW",
+      "VIEWRIGHTSDATA",
+      "DOCEDIT",
+      "EDIT",
+      "REPLY",
+      "REPLYALL",
+      "OBJMODEL",
+      "EXTRACT"
+    ],
+    "autoLabelMode": "TestWithoutNotifications",
+    "sharePointLabelsEnabled": true,
+    "phiSitesDefaultLabelled": true
+  },
+  "copilotDlp": {
+    "CR-1": {
+      "mode": "Enable",
+      "scope": "All",
+      "confidence": 0
+    },
+    "CR-2": {
+      "mode": "TestWithNotifications",
+      "scope": "All",
+      "confidence": 85
+    },
+    "CR-3": {
+      "mode": "Enable",
+      "scope": "All",
+      "confidence": 65
+    },
+    "CR-4": {
+      "mode": "Missing",
+      "scope": "All",
+      "confidence": 0
+    }
+  },
+  "webSearch": {
+    "phiUsers": "NotConfigured"
+  },
+  "conditionalAccess": {
+    "copilotDeviceState": "enabledForReportingButNotEnforced",
+    "copilotDeviceGrant": [
+      "compliantDevice"
+    ],
+    "breakGlassExcluded": true,
+    "mfaState": "enabled"
+  },
+  "access": {
+    "openPhiSites": 3,
+    "licensedByGroup": true
+  },
+  "audit": {
+    "unifiedAuditLog": true,
+    "copilotRecordRetentionDays": 180
+  },
+  "retention": {
+    "copilotLocationPolicy": false,
+    "copilotInteractionDays": 2555
+  },
+  "people": {
+    "trainedPercent": 82,
+    "daysSinceLogReview": 7
+  }
+}

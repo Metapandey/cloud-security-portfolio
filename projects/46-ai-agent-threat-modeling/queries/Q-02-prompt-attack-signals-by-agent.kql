@@ -1,0 +1,10 @@
+// Q-02 Jailbreak attempts and instructions hidden in content, per agent. Evidence for TH-01.
+// Table: CopilotActivity (Microsoft Sentinel, Copilot data connector). Not run against a workspace.
+// It shows what the platform noticed. An empty result does not prove that nobody tried.
+CopilotActivity
+| where TimeGenerated > ago(30d) and RecordType == "CopilotInteraction" and isnotempty(AgentName)
+| extend Jailbreak = tostring(LLMEventData.Messages) contains "\"JailbreakDetected\":true"
+| extend Injected = tostring(LLMEventData.AccessedResources) contains "\"XPIADetected\":true"
+| where Jailbreak or Injected
+| summarize Jailbreaks = countif(Jailbreak), HiddenInstructions = countif(Injected), Users = dcount(ActorName), Last = max(TimeGenerated) by AgentName
+| order by HiddenInstructions desc, Jailbreaks desc

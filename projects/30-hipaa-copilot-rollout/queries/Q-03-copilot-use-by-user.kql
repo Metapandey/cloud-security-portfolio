@@ -1,0 +1,10 @@
+// Q-03 Copilot use per user and day, with new source addresses. Evidence for DLP-02 and AUD-05.
+// Someone who suddenly reads far more items than usual is worth a question. Prompt text is not in this table.
+// Table: CopilotActivity (Microsoft Sentinel, Copilot data connector). Not run against a workspace.
+// Field names inside LLMEventData come from the audit schema. Check them against one event of your own.
+CopilotActivity
+| where TimeGenerated > ago(30d) and RecordType == "CopilotInteraction"
+| extend Items = array_length(LLMEventData.AccessedResources)
+| summarize Prompts = count(), ItemsRead = sum(Items), Addresses = dcount(SrcIpAddr) by ActorName, Day = bin(TimeGenerated, 1d)
+| extend PerPrompt = round(todouble(ItemsRead) / Prompts, 1)
+| order by ItemsRead desc
