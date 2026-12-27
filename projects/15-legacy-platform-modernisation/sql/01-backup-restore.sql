@@ -1,5 +1,5 @@
 -- Side by side migration of one database. Replace every placeholder. Read runbooks/02-sql-2014-to-2022.md first.
--- Not run against a real instance in the environment that wrote it.
+-- Not run against a real instance.
 
 -- On the OLD instance: full backup, checksummed and compressed (use your backup share, not a local path)
 BACKUP DATABASE [Portfolio]

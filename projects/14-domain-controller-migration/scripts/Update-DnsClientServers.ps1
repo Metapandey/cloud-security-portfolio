@@ -4,7 +4,7 @@
 .DESCRIPTION
   Run it on member servers with a management tool or remote execution before the DNS role is removed
   from an old DC. Static settings only. DHCP clients are fixed with scope option 006 (see runbooks/03-cutover.md).
-  Not compiled or run in the environment that built this repository: test it in a lab first.
+  Not run against a live domain: test it in a lab first.
 #>
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(

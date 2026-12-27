@@ -12,7 +12,7 @@
     With -StartReports the script also asks SharePoint to build two of those reports. Starting a report writes
     nothing to any site, but it is a request to the tenant, so it is off unless you ask for it.
 
-    Not run: this was not parsed or run with PowerShell in the build environment. Check the cmdlet and
+    Not run against a live tenant. Check the cmdlet and
     property names in a lab with Get-Help before you rely on them.
 
 .PARAMETER AdminUrl

@@ -1,7 +1,7 @@
 // Microsoft Sentinel scheduled analytics rules for the four identity detections, plus the three
 // watchlists they read. Rules are built from config/detection-standard.json and queries/*.kql, so
 // the standard stays the single source of truth. Placeholder names and data only.
-// Not compiled here: the Bicep CLI was not available when this was written. Run
+// Compiled in GitHub Actions, not deployed. After any change, run
 // `az bicep build --file infra/identity-detections.bicep` before you deploy.
 targetScope = 'resourceGroup'
 

@@ -1,5 +1,5 @@
 -- Run on the old and the new instance, compare the two outputs. Row counts are a first check, not proof.
--- Not run against a real instance in the environment that wrote it.
+-- Not run against a real instance.
 USE [Portfolio];
 SELECT s.name AS schema_name, t.name AS table_name, SUM(p.rows) AS row_count
 FROM sys.tables AS t

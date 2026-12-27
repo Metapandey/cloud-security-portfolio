@@ -5,7 +5,7 @@
 
 A repeatable way for a managed services provider to get delegated, least-privilege access to many customer tenants without sharing credentials or creating guest accounts. Standing access is read-only, and change access is just-in-time with MFA and approval.
 
-All IDs and names in this folder are placeholders or synthetic, and the customer names are Microsoft sample names. Nothing here comes from a real customer. The Bicep compiler and the Azure CLI were not available in the environment that built it, so the Bicep was written and read through but not compiled or deployed. The Python delegation check was run against the sample data and the JSON files were parsed. The Terraform version in `terraform/` passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but has not been planned or applied.
+All IDs and names in this folder are placeholders or synthetic, and the customer names are Microsoft sample names. Nothing here comes from a real customer. The Bicep compiles in this repository's GitHub Actions, but it has not been deployed. The Python delegation check was run against the sample data and the JSON files were parsed. The Terraform version in `terraform/` passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but has not been planned or applied.
 
 ## Overview
 
@@ -150,7 +150,7 @@ In the provider tenant, create the Entra groups (monitoring readers, security re
 
 #### Step 3. Deploy to a lab tenant
 
-Prove the offer in a lab or test subscription before any customer sees it. The Bicep in this folder was written but not compiled, so expect small fixes on the first run. An Owner of the subscription deploys it:
+Prove the offer in a lab or test subscription before any customer sees it. The Bicep in this folder compiles but has not been deployed, so expect small fixes on the first run. An Owner of the subscription deploys it:
 
 ```bash
 az login --tenant <customer-tenant-id>

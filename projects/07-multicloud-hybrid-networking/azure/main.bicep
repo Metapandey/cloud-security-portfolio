@@ -1,6 +1,6 @@
 // Azure hub for a multi-cloud hybrid network: hub VNet, ExpressRoute gateway,
 // ExpressRoute circuit, private peering and diagnostics to Log Analytics.
-// All values are placeholders. Not compiled in the environment that built it.
+// All values are placeholders. Compiled in GitHub Actions, not deployed.
 targetScope = 'resourceGroup'
 
 @description('Azure region for the hub.')

@@ -1,7 +1,7 @@
 // Require a tag on every resource. One definition, one assignment per required tag.
 // The effect starts as Audit so nothing breaks in a lab or on an existing estate.
 // Switch to Deny after the backlog from scripts/tag_compliance.py is cleared.
-// Not compiled in the build environment. Run `az bicep build -f bicep/tag-policy.bicep` first.
+// Compiled in GitHub Actions, not deployed.
 targetScope = 'subscription'
 
 @allowed([

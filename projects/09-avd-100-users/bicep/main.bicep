@@ -1,5 +1,5 @@
 // Pooled AVD host pool, desktop app group, workspace, scaling plan and an Azure Files share for FSLogix.
-// Generic reference. Names and IDs are placeholders. Not compiled in the environment that wrote it.
+// Generic reference. Names and IDs are placeholders. Compiled in GitHub Actions, not deployed.
 // Session hosts are created from your image pipeline and joined to the pool with a registration token.
 targetScope = 'resourceGroup'
 

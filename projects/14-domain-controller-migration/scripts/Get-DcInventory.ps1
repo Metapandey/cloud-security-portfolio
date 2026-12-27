@@ -6,7 +6,7 @@
   A DC that does not answer is still listed. What could not be read is named in the collect_errors column,
   and the Python checks treat that as a blocker, because an empty answer must not look like a healthy DC.
   SYSVOL mode comes from the forest wide DFSR migration state (dfsrmig), so every DC gets the same value.
-  Not compiled or run in the environment that built this repository: test it in a lab first.
+  Not run against a live domain: test it in a lab first.
 #>
 [CmdletBinding()]
 param(

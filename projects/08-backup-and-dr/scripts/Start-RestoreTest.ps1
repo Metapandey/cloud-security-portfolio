@@ -4,7 +4,7 @@
 .DESCRIPTION
   Restores disks only, never over the source VM. The operator then builds a VM from the disks in an
   isolated network and runs the checks in runbooks/restore-test.md. Delete the scratch resources after.
-  Requires Az.RecoveryServices. Not run in the environment that wrote it.
+  Requires Az.RecoveryServices. Not run against a live environment.
 #>
 [CmdletBinding()]
 param(

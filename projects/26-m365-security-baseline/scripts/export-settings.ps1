@@ -10,8 +10,8 @@
   Things Graph and the admin modules cannot tell you are passed in as parameters, and a setting you do not
   pass is left out of the export, so the checker reports it as NOT CHECKED instead of guessing.
 
-  NOT RUN. PowerShell was not available where this folder was built, so this script was written from the
-  module documentation and never executed. Run it in a lab tenant first, compare the output with the
+  Not run against a live tenant. This script follows the
+  module documentation. Run it in a lab tenant first, compare the output with the
   sample file and fix any property name that differs. Things to confirm: the DMARC lookup (it needs
   Resolve-DnsName and public DNS), the Teams federation allow list property, the Teams cloud storage
   properties, and the value that Get-SPOTenant returns for ConditionalAccessPolicy.

@@ -1,7 +1,7 @@
 // A user-assigned managed identity with optional federated credentials and an optional
 // least-privilege role on one Key Vault. Everything optional is off by default, so a lab
 // deploy needs only a resource group. Placeholder names, no secrets.
-// Not compiled here: the Bicep CLI was not available when this was written. Run
+// Compiled in GitHub Actions, not deployed. After any change, run
 // `az bicep build --file infra/workload-identity.bicep` before you deploy.
 targetScope = 'resourceGroup'
 

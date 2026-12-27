@@ -7,8 +7,8 @@
   The output has the same shape as data/tenant-export.sample.json: breakGlass, monitoring, users,
   conditionalAccess, roles, accessReviews and externalCollaboration.
 
-  NOT RUN. PowerShell was not available where this folder was built, so this script was written
-  against the Graph documentation and never executed. Run it in a lab tenant first, compare the
+  Not run against a live tenant. This script was written
+  against the Graph documentation. Run it in a lab tenant first, compare the
   output with the sample file, and fix property names that differ. Things to confirm: the
   registration report method names, the role policy rule IDs, the access review recurrence
   pattern, and that Graph exposes no "report-only since" date (the modified date is used).

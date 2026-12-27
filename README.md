@@ -114,7 +114,7 @@ The images in this repo are generated SVG files, not screenshots. `python3 docs/
 
 Everything here is a generic reference implementation. It uses placeholder IDs, synthetic data and lab-style examples. It contains no client names, tenant IDs, IP ranges, screenshots or configuration taken from real engagements. Replace every placeholder before you deploy anything.
 
-Each README states what was validated. Python, JSON, YAML and shell scripts are checked or run where possible, and every Terraform stack passes `terraform fmt` and `terraform validate` in CI. Nothing has been planned or applied against a real subscription. Where a compiler or cloud CLI was not available in the build environment (Bicep, PowerShell, KQL against a live workspace), the README says so, and the first step is to run `az bicep build` or the equivalent in your own environment.
+Each README states what was validated. Python, JSON, YAML and shell scripts are checked or run where possible, and every Terraform stack passes `terraform fmt` and `terraform validate` in CI. Nothing has been planned or applied against a real subscription. Bicep files are compiled and PowerShell scripts are parsed and linted in CI. KQL has not been run against a live workspace. Test each project in a lab before you rely on it.
 
 ## Projects
 

@@ -5,7 +5,7 @@
 
 A repeatable way to keep cloud spend under control across many customers: a tagging standard that makes every cost attributable, budgets and forecast alerts, a right-sizing and clean-up engine, a rule for when to buy reservations, and a monthly review that turns findings into savings that show up on the bill.
 
-All names, IDs, addresses and data in this folder are placeholders or synthetic. Nothing here comes from a real customer, and the prices are illustrative, not a price sheet. The three Python reports were run on the synthetic data, the JSON and YAML files were parsed and the scripts compiled with `py_compile`. The Bicep compiler, Terraform, PowerShell, the Azure CLI and Resource Graph were not available in the environment that built it, so the Bicep and PowerShell were not compiled or run, the Terraform was not formatted or validated locally, and the Resource Graph queries were not run. The repository CI runs `terraform fmt` and `terraform validate` on the stack. Nothing has been planned or applied against a subscription.
+All names, IDs, addresses and data in this folder are placeholders or synthetic. Nothing here comes from a real customer, and the prices are illustrative, not a price sheet. The three Python reports were run on the synthetic data, the JSON and YAML files were parsed and the scripts compiled with `py_compile`. The Bicep compiles in this repository's GitHub Actions, but it has not been deployed. The PowerShell script is parsed and linted in this repository's GitHub Actions, but has not been run against a live subscription. The Resource Graph queries were not run. The repository CI runs `terraform fmt` and `terraform validate` on the stack. Nothing has been planned or applied against a subscription.
 
 ## Overview
 

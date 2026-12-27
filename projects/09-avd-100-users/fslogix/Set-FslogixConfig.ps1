@@ -3,7 +3,7 @@
   Write the FSLogix profile container settings on a session host image.
 .DESCRIPTION
   Run once while building the image, or push the same values with an Intune settings policy.
-  Requires an elevated session on the host. Not run in the environment that wrote it.
+  Requires an elevated session on the host. Not run against a live environment.
   PreventLoginWithFailure and PreventLoginWithTempProfile stop a user from working in a profile that will be
   lost. They also block every sign-in when the share is not reachable, so test the share first.
 .EXAMPLE

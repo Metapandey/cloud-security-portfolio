@@ -1,5 +1,5 @@
 -- Run on the NEW instance after the restore. One database at a time.
--- Not run against a real instance in the environment that wrote it.
+-- Not run against a real instance.
 USE [Portfolio];
 
 -- 1. Keep the old compatibility level first, so behaviour is unchanged on day one

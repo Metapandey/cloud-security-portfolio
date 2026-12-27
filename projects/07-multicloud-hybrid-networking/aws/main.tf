@@ -1,5 +1,5 @@
 # Transit gateway, Direct Connect gateway and a workload VPC for the AWS leg.
-# Not validated or applied in the environment that built it.
+# Validated in GitHub Actions, not applied.
 
 resource "aws_vpc" "workload" {
   cidr_block           = var.vpc_cidr

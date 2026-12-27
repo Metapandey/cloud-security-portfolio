@@ -5,7 +5,7 @@
 
 Private connectivity between Azure, AWS, Google Cloud and an on-premises site, with BGP route policy, firewall zones, central logging and tested failover. Azure uses ExpressRoute, AWS uses Direct Connect through a transit gateway, and Google Cloud uses Interconnect.
 
-All names, IDs, IP addresses and ASNs in this folder are placeholders or synthetic, and the link ranges come from documentation address blocks. Nothing here comes from a real customer. The AWS, Google Cloud and Azure Terraform pass `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow, but have not been planned or applied. The Bicep compiler and a router were not available, so the Bicep and the router file were read through but not compiled or loaded. The Python address checker and the shell script were run (the checker against a good and a bad plan, the script against localhost). Test everything in a lab first and expect small provider fixes.
+All names, IDs, IP addresses and ASNs in this folder are placeholders or synthetic, and the link ranges come from documentation address blocks. Nothing here comes from a real customer. The AWS, Google Cloud and Azure Terraform pass `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow, but have not been planned or applied. The Bicep compiles in this repository's GitHub Actions, but it has not been deployed. The router file has not been loaded on a router. The Python address checker and the shell script were run (the checker against a good and a bad plan, the script against localhost). Test everything in a lab first and expect small provider fixes.
 
 ## Overview
 
