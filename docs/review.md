@@ -33,6 +33,27 @@ This review covers local behavior, dependency advisories, credential hygiene, st
 
 Advisory identifiers may include aliases. The removed tool was a CI dependency, separate from the two exercise dependencies. No claim is made about exploitability. Dependency versions reflect the review date. The GitHub integration exposed pull requests and workflow results but did not provide the repository's private security alert inventory.
 
+## Credential hygiene
+
+Gitleaks 8.30.1 initially flagged two public Microsoft identifiers. Verified the [Conditional Access Administrator role](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference) and the [Remove all access package assignments task](https://learn.microsoft.com/en-us/entra/id-governance/lifecycle-workflow-tasks). Each exception in `.gitleaks.toml` matches one exact identifier in one exact file. The checkout and a 50-commit history scan then reported no remaining matches. A pattern scan cannot prove that all historical secrets are absent.
+
+## Infrastructure review
+
+The [first isolated Trivy pass](https://github.com/Metapandey/cloud-security-portfolio/actions/runs/52126924576) reported 23 checks across 16 Terraform stacks. After hardening, the same checks reported 15 advisory results in seven stacks. Review the SARIF artifacts for the precise rule scope. These are configuration recommendations on undeployed templates. No rules were silenced or changed to reduce the count.
+
+| Project | Before | After | Remaining decision |
+|---|---:|---:|---|
+| 02 AKS | 1 | 1 | AZU-0067 asks for a customer-managed disk encryption set. No key is supplied by this exercise. |
+| 03 Lakehouse | 6 | 4 | AZU-0010 recommends a service bypass. Keep deny-by-default. AZU-0057, AZU-0058 and AZU-0060 require review of queue logging, regional redundancy and customer-managed encryption before deployment. |
+| 05 Recovery cache | 4 | 2 | AZU-0057 and AZU-0058 concern queue logging and geo-replication. Confirm compatibility for temporary replication cache storage first. |
+| 06 AWS recovery | 4 | 3 | AWS-0053 identifies the public failover load balancer. Client ingress defaults to empty. AWS-0133 and AWS-0178 cover database insights and VPC flow logs. Budget and scope telemetry before deployment. |
+| 07 AWS transit | 1 | 1 | AWS-0017 asks for customer-managed log encryption. The sample provisions no key. |
+| 07 Google interconnect | 2 | 0 | Restricted tagged targets to HTTPS. |
+| 09 Virtual desktops | 4 | 3 | AZU-0010 conflicts with the deliberate no-bypass setting. AZU-0057 and AZU-0058 concern queue logging and redundancy on premium file storage. Verify service support separately. |
+| 16 Google security | 1 | 1 | GCP-0074 reports a wide range. The explicit TCP allowances list individual ports. Verify the SARIF source against the deny-all rule before any rollout. |
+
+The other eight stacks returned zero policy findings. Do not enable billable telemetry, weaken storage isolation, introduce a key service or switch storage tiers simply to clear an advisory. The [policy definitions](https://github.com/aquasecurity/trivy-checks/tree/3fc6576ab5f6d86ecd3dd417e1c373b32bc5f292/checks/cloud) explain these recommendations. A private deployment needs a separate architecture and cost review.
+
 ## Repeat the checks
 
 Use an isolated Python environment. The two install commands need access to verified wheels. The subsequent exercises need no network.

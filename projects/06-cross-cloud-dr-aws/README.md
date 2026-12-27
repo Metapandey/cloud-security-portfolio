@@ -103,6 +103,8 @@ terraform plan -out tfplan
 terraform apply tfplan
 ```
 
+The public DNS failover pattern uses an internet-facing load balancer. The application security group admits no client traffic by default. For a private rehearsal, specify only approved client networks in `approved_https_sources` and confirm access from that location.
+
 Prerequisites: an AWS account and region, a hosted zone in Route 53, an ACM certificate for the application name, an AMI for the application server and the public IP of the Azure VPN gateway.
 
 ## After deploy

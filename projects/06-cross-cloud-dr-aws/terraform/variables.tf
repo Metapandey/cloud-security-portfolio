@@ -112,3 +112,13 @@ variable "acm_certificate_arn" {
   description = "ACM certificate in the DR region that covers record_name."
   type        = string
 }
+
+variable "approved_https_sources" {
+  description = "Approved IPv4 client networks for the recovery load balancer. No inbound clients by default."
+  type        = set(string)
+  default     = []
+  validation {
+    condition     = alltrue([for prefix in var.approved_https_sources : can(cidrnetmask(prefix)) && try(tonumber(split("/", prefix)[1]) >= 16, false)])
+    error_message = "Provide explicit IPv4 sources with a prefix length of 16 or greater."
+  }
+}
