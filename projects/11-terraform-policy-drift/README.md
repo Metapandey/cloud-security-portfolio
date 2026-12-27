@@ -5,7 +5,7 @@
 
 Policy checks that read every Terraform plan on a pull request and block insecure changes before they merge, plus a nightly drift check that finds changes made outside Terraform and asks a person to decide what to do. Nothing is ever fixed automatically.
 
-All names, IDs and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Python policy checker and drift report were run against the sample plans in `samples/`, and the JSON and workflow YAML were parsed. Terraform and Open Policy Agent (conftest) were not available in the environment that built it, so the Rego policies were written and read through but not run, and the workflows have not run. The Rego policies do not read the exceptions file. Use the Python checker as the gate if you need exceptions.
+All names, IDs and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Python policy checker and drift report were run against the sample plans in `samples/`, and the JSON and workflow YAML were parsed. The Rego policies have not been run with conftest, and the example workflows in this folder have not run. The Rego policies do not read the exceptions file. Use the Python checker as the gate if you need exceptions.
 
 ## Overview
 

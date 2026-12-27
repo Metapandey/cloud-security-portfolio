@@ -1,5 +1,5 @@
 // Recovery Services vault for Azure Backup and Site Recovery, with tiered VM backup policies.
-// Generic reference. Names and IDs are placeholders. Not compiled in the environment that wrote it.
+// Generic reference. Names and IDs are placeholders. Compiled in GitHub Actions, not deployed.
 targetScope = 'resourceGroup'
 
 @description('Region of the vault. Use the same region as the protected VMs.')

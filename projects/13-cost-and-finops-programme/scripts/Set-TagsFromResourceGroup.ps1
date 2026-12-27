@@ -4,7 +4,7 @@
 .DESCRIPTION
   Only fills tags that are empty on the resource. It never overwrites a value that is already set.
   Run with -WhatIf first. Needs the Az.Resources module and Tag Contributor on the scope.
-  Not run in the build environment (no PowerShell or Azure access), so test it on a lab group first.
+  Not run against a live subscription, so test it on a lab group first.
 .EXAMPLE
   ./Set-TagsFromResourceGroup.ps1 -SubscriptionId 00000000-0000-0000-0000-000000000000 -WhatIf
 #>

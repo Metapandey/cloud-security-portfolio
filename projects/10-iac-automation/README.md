@@ -5,7 +5,7 @@
 
 Reusable Terraform, Bicep and ARM templates with a pipeline that validates every change, plans it for every customer environment and applies the reviewed plan after approval. A small script turns a customer list into variable files, so onboarding a new customer is one line in a CSV file and a pull request.
 
-All names, IDs, address ranges and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Terraform stack and modules pass `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow but have not been planned or deployed. The Bicep compiler and the Azure CLI were not available, so the Bicep and ARM template were read through but not compiled or deployed. The customer script was run on the sample list and on a deliberately broken list, the JSON files were parsed and the pipeline YAML was parsed. The pipeline itself has not run. Run `terraform validate` and `az bicep build` first and expect small fixes.
+All names, IDs, address ranges and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Terraform stack and modules pass `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow but have not been planned or deployed. The Bicep compiles in this repository's GitHub Actions, but it has not been deployed. The ARM template was parsed as JSON but not deployed. The customer script was run on the sample list and on a deliberately broken list, the JSON files were parsed and the pipeline YAML was parsed. The pipeline itself has not run. Run `terraform validate` and `az bicep build` first and expect small fixes.
 
 ## Overview
 

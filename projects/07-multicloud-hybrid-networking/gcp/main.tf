@@ -1,5 +1,5 @@
 # Google Cloud leg: VPC, Cloud Router and a Partner Interconnect VLAN attachment.
-# Not validated or applied in the environment that built it.
+# Validated in GitHub Actions, not applied.
 
 terraform {
   required_version = ">= 1.6.0"

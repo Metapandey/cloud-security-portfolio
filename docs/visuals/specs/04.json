@@ -20,7 +20,7 @@
     {
       "title": "Fill in the parameters",
       "summary": "Copy the example files and replace every placeholder",
-      "body": "Copy `bicep/main.parameters.example.json` to `bicep/main.parameters.json` and `bicep/policy.parameters.example.json` to `bicep/policy.parameters.json`. Replace the all-zero initiative ID in `regulatoryInitiativeIds` with real built-in initiative IDs, or set it to `[]`. The Bicep was not compiled, so run `az bicep build` on each file and confirm the allowed locations, required tag and secure transfer policy IDs with `az policy definition show --name <guid>`.\n\n**Done when:** every Bicep file builds and the parameter files have no placeholders left."
+      "body": "Copy `bicep/main.parameters.example.json` to `bicep/main.parameters.json` and `bicep/policy.parameters.example.json` to `bicep/policy.parameters.json`. Replace the all-zero initiative ID in `regulatoryInitiativeIds` with real built-in initiative IDs, or set it to `[]`. Run `az bicep build` on each file after your edits and confirm the allowed locations, required tag and secure transfer policy IDs with `az policy definition show --name <guid>`.\n\n**Done when:** every Bicep file builds and the parameter files have no placeholders left."
     },
     {
       "title": "Deploy in report-only",

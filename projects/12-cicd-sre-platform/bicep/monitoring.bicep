@@ -1,5 +1,5 @@
 // On-call action groups and the two SLO burn rate alerts.
-// Generic reference. Placeholder addresses and IDs. Not compiled in the environment that wrote it.
+// Generic reference. Placeholder addresses and IDs. Compiled in GitHub Actions, not deployed.
 targetScope = 'resourceGroup'
 
 param location string = resourceGroup().location

@@ -4,7 +4,7 @@
 .DESCRIPTION
   Reads the tag backup-tier (gold, silver or bronze) and enables backup with the policy
   named vm-<tier>. VMs without the tag are listed and left alone. Use -WhatIf first.
-  Requires the Az.Compute and Az.RecoveryServices modules. Not run in the environment that wrote it.
+  Requires the Az.Compute and Az.RecoveryServices modules. Not run against a live environment.
 .EXAMPLE
   ./Enable-VmBackupByTag.ps1 -VaultResourceGroup rg-backup -VaultName rsv-contoso-backup -WhatIf
 #>

@@ -1,6 +1,6 @@
 // Monthly subscription budget with actual and forecast alerts.
 // Deploy:  az deployment sub create -l westeurope -f bicep/budgets.bicep -p amount=5000 contactEmails='["finops@contoso.example"]'
-// Not compiled in the build environment. Run `az bicep build -f bicep/budgets.bicep` first.
+// Compiled in GitHub Actions, not deployed.
 targetScope = 'subscription'
 
 @description('Budget name.')

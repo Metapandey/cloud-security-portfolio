@@ -5,7 +5,7 @@
 
 A standard Azure landing zone that you can deploy again and again: management groups, a hub and spoke network, central logging, a policy baseline mapped to common compliance frameworks, Key Vault, Defender for Cloud and Azure Arc onboarding.
 
-All IDs and names in this folder are placeholders. Nothing here comes from a real customer. The Bicep was not compiled and nothing was deployed, because the Bicep CLI and the Azure CLI are not installed in the environment that built it. The JSON files and shell scripts were checked with `python json` and `bash -n`. Run `az bicep build` on each file first and expect small API-version or syntax fixes. `cidrSubnet()` needs a recent Bicep version. The Terraform version in `terraform/` passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but has not been planned or applied.
+All IDs and names in this folder are placeholders. Nothing here comes from a real customer. The Bicep compiles in this repository's GitHub Actions, but it has not been deployed. The JSON files and shell scripts were checked with `python json` and `bash -n`. Expect small API-version fixes on a first deployment. `cidrSubnet()` needs a recent Bicep version. The Terraform version in `terraform/` passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but has not been planned or applied.
 
 ## Overview
 
@@ -122,7 +122,7 @@ Work through `docs/onboarding-standard.md` with the customer: prefix, region and
 
 #### Step 2. Fill in the parameters
 
-Copy `bicep/main.parameters.example.json` to `bicep/main.parameters.json` and `bicep/policy.parameters.example.json` to `bicep/policy.parameters.json`. Replace the all-zero initiative ID in `regulatoryInitiativeIds` with real built-in initiative IDs, or set it to `[]`. The Bicep was not compiled, so run `az bicep build` on each file and confirm the allowed locations, required tag and secure transfer policy IDs with `az policy definition show --name <guid>`.
+Copy `bicep/main.parameters.example.json` to `bicep/main.parameters.json` and `bicep/policy.parameters.example.json` to `bicep/policy.parameters.json`. Replace the all-zero initiative ID in `regulatoryInitiativeIds` with real built-in initiative IDs, or set it to `[]`. Run `az bicep build` on each file after your edits and confirm the allowed locations, required tag and secure transfer policy IDs with `az policy definition show --name <guid>`.
 
 **Done when:** every Bicep file builds and the parameter files have no placeholders left.
 

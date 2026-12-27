@@ -11,7 +11,7 @@
     it does not work on OneDrive, and a person who owns a file or opened it recently can still get it in an
     answer. It is meant as a temporary control. Use -Remove when a site has been fixed and checked.
 
-    Not run: this was not parsed or run with PowerShell in the build environment. The Set-SPOSite parameter is the
+    Not run against a live tenant. The Set-SPOSite parameter is the
     one Microsoft documents for this feature. Test on a lab site first, and allow time for the change to spread
     through search, which can take longer on large sites.
 

@@ -5,7 +5,7 @@
 
 A safe, repeatable way to replace old Active Directory domain controllers (Windows Server 2008 and 2012 era) with Windows Server 2022 and 2025, without an outage: readiness checks, SYSVOL migration, role and service moves, a rollback for every stage, and a record of what happened.
 
-All names, IDs, addresses and data in this folder are placeholders or synthetic (Contoso, addresses from the 192.0.2.0/24 documentation range). Nothing here comes from a real customer. The three Python checks were run on the sample data, all four Python files were compiled with `py_compile`, and the JSON was parsed. PowerShell, the Azure CLI, Terraform and Bicep were not available in the environment that built it, so the three PowerShell scripts and the KQL queries were written and read through but not compiled, linted or run. Test everything in a lab forest first and expect small fixes. Nothing here has been run against a real directory.
+All names, IDs, addresses and data in this folder are placeholders or synthetic (Contoso, addresses from the 192.0.2.0/24 documentation range). Nothing here comes from a real customer. The three Python checks were run on the sample data, all four Python files were compiled with `py_compile`, and the JSON was parsed. The PowerShell scripts are parsed and linted in this repository's GitHub Actions, but have not been run against a live domain. The KQL queries were not run. Test everything in a lab forest first and expect small fixes. Nothing here has been run against a real directory.
 
 ## Overview
 

@@ -5,7 +5,7 @@
   Asks every DC for its replication failures first. Stops if any DC reports one, and also if any DC
   cannot be asked: no answer is not the same as no failures.
   Use -WhatIf to see the plan. Seizing a role is a separate, last resort step in runbooks/05-rollback.md.
-  Not compiled or run in the environment that built this repository: test it in a lab first.
+  Not run against a live domain: test it in a lab first.
 #>
 [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'High')]
 param(

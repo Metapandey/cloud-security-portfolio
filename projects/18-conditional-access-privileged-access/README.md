@@ -297,7 +297,7 @@ CA-18-02 Block legacy authentication: enabledForReportingButNotEnforced, ring 3
 CA-18-03 Admins require phishing-resistant MFA: enabledForReportingButNotEnforced, ring 3
 CA-18-04 Contractors get a limited browser session: enabledForReportingButNotEnforced, ring 3
 CA-18-05 Contractors in desktop and mobile apps need a compliant device or app protection: enabledForReportingButNotEnforced, ring 3
-5 policies written to /tmp/claude-0/b
+5 policies written to /tmp/rendered
 
 SCENARIO                                                        TODAY                    WHEN REPORT-ONLY IS ENFORCED                                 CHANGE   EXPECTED  RESULT
 --------------------------------------------------------------  -----------------------  -----------------------------------------------------------  -------  --------  ------

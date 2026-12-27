@@ -5,7 +5,7 @@
 
 A repeatable way to move the old things nobody wants to touch onto supported platforms: SQL Server 2014 databases to SQL Server 2022, file servers to Azure Files, an Azure workload to a private cloud built as hub and spoke, and old Linux servers to AlmaLinux. Each move has a readiness check, a runbook, a cutover plan and a rollback.
 
-All names, IDs, addresses and data in this folder are placeholders or synthetic (Contoso style names, addresses from the 192.0.2.0/24 documentation range and obvious dummy values). Nothing here comes from a real customer. The four Python checks were run on the sample data and all Python files were compiled with `py_compile`. The shell preflight passed `bash -n` and was run on the sample files. The Bicep, the T-SQL and the KQL were not compiled or run, because the Bicep compiler, SQL Server, Log Analytics, the Azure CLI and PowerShell were not available in the environment that built it. Test everything in a lab first and expect small fixes.
+All names, IDs, addresses and data in this folder are placeholders or synthetic (Contoso style names, addresses from the 192.0.2.0/24 documentation range and obvious dummy values). Nothing here comes from a real customer. The four Python checks were run on the sample data and all Python files were compiled with `py_compile`. The shell preflight passed `bash -n` and was run on the sample files. The Bicep compiles in this repository's GitHub Actions, but it has not been deployed. The T-SQL and the KQL were not run. Test everything in a lab first and expect small fixes.
 
 ## Overview
 

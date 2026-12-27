@@ -1,5 +1,5 @@
 // Storage account and one file share for a file server move. Generic reference, placeholders only.
-// Not compiled in the environment that wrote it: run `az bicep build -f azure-files.bicep` first.
+// Compiled in GitHub Actions, not deployed.
 targetScope = 'resourceGroup'
 
 param location string = resourceGroup().location

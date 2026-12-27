@@ -17,8 +17,8 @@
   recorded but not undone, because that would switch auditing off. Keep the undo file with the change record:
   it names mailboxes and partner domains, so do not commit it.
 
-  NOT RUN. PowerShell was not available where this folder was built. The cmdlet and parameter names were
-  written from the module documentation and were not executed. Run it without -Apply in a lab, read the
+  Not run against a live tenant. The cmdlet and parameter names were
+  taken from the module documentation. Run it without -Apply in a lab, read the
   output, then apply in a lab tenant before any real one.
 
 .EXAMPLE

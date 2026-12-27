@@ -5,7 +5,7 @@
 
 Backup and recovery for servers, remote devices and Microsoft 365 data, with retention tiers, replication to a second region, and restore and failover tests that produce evidence. The tooling covers Azure Backup, Azure Site Recovery and a Datto style backup appliance.
 
-All names, IDs and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Bicep compiler, PowerShell and the Azure CLI were not available in the environment that built it, so the Bicep and both PowerShell scripts were written and read through but not compiled, linted or run. The two Python tools were run against the sample data, and the JSON files were parsed. Test everything in a lab first and expect small API fixes. The Terraform version in `terraform/` passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but has not been planned or applied.
+All names, IDs and data in this folder are placeholders or synthetic. Nothing here comes from a real customer. The Bicep compiles in this repository's GitHub Actions, but it has not been deployed. The PowerShell scripts are parsed and linted in this repository's GitHub Actions, but have not been run against a live vault. The two Python tools were run against the sample data, and the JSON files were parsed. Test everything in a lab first and expect small API fixes. The Terraform version in `terraform/` passes `terraform fmt` and `terraform validate` in this repository's GitHub Actions workflow (see `docs/terraform-workflow.md` at the repository root), but has not been planned or applied.
 
 ## Overview
 

@@ -1,5 +1,5 @@
 -- Run on the old instance, read only. Output feeds data/sql-databases.sample.csv (copy the layout).
--- Not run against a real instance in the environment that wrote it.
+-- Not run against a real instance.
 
 -- 1. Databases, compatibility level, recovery model, encryption
 SELECT d.name, d.compatibility_level, d.recovery_model_desc, d.is_encrypted,
