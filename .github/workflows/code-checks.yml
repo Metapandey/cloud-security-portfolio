@@ -1,0 +1,49 @@
+# Checks the code that terraform-ci does not cover: Bicep, PowerShell and the sample checks.
+# No cloud credentials needed and nothing is deployed.
+name: code-checks
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: code-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bicep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find the Bicep CLI
+        run: |
+          if ! command -v bicep; then
+            az bicep install
+            echo "$HOME/.azure/bin" >> "$GITHUB_PATH"
+          fi
+
+      - name: Compile every Bicep file
+        run: bash .github/scripts/build_bicep.sh
+
+  powershell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Parse and analyse every script
+        shell: pwsh
+        run: ./.github/scripts/Test-PowerShell.ps1
+
+  samples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run the sample checks
+        run: python3 .github/scripts/run_sample_checks.py
