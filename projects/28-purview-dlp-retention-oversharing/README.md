@@ -488,3 +488,13 @@ On a real tenant, the scheme is working when each evidence line matches the Purv
 - Add Conditional Access for unmanaged devices from projects 17 and 18, so a block on download or sync is enforced at sign-in.
 - Send the override and Anyone link queries to Sentinel as analytics rules with the detections from projects 24 and 34, so a burst of overrides raises an incident.
 - Use project 38 to turn a confirmed leak into a full incident, and project 37 to turn the checker output, the register and the case notes into an audit evidence pack.
+
+Related lab [B02 Payment data protection](../../labs#b02)
+
+Related lab [L01 eDiscovery and legal hold](../../labs#l01)
+
+Related lab [L04 Defensible records disposal](../../labs#l04)
+
+Related lab [D02 Privacy rights intake](../../labs#d02)
+
+Related lab [D04 Insider risk review](../../labs#d04)

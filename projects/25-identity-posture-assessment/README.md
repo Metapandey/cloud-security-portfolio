@@ -360,3 +360,5 @@ On a real tenant, the assessment is working when each evidence line can be opene
 - Keep each export and findings file and chart the score by domain every quarter.
 - Map the controls to a customer's own control framework in the standard, and use project 37 to turn the findings into an audit evidence pack.
 - Run the plan as a project: wave 1 in two weeks, then collect again and show the score move.
+
+Related lab [D01 Compliance evidence pipeline](../../labs#d01)

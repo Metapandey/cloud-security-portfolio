@@ -230,3 +230,5 @@ In the pipeline, a pull request with a finding shows the table as a comment and 
 - Add rules for private endpoints on Key Vault and SQL, diagnostic settings, and allowed regions.
 - Add unit tests for the Rego policies with `opa test`.
 - Add a cost estimate step so large cost increases need an extra approval (project 13).
+
+Related lab [F03 Pre-deployment cost gate](../../labs#f03)

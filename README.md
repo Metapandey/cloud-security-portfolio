@@ -4,6 +4,10 @@
 
 Reference builds for the cloud, identity, Microsoft 365, security, network and AI security work I do as a cloud solutions architect. Each folder under `projects/` is one project. It explains the problem, when the pattern fits and when it does not, and gives working code, queries and runbooks to put it in place.
 
+## Industry labs and tracker
+
+Explore [24 tested decision labs](labs) for AI and cloud FinOps, banking, law, privacy, incident response and AI governance. These offline simulations extend the numbered builds. See the [project tracker](#projects) for separate cloud implementation status.
+
 ## Who this is for
 
 - **Hiring managers and architects** who want to see how I approach a design: the trade-offs, the controls and how I prove it works.
@@ -97,6 +101,8 @@ Each README states what was validated. Python, JSON, YAML and shell scripts are 
 ## Projects
 
 <p align="center"><img src="docs/images/portfolio-map.svg" alt="Portfolio map of all 52 projects by domain, showing which are published" width="100%"></p>
+
+[24 industry labs](labs) are complete as local simulations. Full cloud projects retain their own status below.
 
 Status: done = published in this repo, next = in progress, todo = not started, later = planned but not yet scheduled.
 

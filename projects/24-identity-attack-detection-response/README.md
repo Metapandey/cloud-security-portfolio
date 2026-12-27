@@ -342,3 +342,7 @@ On a real workspace, a rule is working when it deploys without a query error, re
 - Add a second spray rule grouped by user agent or network owner, and union `AADNonInteractiveUserSignInLogs` into ID-01.
 - Build a Logic App for each other tier 1 action, with the same break-glass refusal and emailed approval.
 - Run the incident flow end to end as an exercise, from alert to closure, and time each step.
+
+Related lab [I01 Incident response workflow](../../labs#i01)
+
+Related lab [F06 Spend and identity correlation](../../labs#f06)

@@ -139,6 +139,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Offline decision labs
+        run: |
+          python3 -m unittest discover -s labs
+          python3 labs/evaluate.py all
+
       - name: Stack registry is complete
         run: python3 .github/scripts/tf_stacks.py all > /dev/null
 

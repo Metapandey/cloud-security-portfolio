@@ -239,3 +239,5 @@ kubectl run test --rm -it --image=busybox -n contoso -- wget -qO- https://exampl
 - Add an ingress controller with a web application firewall in front of it.
 - Add Prometheus and Grafana for metrics beyond Container Insights.
 - Write a node image and Kubernetes minor-version upgrade runbook with a rollback plan.
+
+Related lab [F04 AKS chargeback](../../labs#f04)

@@ -338,3 +338,9 @@ Then create a resource without the `owner` tag and confirm the policy reports it
 - Add Azure Advisor and the retail prices API as inputs, so the report uses real prices.
 - Add unit cost metrics, for example cost per user or per transaction, so growth in spend can be read against growth in use.
 - Feed the cost export into Power BI or a dashboard artifact with budget status per customer.
+
+Related lab [F02 AI token budgets](../../labs#f02)
+
+Related lab [F01 Azure cost allocation](../../labs#f01)
+
+Related lab [F05 Cost recommendation assistant](../../labs#f05)

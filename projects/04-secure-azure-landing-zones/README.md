@@ -203,3 +203,7 @@ Then run the queries in `queries/`:
 ## Going further
 
 Add the connectivity pieces (VPN or ExpressRoute gateway) in the hub, deployIfNotExists policies that attach diagnostic settings automatically, Microsoft Sentinel on the workspace, and a pipeline that deploys one parameter file per customer. The NSG, public IP and storage network policy IDs were checked against the Microsoft Learn policy reference. Confirm the others (allowed locations, required tag, secure transfer) with `az policy definition show --name <guid>` before deploying.
+
+Related lab [B01 Banking landing zone](../../labs#b01)
+
+Related lab [B03 Bank oversight register](../../labs#b03)

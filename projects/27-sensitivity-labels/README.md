@@ -449,3 +449,5 @@ On a real tenant, the scheme is working when each evidence line matches the Purv
 - Add Conditional Access for unmanaged devices from projects 17 and 18, so the `web_only` and `block` outcomes in the sharing rules are enforced at sign-in.
 - Send the label activity queries to Sentinel as analytics rules with the detections from projects 24 and 34, so a burst of downgrades raises an incident.
 - Use project 37 to turn the checker output, the register and the lab sheets into an audit evidence pack.
+
+Related lab [L02 Confidential matter workspace](../../labs#l02)

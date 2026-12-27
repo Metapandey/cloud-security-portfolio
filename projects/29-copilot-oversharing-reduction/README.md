@@ -395,3 +395,5 @@ The planning figures are examples from the standard, not a promise. The gate hol
 - If patient data is involved, use project 30 for the guardrails and the ring plan.
 - Test the sign-in and device rules with projects 17 and 18.
 - Threat-model any agent that Copilot can call with project 46.
+
+Related lab [D03 Data security posture](../../labs#d03)
