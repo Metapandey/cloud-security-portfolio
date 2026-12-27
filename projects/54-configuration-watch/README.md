@@ -2,10 +2,11 @@
 
 Compare an approved rule set with a supplied change export. Prepare an unsent review email and a rollback manifest when a protected port departs from its approved policy.
 
-```mermaid
-flowchart LR
-    A["Approved configuration"] --> B["Change comparison"] --> C["Review draft"]
-```
+[![Approved snapshot and Current snapshot feed Compare properties. Output and review paths show Change record and Protected setting.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 54` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · The report proposes review only. Apply changes through normal approval.
 
 ## Run locally
 

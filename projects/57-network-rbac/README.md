@@ -2,10 +2,11 @@
 
 Explain service access outcomes using a supplied network route and a hierarchical role assignment model. Separate route gaps from missing permissions in a root cause report.
 
-```mermaid
-flowchart LR
-    A["Service request"] --> B["Network and role trace"] --> C["Root cause report"]
-```
+[![Route table and Role assignments feed Trace request. Output and review paths show Decision trace and Missing access.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 57` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Validate runtime identity and route propagation separately.
 
 ## Run locally
 

@@ -72,6 +72,15 @@ Not in this folder: any customer policy, rule, sensitive information type, reten
 
 ## Architecture
 
+[![DLP export and Protection standard feed Review policy scope. Output and review paths show Protection score and Unverified setting.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 28` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Test label conditions and reporting in simulation mode before enforcement.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     STD[dlp-standard.json: types, policies, retention, oversharing model, controls] --> PUB[publish-dlp.ps1: preview, then -Apply]

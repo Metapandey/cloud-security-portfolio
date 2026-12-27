@@ -1,8 +1,8 @@
 # The private subnets have no internet route, so AWS services are reached through interface
-# endpoints: Systems Manager for Session Manager, Secrets Manager for the database login.
+# endpoints: Systems Manager for Session Manager. Database authentication uses the instance role.
 
 locals {
-  endpoint_services = ["ssm", "ssmmessages", "ec2messages", "secretsmanager"]
+  endpoint_services = ["ssm", "ssmmessages", "ec2messages"]
 }
 
 resource "aws_vpc_endpoint" "ssm" {

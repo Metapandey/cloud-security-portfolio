@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="598" viewBox="0 0 1200 598" role="img" aria-labelledby="title description">
+    <title id="title">B02 / Payment records</title>
+    <desc id="description">Classified rows + Handling rules to Separate records. Evidence includes Accepted totals. Review Withheld record.</desc>
+    <defs><radialGradient id="glow"><stop stop-color="#9cbaff" stop-opacity=".28"/><stop offset="1" stop-color="#9cbaff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="back" x2="1" y2="1"><stop stop-color="#102748"/><stop offset="1" stop-color="#060f21"/></linearGradient>
+    <pattern id="grid" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M0 0L60 30M60 0L0 30" stroke="#7eb7ec" opacity=".09"/></pattern></defs>
+    <rect width="1200" height="598" rx="24" fill="url(#back)"/>
+    <rect y="100" width="1200" height="432" fill="url(#grid)"/>
+    <path d="M36 99H1164M36 533H1164" stroke="#344865"/>
+    <g font-family="Segoe UI,Arial,sans-serif">
+    <rect x="36" y="24" width="76" height="52" rx="13" fill="#9cbaff"/><text x="74" y="59" fill="#071428" font-size="24" font-weight="700" letter-spacing="0" text-anchor="middle">B02</text><text x="134" y="61" fill="#f5f9ff" font-size="34" font-weight="700" letter-spacing="0" text-anchor="start">Payment records</text><text x="1160" y="56" fill="#9db9d7" font-size="15" font-weight="600" letter-spacing="1.5" text-anchor="end">AYUSH PANDEY   /   SYSTEM MAP</text><ellipse cx="600" cy="316" rx="280" ry="210" fill="url(#glow)"/><path d="M253 219H328L469 302H515" stroke="#172f4d" stroke-width="11" fill="none"/>
+        <path d="M253 219H328L469 302H515" stroke="#6ad9fe" stroke-width="3"  fill="none"/>
+        <path d="M500 294l16 8 -16 8Z" fill="#6ad9fe"/><path d="M253 422H328L469 338H515" stroke="#172f4d" stroke-width="11" fill="none"/>
+        <path d="M253 422H328L469 338H515" stroke="#6ad9fe" stroke-width="3"  fill="none"/>
+        <path d="M500 330l16 8 -16 8Z" fill="#6ad9fe"/><path d="M684 302H731L872 219H948" stroke="#172f4d" stroke-width="11" fill="none"/>
+        <path d="M684 302H731L872 219H948" stroke="#6ce5bc" stroke-width="3"  fill="none"/>
+        <path d="M933 211l16 8 -16 8Z" fill="#6ce5bc"/><path d="M684 338H731L872 422H948" stroke="#172f4d" stroke-width="11" fill="none"/>
+        <path d="M684 338H731L872 422H948" stroke="#ffb57b" stroke-width="3" stroke-dasharray="9 7" fill="none"/>
+        <path d="M933 414l16 8 -16 8Z" fill="#ffb57b"/><g transform="translate(186 219) scale(0.85)">
+        <ellipse cy="37" rx="106" ry="42" fill="url(#glow)"/>
+        <g stroke="#6ad9fe" stroke-linejoin="round">
+        <path d="M-81 15L0 56L81 15L0 -26Z" stroke-dasharray="4 5" fill="none" opacity=".7"/>
+        <path d="M-68 2V16L0 50V36Z" fill="#163454"/><path d="M0 36V50L68 16V2Z" fill="#102138"/>
+        <path d="M-68 2L0 36L68 2L0 -32Z" fill="#183a58"/>
+        <path d="M-49 0L0 25L49 0L0 -25Z" fill="#6ad9fe" opacity=".32"/>
+        <path d="M-54 16L-24 31M-16 35L-9 38" stroke-width="3"/>
+        <path d="M-34 -3L0 14L34 -3V-48L0 -65L-34 -48Z" fill="#112741" stroke-width="1.6"/>
+        <path d="M-34 -48L0 -65L34 -48L0 -31Z" fill="#6ad9fe" opacity=".55"/>
+        <path d="M-34 -48L0 -31V14L-34 -3Z" fill="#6ad9fe" opacity=".22"/>
+        <path d="M8 -24L24 -32M8 -16L24 -24M8 -8L24 -16" stroke-width="3"/>
+        <circle cy="-62" r="36" stroke-width="2" fill="#0c203b"/>
+        <path d="M-20 -26H9L21 -14V26H-20Z M9 -26V-14H21 M-11 -6H11 M-11 4H11 M-11 14H3" transform="translate(0 -62) scale(.82)" fill="none" stroke-width="4" stroke-linecap="round"/>
+        </g></g><g transform="translate(186 422) scale(0.85)">
+        <ellipse cy="37" rx="106" ry="42" fill="url(#glow)"/>
+        <g stroke="#6ad9fe" stroke-linejoin="round">
+        <path d="M-81 15L0 56L81 15L0 -26Z" stroke-dasharray="4 5" fill="none" opacity=".7"/>
+        <path d="M-68 2V16L0 50V36Z" fill="#163454"/><path d="M0 36V50L68 16V2Z" fill="#102138"/>
+        <path d="M-68 2L0 36L68 2L0 -32Z" fill="#183a58"/>
+        <path d="M-49 0L0 25L49 0L0 -25Z" fill="#6ad9fe" opacity=".32"/>
+        <path d="M-54 16L-24 31M-16 35L-9 38" stroke-width="3"/>
+        <path d="M-34 -3L0 14L34 -3V-48L0 -65L-34 -48Z" fill="#112741" stroke-width="1.6"/>
+        <path d="M-34 -48L0 -65L34 -48L0 -31Z" fill="#6ad9fe" opacity=".55"/>
+        <path d="M-34 -48L0 -31V14L-34 -3Z" fill="#6ad9fe" opacity=".22"/>
+        <path d="M8 -24L24 -32M8 -16L24 -24M8 -8L24 -16" stroke-width="3"/>
+        <circle cy="-62" r="36" stroke-width="2" fill="#0c203b"/>
+        <path d="M-24 -17H-15 M-3 -17H24 M-24 0H4 M16 0H24 M-24 17H-13 M-1 17H24 M-15 -23H-3V-11H-15Z M4 -6H16V6H4Z M-13 11H-1V23H-13Z" transform="translate(0 -62) scale(.82)" fill="none" stroke-width="4" stroke-linecap="round"/>
+        </g></g><g transform="translate(600 314) scale(1.26)">
+        <ellipse cy="37" rx="106" ry="42" fill="url(#glow)"/>
+        <g stroke="#9cbaff" stroke-linejoin="round">
+        <path d="M-81 15L0 56L81 15L0 -26Z" stroke-dasharray="4 5" fill="none" opacity=".7"/>
+        <path d="M-68 2V16L0 50V36Z" fill="#163454"/><path d="M0 36V50L68 16V2Z" fill="#102138"/>
+        <path d="M-68 2L0 36L68 2L0 -32Z" fill="#183a58"/>
+        <path d="M-49 0L0 25L49 0L0 -25Z" fill="#9cbaff" opacity=".32"/>
+        <path d="M-54 16L-24 31M-16 35L-9 38" stroke-width="3"/>
+        <path d="M-34 -3L0 14L34 -3V-48L0 -65L-34 -48Z" fill="#112741" stroke-width="1.6"/>
+        <path d="M-34 -48L0 -65L34 -48L0 -31Z" fill="#9cbaff" opacity=".55"/>
+        <path d="M-34 -48L0 -31V14L-34 -3Z" fill="#9cbaff" opacity=".22"/>
+        <path d="M8 -24L24 -32M8 -16L24 -24M8 -8L24 -16" stroke-width="3"/>
+        <circle cy="-62" r="36" stroke-width="2" fill="#0c203b"/>
+        <path d="M-22 -16C-22 -29 22 -29 22 -16S-22 -3 -22 -16V15C-22 28 22 28 22 15V-16 M-22 0C-22 13 22 13 22 0" transform="translate(0 -62) scale(.82)" fill="none" stroke-width="4" stroke-linecap="round"/>
+        </g></g><g transform="translate(1014 219) scale(0.85)">
+        <ellipse cy="37" rx="106" ry="42" fill="url(#glow)"/>
+        <g stroke="#6ce5bc" stroke-linejoin="round">
+        <path d="M-81 15L0 56L81 15L0 -26Z" stroke-dasharray="4 5" fill="none" opacity=".7"/>
+        <path d="M-68 2V16L0 50V36Z" fill="#163454"/><path d="M0 36V50L68 16V2Z" fill="#102138"/>
+        <path d="M-68 2L0 36L68 2L0 -32Z" fill="#183a58"/>
+        <path d="M-49 0L0 25L49 0L0 -25Z" fill="#6ce5bc" opacity=".32"/>
+        <path d="M-54 16L-24 31M-16 35L-9 38" stroke-width="3"/>
+        <path d="M-34 -3L0 14L34 -3V-48L0 -65L-34 -48Z" fill="#112741" stroke-width="1.6"/>
+        <path d="M-34 -48L0 -65L34 -48L0 -31Z" fill="#6ce5bc" opacity=".55"/>
+        <path d="M-34 -48L0 -31V14L-34 -3Z" fill="#6ce5bc" opacity=".22"/>
+        <path d="M8 -24L24 -32M8 -16L24 -24M8 -8L24 -16" stroke-width="3"/>
+        <circle cy="-62" r="36" stroke-width="2" fill="#0c203b"/>
+        <path d="M-24 -17H-12L-6 -24H24V22H-24Z M-11 1L-3 10L13 -6" transform="translate(0 -62) scale(.82)" fill="none" stroke-width="4" stroke-linecap="round"/>
+        </g></g><g transform="translate(1014 422) scale(0.85)">
+        <ellipse cy="37" rx="106" ry="42" fill="url(#glow)"/>
+        <g stroke="#ffb57b" stroke-linejoin="round">
+        <path d="M-81 15L0 56L81 15L0 -26Z" stroke-dasharray="4 5" fill="none" opacity=".7"/>
+        <path d="M-68 2V16L0 50V36Z" fill="#163454"/><path d="M0 36V50L68 16V2Z" fill="#102138"/>
+        <path d="M-68 2L0 36L68 2L0 -32Z" fill="#183a58"/>
+        <path d="M-49 0L0 25L49 0L0 -25Z" fill="#ffb57b" opacity=".32"/>
+        <path d="M-54 16L-24 31M-16 35L-9 38" stroke-width="3"/>
+        <path d="M-34 -3L0 14L34 -3V-48L0 -65L-34 -48Z" fill="#112741" stroke-width="1.6"/>
+        <path d="M-34 -48L0 -65L34 -48L0 -31Z" fill="#ffb57b" opacity=".55"/>
+        <path d="M-34 -48L0 -31V14L-34 -3Z" fill="#ffb57b" opacity=".22"/>
+        <path d="M8 -24L24 -32M8 -16L24 -24M8 -8L24 -16" stroke-width="3"/>
+        <circle cy="-62" r="36" stroke-width="2" fill="#0c203b"/>
+        <path d="M0 -26L27 21H-27Z M0 -8V5 M0 13V14" transform="translate(0 -62) scale(.82)" fill="none" stroke-width="4" stroke-linecap="round"/>
+        </g></g><text x="186" y="298" fill="#f5f9ff" font-size="21" font-weight="600" letter-spacing="0" text-anchor="middle">Classified rows</text><text x="186" y="501" fill="#f5f9ff" font-size="21" font-weight="600" letter-spacing="0" text-anchor="middle">Handling rules</text><text x="600" y="421" fill="#f5f9ff" font-size="25" font-weight="600" letter-spacing="0" text-anchor="middle">Separate records</text><text x="1014" y="298" fill="#f5f9ff" font-size="21" font-weight="600" letter-spacing="0" text-anchor="middle">Accepted totals</text><text x="1014" y="501" fill="#f5f9ff" font-size="21" font-weight="600" letter-spacing="0" text-anchor="middle">Withheld record</text><text x="600" y="153" fill="#9cbaff" font-size="15" font-weight="700" letter-spacing="2.5" text-anchor="middle">CONTROL LOGIC</text><text x="42" y="574" fill="#6ad9fe" font-size="16" font-weight="700" letter-spacing="2" text-anchor="start">01    INPUTS</text><text x="433" y="574" fill="#9cbaff" font-size="16" font-weight="700" letter-spacing="2" text-anchor="start">02    LOCAL EXERCISE</text><text x="793" y="574" fill="#6ce5bc" font-size="16" font-weight="700" letter-spacing="2" text-anchor="start">03    EVIDENCE</text><text x="1146" y="574" fill="#ffb57b" font-size="16" font-weight="700" letter-spacing="2" text-anchor="end">REVIEW</text></g></svg>

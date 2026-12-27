@@ -54,6 +54,15 @@ Not in this folder: any customer tenant, app registration, secret, certificate, 
 
 ## Architecture
 
+[![App registrations and Managed identities feed Check ownership. Output and review paths show Migration priorities and Expiring credential.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 23` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Verify workload cutover before retiring the old identity.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     TEN[Entra ID tenant] -->|GET only| EXP[export-workload-identities.sh]

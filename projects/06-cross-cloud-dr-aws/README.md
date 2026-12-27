@@ -51,6 +51,15 @@ Not in this folder: the Azure side of the VPN, the application image build, the 
 
 ## Architecture
 
+[![Primary site CIDR and Recovery VPC defaults feed Compare address space. Output and review paths show Four recovery subnets and Overlapping ranges.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 06` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Network arithmetic cannot confirm VPN readiness or recovery time.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     U[Users] --> DNS[Route 53<br/>failover records]
@@ -98,7 +107,7 @@ Prerequisites: an AWS account and region, a hosted zone in Route 53, an ACM cert
 
 ## After deploy
 
-1. Configure the Azure end of the VPN with the tunnel addresses and keys from `terraform output`. The keys are sensitive, so use `terraform output -raw vpn_tunnel1_preshared_key`.
+1. Configure the Azure end of the VPN with the tunnel addresses and the approved private handoff process. Keep generated credentials out of logs and protect remote state.
 2. Reboot the database once so the logical replication setting applies.
 3. On the primary database, create a publication. On the AWS database, create a subscription to it over the VPN. Wait for the initial copy to finish.
 4. Test the load balancer by scaling up a single server for a short time, then scaling back to zero.
@@ -141,13 +150,12 @@ cp terraform.tfvars.example terraform.tfvars   # fill in real values
 
 #### Step 3. Build the lab site
 
-Deploy into a lab account first. Then configure the Azure end of the VPN with the tunnel addresses and keys from `terraform output`, reboot the database once so logical replication applies, and create the publication on the primary and the subscription on the AWS database.
+Deploy into a lab account first. Then configure the Azure end of the VPN with the approved private VPN handoff, reboot the database once so logical replication applies, and create the publication on the primary and the subscription on the AWS database.
 
 ```bash
 terraform init
 terraform plan -out tfplan
 terraform apply tfplan
-terraform output -raw vpn_tunnel1_preshared_key
 ```
 
 **Done when:** the tunnels are up and the initial database copy has finished.
@@ -222,7 +230,7 @@ Then run a drill with `runbooks/failover.md` and fill in `runbooks/dr-test-repor
 | DNS failover with a 60 second TTL | Clients move quickly, and Route 53 can switch on its own or be forced. |
 | Health check is not the only trigger | A failed check can be a network blip. A person confirms before the database is promoted. |
 | No internet route and no SSH | Servers are reached through Session Manager and talk only to the VPC and the primary over the VPN. |
-| Master password in Secrets Manager | No password in code or Terraform state. The app servers may read that one secret, through a private endpoint. For production, create a database user with only the rights the app needs and pass its secret as `app_db_secret_arn`. |
+| Application database identity | The instance role can connect only as `dr_app`. In a private deployment, provision that PostgreSQL role with `rds_iam` and minimum schema grants. The application must request temporary IAM authentication and verify the database TLS certificate. Keep the RDS-managed administrator separate. See [AWS IAM database access](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.IAMPolicy.html). |
 | Standalone security group rule resources | Inline and standalone rules together make Terraform overwrite rules. |
 | Sequence fix in the runbook | Logical replication copies rows but not sequence values, so new rows could reuse old ids. |
 

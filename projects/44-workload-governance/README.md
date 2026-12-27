@@ -2,10 +2,11 @@
 
 Compare a workload register against model and data policies. Generate an approval queue with a separate reason for each exception.
 
-```mermaid
-flowchart LR
-    A["Model inventory"] --> B["Policy join"] --> C["Exception register"]
-```
+[![Model catalog and Workload requests feed Compare approvals. Output and review paths show Approved workloads and Policy exception.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 44` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Model approval still needs an owner and periodic re-evaluation.
 
 ## Run locally
 

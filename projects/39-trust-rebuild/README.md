@@ -2,10 +2,11 @@
 
 Order recovery work by dependency, independent sign-off and revalidation. Prevent a downstream service from returning before its trust dependencies.
 
-```mermaid
-flowchart LR
-    A["Recovery tasks"] --> B["Trust dependencies"] --> C["Release waves"]
-```
+[![Recovery tasks and Trust dependencies feed Order release waves. Output and review paths show Ready tasks and Blocked dependencies.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 39` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Validate signed approvals and clean recovery media separately.
 
 ## Run locally
 

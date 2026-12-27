@@ -2,10 +2,11 @@
 
 Apply a hardening baseline to supplied container manifests and produce a reviewable securityContext patch per workload.
 
-```mermaid
-flowchart LR
-    A["Kubernetes export"] --> B["Baseline comparison"] --> C["Patch bundle"]
-```
+[![Workload manifests and Pod baseline feed Compare settings. Output and review paths show Patch proposals and Workload review.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 36` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Check application compatibility and admission policies before applying a patch.
 
 ## Run locally
 

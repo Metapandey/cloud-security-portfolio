@@ -2,10 +2,11 @@
 
 Run a local MCP stdio server with a single read-only search tool. Scope the index to groups chosen at process startup. Clients cannot supply paths, permissions or tool definitions.
 
-```mermaid
-flowchart LR
-    A["Trusted startup configuration"] --> B["Authorization filter"] --> C["MCP results"]
-```
+[![Startup document set and Allowed groups feed Filter before ranking. Output and review paths show Read-only results and No visible match.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 52` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Use one process per principal. Restart when permissions change.
 
 ## Run locally
 

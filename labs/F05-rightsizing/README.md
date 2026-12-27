@@ -2,10 +2,11 @@
 
 Rank owner-reviewed rightsizing proposals using measured CPU and memory percentiles. A local statistical policy estimates savings and explains each exclusion.
 
-```mermaid
-flowchart LR
-    A["Utilization history"] --> B["Safety filter"] --> C["Advisory queue"]
-```
+[![Usage history and Retention safeguards feed Rank opportunities. Output and review paths show Advisory queue and Owner review.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py F05` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Verify peak demand and commitments before resizing any workload.
 
 ## Run locally
 

@@ -2,10 +2,11 @@
 
 Turn a supplier register into a sorted calendar of vendor reviews, rehearsals and exit-plan gaps.
 
-```mermaid
-flowchart LR
-    A["Service register"] --> B["Review schedule"] --> C["Risk committee"]
-```
+[![Supplier register and Review intervals feed Calculate due dates. Output and review paths show Oversight schedule and Late evidence.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py B03` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Verify the supplier evidence and rehearsal scope before closure.
 
 ## Run locally
 

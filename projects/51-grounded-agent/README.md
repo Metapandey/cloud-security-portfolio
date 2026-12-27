@@ -2,10 +2,11 @@
 
 Retrieve relevant passages from permitted records and construct a source-linked extractive answer. Withhold unrelated or out-of-scope content.
 
-```mermaid
-flowchart LR
-    A["Question and permissions"] --> B["Scoped passage ranking"] --> C["Quoted answer"]
-```
+[![Passage index and Group membership feed Rank allowed text. Output and review paths show Quoted passage and No visible support.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 51` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · The caller supplies trusted groups. Production identity binding is external.
 
 ## Run locally
 

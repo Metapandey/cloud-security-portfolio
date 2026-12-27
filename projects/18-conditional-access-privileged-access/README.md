@@ -53,6 +53,15 @@ Not in this folder: any customer tenant, group names, policy names, user lists o
 
 ## Architecture
 
+[![Policy snapshot and Rollout baseline feed Lint decisions. Output and review paths show Policy checks and Scope exception.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 18` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Test emergency access exclusions with the identity team.
+
+### Reference design
+
+
 ```mermaid
 flowchart TB
     subgraph People[Who signs in]

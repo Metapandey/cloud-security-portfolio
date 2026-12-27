@@ -2,10 +2,11 @@
 
 Build a matter preservation manifest across custodians and source types. Identify missing repositories and distinguish unconfirmed holds from missing coverage.
 
-```mermaid
-flowchart LR
-    A["Custodian list"] --> B["Hold scope"] --> C["Preservation review"]
-```
+[![Custodian list and Source register feed Verify hold coverage. Output and review paths show Preserved sources and Unconfirmed hold.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py L01` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Counsel must confirm the scope and preservation acknowledgement.
 
 ## Run locally
 

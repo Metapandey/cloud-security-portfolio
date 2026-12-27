@@ -198,7 +198,8 @@ resource "google_compute_firewall" "allow_egress_vpc" {
   destination_ranges = [for s in var.subnets : s.cidr]
 
   allow {
-    protocol = "all"
+    protocol = "tcp"
+    ports    = ["8080", "5432"]
   }
 
   log_config {

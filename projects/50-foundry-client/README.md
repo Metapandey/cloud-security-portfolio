@@ -2,10 +2,11 @@
 
 Build a chat-completion request with an output cap. Run extractive summarization locally or inspect an exported completion without submitting a prompt to any provider.
 
-```mermaid
-flowchart LR
-    A["Source document"] --> B["Completion adapter"] --> C["Evidence-linked summary"]
-```
+[![Source document and Recorded completion feed Check grounding. Output and review paths show Cited answer and Unsupported text.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 50` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · The adapter uses recorded text. It never calls a hosted model.
 
 ## Run locally
 

@@ -36,10 +36,11 @@ resource "aws_db_instance" "dr" {
   username                    = "dr_admin"
   manage_master_user_password = true # stored in AWS Secrets Manager, no password in state
 
-  db_subnet_group_name   = aws_db_subnet_group.dr.name
-  vpc_security_group_ids = [aws_security_group.db.id]
-  parameter_group_name   = aws_db_parameter_group.logical.name
-  publicly_accessible    = false
+  db_subnet_group_name                = aws_db_subnet_group.dr.name
+  vpc_security_group_ids              = [aws_security_group.db.id]
+  parameter_group_name                = aws_db_parameter_group.logical.name
+  publicly_accessible                 = false
+  iam_database_authentication_enabled = true
 
   multi_az                = false
   backup_retention_period = 7

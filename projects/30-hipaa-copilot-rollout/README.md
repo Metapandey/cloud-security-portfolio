@@ -66,6 +66,15 @@ Not in this folder: any customer name, policy, record format, site, user, report
 
 ## Architecture
 
+[![Pilot snapshot and Rollout standard feed Evaluate evidence. Output and review paths show Readiness score and Unmet safeguard.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 30` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · A synthetic score cannot establish HIPAA compliance.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     STD[copilot-hipaa-standard.json] --> PUB[publish-copilot.ps1: preview, then -Apply]

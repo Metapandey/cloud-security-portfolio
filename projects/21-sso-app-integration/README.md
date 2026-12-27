@@ -54,6 +54,15 @@ Not in this folder: any customer tenant, application, vendor, certificate, group
 
 ## Architecture
 
+[![Application inventory and SSO standard feed Check registrations. Output and review paths show Integration review and Invalid configuration.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 21` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Validate the actual sign-in and provisioning lifecycle in an isolated tenant.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     REQ[Application request: protocol, URLs, owners, groups] --> RND[render_apps.py checks the request against the standard]

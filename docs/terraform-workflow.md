@@ -1,5 +1,7 @@
 # Terraform workflow
 
+Public portfolio CI validates examples without a cloud login. Cloud jobs can run only from the main branch of a private repository with the variable `ENABLE_CLOUD_JOBS` set to `true`. Do not enable them for a sample run. Terraform state and plans can contain sensitive values even when outputs omit them. Protect both separately.
+
 Every project that deploys infrastructure has a Terraform root module, and one set of GitHub Actions workflows covers all of them. Projects that also have Bicep keep it, so you can use whichever tool your team runs.
 
 ## The stacks
@@ -33,7 +35,7 @@ The list lives in `.github/terraform-stacks.json`. The repo checks fail if a fol
 flowchart LR
     subgraph CI[terraform-ci: every push and pull request]
       D[Pick changed stacks] --> F[fmt] --> I[init, no backend] --> V[validate]
-      V --> L[TFLint and Checkov<br/>reported]
+      V --> L[TFLint and Trivy<br/>reported]
       R[Repo checks: registry, JSON, YAML,<br/>Python, shell, policy samples, writing rules]
     end
     subgraph DEP[terraform-deploy: run by hand]
@@ -56,7 +58,7 @@ flowchart LR
 | `terraform-deploy` | Run by hand: pick a stack, plan or apply, optional destroy | Plan errors, policy findings, missing approval | Yes |
 | `terraform-drift` | Mondays, or by hand | Nothing. It reports. | Yes |
 
-TFLint and Checkov run on every stack but do not block yet. Their findings are in the job summary and in a SARIF artifact. Once the findings for a stack are fixed or accepted, remove `continue-on-error` from those steps to make them blocking.
+Each selected stack gets a TFLint report and a Trivy configuration report. Trivy runs with a read-only source mount, built-in checks and no network. Tool failures block the job. Policy findings are advisory and appear in the job summary and SARIF artifact. TFLint is advisory.
 
 ## One-time set up for deployments
 

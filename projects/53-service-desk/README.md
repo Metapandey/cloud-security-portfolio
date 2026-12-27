@@ -2,10 +2,11 @@
 
 Load work items into SQLite, query workload totals through a service layer and serve the dashboard and JSON API on loopback. Export a standalone dashboard or package it for an offline container.
 
-```mermaid
-flowchart LR
-    A["Browser"] --> B["Ticket service"] --> C["SQLite"]
-```
+[![Ticket sample and Team limits feed Aggregate in SQLite. Output and review paths show Team dashboard and Backlog over limit.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 53` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · The database lives in memory and the optional viewer binds to loopback.
 
 ## Run locally
 

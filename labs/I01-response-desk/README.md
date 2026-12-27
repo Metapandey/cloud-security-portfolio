@@ -2,10 +2,11 @@
 
 Reconcile an incident queue with custody records, containment authority and recovery times. Prepare per-case review actions and aggregate response metrics.
 
-```mermaid
-flowchart LR
-    A["Sentinel alert"] --> B["Analyst approval"] --> C["Recovery review"]
-```
+[![Case chronology and Custody records feed Check approvals. Output and review paths show Recovery metrics and Custody gap.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py I01` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Use separate custodians and verify actual collection records.
 
 ## Run locally
 

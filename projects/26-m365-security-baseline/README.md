@@ -61,6 +61,15 @@ Not in this folder: any customer tenant, setting, mailbox, domain, site, user, e
 
 ## Architecture
 
+[![Settings snapshot and Exception register feed Compare controls. Output and review paths show Baseline score and Failed setting.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 26` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Confirm collection completeness before interpreting the score.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     TEN[Microsoft 365 tenant, read access] -->|export-settings.ps1| EXP[m365-settings.json]

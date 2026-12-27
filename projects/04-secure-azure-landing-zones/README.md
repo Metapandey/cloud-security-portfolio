@@ -54,6 +54,15 @@ Not in this folder: customer-specific policy exemptions, identity and Conditiona
 
 ## Architecture
 
+[![Bicep parameters and Tag and retention rules feed Check baseline. Output and review paths show Plan count and Coverage gaps.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 04` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Confirm inherited policies and firewall routing in the target subscription.
+
+### Reference design
+
+
 ```mermaid
 flowchart TB
     subgraph MG[Management groups]

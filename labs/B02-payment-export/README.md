@@ -2,10 +2,11 @@
 
 Build a minimized payment ledger. Enforce a field allowlist and reconcile accepted amounts without logging rejected content.
 
-```mermaid
-flowchart LR
-    A["Classified export"] --> B["Purview DLP"] --> C["Restricted store"]
-```
+[![Classified rows and Handling rules feed Separate records. Output and review paths show Accepted totals and Withheld record.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py B02` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Synthetic classification does not demonstrate PCI compliance.
 
 ## Run locally
 

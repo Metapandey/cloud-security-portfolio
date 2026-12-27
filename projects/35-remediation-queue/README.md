@@ -2,10 +2,11 @@
 
 Turn an existing remediation register into a capacity-limited patch queue. Group supplied tickets by asset, reserve capacity for overdue work and calculate due dates.
 
-```mermaid
-flowchart LR
-    A["Existing tickets"] --> B["Owner schedule"] --> C["Backlog"]
-```
+[![Ticket register and Owner capacity feed Schedule work. Output and review paths show Assigned slots and Overflow backlog.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 35` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Reprioritize using asset criticality when the queue exceeds available slots.
 
 ## Run locally
 

@@ -2,10 +2,11 @@
 
 Retrieve passages from one authorized matter, reconcile each citation against the review list and release a cited draft within its cost limit.
 
-```mermaid
-flowchart LR
-    A["Entra identity"] --> B["Matter filter"] --> C["Cited draft"]
-```
+[![Matter permissions and Document excerpts feed Filter and rank. Output and review paths show Cited draft and No authorized source.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py L03` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · The draft requires legal review and does not verify legal authority.
 
 ## Run locally
 

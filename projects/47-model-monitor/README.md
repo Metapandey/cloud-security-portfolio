@@ -2,10 +2,11 @@
 
 Monitor aggregated gateway logs by model and time bucket. Produce incident tickets for sustained policy violations, using only counters.
 
-```mermaid
-flowchart LR
-    A["Gateway batches"] --> B["Window aggregation"] --> C["Incident tickets"]
-```
+[![Gateway counters and Rate threshold feed Aggregate windows. Output and review paths show Model error rate and Incident ticket.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 47` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Batch counters cannot explain the content or cause of individual errors.
 
 ## Run locally
 

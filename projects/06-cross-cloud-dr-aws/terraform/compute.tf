@@ -24,18 +24,21 @@ resource "aws_iam_role_policy_attachment" "ssm" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }
 
-# The app reads its database login at start up. Only this one secret, and only read.
-data "aws_iam_policy_document" "app_db_secret" {
+# IAM authentication for this database and a fixed non-admin PostgreSQL role.
+data "aws_caller_identity" "current" {}
+data "aws_partition" "current" {}
+
+data "aws_iam_policy_document" "database" {
   statement {
-    actions   = ["secretsmanager:GetSecretValue", "secretsmanager:DescribeSecret"]
-    resources = [coalesce(var.app_db_secret_arn, aws_db_instance.dr.master_user_secret[0].secret_arn)]
+    actions   = ["rds-db:connect"]
+    resources = ["arn:${data.aws_partition.current.partition}:rds-db:${var.aws_region}:${data.aws_caller_identity.current.account_id}:dbuser:${aws_db_instance.dr.resource_id}/dr_app"]
   }
 }
 
-resource "aws_iam_role_policy" "app_db_secret" {
-  name   = "read-db-secret"
+resource "aws_iam_role_policy" "database" {
+  name   = "connect-dr-app"
   role   = aws_iam_role.app.id
-  policy = data.aws_iam_policy_document.app_db_secret.json
+  policy = data.aws_iam_policy_document.database.json
 }
 
 resource "aws_iam_instance_profile" "app" {

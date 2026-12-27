@@ -57,6 +57,15 @@ Not in this folder: any customer project, organisation structure, folder layout 
 
 ## Architecture
 
+[![IAM policy export and Service accounts feed Compare baseline. Output and review paths show Severity report and Excess privilege.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 16` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Include inherited organization roles in a deployment review.
+
+### Reference design
+
+
 ```mermaid
 flowchart TB
     subgraph Org[Organisation]

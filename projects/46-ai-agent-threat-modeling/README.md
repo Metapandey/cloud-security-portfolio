@@ -63,6 +63,15 @@ Not in this folder: any real agent, prompt, tool, finding, company name or scree
 
 ## Architecture
 
+[![Agent inventory and Agent control catalog feed Score data paths. Output and review paths show Risk register and Release hold.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 46` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Use independent review for tool permissions and data handling.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     FORM[Agent intake form] --> AG[Agent list]

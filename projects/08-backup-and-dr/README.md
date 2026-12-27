@@ -50,6 +50,15 @@ Not in this folder: any customer inventory, the Datto console configuration, the
 
 ## Architecture
 
+[![Asset inventory and Protection records feed Compare service tiers. Output and review paths show Coverage summary and Overdue restore test.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 08` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Use a timed isolated restore to establish recoverability.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     subgraph Prod[Primary region]

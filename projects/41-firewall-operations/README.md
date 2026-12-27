@@ -2,10 +2,11 @@
 
 Consolidate appliance event exports into deduplicated incidents by sensor and rule. Route high severity groups to an owner and track delayed acknowledgments.
 
-```mermaid
-flowchart LR
-    A["Event export"] --> B["Deduplication"] --> C["On-call queue"]
-```
+[![Sensor events and Response target feed Group by rule. Output and review paths show On-call queue and Overdue response.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 41` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Validate sensor clocks and alert ownership before using the SLA results.
 
 ## Run locally
 

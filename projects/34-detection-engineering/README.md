@@ -2,10 +2,11 @@
 
 Correlate pre-labelled identity observations and access changes by subject. Evaluate the rule against analyst labels and report precision and recall.
 
-```mermaid
-flowchart LR
-    A["Offline observations"] --> B["Time window join"] --> C["Quality report"]
-```
+[![Labeled observations and Correlation window feed Join events. Output and review paths show Precision and recall and Missed observation.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 34` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Recheck results against an independent labeled sample to avoid overfitting.
 
 ## Run locally
 

@@ -2,10 +2,11 @@
 
 Scope privacy requests to a data map and reconcile reviewed sources. Produce a request queue with internal deadlines and no subject identifiers.
 
-```mermaid
-flowchart LR
-    A["Verified intake"] --> B["Data map"] --> C["Privacy review"]
-```
+[![Request queue and Data inventory feed Plan response. Output and review paths show Review timeline and Verification gap.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py D02` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Validate identity and jurisdiction outside this sample.
 
 ## Run locally
 

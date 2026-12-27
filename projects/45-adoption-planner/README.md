@@ -2,10 +2,11 @@
 
 Allocate limited licenses to trained, approved cohorts. Track unassigned seats, waitlists and activation rates by department.
 
-```mermaid
-flowchart LR
-    A["Cohort roster"] --> B["Eligibility and allocation"] --> C["Adoption report"]
-```
+[![Seat inventory and Training roster feed Allocate capacity. Output and review paths show Seat assignments and Consent or training.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 45` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Confirm consent records and current licensing before making assignments.
 
 ## Run locally
 
