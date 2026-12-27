@@ -4,6 +4,8 @@
 
 Reference builds for the cloud, identity, Microsoft 365, security, network and AI security work I do as a cloud solutions architect. Each folder under `projects/` is one project. It explains the problem, when the pattern fits and when it does not, and gives working code, queries and runbooks to put it in place.
 
+**Featured case study** · [AgentShield — What happens to an approved export when an agent loses access?](case-studies/agentshield/)
+
 ## Run the local portfolio
 
 [**Open the architecture atlas**](docs/atlas.md) · [Security review](docs/review.md) · [Local tools](docs/local-projects.md)
