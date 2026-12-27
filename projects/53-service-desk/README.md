@@ -4,13 +4,13 @@ Load work items into SQLite, query workload totals through a service layer and s
 
 [![Ticket sample and Team limits feed Aggregate in SQLite. Output and review paths show Team dashboard and Backlog over limit.](architecture.svg)](architecture.svg)
 
-**Local exercise** · Run `python walkthrough.py 53` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+Run `python walkthrough.py 53` from the [repository root](../../README.md#run-the-local-portfolio). Blue marks inputs, green marks evidence and amber marks review.
 
 **Before deployment** · The database lives in memory and the optional viewer binds to loopback.
 
 ## Run locally
 
-From the repository root with Python 3.11 or newer, use the following commands. The second deliberately requests review and returns exit code 1.
+Use Python 3.11+ from the repository root. The `--exception` case exits with code 1 for review.
 
 ```sh
 python portfolio.py 53 --out report-53
@@ -18,7 +18,7 @@ python portfolio.py 53 --exception --out review-53
 python portfolio.py 53 --input projects/53-service-desk/sample.json
 ```
 
-Open `report.html` and `result.json` in each new directory. Additional files for one or both runs include `index.html`, `tickets.json`. Output destinations must be new. Keep real data outside the checkout.
+Each new output directory contains `report.html` and `result.json`. Additional files for one or both runs include `index.html`, `tickets.json`. Use a fresh path for each run and keep real data outside the checkout.
 
 ## Inputs and operation
 
@@ -33,7 +33,7 @@ Start `python desk_server.py` and visit http://127.0.0.1:8765/ or /api/teams. Op
 
 ## Verify
 
-The normal run should return `ready` and the following result.
+**Sample result** · `ready`
 
 ```json
 [
@@ -50,7 +50,7 @@ The normal run should return `ready` and the following result.
 ]
 ```
 
-Change `limit` as shown in the exception file. Expect `review` with these findings.
+**Exception result** · `review` after changing `limit` in the sample.
 
 ```json
 [
@@ -58,4 +58,6 @@ Change `limit` as shown in the exception file. Expect `review` with these findin
 ]
 ```
 
-Run `python -m unittest discover -s tests_local -k test_53` for the project regression test. Compare both reports before using a changed policy. Local results use supplied records and synthetic fixtures. No live service has been provisioned or independently assessed.
+**Regression test** · `python -m unittest discover -s tests_local -k test_53`
+
+Compare both reports after policy changes. The examples use synthetic data and do not deploy or assess live services.

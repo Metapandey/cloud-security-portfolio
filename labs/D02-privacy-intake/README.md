@@ -4,13 +4,13 @@ Scope privacy requests to a data map and reconcile reviewed sources. Produce a r
 
 [![Request queue and Data inventory feed Plan response. Output and review paths show Review timeline and Verification gap.](architecture.svg)](architecture.svg)
 
-**Local exercise** · Run `python walkthrough.py D02` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+Run `python walkthrough.py D02` from the [repository root](../../README.md#run-the-local-portfolio). Blue marks inputs, green marks evidence and amber marks review.
 
 **Before deployment** · Validate identity and jurisdiction outside this sample.
 
 ## Run locally
 
-From the repository root with Python 3.11 or newer, use the following commands. The second deliberately requests review and returns exit code 1.
+Use Python 3.11+ from the repository root. The `--exception` case exits with code 1 for review.
 
 ```sh
 python portfolio.py D02 --out report-D02
@@ -18,7 +18,7 @@ python portfolio.py D02 --exception --out review-D02
 python portfolio.py D02 --input labs/D02-privacy-intake/sample.json
 ```
 
-Open `report.html` and `result.json` in each new directory. Output destinations must be new. Keep real data outside the checkout.
+Each new output directory contains `report.html` and `result.json`. Use a fresh path for each run and keep real data outside the checkout.
 
 ## Inputs and operation
 
@@ -34,7 +34,7 @@ Use synthetic subject aliases. The tool withholds source names for unverified re
 
 ## Verify
 
-The normal run should return `ready` and the following result.
+**Sample result** · `ready`
 
 ```json
 [
@@ -48,7 +48,7 @@ The normal run should return `ready` and the following result.
 ]
 ```
 
-Change `requests` as shown in the exception file. Expect `review` with these findings.
+**Exception result** · `review` after changing `requests` in the sample.
 
 ```json
 [
@@ -56,7 +56,9 @@ Change `requests` as shown in the exception file. Expect `review` with these fin
 ]
 ```
 
-Run `python -m unittest discover -s tests_local -k test_D02` for the project regression test. Compare both reports before using a changed policy. Local results use supplied records and synthetic fixtures. No live service has been provisioned or independently assessed.
+**Regression test** · `python -m unittest discover -s tests_local -k test_D02`
+
+Compare both reports after policy changes. The examples use synthetic data and do not deploy or assess live services.
 
 ## Reference points
 

@@ -336,7 +336,7 @@ Every row has a reason. The billing API holds a two-year secret on an Azure Func
 
 Next, the apply path. It was run against a stub `az` that logs each call. With a copy that had the placeholders filled in, a dry run printed the POST it would make, and `--apply` made one `az rest --method post` call to the Conditional Access endpoint with the file as the body. The same policy with `state` set to `enabled` and no `CHANGE_RECORD` printed `refusing: state is enabled and CHANGE_RECORD is not set` and exited 1. That proves the script logic, not the Graph calls, which have not been sent to a tenant.
 
-After a lab deploy of the Bicep module, check the result in the tenant (not run here, so treat the output as what to expect):
+After a lab deploy of the Bicep module, compare the tenant results with the expected output below. These examples use synthetic data.
 
 ```bash
 az identity show --resource-group rg-lab --name id-contoso-lab --query "{name:name, clientId:clientId}" --output table

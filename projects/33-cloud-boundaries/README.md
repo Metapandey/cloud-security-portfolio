@@ -4,13 +4,13 @@ Review a proposed trust graph for missing inspection boundaries. Return a concre
 
 [![Design edges and Required controls feed Trace protected paths. Output and review paths show Reachability result and Missing inspection.](architecture.svg)](architecture.svg)
 
-**Local exercise** · Run `python walkthrough.py 33` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+Run `python walkthrough.py 33` from the [repository root](../../README.md#run-the-local-portfolio). Blue marks inputs, green marks evidence and amber marks review.
 
 **Before deployment** · The authored graph cannot establish the state of a live network.
 
 ## Run locally
 
-From the repository root with Python 3.11 or newer, use the following commands. The second deliberately requests review and returns exit code 1.
+Use Python 3.11+ from the repository root. The `--exception` case exits with code 1 for review.
 
 ```sh
 python portfolio.py 33 --out report-33
@@ -18,7 +18,7 @@ python portfolio.py 33 --exception --out review-33
 python portfolio.py 33 --input projects/33-cloud-boundaries/sample.json
 ```
 
-Open `report.html` and `result.json` in each new directory. Output destinations must be new. Keep real data outside the checkout.
+Each new output directory contains `report.html` and `result.json`. Use a fresh path for each run and keep real data outside the checkout.
 
 ## Inputs and operation
 
@@ -35,7 +35,7 @@ Use an authored diagram only. Edges are directed. An absent route is reported se
 
 ## Verify
 
-The normal run should return `ready` and the following result.
+**Sample result** · `ready`
 
 ```json
 {
@@ -44,7 +44,7 @@ The normal run should return `ready` and the following result.
 }
 ```
 
-Change `edges` as shown in the exception file. Expect `review` with these findings.
+**Exception result** · `review` after changing `edges` in the sample.
 
 ```json
 [
@@ -52,4 +52,6 @@ Change `edges` as shown in the exception file. Expect `review` with these findin
 ]
 ```
 
-Run `python -m unittest discover -s tests_local -k test_33` for the project regression test. Compare both reports before using a changed policy. Local results use supplied records and synthetic fixtures. No live service has been provisioned or independently assessed.
+**Regression test** · `python -m unittest discover -s tests_local -k test_33`
+
+Compare both reports after policy changes. The examples use synthetic data and do not deploy or assess live services.

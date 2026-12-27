@@ -7,7 +7,7 @@ A kit for deciding if an AI agent is safe to release, and for stopping it when i
 
 All agents, names and data in this folder are synthetic. Nothing here comes from a real customer.
 
-What was run: all Python tools on the sample data, with the real output in the Verify section. The five queries were checked with the Kusto language parser against the documented columns. What was not run: the queries never ran in a workspace, and no language model was attacked. The cases test the gate and not a model. The gate is a reference to learn from and not a product. How often a real agent is fooled can only be measured on that agent, and the kit writes a sheet for that.
+The Verify section shows the Python tools running on sample data. The Kusto parser checked five queries against documented columns. The cases exercise the reference gate. They provide no measurements of model behavior or live workspace results. Use the generated worksheet to record observations from an authorized agent evaluation.
 
 ## Overview
 

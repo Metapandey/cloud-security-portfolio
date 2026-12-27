@@ -348,7 +348,7 @@ Every row has a reason. The payroll application is the one critical finding: its
 
 Next, the apply path. It was run against a stub `az` that logs every call and returns made-up IDs, with all-zero IDs replaced and one SCIM token in the environment. With no token set it printed `refusing to apply: environment variable(s) not set: SCIM_TOKEN_HR_PORTAL`, with the example IDs it printed `refusing to apply: the build holds the example IDs`, and with real looking IDs it made four duplicate-name lookups and then 38 calls in order (template instantiate, application patch, service principal patch, signing certificate, activate certificate, owners, group assignments, SCIM job and secrets, then the tenant policies) and stored the token with the quote and backslash in it correctly escaped. That proves the script logic, not the Graph calls, which have not been sent to a tenant.
 
-After a lab deploy, check the result in the tenant (not run here, so treat the output as what to expect):
+After a lab deploy, compare the tenant results with the expected output below. These examples use synthetic data.
 
 ```bash
 az rest --method get --url "https://graph.microsoft.com/v1.0/servicePrincipals?\$filter=displayName eq 'Contoso HR portal'" --query "value[].{name:displayName,sso:preferredSingleSignOnMode,assignmentRequired:appRoleAssignmentRequired}" --output table

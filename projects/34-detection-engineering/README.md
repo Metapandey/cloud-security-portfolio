@@ -4,13 +4,13 @@ Correlate pre-labelled identity observations and access changes by subject. Eval
 
 [![Labeled observations and Correlation window feed Join events. Output and review paths show Precision and recall and Missed observation.](architecture.svg)](architecture.svg)
 
-**Local exercise** · Run `python walkthrough.py 34` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+Run `python walkthrough.py 34` from the [repository root](../../README.md#run-the-local-portfolio). Blue marks inputs, green marks evidence and amber marks review.
 
 **Before deployment** · Recheck results against an independent labeled sample to avoid overfitting.
 
 ## Run locally
 
-From the repository root with Python 3.11 or newer, use the following commands. The second deliberately requests review and returns exit code 1.
+Use Python 3.11+ from the repository root. The `--exception` case exits with code 1 for review.
 
 ```sh
 python portfolio.py 34 --out report-34
@@ -18,7 +18,7 @@ python portfolio.py 34 --exception --out review-34
 python portfolio.py 34 --input projects/34-detection-engineering/sample.json
 ```
 
-Open `report.html` and `result.json` in each new directory. Output destinations must be new. Keep real data outside the checkout.
+Each new output directory contains `report.html` and `result.json`. Use a fresh path for each run and keep real data outside the checkout.
 
 ## Inputs and operation
 
@@ -34,7 +34,7 @@ Review each mismatched alias. Use a labelled replay set with at least one positi
 
 ## Verify
 
-The normal run should return `ready` and the following result.
+**Sample result** · `ready`
 
 ```json
 {
@@ -51,7 +51,7 @@ The normal run should return `ready` and the following result.
 }
 ```
 
-Change `minutes` as shown in the exception file. Expect `review` with these findings.
+**Exception result** · `review` after changing `minutes` in the sample.
 
 ```json
 [
@@ -59,4 +59,6 @@ Change `minutes` as shown in the exception file. Expect `review` with these find
 ]
 ```
 
-Run `python -m unittest discover -s tests_local -k test_34` for the project regression test. Compare both reports before using a changed policy. Local results use supplied records and synthetic fixtures. No live service has been provisioned or independently assessed.
+**Regression test** · `python -m unittest discover -s tests_local -k test_34`
+
+Compare both reports after policy changes. The examples use synthetic data and do not deploy or assess live services.

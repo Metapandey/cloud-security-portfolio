@@ -319,7 +319,7 @@ Every row has a reason. The old browser-only policy does not exclude break-glass
 
 Next, the apply path. It was run against a stub `az` that logs each call and returns one made-up policy ID. With real looking IDs and ring 1 it updated the policy whose name matched, created the other three and sent only report-only bodies. With `--state enabled` and no `CHANGE_RECORD` it printed `refusing CA-22-01 Sign-in risk medium or high requires MFA: state is enabled and CHANGE_RECORD is not set`, and the renderer on its own refuses `--state enabled` without `--change-record`. That proves the script logic, not the Graph calls, which have not been sent to a tenant.
 
-After a lab deploy, check the result in the tenant (not run here, so treat the output as what to expect):
+After a lab deploy, compare the tenant results with the expected output below. These examples use synthetic data.
 
 ```bash
 az rest --method get --url "https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies" --query "value[?starts_with(displayName,'CA-22')].{name:displayName,state:state}" --output table

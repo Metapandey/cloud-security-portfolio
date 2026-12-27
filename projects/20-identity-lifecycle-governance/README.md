@@ -278,7 +278,7 @@ dry run: POST https://graph.microsoft.com/v1.0/identityGovernance/entitlementMan
 
 Every row has a reason. The sales leaver who signed in after leaving is the one critical finding and is also the LATE row in the plan: the account is still enabled eleven days after the leave date. The finance analyst with both ERP packages is a separation of duties finding, and the approval package also has no end date. The two blocked contractor joiners show the same rules before the account exists: one has no end date and the other has a 297 day term against a 180 day limit. The mover who holds the old team's package is one day past the 14 day grace period. The manager who is moving to another department has three direct reports, so that row is on hold until HR names their new manager. A leaver is never on hold: the leaver who owns a group is READY, and the note says the ownership must move before the delete.
 
-After a lab deploy, check the result in the tenant (not run here, so treat the output as what to expect):
+After a lab deploy, compare the tenant results with the expected output below. These examples use synthetic data.
 
 ```bash
 az rest --method get --url "https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/accessPackages" --query "value[].displayName" --output tsv

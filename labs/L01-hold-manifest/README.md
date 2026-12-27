@@ -4,13 +4,13 @@ Build a matter preservation manifest across custodians and source types. Identif
 
 [![Custodian list and Source register feed Verify hold coverage. Output and review paths show Preserved sources and Unconfirmed hold.](architecture.svg)](architecture.svg)
 
-**Local exercise** · Run `python walkthrough.py L01` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+Run `python walkthrough.py L01` from the [repository root](../../README.md#run-the-local-portfolio). Blue marks inputs, green marks evidence and amber marks review.
 
 **Before deployment** · Counsel must confirm the scope and preservation acknowledgement.
 
 ## Run locally
 
-From the repository root with Python 3.11 or newer, use the following commands. The second deliberately requests review and returns exit code 1.
+Use Python 3.11+ from the repository root. The `--exception` case exits with code 1 for review.
 
 ```sh
 python portfolio.py L01 --out report-L01
@@ -18,7 +18,7 @@ python portfolio.py L01 --exception --out review-L01
 python portfolio.py L01 --input labs/L01-hold-manifest/sample.json
 ```
 
-Open `report.html` and `result.json` in each new directory. Additional files for one or both runs include `preservation.json`. Output destinations must be new. Keep real data outside the checkout.
+Each new output directory contains `report.html` and `result.json`. Additional files for one or both runs include `preservation.json`. Use a fresh path for each run and keep real data outside the checkout.
 
 ## Inputs and operation
 
@@ -35,7 +35,7 @@ Scope the inventory to a single matter. A manifest records confirmations only. C
 
 ## Verify
 
-The normal run should return `ready` and the following result.
+**Sample result** · `ready`
 
 ```json
 {
@@ -49,7 +49,7 @@ The normal run should return `ready` and the following result.
 }
 ```
 
-Change `custodians` as shown in the exception file. Expect `review` with these findings.
+**Exception result** · `review` after changing `custodians` in the sample.
 
 ```json
 [
@@ -64,7 +64,9 @@ Change `custodians` as shown in the exception file. Expect `review` with these f
 ]
 ```
 
-Run `python -m unittest discover -s tests_local -k test_L01` for the project regression test. Compare both reports before using a changed policy. Local results use supplied records and synthetic fixtures. No live service has been provisioned or independently assessed.
+**Regression test** · `python -m unittest discover -s tests_local -k test_L01`
+
+Compare both reports after policy changes. The examples use synthetic data and do not deploy or assess live services.
 
 ## Reference points
 

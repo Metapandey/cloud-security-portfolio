@@ -4,13 +4,13 @@ Reconcile an endpoint inventory with a version floor and required safeguards. Cr
 
 [![Device inventory and Version floor feed Select update ring. Output and review paths show Deployment batches and Remediation queue.](architecture.svg)](architecture.svg)
 
-**Local exercise** · Run `python walkthrough.py 32` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+Run `python walkthrough.py 32` from the [repository root](../../README.md#run-the-local-portfolio). Blue marks inputs, green marks evidence and amber marks review.
 
 **Before deployment** · Use a separate pilot and rollback test before deploying a real update.
 
 ## Run locally
 
-From the repository root with Python 3.11 or newer, use the following commands. The second deliberately requests review and returns exit code 1.
+Use Python 3.11+ from the repository root. The `--exception` case exits with code 1 for review.
 
 ```sh
 python portfolio.py 32 --out report-32
@@ -18,7 +18,7 @@ python portfolio.py 32 --exception --out review-32
 python portfolio.py 32 --input projects/32-endpoint-rollout/sample.json
 ```
 
-Open `report.html` and `result.json` in each new directory. Output destinations must be new. Keep real data outside the checkout.
+Each new output directory contains `report.html` and `result.json`. Use a fresh path for each run and keep real data outside the checkout.
 
 ## Inputs and operation
 
@@ -34,7 +34,7 @@ Use dotted integer versions. Check the first device as a pilot before processing
 
 ## Verify
 
-The normal run should return `ready` and the following result.
+**Sample result** · `ready`
 
 ```json
 {
@@ -50,7 +50,7 @@ The normal run should return `ready` and the following result.
 }
 ```
 
-Change `devices` as shown in the exception file. Expect `review` with these findings.
+**Exception result** · `review` after changing `devices` in the sample.
 
 ```json
 [
@@ -58,4 +58,6 @@ Change `devices` as shown in the exception file. Expect `review` with these find
 ]
 ```
 
-Run `python -m unittest discover -s tests_local -k test_32` for the project regression test. Compare both reports before using a changed policy. Local results use supplied records and synthetic fixtures. No live service has been provisioned or independently assessed.
+**Regression test** · `python -m unittest discover -s tests_local -k test_32`
+
+Compare both reports after policy changes. The examples use synthetic data and do not deploy or assess live services.

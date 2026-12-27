@@ -4,13 +4,13 @@ Join spending deviations with identity events in the same subscription and time 
 
 [![Identity signals and Unusual charges feed Join time windows. Output and review paths show Linked signals and Analyst triage.](architecture.svg)](architecture.svg)
 
-**Local exercise** · Run `python walkthrough.py F06` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+Run `python walkthrough.py F06` from the [repository root](../../README.md#run-the-local-portfolio). Blue marks inputs, green marks evidence and amber marks review.
 
 **Before deployment** · Events close in time do not establish who caused a charge.
 
 ## Run locally
 
-From the repository root with Python 3.11 or newer, use the following commands. The second deliberately requests review and returns exit code 1.
+Use Python 3.11+ from the repository root. The `--exception` case exits with code 1 for review.
 
 ```sh
 python portfolio.py F06 --out report-F06
@@ -18,7 +18,7 @@ python portfolio.py F06 --exception --out review-F06
 python portfolio.py F06 --input labs/F06-cost-correlation/sample.json
 ```
 
-Open `report.html` and `result.json` in each new directory. Output destinations must be new. Keep real data outside the checkout.
+Each new output directory contains `report.html` and `result.json`. Use a fresh path for each run and keep real data outside the checkout.
 
 ## Inputs and operation
 
@@ -34,7 +34,7 @@ Use comparable billing windows. Negative control events in other subscriptions n
 
 ## Verify
 
-The normal run should return `ready` and the following result.
+**Sample result** · `ready`
 
 ```json
 [
@@ -47,7 +47,7 @@ The normal run should return `ready` and the following result.
 ]
 ```
 
-Change `signals` as shown in the exception file. Expect `review` with these findings.
+**Exception result** · `review` after changing `signals` in the sample.
 
 ```json
 [
@@ -55,7 +55,9 @@ Change `signals` as shown in the exception file. Expect `review` with these find
 ]
 ```
 
-Run `python -m unittest discover -s tests_local -k test_F06` for the project regression test. Compare both reports before using a changed policy. Local results use supplied records and synthetic fixtures. No live service has been provisioned or independently assessed.
+**Regression test** · `python -m unittest discover -s tests_local -k test_F06`
+
+Compare both reports after policy changes. The examples use synthetic data and do not deploy or assess live services.
 
 ## Reference points
 

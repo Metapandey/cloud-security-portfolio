@@ -7,7 +7,7 @@ A kit for giving Microsoft 365 Copilot to a healthcare organisation without lett
 
 All names, IDs and data in this folder are placeholders or synthetic. Nothing here comes from a real customer, and the tenant is a made-up `Contoso Health`. This kit helps with HIPAA work. It does not make anyone compliant, and the legal points in it need a lawyer.
 
-What was run: all Python tools on the sample data, with the real output in the Verify section. The two PowerShell scripts were parsed with PowerShell 7.4, and run against stand-in commands to test the preview, the refusals and the shape of the export. The five queries were checked with the Kusto language parser against the documented columns. What was not run: nothing here has touched a real tenant. Expect to fix parameter names in a lab. The test runner is a model of the design and not of Copilot, so only the lab sheet shows what a tenant does.
+The Verify section shows the Python tools running on sample data. PowerShell 7.4 parsed both scripts. Stand-in commands exercised the preview, refusal paths and export format. The Kusto parser checked five queries against documented columns. No live tenant was used. Verify parameter names and record actual Copilot behavior on the lab sheet.
 
 ## Overview
 

@@ -238,7 +238,7 @@ def chk11():
     assert not re.search(r"\b(Set|Remove|New|Add)-(SPO|PnP)", t), "the collector must stay read-only"
     for col in ex.COLUMNS:
         assert col in t, "the collector does not write column " + col
-    return "2 scripts, static checks only (no PowerShell here)"
+    return "2 scripts, static checks only"
 
 
 def chk12():

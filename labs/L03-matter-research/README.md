@@ -4,13 +4,13 @@ Retrieve passages from one authorized matter, reconcile each citation against th
 
 [![Matter permissions and Document excerpts feed Filter and rank. Output and review paths show Cited draft and No authorized source.](architecture.svg)](architecture.svg)
 
-**Local exercise** · Run `python walkthrough.py L03` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+Run `python walkthrough.py L03` from the [repository root](../../README.md#run-the-local-portfolio). Blue marks inputs, green marks evidence and amber marks review.
 
 **Before deployment** · The draft requires legal review and does not verify legal authority.
 
 ## Run locally
 
-From the repository root with Python 3.11 or newer, use the following commands. The second deliberately requests review and returns exit code 1.
+Use Python 3.11+ from the repository root. The `--exception` case exits with code 1 for review.
 
 ```sh
 python portfolio.py L03 --out report-L03
@@ -18,7 +18,7 @@ python portfolio.py L03 --exception --out review-L03
 python portfolio.py L03 --input labs/L03-matter-research/sample.json
 ```
 
-Open `report.html` and `result.json` in each new directory. Additional files for one or both runs include `draft.txt`. Output destinations must be new. Keep real data outside the checkout.
+Each new output directory contains `report.html` and `result.json`. Additional files for one or both runs include `draft.txt`. Use a fresh path for each run and keep real data outside the checkout.
 
 ## Inputs and operation
 
@@ -37,7 +37,7 @@ Membership and reviewed reference IDs must come from trusted records. A quote is
 
 ## Verify
 
-The normal run should return `ready` and the following result.
+**Sample result** · `ready`
 
 ```json
 {
@@ -48,7 +48,7 @@ The normal run should return `ready` and the following result.
 }
 ```
 
-Change `matter`, `question` as shown in the exception file. Expect `review` with these findings.
+**Exception result** · `review` after changing `matter`, `question` in the sample.
 
 ```json
 [
@@ -56,7 +56,9 @@ Change `matter`, `question` as shown in the exception file. Expect `review` with
 ]
 ```
 
-Run `python -m unittest discover -s tests_local -k test_L03` for the project regression test. Compare both reports before using a changed policy. Local results use supplied records and synthetic fixtures. No live service has been provisioned or independently assessed.
+**Regression test** · `python -m unittest discover -s tests_local -k test_L03`
+
+Compare both reports after policy changes. The examples use synthetic data and do not deploy or assess live services.
 
 ## Reference points
 

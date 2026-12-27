@@ -4,13 +4,13 @@ Allocate limited licenses to trained, approved cohorts. Track unassigned seats, 
 
 [![Seat inventory and Training roster feed Allocate capacity. Output and review paths show Seat assignments and Consent or training.](architecture.svg)](architecture.svg)
 
-**Local exercise** · Run `python walkthrough.py 45` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+Run `python walkthrough.py 45` from the [repository root](../../README.md#run-the-local-portfolio). Blue marks inputs, green marks evidence and amber marks review.
 
 **Before deployment** · Confirm consent records and current licensing before making assignments.
 
 ## Run locally
 
-From the repository root with Python 3.11 or newer, use the following commands. The second deliberately requests review and returns exit code 1.
+Use Python 3.11+ from the repository root. The `--exception` case exits with code 1 for review.
 
 ```sh
 python portfolio.py 45 --out report-45
@@ -18,7 +18,7 @@ python portfolio.py 45 --exception --out review-45
 python portfolio.py 45 --input projects/45-adoption-planner/sample.json
 ```
 
-Open `report.html` and `result.json` in each new directory. Output destinations must be new. Keep real data outside the checkout.
+Each new output directory contains `report.html` and `result.json`. Use a fresh path for each run and keep real data outside the checkout.
 
 ## Inputs and operation
 
@@ -33,7 +33,7 @@ Active users receive priority only if eligible. An active user without an alloca
 
 ## Verify
 
-The normal run should return `ready` and the following result.
+**Sample result** · `ready`
 
 ```json
 {
@@ -55,7 +55,7 @@ The normal run should return `ready` and the following result.
 }
 ```
 
-Change `seats` as shown in the exception file. Expect `review` with these findings.
+**Exception result** · `review` after changing `seats` in the sample.
 
 ```json
 [
@@ -63,4 +63,6 @@ Change `seats` as shown in the exception file. Expect `review` with these findin
 ]
 ```
 
-Run `python -m unittest discover -s tests_local -k test_45` for the project regression test. Compare both reports before using a changed policy. Local results use supplied records and synthetic fixtures. No live service has been provisioned or independently assessed.
+**Regression test** · `python -m unittest discover -s tests_local -k test_45`
+
+Compare both reports after policy changes. The examples use synthetic data and do not deploy or assess live services.

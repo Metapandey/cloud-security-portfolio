@@ -7,7 +7,7 @@ A kit for getting a Microsoft 365 tenant ready for Copilot when years of shared 
 
 All names, IDs and data in this folder are placeholders or synthetic. Nothing here comes from a real customer, and the tenant is a made-up `Contoso`. This kit supports a readiness review. It does not make anyone compliant, and the weights in it are an opinion that you must check with your own owners.
 
-What was run: all Python tools on the sample data, with the real output in the Verify section. What was not run: the two PowerShell scripts are parsed and linted in this repository's GitHub Actions, but were not run against a tenant. The four queries were not run against a workspace. Nothing here has touched a real tenant, so expect to fix parameter names in a lab. The probe runner is a model of the design and not of Copilot, so only the lab sheet shows what a tenant does.
+The Verify section shows the Python tools running on sample data. CI parses and lints both PowerShell scripts. The scripts and four queries still need testing in a lab tenant and workspace. Check parameter names there and record actual Copilot behavior on the lab sheet. The local probes model the proposed controls.
 
 ## Overview
 
@@ -217,7 +217,7 @@ CHK-07  layers                        PASS    label layer: C-10. hide layer: 5 p
 CHK-08  gate                          PASS    HOLD, HOLD, GO
 CHK-09  plan                          PASS    30 rows
 CHK-10  sample files                  PASS    3 data files, plan and lab sheet
-CHK-11  PowerShell scripts            PASS    2 scripts, static checks only (no PowerShell here)
+CHK-11  PowerShell scripts            PASS    2 scripts, static checks only
 CHK-12  queries                       PASS    4 queries
 CHK-13  file names in the guides      PASS    every file exists
 CHK-14  long dashes, addresses, names  PASS    none found

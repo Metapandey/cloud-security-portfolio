@@ -4,13 +4,13 @@ Reconcile an incident queue with custody records, containment authority and reco
 
 [![Case chronology and Custody records feed Check approvals. Output and review paths show Recovery metrics and Custody gap.](architecture.svg)](architecture.svg)
 
-**Local exercise** · Run `python walkthrough.py I01` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+Run `python walkthrough.py I01` from the [repository root](../../README.md#run-the-local-portfolio). Blue marks inputs, green marks evidence and amber marks review.
 
 **Before deployment** · Use separate custodians and verify actual collection records.
 
 ## Run locally
 
-From the repository root with Python 3.11 or newer, use the following commands. The second deliberately requests review and returns exit code 1.
+Use Python 3.11+ from the repository root. The `--exception` case exits with code 1 for review.
 
 ```sh
 python portfolio.py I01 --out report-I01
@@ -18,7 +18,7 @@ python portfolio.py I01 --exception --out review-I01
 python portfolio.py I01 --input labs/I01-response-desk/sample.json
 ```
 
-Open `report.html` and `result.json` in each new directory. Output destinations must be new. Keep real data outside the checkout.
+Each new output directory contains `report.html` and `result.json`. Use a fresh path for each run and keep real data outside the checkout.
 
 ## Inputs and operation
 
@@ -33,7 +33,7 @@ Use common minute offsets. Cases with invalid custody or chronology stay out of 
 
 ## Verify
 
-The normal run should return `ready` and the following result.
+**Sample result** · `ready`
 
 ```json
 {
@@ -44,7 +44,7 @@ The normal run should return `ready` and the following result.
 }
 ```
 
-Change `cases` as shown in the exception file. Expect `review` with these findings.
+**Exception result** · `review` after changing `cases` in the sample.
 
 ```json
 [
@@ -52,7 +52,9 @@ Change `cases` as shown in the exception file. Expect `review` with these findin
 ]
 ```
 
-Run `python -m unittest discover -s tests_local -k test_I01` for the project regression test. Compare both reports before using a changed policy. Local results use supplied records and synthetic fixtures. No live service has been provisioned or independently assessed.
+**Regression test** · `python -m unittest discover -s tests_local -k test_I01`
+
+Compare both reports after policy changes. The examples use synthetic data and do not deploy or assess live services.
 
 ## Reference points
 

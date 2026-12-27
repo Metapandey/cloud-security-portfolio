@@ -4,13 +4,13 @@ Monitor aggregated gateway logs by model and time bucket. Produce incident ticke
 
 [![Gateway counters and Rate threshold feed Aggregate windows. Output and review paths show Model error rate and Incident ticket.](architecture.svg)](architecture.svg)
 
-**Local exercise** · Run `python walkthrough.py 47` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+Run `python walkthrough.py 47` from the [repository root](../../README.md#run-the-local-portfolio). Blue marks inputs, green marks evidence and amber marks review.
 
 **Before deployment** · Batch counters cannot explain the content or cause of individual errors.
 
 ## Run locally
 
-From the repository root with Python 3.11 or newer, use the following commands. The second deliberately requests review and returns exit code 1.
+Use Python 3.11+ from the repository root. The `--exception` case exits with code 1 for review.
 
 ```sh
 python portfolio.py 47 --out report-47
@@ -18,7 +18,7 @@ python portfolio.py 47 --exception --out review-47
 python portfolio.py 47 --input projects/47-model-monitor/sample.json
 ```
 
-Open `report.html` and `result.json` in each new directory. Output destinations must be new. Keep real data outside the checkout.
+Each new output directory contains `report.html` and `result.json`. Use a fresh path for each run and keep real data outside the checkout.
 
 ## Inputs and operation
 
@@ -35,7 +35,7 @@ Use non-overlapping gateway batches and a common minute epoch. Windows are fixed
 
 ## Verify
 
-The normal run should return `ready` and the following result.
+**Sample result** · `ready`
 
 ```json
 [
@@ -48,7 +48,7 @@ The normal run should return `ready` and the following result.
 ]
 ```
 
-Change `events` as shown in the exception file. Expect `review` with these findings.
+**Exception result** · `review` after changing `events` in the sample.
 
 ```json
 [
@@ -62,4 +62,6 @@ Change `events` as shown in the exception file. Expect `review` with these findi
 ]
 ```
 
-Run `python -m unittest discover -s tests_local -k test_47` for the project regression test. Compare both reports before using a changed policy. Local results use supplied records and synthetic fixtures. No live service has been provisioned or independently assessed.
+**Regression test** · `python -m unittest discover -s tests_local -k test_47`
+
+Compare both reports after policy changes. The examples use synthetic data and do not deploy or assess live services.
