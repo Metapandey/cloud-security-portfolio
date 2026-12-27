@@ -58,25 +58,25 @@ resource "aws_route_table_association" "private" {
 # Terraform overwrite rules on every apply.
 
 resource "aws_security_group" "alb" {
-  name        = "sg-${local.name}-alb"
+  name        = "recovery-${local.name}-alb"
   description = "Load balancer"
   vpc_id      = aws_vpc.dr.id
 }
 
 resource "aws_security_group" "app" {
-  name        = "sg-${local.name}-app"
+  name        = "recovery-${local.name}-app"
   description = "Application tier"
   vpc_id      = aws_vpc.dr.id
 }
 
 resource "aws_security_group" "db" {
-  name        = "sg-${local.name}-db"
+  name        = "recovery-${local.name}-db"
   description = "PostgreSQL database"
   vpc_id      = aws_vpc.dr.id
 }
 
 resource "aws_security_group" "endpoints" {
-  name        = "sg-${local.name}-endpoints"
+  name        = "recovery-${local.name}-endpoints"
   description = "VPC interface endpoints"
   vpc_id      = aws_vpc.dr.id
 }

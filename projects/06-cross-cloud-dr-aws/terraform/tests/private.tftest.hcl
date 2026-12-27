@@ -4,7 +4,7 @@ mock_provider "aws" {
     defaults = { names = ["eu-west-1a", "eu-west-1b"] }
   }
   mock_data "aws_route53_zone" {
-    defaults = { private_zone = true }
+    defaults = { zone_id = "Z0000000000000000000" }
   }
   mock_data "aws_iam_policy_document" {
     defaults = { json = "{\"Version\":\"2012-10-17\",\"Statement\":[]}" }
@@ -18,6 +18,7 @@ variables {
   primary_vpn_public_ip = "203.0.113.10"
   primary_public_ip     = "203.0.113.20"
   app_ami_id            = "ami-00000000000000000"
+  private_zone_name     = "example.com"
   route53_zone_id       = "Z0000000000000000000"
   record_name           = "app.example.com"
   acm_certificate_arn   = "arn:aws:acm:eu-west-1:000000000000:certificate/00000000-0000-0000-0000-000000000000"
@@ -25,6 +26,10 @@ variables {
 
 run "private_defaults" {
   command = plan
+  assert {
+    condition     = data.aws_route53_zone.clients.private_zone
+    error_message = "Resolve only private hosted zones."
+  }
   assert {
     condition     = aws_lb.app.internal && length(aws_vpc_security_group_ingress_rule.alb_https) == 0
     error_message = "Recovery ingress must start internal and closed."
@@ -54,11 +59,11 @@ run "reject_public_source" {
   expect_failures = [var.approved_https_sources]
 }
 
-run "reject_public_zone" {
+run "reject_unapproved_zone" {
   command = plan
   override_data {
     target = data.aws_route53_zone.clients
-    values = { private_zone = false }
+    values = { zone_id = "Z9999999999999999999" }
   }
   expect_failures = [data.aws_route53_zone.clients]
 }

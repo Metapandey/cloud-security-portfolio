@@ -1,11 +1,12 @@
 # Never publish the internal recovery endpoint in a public hosted zone.
 data "aws_route53_zone" "clients" {
-  zone_id = var.route53_zone_id
+  name         = var.private_zone_name
+  private_zone = true
 
   lifecycle {
     postcondition {
-      condition     = self.private_zone
-      error_message = "Failover records require an existing private hosted zone."
+      condition     = self.zone_id == var.route53_zone_id
+      error_message = "The private zone does not match the approved hosted zone ID."
     }
   }
 }

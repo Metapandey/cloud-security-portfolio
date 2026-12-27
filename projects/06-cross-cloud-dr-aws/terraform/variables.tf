@@ -93,6 +93,11 @@ variable "db_allocated_storage" {
 
 # ---------------------------------------------------------------- DNS and TLS
 
+variable "private_zone_name" {
+  description = "Domain name of the existing private failover zone."
+  type        = string
+}
+
 variable "route53_zone_id" {
   description = "Existing private Route 53 zone resolvable by the recovery clients."
   type        = string

@@ -103,7 +103,7 @@ terraform plan -out tfplan
 terraform apply tfplan
 ```
 
-The recovery endpoint serves clients with private routing and DNS. The client-facing listener accepts HTTPS only. The existing Route 53 zone must be private and resolvable from the client network. The primary still has an externally reachable health-check address. Verify the client path independently of the primary site before rehearsing failover.
+The recovery endpoint serves clients with private routing and DNS. The client-facing listener accepts HTTPS only. The existing Route 53 zone must be private and resolvable from the client network. Supply its domain as `private_zone_name` and confirm its identifier in `route53_zone_id`. The primary still has an externally reachable health-check address. Verify the client path independently of the primary site before rehearsing failover.
 
 The allowed client list starts empty. Provide only approved private client ranges in `approved_https_sources`. Existing deployments need a migration plan. Rename `public_subnet_cidrs` to `ingress_subnet_cidrs`, plan load balancer replacement, and verify the private routes before retiring public DNS. Do not apply this example to a public service without redesigning access.
 
