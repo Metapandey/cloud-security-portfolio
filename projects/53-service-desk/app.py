@@ -30,7 +30,7 @@ def execute(x):
         for r in rows
     )
     page = (
-        """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Service desk</title><style>body{max-width:740px;margin:8vh auto;padding:1em;background:#061630;color:white;font:18px system-ui}table{width:100%;text-align:left}td,th{padding:1em;border-bottom:1px solid #357}th{color:#80ecff}</style><h1>Service desk</h1><table><tr><th>Team</th><th>Open</th><th>Total</th></tr>"""
+        """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Service desk</title><style>body{max-width:740px;margin:8vh auto;padding:1em;background:#061630;color:white;font:18px system-ui}table{width:100%;text-align:left}td,th{padding:1em;border-bottom:1px solid #357}th{color:#80ecff}</style><h1>Service desk</h1><table><tr><th>Team</th><th>Open</th><th>Total</th></tr>"""
         + body
         + "</table></html>"
     )

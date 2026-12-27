@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: pip
+    directories: ["/", "/projects/59-pdf-questions"]
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: "/projects/53-service-desk"
+    schedule:
+      interval: weekly
+  - package-ecosystem: terraform
+    directories: ["/projects/01-multi-tenant-onboarding-lighthouse/terraform", "/projects/02-aks-platform/terraform", "/projects/03-lakehouse-data-platform/terraform", "/projects/04-secure-azure-landing-zones/terraform", "/projects/05-migration-dr-programme/terraform", "/projects/06-cross-cloud-dr-aws/terraform", "/projects/07-multicloud-hybrid-networking/aws", "/projects/07-multicloud-hybrid-networking/azure/terraform", "/projects/07-multicloud-hybrid-networking/gcp", "/projects/08-backup-and-dr/terraform", "/projects/09-avd-100-users/terraform", "/projects/10-iac-automation/terraform/stacks/customer-baseline", "/projects/12-cicd-sre-platform/terraform", "/projects/13-cost-and-finops-programme/terraform", "/projects/16-google-cloud-security/terraform", "/projects/17-zero-trust-identity/terraform"]
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3

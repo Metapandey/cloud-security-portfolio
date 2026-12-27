@@ -21,3 +21,16 @@ params.json
 *.mbox
 *.eml
 *.tfstate.backup
+
+.env
+.env.*
+*.pfx
+*.pem
+*.key
+*.sqlite*
+*.db
+*.auto.tfvars
+*.tfplan
+*.tfstate*
+.terraform.tfstate.lock.info
+crash.log

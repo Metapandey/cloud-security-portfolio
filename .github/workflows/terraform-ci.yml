@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  TF_VERSION: 1.9.8
+  TF_VERSION: 1.17.3
   TF_IN_AUTOMATION: "true"
 
 jobs:
@@ -27,8 +27,9 @@ jobs:
       matrix: ${{ steps.pick.outputs.matrix }}
       count: ${{ steps.pick.outputs.count }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 0
 
       - name: Pick stacks
@@ -62,9 +63,11 @@ jobs:
       run:
         working-directory: ${{ matrix.path }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_version: ${{ env.TF_VERSION }}
           terraform_wrapper: false
@@ -94,9 +97,9 @@ jobs:
             echo "::warning title=terraform validate ${{ matrix.id }}::$(sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g' validate.txt | head -c 3000)"
           fi
 
-      - uses: terraform-linters/setup-tflint@v4
+      - uses: terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337 # v6.3.2
         with:
-          tflint_version: v0.53.0
+          tflint_version: v0.66.0
 
       - name: TFLint (reported)
         continue-on-error: true
@@ -109,7 +112,7 @@ jobs:
       - name: Checkov (reported)
         continue-on-error: true
         run: |
-          pip install -q checkov
+          python3 -m pip install -q checkov==3.4.18
           checkov -d . --framework terraform --quiet --compact --soft-fail \
             --output cli --output sarif --output-file-path console,checkov.sarif | tee checkov.txt
 
@@ -124,7 +127,7 @@ jobs:
             echo "<details><summary>Checkov failed checks</summary>"; echo; echo '```'; grep -E "^Check:|FAILED" checkov.txt 2>/dev/null | head -80 || echo "not run"; echo '```'; echo "</details>"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: scan-${{ matrix.id }}
@@ -137,16 +140,25 @@ jobs:
   repo-checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.15.3'
+      - name: Install verified wheels
+        run: |
+          python3 -m pip install --require-hashes --only-binary=:all: -r requirements.txt -r projects/59-pdf-questions/requirements.txt
       - name: Local projects and integration tests
         run: |
           python3 -m unittest discover -s tests_local
+          python3 walkthrough.py all
           python3 gallery.py
           docker build --network none -t portfolio-desk -f projects/53-service-desk/Dockerfile .
           docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges portfolio-desk
 
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_version: ${{ env.TF_VERSION }}
           terraform_wrapper: false
@@ -170,7 +182,6 @@ jobs:
       - name: JSON, YAML and Python syntax
         run: |
           set -euo pipefail
-          pip install -q pyyaml
           find . -name '*.json' -not -path './.git/*' -print0 | xargs -0 -n1 python3 -m json.tool > /dev/null
           python3 - <<'PY'
           import glob, yaml
