@@ -57,6 +57,8 @@ Not in this folder: any customer project, organisation structure, folder layout 
 
 ## Architecture
 
+The web tier accepts HTTPS health checks from the documented probe ranges. Use a TLS health endpoint on port 443. The broad port match in the logged ingress deny rule intentionally covers every protocol.
+
 [![IAM policy export and Service accounts feed Compare baseline. Output and review paths show Severity report and Excess privilege.](architecture.svg)](architecture.svg)
 
 **Local exercise** · Run `python walkthrough.py 16` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.

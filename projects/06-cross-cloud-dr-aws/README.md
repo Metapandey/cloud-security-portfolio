@@ -111,6 +111,15 @@ The database uses Standard Database Insights with the [included seven-day histor
 
 Prerequisites: an AWS account and region, a private hosted zone in Route 53, an ACM certificate for the application name, an AMI for the application server and the public IP of the Azure VPN gateway.
 
+### Verify without cloud access
+
+From the Terraform directory, use Terraform 1.7 or later with the AWS provider installed. The four plans use a mock provider. No state backend, login or application credentials are needed.
+
+```sh
+terraform init -backend=false
+terraform test
+```
+
 ## After deploy
 
 1. Configure the Azure end of the VPN with the tunnel addresses and the approved private handoff process. Keep generated credentials out of logs and protect remote state.

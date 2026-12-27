@@ -35,24 +35,31 @@ Advisory identifiers may include aliases. The removed tool was a CI dependency, 
 
 ## Credential hygiene
 
-Gitleaks 8.30.1 initially flagged two public Microsoft identifiers. Verified the [Conditional Access Administrator role](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference) and the [Remove all access package assignments task](https://learn.microsoft.com/en-us/entra/id-governance/lifecycle-workflow-tasks). Each exception in `.gitleaks.toml` matches one exact identifier in one exact file. The checkout and a 50-commit history scan then reported no remaining matches. A pattern scan cannot prove that all historical secrets are absent.
+Gitleaks 8.30.1 initially flagged two public Microsoft identifiers. Verified the [Conditional Access Administrator role](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference) and the [Remove all access package assignments task](https://learn.microsoft.com/en-us/entra/id-governance/lifecycle-workflow-tasks). Each exception in `.gitleaks.toml` matches one exact identifier in one exact file. Both the checkout and repository history scans reported no remaining matches after verification. A pattern scan cannot prove that all historical secrets are absent.
 
 ## Infrastructure review
 
-The [first isolated Trivy pass](https://github.com/Metapandey/cloud-security-portfolio/actions/runs/52126924576) reported 23 checks across 16 Terraform stacks. After hardening, the same checks reported 15 advisory results in seven stacks. Review the SARIF artifacts for the precise rule scope. These are configuration recommendations on undeployed templates. No rules were silenced or changed to reduce the count.
+The initial [Trivy run](https://github.com/Metapandey/cloud-security-portfolio/actions/runs/52126924576) reported 23 advisories. The [first round of changes](https://github.com/Metapandey/cloud-security-portfolio/actions/runs/52128308206) reduced that count to 15. The [recovery and firewall retest](https://github.com/Metapandey/cloud-security-portfolio/actions/runs/52140068151) reported 14 across seven of 16 stacks. Two existing findings were fixed and one new key-management recommendation appeared. No findings were suppressed. These counts describe configuration recommendations on undeployed templates.
 
-| Project | Before | After | Remaining decision |
+Project 06 now uses an internal load balancer on private subnets, an empty client list by default, private DNS with an approved zone ID and no internet gateway. Four mock-provider plans verified the defaults, a permitted HTTPS connection rule and rejection of public addresses and an unapproved zone. The tests also caught and corrected four invalid security group names. A real migration requires existing private connectivity and DNS. These changes can replace infrastructure. Review the [migration notes](../projects/06-cross-cloud-dr-aws/README.md) before considering any deployment.
+
+| Project | Previous | Current | Decision |
 |---|---:|---:|---|
-| 02 AKS | 1 | 1 | AZU-0067 asks for a customer-managed disk encryption set. No key is supplied by this exercise. |
-| 03 Lakehouse | 6 | 4 | AZU-0010 recommends a service bypass. Keep deny-by-default. AZU-0057, AZU-0058 and AZU-0060 require review of queue logging, regional redundancy and customer-managed encryption before deployment. |
-| 05 Recovery cache | 4 | 2 | AZU-0057 and AZU-0058 concern queue logging and geo-replication. Confirm compatibility for temporary replication cache storage first. |
-| 06 AWS recovery | 4 | 3 | AWS-0053 identifies the public failover load balancer. Client ingress defaults to empty. AWS-0133 and AWS-0178 cover database insights and VPC flow logs. Budget and scope telemetry before deployment. |
-| 07 AWS transit | 1 | 1 | AWS-0017 asks for customer-managed log encryption. The sample provisions no key. |
-| 07 Google interconnect | 2 | 0 | Restricted tagged targets to HTTPS. |
-| 09 Virtual desktops | 4 | 3 | AZU-0010 conflicts with the deliberate no-bypass setting. AZU-0057 and AZU-0058 concern queue logging and redundancy on premium file storage. Verify service support separately. |
-| 16 Google security | 1 | 1 | GCP-0074 reports a wide range. The explicit TCP allowances list individual ports. Verify the SARIF source against the deny-all rule before any rollout. |
+| 02 AKS | 1 | 1 | AZU-0067 requests a customer-managed disk encryption set. The example supplies no key. |
+| 03 Lakehouse | 4 | 4 | AZU-0010 requests a service bypass. Keep the private boundary. AZU-0057 and AZU-0058 recommend queue logging and geo-replication. AZU-0060 requests a customer-managed key. |
+| 05 Recovery cache | 2 | 2 | AZU-0057 and AZU-0058 concern logging and geo-replication. Verify feature compatibility with the replication cache before budgeting them. |
+| 06 AWS recovery | 3 | 2 | Resolved AWS-0053 and AWS-0133. AWS-0178 requests VPC flow logs. New AWS-0078 requests a customer-managed monitoring key. No custom key, paid retention or log destination was added. |
+| 07 AWS transit | 1 | 1 | AWS-0017 requests a customer-managed key for log encryption. |
+| 09 Virtual desktops | 3 | 3 | AZU-0010 conflicts with the deliberate no-bypass setting. AZU-0057 and AZU-0058 are generic recommendations for queue logging and geo-replication on a premium Azure Files account. Do not change storage tiers to clear them. |
+| 16 Google security | 1 | 1 | The GCP-0074 location is line 76 of the [network template](../projects/16-google-cloud-security/terraform/network.tf), the explicit deny-all ingress block. Verified the direction and action. Keep the logged deny rule. The health-check allow rule is HTTPS only. |
 
-The other eight stacks returned zero policy findings. Do not enable billable telemetry, weaken storage isolation, introduce a key service or switch storage tiers simply to clear an advisory. The [policy definitions](https://github.com/aquasecurity/trivy-checks/tree/3fc6576ab5f6d86ecd3dd417e1c373b32bc5f292/checks/cloud) explain these recommendations. A private deployment needs a separate architecture and cost review.
+The other nine stacks reported zero policy findings. The 14 advisories fall into three groups.
+
+- Four request customer-managed keys. The reference templates retain provider-managed encryption where available.
+- Seven concern monitoring or replication. [VPC flow logs](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html), [Azure logging](https://learn.microsoft.com/en-us/azure/storage/common/storage-analytics) and [storage redundancy](https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy) have cost or service compatibility implications. The recovery database uses the [included seven days of Standard monitoring](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Database-Insights.html). The exercises make no monitoring API calls.
+- Two recommend [trusted service bypasses](https://learn.microsoft.com/en-us/azure/storage/common/storage-network-security-trusted-azure-services) on private storage. One flags the deny-all firewall rule. Keep all three restrictions.
+
+See the [policy definitions](https://github.com/aquasecurity/trivy-checks/tree/3fc6576ab5f6d86ecd3dd417e1c373b32bc5f292/checks/cloud) and review the SARIF files for each deployment separately.
 
 ## Repeat the checks
 
