@@ -1,5 +1,7 @@
 # Industry labs
 
+**[24 working local projects](../docs/local-projects.md)** extend the original single-record examples below. Use `python portfolio.py F02` for the batch token ledger, or `python gallery.py` for linked reports. Each heading links to its matching tool. The original fixtures stay available for the website.
+
 Run decision logic locally with Python 3.10+ and the standard library. Every input is fictional. No sign-in, deployment or paid resource is required. These 24 exercises extend the [numbered implementations](../README.md) at the decision layer. The Azure components in the diagrams describe integration points. Rules operate on normalized fixtures, without connecting to tenants, invoking models, changing accounts or deleting data.
 
 ## Reproduce a case
@@ -43,6 +45,8 @@ The first five exercises cover AI spend, banking, audit evidence, response and l
 
 ### F02
 
+[Run the full local project](F02-token-ledger)
+
 **AI token budgets**. A legal team needs to see which model is consuming its monthly allowance without retaining prompts.
 
 ```mermaid
@@ -57,6 +61,8 @@ Separate input and output usage by team. Compare the forecast with the approved 
 [Implementation 13](../projects/13-cost-and-finops-programme) / [FinOps Framework](https://www.finops.org/framework/) / [ISO 42001](https://www.iso.org/standard/42001) / [MITRE ATLAS](https://atlas.mitre.org/)
 
 ### B01
+
+[Run the full local project](B01-bank-landing-zone)
 
 **Banking landing zone**. A payments workload shares its management boundary with development.
 
@@ -73,6 +79,8 @@ Require isolated environments, private ingress, diagnostic export and independen
 
 ### D01
 
+[Run the full local project](D01-evidence-pipeline)
+
 **Compliance evidence pipeline**. An audit dashboard still marks expired evidence as current.
 
 ```mermaid
@@ -87,6 +95,8 @@ Track an owner, review age and exception deadline for each control. Escalate ove
 [Implementation 25](../projects/25-identity-posture-assessment) / [SOC 2](https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2) / [ISO 27001](https://www.iso.org/standard/27001) / [NIST SP 800-53](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) / [CSA CCM](https://cloudsecurityalliance.org/research/cloud-controls-matrix) / [HIPAA](https://www.hhs.gov/hipaa/for-professionals/security/index.html)
 
 ### I01
+
+[Run the full local project](I01-response-desk)
 
 **Incident response workflow**. An unusual cloud sign-in is followed by a privileged role assignment.
 
@@ -103,6 +113,8 @@ Require ordered triage, evidence custody, approval, containment and verified rec
 
 ### L03
 
+[Run the full local project](L03-matter-research)
+
 **Legal AI research assistant**. A lawyer requests a summary from a shared index covering several matters.
 
 ```mermaid
@@ -117,6 +129,8 @@ Restrict retrieval to authorized matters and release a draft only with matching 
 [Implementation 46](../projects/46-ai-agent-threat-modeling) / [OWASP LLM Top 10](https://genai.owasp.org/llm-top-10/) / [MITRE ATLAS](https://atlas.mitre.org/) / [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) / [ISO 27701](https://www.iso.org/standard/27701)
 
 ### A01
+
+[Run the full local project](A01-ai-gateway)
 
 **Zero Trust AI gateway**. A service tries to use an AI endpoint outside its approved model list.
 
@@ -133,6 +147,8 @@ Check the audience, caller identity, deployment allowlist, private route and rem
 
 ### F01
 
+[Run the full local project](F01-allocation)
+
 **Azure cost allocation**. Shared costs hide who owns an overrun.
 
 ```mermaid
@@ -147,6 +163,8 @@ Group effective costs by cost centre and keep unassigned spending visible. Test 
 [Implementation 13](../projects/13-cost-and-finops-programme) / [FinOps Framework](https://www.finops.org/framework/) / [Azure Well-Architected](https://learn.microsoft.com/en-us/azure/well-architected/)
 
 ### F03
+
+[Run the full local project](F03-deployment-budget)
 
 **Pre-deployment cost gate**. A Terraform change passes security checks but increases recurring cost.
 
@@ -163,6 +181,8 @@ Compare proposed monthly cost to the approved baseline and require an independen
 
 ### F04
 
+[Run the full local project](F04-aks-ledger)
+
 **AKS chargeback**. Teams dispute the cost of idle cluster capacity.
 
 ```mermaid
@@ -177,6 +197,8 @@ Distribute cluster cost by requested CPU hours and show the remaining idle pool 
 [Implementation 02](../projects/02-aks-platform) / [FinOps Framework](https://www.finops.org/framework/) / [Azure Well-Architected](https://learn.microsoft.com/en-us/azure/well-architected/)
 
 ### F05
+
+[Run the full local project](F05-rightsizing)
 
 **Cost recommendation assistant**. An assistant suggests shutting down a critical workload based only on low CPU.
 
@@ -193,6 +215,8 @@ Allow only advisory recommendations for idle noncritical resources with an owner
 
 ### F06
 
+[Run the full local project](F06-cost-correlation)
+
 **Spend and identity correlation**. A spending spike coincides with a risky sign-in in the same subscription.
 
 ```mermaid
@@ -207,6 +231,8 @@ Compare spend to baseline and correlate account scope and event time. Treat the 
 [Implementation 24](../projects/24-identity-attack-detection-response) / [MITRE ATT&CK](https://attack.mitre.org/) / [FinOps Framework](https://www.finops.org/framework/)
 
 ### B02
+
+[Run the full local project](B02-payment-export)
 
 **Payment data protection**. A payment export may retain card details in a shared workspace.
 
@@ -223,6 +249,8 @@ Check tokenization, prohibited authentication data, export audience and logging 
 
 ### B03
 
+[Run the full local project](B03-bank-oversight)
+
 **Bank oversight register**. A bank needs to identify gaps in supplier governance before a review.
 
 ```mermaid
@@ -237,6 +265,8 @@ Check asset ownership, vendor review dates, continuity exercises and exit arrang
 [Implementation 04](../projects/04-secure-azure-landing-zones) / [RBI IT governance](https://www.rbi.org.in/Scripts/BS_ViewMasterDirections.aspx?id=12562) / [ISO 27001](https://www.iso.org/standard/27001) / [CSA CCM](https://cloudsecurityalliance.org/research/cloud-controls-matrix)
 
 ### B04
+
+[Run the full local project](B04-transaction-queue)
 
 **Transaction fraud triage**. A burst of unusually large transactions needs human review.
 
@@ -253,6 +283,8 @@ Combine transaction count and total amount in a rolling window by customer alias
 
 ### B05
 
+[Run the full local project](B05-ledger-recovery)
+
 **Bank recovery exercise**. The standby ledger is available but its data may be too old.
 
 ```mermaid
@@ -267,6 +299,8 @@ Compare elapsed recovery and data loss against separate targets and verify ledge
 [Implementation 08](../projects/08-backup-and-dr) / [RBI IT governance](https://www.rbi.org.in/Scripts/BS_ViewMasterDirections.aspx?id=12562) / [Azure Well-Architected](https://learn.microsoft.com/en-us/azure/well-architected/)
 
 ### L01
+
+[Run the full local project](L01-hold-manifest)
 
 **eDiscovery and legal hold**. A matter opens while a mailbox and a site are scheduled for cleanup.
 
@@ -283,6 +317,8 @@ Compare every required source with the confirmed hold list before allowing colle
 
 ### L02
 
+[Run the full local project](L02-matter-acl)
+
 **Confidential matter workspace**. A guest link could expose a privileged document outside the legal team.
 
 ```mermaid
@@ -297,6 +333,8 @@ Check the recipient against membership, require a restricted label and disable a
 [Implementation 27](../projects/27-sensitivity-labels) / [NIST SP 800-53](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) / [ISO 27701](https://www.iso.org/standard/27701)
 
 ### L04
+
+[Run the full local project](L04-disposition)
 
 **Defensible records disposal**. A retention period ends while litigation is still open.
 
@@ -313,6 +351,8 @@ Require expiry, no active hold and two distinct approvals before recommending di
 
 ### D02
 
+[Run the full local project](D02-privacy-intake)
+
 **Privacy rights intake**. A person requests a copy of data spread across multiple systems.
 
 ```mermaid
@@ -327,6 +367,8 @@ Require verified identity, mapped sources, an assigned reviewer and a tracked in
 [Implementation 28](../projects/28-purview-dlp-retention-oversharing) / [India DPDP](https://www.meity.gov.in/data-protection-framework) / [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng) / [ISO 27701](https://www.iso.org/standard/27701)
 
 ### D03
+
+[Run the full local project](D03-data-posture)
 
 **Data security posture**. Unclassified stores may contain health data with broad permissions.
 
@@ -343,6 +385,8 @@ Rank exposure by sensitivity and reach, with extra priority for unclassified sto
 
 ### D04
 
+[Run the full local project](D04-transfer-review)
+
 **Insider risk review**. A bulk transfer of labeled files reaches an unmanaged device.
 
 ```mermaid
@@ -357,6 +401,8 @@ Combine sensitivity, volume and device trust. Keep aliases in review records and
 [Implementation 28](../projects/28-purview-dlp-retention-oversharing) / [MITRE ATT&CK](https://attack.mitre.org/) / [ISO 27001](https://www.iso.org/standard/27001)
 
 ### I02
+
+[Run the full local project](I02-recovery-vault)
 
 **Ransomware recovery**. An isolated restore must be validated before reconnecting services.
 
@@ -373,6 +419,8 @@ Require protected backups, an isolated rehearsal, integrity verification and rel
 
 ### I03
 
+[Run the full local project](I03-ai-triage)
+
 **AI incident monitoring**. A model starts returning more blocked outputs after a deployment.
 
 ```mermaid
@@ -387,6 +435,8 @@ Compare blocked rates against a baseline with a minimum sample size and check fo
 [Implementation 46](../projects/46-ai-agent-threat-modeling) / [MITRE ATLAS](https://atlas.mitre.org/) / [OWASP LLM Top 10](https://genai.owasp.org/llm-top-10/)
 
 ### A02
+
+[Run the full local project](A02-model-release)
 
 **Model risk approval**. A model upgrade improves accuracy but fails a safety evaluation.
 

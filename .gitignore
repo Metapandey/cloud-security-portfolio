@@ -11,3 +11,13 @@ __pycache__/
 baseline-undo-*.json
 applied.json
 params.json
+
+.local-output/
+/report-*/
+/review-*/
+/mail-report/
+.venv/
+.ruff_cache/
+*.mbox
+*.eml
+*.tfstate.backup

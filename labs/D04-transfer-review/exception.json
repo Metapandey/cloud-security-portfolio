@@ -1,0 +1,21 @@
+{
+  "transfers": [
+    {
+      "id": "t1",
+      "alias": "actor7",
+      "day": 2,
+      "files": 35,
+      "managed": false,
+      "sensitive": true
+    },
+    {
+      "id": "t2",
+      "alias": "actor7",
+      "day": 2,
+      "files": 20,
+      "managed": false,
+      "sensitive": true
+    }
+  ],
+  "threshold": 50
+}

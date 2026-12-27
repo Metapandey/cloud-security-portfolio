@@ -1,0 +1,23 @@
+{
+  "matters": [
+    {
+      "id": "M1",
+      "members": [
+        "a",
+        "b"
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "memo",
+      "matter": "M1",
+      "label": "restricted",
+      "readers": [
+        "a",
+        "c"
+      ],
+      "anonymous": true
+    }
+  ]
+}

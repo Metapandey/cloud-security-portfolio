@@ -1,0 +1,15 @@
+{
+  "paths": [
+    {
+      "id": "east",
+      "vendor": "A",
+      "prefix": "10.0.0.0/16",
+      "preference": 100,
+      "healthy": true
+    }
+  ],
+  "destinations": [
+    "10.0.1.8",
+    "10.0.2.9"
+  ]
+}

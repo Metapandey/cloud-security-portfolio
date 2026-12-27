@@ -1,0 +1,35 @@
+{
+  "days": 10,
+  "period": 30,
+  "usage": [
+    {
+      "id": "a",
+      "team": "law",
+      "model": "s",
+      "input": 10000,
+      "output": 2500,
+      "completed": true
+    },
+    {
+      "id": "b",
+      "team": "law",
+      "model": "s",
+      "input": 2000,
+      "output": 1000,
+      "completed": false
+    }
+  ],
+  "rates": [
+    {
+      "model": "s",
+      "input_per_million": 100,
+      "output_per_million": 400
+    }
+  ],
+  "budgets": [
+    {
+      "team": "law",
+      "cents": 6
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "rows": [
+    {
+      "id": "txn1",
+      "token": "tok_abcde",
+      "cents": 99,
+      "currency": "USD",
+      "customer": "alias",
+      "memo": "approved",
+      "sensitive_auth": false
+    }
+  ]
+}

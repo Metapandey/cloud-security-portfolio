@@ -226,10 +226,10 @@ def read_status():
 
 
 def hero(status):
-    done = sum(1 for n in range(1, 53) if status.get(n, ("", ""))[1] == "done")
+    done = sum(1 for n in range(1, 60) if status.get(n, ("", ""))[1] == "done")
     a1, a2 = "#38bdf8", "#8b5cf6"
     W, H = 1280, 420
-    s = [svg_open(W, H, "Cloud and Security Portfolio", f"{done} of 52 reference builds published"), defs(a1, a2, "h")]
+    s = [svg_open(W, H, "Cloud and Security Portfolio", f"{done} of 59 reference builds published"), defs(a1, a2, "h")]
     s.append(f'<rect width="{W}" height="{H}" rx="24" fill="url(#bgh)"/><rect width="{W}" height="{H}" rx="24" fill="url(#gridh)"/>')
     s.append('<circle cx="1060" cy="120" r="320" fill="url(#glowh)"/>')
     s.append(f'<rect x="0" y="0" width="{W}" height="6" fill="url(#ach)"/>')
@@ -242,8 +242,8 @@ def hero(status):
     # Progress bar
     bx, by, bw = 64, 360, 760
     s.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="12" rx="6" fill="#ffffff" fill-opacity="0.08"/>')
-    s.append(f'<rect x="{bx}" y="{by}" width="{bw * done / 52:.0f}" height="12" rx="6" fill="url(#ach)"/>')
-    s.append(f'<text x="{bx + bw + 24}" y="{by + 12}" font-size="20" font-weight="700" fill="{INK}">{done} of 52 published</text>')
+    s.append(f'<rect x="{bx}" y="{by}" width="{bw * done / 59:.0f}" height="12" rx="6" fill="url(#ach)"/>')
+    s.append(f'<text x="{bx + bw + 24}" y="{by + 12}" font-size="20" font-weight="700" fill="{INK}">{done} of 59 published</text>')
     # Decorative shield
     s.append(f'<g transform="translate(1020 60)" opacity="0.9"><path d="M110 0 L210 36 V118 C210 178 166 222 110 242 C54 222 10 178 10 118 V36 Z" fill="none" stroke="url(#ach)" stroke-width="5"/>'
              f'<path d="M110 30 L182 56 V118 C182 160 152 192 110 208 C68 192 38 160 38 118 V56 Z" fill="#ffffff" fill-opacity="0.04" stroke="{LINE}" stroke-width="2"/>'
@@ -256,11 +256,11 @@ def portfolio_map(status):
     W, left, tile_w, tile_h, gap = 1280, 64, 62, 58, 8
     rows = []
     y = 120
-    for full, short, a1, a2, rng in DOMAINS:
+    for full, short, a1, a2, rng in DOMAINS + [("Hands-on local builds", "Local", "#38bdf8", "#8b5cf6", range(53, 60))]:
         rows.append((full, a1, a2, list(rng), y))
         y += 34 + tile_h + 40
     H = y + 30
-    s = [svg_open(W, H, "Portfolio map", "All 52 projects by domain, with published, in progress and planned status"), defs("#38bdf8", "#8b5cf6", "m")]
+    s = [svg_open(W, H, "Portfolio map", "All 59 projects by domain, with published, in progress and planned status"), defs("#38bdf8", "#8b5cf6", "m")]
     s.append(f'<rect width="{W}" height="{H}" rx="22" fill="url(#bgm)"/><rect width="{W}" height="{H}" rx="22" fill="url(#gridm)"/>')
     s.append(f'<text x="64" y="64" font-size="30" font-weight="700" fill="{INK}">Portfolio map</text>')
     lx = 900

@@ -1,0 +1,24 @@
+{
+  "minutes": 15,
+  "signals": [
+    {
+      "id": "e1",
+      "scope": "other",
+      "minute": 104,
+      "signal": "identity-risk"
+    }
+  ],
+  "charges": [
+    {
+      "id": "bill",
+      "scope": "a",
+      "minute": 100,
+      "cents": 300,
+      "history": [
+        100,
+        120,
+        110
+      ]
+    }
+  ]
+}

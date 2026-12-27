@@ -139,6 +139,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Local projects and integration tests
+        run: |
+          python3 -m unittest discover -s tests_local
+          python3 gallery.py
+          docker build --network none -t portfolio-desk -f projects/53-service-desk/Dockerfile .
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges portfolio-desk
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+
+      - name: Local deployment contract
+        working-directory: projects/53-service-desk/modules/local
+        run: |
+          terraform fmt -check
+          terraform init -backend=false
+          terraform validate
+          terraform test
+
       - name: Offline decision labs
         run: |
           python3 -m unittest discover -s labs

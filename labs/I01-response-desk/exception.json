@@ -1,0 +1,27 @@
+{
+  "cases": [
+    {
+      "id": "inc",
+      "owner": "ir",
+      "lead": "lead",
+      "start": 1,
+      "preserved": 4,
+      "approved": 15,
+      "contained": 9,
+      "restored": 25,
+      "review": 29,
+      "artifacts": [
+        "ev1"
+      ]
+    }
+  ],
+  "custody": [
+    {
+      "id": "ev1",
+      "case": "inc",
+      "collector": "ir",
+      "recipient": "lead",
+      "time": 4
+    }
+  ]
+}

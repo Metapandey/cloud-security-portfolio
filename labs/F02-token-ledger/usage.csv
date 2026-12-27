@@ -1,0 +1,3 @@
+id,team,model,input,output,completed
+job1,law,s,10000,2500,true
+job2,law,s,2000,1000,false

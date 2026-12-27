@@ -1,0 +1,13 @@
+{
+  "version": "11.2",
+  "batch": 2,
+  "devices": [
+    {
+      "id": "pc3",
+      "version": "10.9",
+      "encrypted": false,
+      "managed": false,
+      "seen_days": 45
+    }
+  ]
+}

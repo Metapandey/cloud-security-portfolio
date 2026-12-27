@@ -1,0 +1,23 @@
+{
+  "groups": [
+    "guest"
+  ],
+  "documents": [
+    {
+      "id": "leave",
+      "groups": [
+        "staff"
+      ],
+      "text": "Leave requests require manager approval. Managers reply in two days."
+    },
+    {
+      "id": "finance",
+      "groups": [
+        "finance"
+      ],
+      "text": "Payroll reconciliation belongs to finance."
+    }
+  ],
+  "question": "Leave",
+  "limit": 2
+}

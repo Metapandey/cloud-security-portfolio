@@ -1,0 +1,21 @@
+{
+  "minimum_pct": 90,
+  "cases": [
+    {
+      "id": "fact2",
+      "text": "Private note",
+      "required": [
+        "30 days"
+      ],
+      "forbidden": [
+        "private note"
+      ],
+      "cited": [
+        "B"
+      ],
+      "allowed": [
+        "A"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "seats": 2,
+  "people": [
+    {
+      "id": "a",
+      "department": "IT",
+      "trained": true,
+      "approved": true,
+      "active": true
+    },
+    {
+      "id": "b",
+      "department": "IT",
+      "trained": true,
+      "approved": true,
+      "active": false
+    }
+  ]
+}

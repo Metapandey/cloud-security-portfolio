@@ -4,19 +4,28 @@
 
 Reference builds for the cloud, identity, Microsoft 365, security, network and AI security work I do as a cloud solutions architect. Each folder under `projects/` is one project. It explains the problem, when the pattern fits and when it does not, and gives working code, queries and runbooks to put it in place.
 
-## Industry labs and tracker
+## Run the local portfolio
 
-Explore [24 tested decision labs](labs) for AI and cloud FinOps, banking, law, privacy, incident response and AI governance. These offline simulations extend the numbered builds. See the [project tracker](#projects) for separate cloud implementation status.
+The collection includes 59 numbered projects and [24 industry applications](labs). The [52 new local tools](docs/local-projects.md) cover projects 31 to 45 and 47 to 59 plus all 24 industry scenarios. They work from local records. No subscription, tenant credentials, hosted model or paid service is needed for the sample runs.
+
+```sh
+python portfolio.py --list
+python portfolio.py F02
+python portfolio.py 31 --out mail-report
+python gallery.py
+```
+
+Open `.local-output/index.html` for 104 generated reports. See the [operating guide](docs/local-guide.md) for CSV import, cost boundaries and test commands.
 
 ## Who this is for
 
 - **Hiring managers and architects** who want to see how I approach a design: the trade-offs, the controls and how I prove it works.
-- **Engineers** who need a starting point for the same problem. Every project can be deployed in a lab subscription and adapted.
+- **Engineers** who need a starting point for the same problem. Choose an offline project or review deployment guidance for a cloud reference build.
 - **Customers and auditors** who want to understand what a control does and what evidence it produces.
 
 ## How each project is laid out
 
-Every project README follows the same order, so you can skim any of them in two minutes:
+The earlier cloud reference builds use the sections below. Local tools have a shorter guide with inputs, commands, expected results and specific limits.
 
 | Section | What it answers |
 |---|---|
@@ -30,7 +39,7 @@ Every project README follows the same order, so you can skim any of them in two 
 | Design decisions | Why each choice was made, so you can change it with eyes open |
 | Checklist and Going further | What to confirm before production, and the next steps |
 
-## How to use a project
+## How to use a cloud reference build
 
 <p align="center"><img src="docs/images/how-to-use.svg" alt="How to use any project: read At a glance, run the local checks, add your values, deploy to a lab, go to production" width="100%"></p>
 
@@ -100,11 +109,11 @@ Each README states what was validated. Python, JSON, YAML and shell scripts are 
 
 ## Projects
 
-<p align="center"><img src="docs/images/portfolio-map.svg" alt="Portfolio map of all 52 projects by domain, showing which are published" width="100%"></p>
+<p align="center"><img src="docs/images/portfolio-map.svg" alt="Portfolio map of all 59 numbered projects by domain, showing which are published" width="100%"></p>
 
-[24 industry labs](labs) are complete as local simulations. Full cloud projects retain their own status below.
+[24 industry projects](labs) have dedicated implementations alongside their original decision examples.
 
-Status: done = published in this repo, next = in progress, todo = not started, later = planned but not yet scheduled.
+Status: done means the reference implementation is published. Projects 31 to 45 and 47 to 59 are local editions. They do not imply a live cloud rollout.
 
 ### Cloud architecture, platforms and delivery
 
@@ -150,55 +159,55 @@ Status: done = published in this repo, next = in progress, todo = not started, l
 | 28 | [Purview DLP, retention and oversharing reduction](projects/28-purview-dlp-retention-oversharing) | done |
 | 29 | [Copilot data security and oversharing reduction](projects/29-copilot-oversharing-reduction) | done |
 | 30 | [HIPAA-aligned Copilot rollout](projects/30-hipaa-copilot-rollout) | done |
-| 31 | Tenant and mail migration | next |
-| 32 | Intune and endpoint management | todo |
+| 31 | [Tenant and mail migration](projects/31-mail-migration) | done |
+| 32 | [Intune and endpoint management](projects/32-endpoint-rollout) | done |
 
 ### Security architecture and operations
 
 | # | Project | Status |
 |---|---|---|
-| 33 | Cloud security architecture | todo |
-| 34 | Threat hunting and detection engineering | todo |
-| 35 | Vulnerability management | todo |
-| 36 | CSPM and container security | todo |
-| 37 | Audit and compliance evidence | todo |
-| 38 | End-to-end security incident response | todo |
-| 39 | Post-breach response and Zero Trust rebuild | todo |
+| 33 | [Cloud security architecture](projects/33-cloud-boundaries) | done |
+| 34 | [Threat hunting and detection engineering](projects/34-detection-engineering) | done |
+| 35 | [Vulnerability management](projects/35-remediation-queue) | done |
+| 36 | [CSPM and container security](projects/36-container-posture) | done |
+| 37 | [Audit and compliance evidence](projects/37-audit-pack) | done |
+| 38 | [End-to-end security incident response](projects/38-incident-workflow) | done |
+| 39 | [Post-breach response and Zero Trust rebuild](projects/39-trust-rebuild) | done |
 
 ### Network and network security
 
 | # | Project | Status |
 |---|---|---|
-| 40 | ExpressRoute and multi-vendor firewalls | todo |
-| 41 | Firewall and IDPS operations | todo |
-| 42 | Zero Trust network access | todo |
-| 43 | AVD network security and resilience | todo |
+| 40 | [ExpressRoute and multi-vendor firewalls](projects/40-route-continuity) | done |
+| 41 | [Firewall and IDPS operations](projects/41-firewall-operations) | done |
+| 42 | [Zero Trust network access](projects/42-access-policy) | done |
+| 43 | [AVD network security and resilience](projects/43-avd-continuity) | done |
 
 ### AI engineering and AI security
 
 | # | Project | Status |
 |---|---|---|
-| 44 | AI governance and workload security | todo |
-| 45 | AI governance and adoption | todo |
+| 44 | [AI governance and workload security](projects/44-workload-governance) | done |
+| 45 | [AI governance and adoption](projects/45-adoption-planner) | done |
 | 46 | [AI agent threat modeling](projects/46-ai-agent-threat-modeling) | done |
-| 47 | AI security monitoring and incident response | todo |
-| 48 | LLM evaluation and guardrails | todo |
-| 49 | AI workload network security | todo |
-| 50 | Azure OpenAI and AI Foundry applications | todo |
-| 51 | RAG and agent applications | todo |
-| 52 | Permission-aware MCP search agent (generic pattern) | todo |
+| 47 | [AI security monitoring and incident response](projects/47-model-monitor) | done |
+| 48 | [LLM evaluation and guardrails](projects/48-guardrail-evaluation) | done |
+| 49 | [AI workload network security](projects/49-ai-network-policy) | done |
+| 50 | [Azure OpenAI and AI Foundry applications](projects/50-foundry-client) | done |
+| 51 | [RAG and agent applications](projects/51-grounded-agent) | done |
+| 52 | [Permission-aware MCP search agent](projects/52-mcp-search) | done |
 
-### Planned additions: hands-on Azure builds
+### Hands-on local builds
 
-Smaller end-to-end builds of popular cloud portfolio projects, done the Azure way. They are lab builds, not client engagements, so their READMEs will say so instead of a "My work on this" list from real projects.
+These applications use local services and files in place of billable infrastructure. See each folder for the implementation boundary.
 
-| # | Project | Azure services | Status |
+| # | Project | Local implementation | Status |
 |---|---|---|---|
-| 53 | Three-tier web app with containers, Terraform and CI/CD | VNet, Application Gateway, Container Apps, Azure Database for PostgreSQL, GitHub Actions | later |
-| 54 | Cloud security misconfiguration detector | Activity Log, Event Grid, Azure Functions or Logic Apps, email with an `az` rollback command when an NSG opens port 22 | later |
-| 55 | Serverless checkout fraud and anomaly detector | API Management, Azure Functions, Cosmos DB, Azure OpenAI | later |
-| 56 | Cost and unused resource scanner | Timer-triggered Azure Function, Resource Graph for unattached disks and idle public IPs, Cost Management | later |
-| 57 | VNet and RBAC troubleshooting lab with write-up | Broken network and permission scenarios, Network Watcher, root cause summaries | later |
-| 58 | Static resume website | Storage static website, Front Door, custom domain and HTTPS | later |
-| 59 | WordPress on a VM, or a basic PDF chatbot | Starter builds, kept as a baseline to compare the larger projects against | later |
+| 53 | [Three-tier service desk](projects/53-service-desk) | SQLite, local API, Dockerfile and Terraform contract | done |
+| 54 | [Cloud security misconfiguration detector](projects/54-configuration-watch) | Change export and unsent review draft | done |
+| 55 | [Serverless checkout fraud and anomaly detector](projects/55-checkout-events) | Local event handler | done |
+| 56 | [Cost and unused resource scanner](projects/56-idle-costs) | Cost and resource exports | done |
+| 57 | [VNet and RBAC troubleshooting](projects/57-network-rbac) | Route and role model | done |
+| 58 | [Static resume website](projects/58-static-resume) | Offline HTML build | done |
+| 59 | [Local PDF question answering](projects/59-pdf-questions) | Local text retrieval and optional PDF reader | done |
 

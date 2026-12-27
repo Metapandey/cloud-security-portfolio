@@ -1,0 +1,15 @@
+{
+  "tickets": [
+    {
+      "id": "task1",
+      "team": "finance",
+      "status": "open"
+    },
+    {
+      "id": "task2",
+      "team": "legal",
+      "status": "closed"
+    }
+  ],
+  "limit": 0
+}

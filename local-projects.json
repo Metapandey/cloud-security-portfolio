@@ -1,0 +1,210 @@
+{
+  "31": {
+    "title": "Tenant and mail migration",
+    "path": "projects/31-mail-migration"
+  },
+  "32": {
+    "title": "Intune and endpoint management",
+    "path": "projects/32-endpoint-rollout"
+  },
+  "33": {
+    "title": "Cloud security architecture",
+    "path": "projects/33-cloud-boundaries"
+  },
+  "34": {
+    "title": "Threat hunting and detection engineering",
+    "path": "projects/34-detection-engineering"
+  },
+  "35": {
+    "title": "Vulnerability management",
+    "path": "projects/35-remediation-queue"
+  },
+  "36": {
+    "title": "CSPM and container security",
+    "path": "projects/36-container-posture"
+  },
+  "37": {
+    "title": "Audit and compliance evidence",
+    "path": "projects/37-audit-pack"
+  },
+  "38": {
+    "title": "End-to-end security incident response",
+    "path": "projects/38-incident-workflow"
+  },
+  "39": {
+    "title": "Post-breach response and Zero Trust rebuild",
+    "path": "projects/39-trust-rebuild"
+  },
+  "40": {
+    "title": "ExpressRoute and multi-vendor firewalls",
+    "path": "projects/40-route-continuity"
+  },
+  "41": {
+    "title": "Firewall and IDPS operations",
+    "path": "projects/41-firewall-operations"
+  },
+  "42": {
+    "title": "Zero Trust network access",
+    "path": "projects/42-access-policy"
+  },
+  "43": {
+    "title": "AVD network security and resilience",
+    "path": "projects/43-avd-continuity"
+  },
+  "44": {
+    "title": "AI governance and workload security",
+    "path": "projects/44-workload-governance"
+  },
+  "45": {
+    "title": "AI governance and adoption",
+    "path": "projects/45-adoption-planner"
+  },
+  "47": {
+    "title": "AI security monitoring and incident response",
+    "path": "projects/47-model-monitor"
+  },
+  "48": {
+    "title": "LLM evaluation and guardrails",
+    "path": "projects/48-guardrail-evaluation"
+  },
+  "49": {
+    "title": "AI workload network security",
+    "path": "projects/49-ai-network-policy"
+  },
+  "50": {
+    "title": "Azure OpenAI and AI Foundry applications",
+    "path": "projects/50-foundry-client"
+  },
+  "51": {
+    "title": "RAG and agent applications",
+    "path": "projects/51-grounded-agent"
+  },
+  "52": {
+    "title": "Permission-aware MCP search agent",
+    "path": "projects/52-mcp-search"
+  },
+  "53": {
+    "title": "Three-tier service desk",
+    "path": "projects/53-service-desk"
+  },
+  "54": {
+    "title": "Cloud security misconfiguration detector",
+    "path": "projects/54-configuration-watch"
+  },
+  "55": {
+    "title": "Serverless checkout fraud and anomaly detector",
+    "path": "projects/55-checkout-events"
+  },
+  "56": {
+    "title": "Cost and unused resource scanner",
+    "path": "projects/56-idle-costs"
+  },
+  "57": {
+    "title": "VNet and RBAC troubleshooting",
+    "path": "projects/57-network-rbac"
+  },
+  "58": {
+    "title": "Static resume website",
+    "path": "projects/58-static-resume"
+  },
+  "59": {
+    "title": "Local PDF question answering",
+    "path": "projects/59-pdf-questions"
+  },
+  "F01": {
+    "title": "Azure cost allocation",
+    "path": "labs/F01-allocation"
+  },
+  "F02": {
+    "title": "AI token budgets",
+    "path": "labs/F02-token-ledger"
+  },
+  "F03": {
+    "title": "Pre-deployment cost gate",
+    "path": "labs/F03-deployment-budget"
+  },
+  "F04": {
+    "title": "AKS chargeback",
+    "path": "labs/F04-aks-ledger"
+  },
+  "F05": {
+    "title": "Cost recommendation assistant",
+    "path": "labs/F05-rightsizing"
+  },
+  "F06": {
+    "title": "Spend and identity correlation",
+    "path": "labs/F06-cost-correlation"
+  },
+  "B01": {
+    "title": "Banking landing zone",
+    "path": "labs/B01-bank-landing-zone"
+  },
+  "B02": {
+    "title": "Payment data protection",
+    "path": "labs/B02-payment-export"
+  },
+  "B03": {
+    "title": "Bank oversight register",
+    "path": "labs/B03-bank-oversight"
+  },
+  "B04": {
+    "title": "Transaction fraud triage",
+    "path": "labs/B04-transaction-queue"
+  },
+  "B05": {
+    "title": "Bank recovery exercise",
+    "path": "labs/B05-ledger-recovery"
+  },
+  "L01": {
+    "title": "eDiscovery and legal hold",
+    "path": "labs/L01-hold-manifest"
+  },
+  "L02": {
+    "title": "Confidential matter workspace",
+    "path": "labs/L02-matter-acl"
+  },
+  "L03": {
+    "title": "Legal AI research assistant",
+    "path": "labs/L03-matter-research"
+  },
+  "L04": {
+    "title": "Defensible records disposal",
+    "path": "labs/L04-disposition"
+  },
+  "D01": {
+    "title": "Compliance evidence pipeline",
+    "path": "labs/D01-evidence-pipeline"
+  },
+  "D02": {
+    "title": "Privacy rights intake",
+    "path": "labs/D02-privacy-intake"
+  },
+  "D03": {
+    "title": "Data security posture",
+    "path": "labs/D03-data-posture"
+  },
+  "D04": {
+    "title": "Insider risk review",
+    "path": "labs/D04-transfer-review"
+  },
+  "I01": {
+    "title": "Incident response workflow",
+    "path": "labs/I01-response-desk"
+  },
+  "I02": {
+    "title": "Ransomware recovery",
+    "path": "labs/I02-recovery-vault"
+  },
+  "I03": {
+    "title": "AI incident monitoring",
+    "path": "labs/I03-ai-triage"
+  },
+  "A01": {
+    "title": "Zero Trust AI gateway",
+    "path": "labs/A01-ai-gateway"
+  },
+  "A02": {
+    "title": "Model risk approval",
+    "path": "labs/A02-model-release"
+  }
+}

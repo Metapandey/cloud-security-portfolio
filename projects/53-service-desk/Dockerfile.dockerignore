@@ -1,0 +1,10 @@
+*
+!portfolio.py
+!local-projects.json
+!desk_server.py
+!projects/
+projects/*
+!projects/53-service-desk/
+projects/53-service-desk/*
+!projects/53-service-desk/app.py
+!projects/53-service-desk/sample.json

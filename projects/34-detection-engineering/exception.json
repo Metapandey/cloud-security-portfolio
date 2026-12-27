@@ -1,0 +1,23 @@
+{
+  "minutes": 5,
+  "events": [
+    {
+      "user": "u1",
+      "minute": 0,
+      "type": "risk"
+    },
+    {
+      "user": "u1",
+      "minute": 7,
+      "type": "grant"
+    },
+    {
+      "user": "u2",
+      "minute": 15,
+      "type": "grant"
+    }
+  ],
+  "labels": [
+    "u1"
+  ]
+}

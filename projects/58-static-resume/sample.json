@@ -1,0 +1,15 @@
+{
+  "name": "Ayush Pandey",
+  "role": "Cloud Solutions Architect and Team Lead",
+  "website": "https://ayush-pandey-portfolio.pages.dev/",
+  "experience": [
+    {
+      "team": "Forte Technologies",
+      "work": "Azure architecture, identity and data protection."
+    },
+    {
+      "team": "IFI Techsolutions",
+      "work": "Cloud migration and disaster recovery."
+    }
+  ]
+}
