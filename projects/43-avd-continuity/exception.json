@@ -1,0 +1,19 @@
+{
+  "pools": [
+    {
+      "id": "a",
+      "zone": "one",
+      "capacity": 30,
+      "private": true,
+      "profiles": true
+    },
+    {
+      "id": "b",
+      "zone": "two",
+      "capacity": 35,
+      "private": true,
+      "profiles": true
+    }
+  ],
+  "demand": 34
+}

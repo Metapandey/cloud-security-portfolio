@@ -1,0 +1,25 @@
+{
+  "transactions": [
+    {
+      "id": "tx0",
+      "account": "a",
+      "minute": 0,
+      "cents": 50000
+    },
+    {
+      "id": "tx1",
+      "account": "a",
+      "minute": 1,
+      "cents": 50000
+    },
+    {
+      "id": "tx2",
+      "account": "b",
+      "minute": 2,
+      "cents": 50000
+    }
+  ],
+  "minutes": 5,
+  "minimum": 3,
+  "limit_cents": 100000
+}

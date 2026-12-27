@@ -1,0 +1,31 @@
+{
+  "points": [
+    {
+      "id": "snap1",
+      "minute": 70,
+      "locked": true,
+      "verified": true,
+      "files": [
+        {
+          "path": "ledger.json",
+          "content": "{\"total\":100}"
+        }
+      ]
+    },
+    {
+      "id": "snap2",
+      "minute": 95,
+      "locked": true,
+      "verified": false,
+      "files": [
+        {
+          "path": "ignore.txt",
+          "content": "unverified"
+        }
+      ]
+    }
+  ],
+  "cutoff": 100,
+  "max_loss": 10,
+  "authorized": true
+}

@@ -1,0 +1,16 @@
+{
+  "workloads": [
+    {
+      "id": "api",
+      "containers": [
+        {
+          "name": "web",
+          "runAsNonRoot": true,
+          "readOnlyRootFilesystem": true,
+          "allowPrivilegeEscalation": false,
+          "privileged": false
+        }
+      ]
+    }
+  ]
+}

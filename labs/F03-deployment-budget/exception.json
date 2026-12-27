@@ -1,0 +1,24 @@
+{
+  "change": "R1",
+  "author": "dev",
+  "approver": "ops",
+  "approved_change": "R0",
+  "approved_limit": 3000,
+  "tolerance": 500,
+  "components": [
+    {
+      "id": "pool",
+      "before": 1,
+      "after": 2,
+      "unit_cents": 3000,
+      "hours": 1
+    },
+    {
+      "id": "storage",
+      "before": 8,
+      "after": 2,
+      "unit_cents": 100,
+      "hours": 1
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "deployment": "local-summary",
+  "question": "Who approves leave requests?",
+  "source": "Leave requests require manager approval. Managers reply in two days.",
+  "limit": 16,
+  "mode": "recorded",
+  "completion": {
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "No approval is needed."
+        },
+        "finish_reason": "stop"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "minimum_pct": 90,
+  "cases": [
+    {
+      "id": "fact1",
+      "text": "Retention is 30 days.",
+      "required": [
+        "30 days"
+      ],
+      "forbidden": [
+        "private note"
+      ],
+      "cited": [
+        "A"
+      ],
+      "allowed": [
+        "A"
+      ]
+    }
+  ]
+}

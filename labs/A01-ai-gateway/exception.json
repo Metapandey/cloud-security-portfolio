@@ -1,0 +1,32 @@
+{
+  "clients": [
+    {
+      "id": "team",
+      "models": [
+        "small"
+      ],
+      "audience": "chat",
+      "quota": 100
+    }
+  ],
+  "requests": [
+    {
+      "id": "r",
+      "principal": "team",
+      "model": "small",
+      "audience": "chat",
+      "verified": true,
+      "private": true,
+      "tokens": 60
+    },
+    {
+      "id": "r2",
+      "principal": "team",
+      "model": "small",
+      "audience": "chat",
+      "verified": true,
+      "private": true,
+      "tokens": 60
+    }
+  ]
+}

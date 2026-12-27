@@ -1,0 +1,22 @@
+{
+  "today": "2026-04-15",
+  "slots": 2,
+  "tickets": [
+    {
+      "id": "V1",
+      "asset": "workstation",
+      "owner": "IT",
+      "severity": "high",
+      "opened": "2026-04-12",
+      "resolved": false
+    },
+    {
+      "id": "V2",
+      "asset": "workstation",
+      "owner": "IT",
+      "severity": "medium",
+      "opened": "2026-04-10",
+      "resolved": false
+    }
+  ]
+}

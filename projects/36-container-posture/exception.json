@@ -1,0 +1,16 @@
+{
+  "workloads": [
+    {
+      "id": "worker",
+      "containers": [
+        {
+          "name": "jobs",
+          "runAsNonRoot": false,
+          "readOnlyRootFilesystem": false,
+          "allowPrivilegeEscalation": true,
+          "privileged": false
+        }
+      ]
+    }
+  ]
+}

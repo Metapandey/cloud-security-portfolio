@@ -1,0 +1,35 @@
+{
+  "case": "IR-7",
+  "events": [
+    {
+      "action": "opened",
+      "actor": "analyst",
+      "minute": 0,
+      "reference": "E0"
+    },
+    {
+      "action": "preserved",
+      "actor": "analyst",
+      "minute": 10,
+      "reference": "E1"
+    },
+    {
+      "action": "contained",
+      "actor": "analyst",
+      "minute": 30,
+      "reference": "E3"
+    },
+    {
+      "action": "restored",
+      "actor": "analyst",
+      "minute": 40,
+      "reference": "E4"
+    },
+    {
+      "action": "reviewed",
+      "actor": "analyst",
+      "minute": 50,
+      "reference": "E5"
+    }
+  ]
+}

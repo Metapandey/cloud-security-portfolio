@@ -1,0 +1,25 @@
+{
+  "allowed": [
+    "M1"
+  ],
+  "matter": "M2",
+  "documents": [
+    {
+      "id": "brief",
+      "matter": "M1",
+      "text": "Retention is five years for the example records.",
+      "price": 5
+    },
+    {
+      "id": "sealed",
+      "matter": "M2",
+      "text": "Restricted sample record.",
+      "price": 2
+    }
+  ],
+  "question": "restricted",
+  "reviewed": [
+    "brief"
+  ],
+  "limit": 10
+}

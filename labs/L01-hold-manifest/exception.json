@@ -1,0 +1,25 @@
+{
+  "matter": "case-1",
+  "custodians": [
+    "A",
+    "B"
+  ],
+  "types": [
+    "mail",
+    "site"
+  ],
+  "sources": [
+    {
+      "id": "m1",
+      "custodian": "A",
+      "type": "mail",
+      "held": true
+    },
+    {
+      "id": "s1",
+      "custodian": "A",
+      "type": "site",
+      "held": true
+    }
+  ]
+}

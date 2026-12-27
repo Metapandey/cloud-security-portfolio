@@ -1,0 +1,27 @@
+{
+  "reference": [
+    {
+      "id": "r1",
+      "cents": 101
+    },
+    {
+      "id": "r2",
+      "cents": 202
+    }
+  ],
+  "restored": [
+    {
+      "id": "r1",
+      "cents": 101
+    },
+    {
+      "id": "r2",
+      "cents": 202
+    }
+  ],
+  "outage": 100,
+  "point": 96,
+  "online": 155,
+  "rto": 60,
+  "rpo": 5
+}

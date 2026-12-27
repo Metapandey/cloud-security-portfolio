@@ -1,0 +1,25 @@
+{
+  "models": [
+    {
+      "id": "small",
+      "classes": [
+        "public",
+        "internal"
+      ],
+      "regions": [
+        "west"
+      ],
+      "logging": false
+    }
+  ],
+  "workloads": [
+    {
+      "id": "case1",
+      "owner": "legal",
+      "model": "small",
+      "region": "west",
+      "classification": "internal",
+      "managed_identity": true
+    }
+  ]
+}

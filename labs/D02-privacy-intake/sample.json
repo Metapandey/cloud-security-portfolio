@@ -1,0 +1,31 @@
+{
+  "today": "2026-04-10",
+  "inventory": [
+    {
+      "id": "crm",
+      "subjects": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "mail",
+      "subjects": [
+        "A"
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "id": "req1",
+      "subject": "A",
+      "verified": true,
+      "due": "2026-04-30",
+      "reviewer": "privacy",
+      "complete": [
+        "crm",
+        "mail"
+      ]
+    }
+  ]
+}

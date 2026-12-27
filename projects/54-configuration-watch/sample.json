@@ -1,0 +1,22 @@
+{
+  "baseline": [
+    {
+      "id": "admin",
+      "source": "10.0.0.0/24",
+      "port": 22,
+      "action": "deny"
+    }
+  ],
+  "current": [
+    {
+      "id": "admin",
+      "source": "10.0.0.0/24",
+      "port": 22,
+      "action": "deny"
+    }
+  ],
+  "protected": [
+    22,
+    3389
+  ]
+}

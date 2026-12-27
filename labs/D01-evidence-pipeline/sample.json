@@ -1,0 +1,23 @@
+{
+  "today": "2026-02-02",
+  "controls": [
+    {
+      "id": "access",
+      "owner": "IT",
+      "references": [
+        "ISO 27001",
+        "SOC 2"
+      ],
+      "ttl": 30,
+      "exception_end": "2026-02-01"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev1",
+      "control": "access",
+      "captured": "2026-01-25",
+      "passed": true
+    }
+  ]
+}

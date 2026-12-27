@@ -1,0 +1,27 @@
+{
+  "now": 70,
+  "sla": 15,
+  "rules": [
+    {
+      "id": "SIG1",
+      "owner": "ops",
+      "severity": 4
+    }
+  ],
+  "events": [
+    {
+      "id": "e1",
+      "sensor": "fw1",
+      "rule": "SIG1",
+      "minute": 35,
+      "ack": true
+    },
+    {
+      "id": "e2",
+      "sensor": "fw1",
+      "rule": "SIG1",
+      "minute": 42,
+      "ack": false
+    }
+  ]
+}

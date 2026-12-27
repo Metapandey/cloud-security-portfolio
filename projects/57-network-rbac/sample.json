@@ -1,0 +1,23 @@
+{
+  "routes": [
+    "10.0.0.0/16"
+  ],
+  "grants": [
+    {
+      "principal": "worker",
+      "scope": "/apps/billing",
+      "actions": [
+        "read"
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "id": "job1",
+      "principal": "worker",
+      "scope": "/apps/billing/data",
+      "action": "read",
+      "destination": "10.0.1.10"
+    }
+  ]
+}

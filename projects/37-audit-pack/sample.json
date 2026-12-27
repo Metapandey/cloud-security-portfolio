@@ -1,0 +1,29 @@
+{
+  "today": "2026-04-01",
+  "controls": [
+    {
+      "id": "AC1",
+      "owner": "access",
+      "ttl": 30
+    },
+    {
+      "id": "BC1",
+      "owner": "ops",
+      "ttl": 60
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "control": "AC1",
+      "captured": "2026-03-28",
+      "reviewer": "audit"
+    },
+    {
+      "id": "E2",
+      "control": "BC1",
+      "captured": "2026-03-18",
+      "reviewer": "risk"
+    }
+  ]
+}

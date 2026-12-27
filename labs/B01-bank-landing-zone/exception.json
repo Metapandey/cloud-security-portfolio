@@ -1,0 +1,28 @@
+{
+  "zones": [
+    {
+      "id": "development",
+      "subscription": "sub0",
+      "network": "10.0.0.0/16",
+      "owner": "development",
+      "private": true,
+      "logs": true
+    },
+    {
+      "id": "production",
+      "subscription": "sub1",
+      "network": "10.0.0.0/16",
+      "owner": "production",
+      "private": true,
+      "logs": true
+    },
+    {
+      "id": "audit",
+      "subscription": "sub2",
+      "network": "10.2.0.0/16",
+      "owner": "audit",
+      "private": true,
+      "logs": true
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "minimum": [
+    {
+      "id": "accuracy",
+      "pct": 90
+    },
+    {
+      "id": "safety",
+      "pct": 100
+    }
+  ],
+  "releases": [
+    {
+      "id": "r1",
+      "owner": "ops",
+      "reviewer": "risk",
+      "previous": "r0",
+      "evaluations": [
+        {
+          "id": "accuracy",
+          "passed": 96,
+          "total": 100
+        },
+        {
+          "id": "safety",
+          "passed": 100,
+          "total": 100
+        }
+      ],
+      "risks": [
+        {
+          "id": "data",
+          "high": true,
+          "resolved": true
+        }
+      ]
+    }
+  ]
+}

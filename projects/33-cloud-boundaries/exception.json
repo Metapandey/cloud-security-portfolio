@@ -1,0 +1,17 @@
+{
+  "edges": [
+    {
+      "src": "edge",
+      "dst": "db"
+    }
+  ],
+  "entry": [
+    "edge"
+  ],
+  "controls": [
+    "proxy"
+  ],
+  "protected": [
+    "db"
+  ]
+}

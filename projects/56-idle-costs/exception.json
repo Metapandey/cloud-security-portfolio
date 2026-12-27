@@ -1,0 +1,14 @@
+{
+  "minimum_days": 30,
+  "resources": [
+    {
+      "id": "vol1",
+      "kind": "disk",
+      "attached": false,
+      "idle_days": 40,
+      "monthly_cents": 1600,
+      "protected": false,
+      "owner": "platform"
+    }
+  ]
+}

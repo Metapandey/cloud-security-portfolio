@@ -1,0 +1,27 @@
+{
+  "accounts": [
+    {
+      "source": "bob@old.example",
+      "target": "bob@new.example"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "sender": "alice@old.example",
+      "recipient": "team@old.example",
+      "subject": "Release plan",
+      "text": "Move on Friday."
+    },
+    {
+      "id": "m2",
+      "sender": "alice@old.example",
+      "recipient": "team@old.example",
+      "subject": "Follow up",
+      "text": "From the archive"
+    }
+  ],
+  "existing": [
+    "m1"
+  ]
+}

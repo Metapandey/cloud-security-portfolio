@@ -1,0 +1,30 @@
+{
+  "charges": [
+    {
+      "id": "c1",
+      "team": "legal",
+      "service": "compute",
+      "cents": 1800,
+      "currency": "USD"
+    },
+    {
+      "id": "c2",
+      "team": "shared",
+      "service": "network",
+      "cents": 101,
+      "currency": "USD"
+    }
+  ],
+  "weights": [
+    {
+      "team": "legal",
+      "weight": 1
+    },
+    {
+      "team": "ops",
+      "weight": 1
+    }
+  ],
+  "invoice": 1925,
+  "currency": "USD"
+}

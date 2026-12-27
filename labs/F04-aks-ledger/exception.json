@@ -1,0 +1,18 @@
+{
+  "cpu_capacity": 75,
+  "memory_capacity": 200,
+  "cpu_cents": 123,
+  "memory_cents": 110,
+  "namespaces": [
+    {
+      "id": "app",
+      "cpu": 30,
+      "memory": 45
+    },
+    {
+      "id": "ml",
+      "cpu": 60,
+      "memory": 110
+    }
+  ]
+}

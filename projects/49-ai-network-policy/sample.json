@@ -1,0 +1,13 @@
+{
+  "namespace": "ai",
+  "approved": [
+    "10.18.0.0/24"
+  ],
+  "endpoints": [
+    {
+      "id": "gateway",
+      "ip": "10.18.0.8",
+      "port": 443
+    }
+  ]
+}

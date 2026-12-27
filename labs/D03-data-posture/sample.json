@@ -1,0 +1,13 @@
+{
+  "stores": [
+    {
+      "id": "s1",
+      "owner": "ops",
+      "classification": "confidential",
+      "audience": 2,
+      "encrypted": true,
+      "public": false
+    }
+  ],
+  "threshold": 10
+}

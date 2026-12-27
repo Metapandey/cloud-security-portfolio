@@ -1,0 +1,17 @@
+{
+  "today": "2026-03-01",
+  "records": [
+    {
+      "id": "rec1",
+      "matter": "m1",
+      "expires": "2026-02-20",
+      "approvers": [
+        "a",
+        "b"
+      ]
+    }
+  ],
+  "held_matters": [
+    "m2"
+  ]
+}

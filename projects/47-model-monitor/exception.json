@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "id": "t1",
+      "model": "v1",
+      "minute": 1,
+      "blocked": 1,
+      "total": 100
+    },
+    {
+      "id": "t2",
+      "model": "v1",
+      "minute": 4,
+      "blocked": 12,
+      "total": 100
+    }
+  ],
+  "window": 5,
+  "threshold_pct": 5,
+  "minimum": 100
+}
