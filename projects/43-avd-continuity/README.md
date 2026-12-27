@@ -2,10 +2,11 @@
 
 Calculate virtual desktop capacity after losing each zone. Exclude pools with public access or inaccessible profile storage and report exactly how many sessions cannot move.
 
-```mermaid
-flowchart LR
-    A["Host pool export"] --> B["Zone loss model"] --> C["Session shortfall"]
-```
+[![Host pools and Session demand feed Model a zone loss. Output and review paths show Usable capacity and Session shortfall.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 43` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Check actual host start times and profile storage failover.
 
 ## Run locally
 

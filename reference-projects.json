@@ -1,0 +1,353 @@
+{
+  "01": {
+    "path": "projects/01-multi-tenant-onboarding-lighthouse",
+    "args": [
+      "scripts/check-delegations.py",
+      "data/expected-customers.csv",
+      "data/az-account-list.sample.json",
+      "00000000-0000-0000-0000-000000000000"
+    ],
+    "expected_exit": 1,
+    "contains": "UNLISTED"
+  },
+  "02": {
+    "path": "projects/02-aks-platform",
+    "args": []
+  },
+  "03": {
+    "path": "projects/03-lakehouse-data-platform",
+    "args": []
+  },
+  "04": {
+    "path": "projects/04-secure-azure-landing-zones",
+    "args": []
+  },
+  "05": {
+    "path": "projects/05-migration-dr-programme",
+    "args": [
+      "scripts/wave_planner.py",
+      "--inventory",
+      "templates/inventory.csv",
+      "--dependencies",
+      "templates/dependencies.csv",
+      "--max-servers",
+      "8",
+      "--pilot-apps",
+      "2",
+      "--out",
+      "{output}"
+    ],
+    "expected_exit": 0,
+    "contains": "W1: 8 servers"
+  },
+  "06": {
+    "path": "projects/06-cross-cloud-dr-aws",
+    "args": []
+  },
+  "07": {
+    "path": "projects/07-multicloud-hybrid-networking",
+    "args": [
+      "scripts/validate-addressing.py",
+      "plan/addressing.json"
+    ],
+    "expected_exit": 0,
+    "contains": "9 ranges, no overlaps"
+  },
+  "08": {
+    "path": "projects/08-backup-and-dr",
+    "args": [
+      "scripts/backup-coverage.py",
+      "data/inventory.sample.csv",
+      "data/protected.sample.csv",
+      "config/retention-tiers.json",
+      "2026-11-25T00:30:00Z"
+    ],
+    "expected_exit": 1,
+    "contains": "12 assets checked, 8 findings"
+  },
+  "09": {
+    "path": "projects/09-avd-100-users",
+    "args": [
+      "scripts/size-host-pool.py",
+      "config/workload-profile.json"
+    ],
+    "expected_exit": 0,
+    "contains": "96"
+  },
+  "10": {
+    "path": "projects/10-iac-automation",
+    "args": [
+      "scripts/new_customer.py",
+      "data/customers.csv",
+      "terraform/customers",
+      "pipelines/customers.json",
+      "--check"
+    ],
+    "expected_exit": 0,
+    "contains": "northwnd-prod"
+  },
+  "11": {
+    "path": "projects/11-terraform-policy-drift",
+    "args": [
+      "scripts/check_plan.py",
+      "samples/plan-good.json",
+      "--exceptions",
+      "policy/exceptions.json",
+      "--today",
+      "2026-11-27"
+    ],
+    "expected_exit": 0,
+    "contains": "AZ-NSG-001"
+  },
+  "12": {
+    "path": "projects/12-cicd-sre-platform",
+    "args": [
+      "scripts/slo_report.py",
+      "slo/slos.yaml",
+      "data/requests-hourly.csv"
+    ],
+    "expected_exit": 1,
+    "contains": "fast-burn"
+  },
+  "13": {
+    "path": "projects/13-cost-and-finops-programme",
+    "args": [
+      "scripts/tag_compliance.py",
+      "data/resources.sample.csv",
+      "config/tagging-standard.json"
+    ],
+    "expected_exit": 1,
+    "contains": "38 (86.4%)"
+  },
+  "14": {
+    "path": "projects/14-domain-controller-migration",
+    "args": [
+      "scripts/dc_readiness.py",
+      "data/dc-inventory.before.sample.csv",
+      "config/target.json",
+      "2026-11-29T06:00:00Z"
+    ],
+    "expected_exit": 1,
+    "contains": "BLOCKER"
+  },
+  "15": {
+    "path": "projects/15-legacy-platform-modernisation",
+    "args": [
+      "scripts/sql_readiness.py",
+      "data/sql-databases.sample.csv",
+      "config/sql-target.json"
+    ],
+    "expected_exit": 1,
+    "contains": "2 blocker(s)"
+  },
+  "16": {
+    "path": "projects/16-google-cloud-security",
+    "args": [
+      "scripts/gcp_iam_audit.py",
+      "data/iam-policy.sample.json",
+      "data/service-accounts.sample.json",
+      "config/baseline.json",
+      "--today",
+      "2026-11-25"
+    ],
+    "expected_exit": 1,
+    "contains": "13 findings"
+  },
+  "17": {
+    "path": "projects/17-zero-trust-identity",
+    "args": [
+      "scripts/ca_coverage.py",
+      "data/ca-policies.sample.json",
+      "config/baseline.json",
+      "--today",
+      "2026-11-25"
+    ],
+    "expected_exit": 1,
+    "contains": "10 findings"
+  },
+  "18": {
+    "path": "projects/18-conditional-access-privileged-access",
+    "args": [
+      "scripts/policy_lint.py",
+      "data/ca-policies.sample.json",
+      "config/baseline.json",
+      "--today",
+      "2026-11-25"
+    ],
+    "expected_exit": 1,
+    "contains": "6 finding(s)"
+  },
+  "19": {
+    "path": "projects/19-privileged-access-pim",
+    "args": [
+      "scripts/pim_audit.py",
+      "config/catalog.json",
+      "data/admin-accounts.sample.json",
+      "data/role-settings.sample.json",
+      "data/access-reviews.sample.json",
+      "--assignments",
+      "data/entra-assignments.sample.json",
+      "data/azure-assignments.sample.json",
+      "--today",
+      "2026-11-25"
+    ],
+    "expected_exit": 1,
+    "contains": "34 finding(s)"
+  },
+  "20": {
+    "path": "projects/20-identity-lifecycle-governance",
+    "args": [
+      "scripts/lifecycle_audit.py",
+      "config/lifecycle-standard.json",
+      "data/users.sample.json",
+      "data/assignments.sample.json",
+      "data/access-reviews.sample.json",
+      "--today",
+      "2026-11-25"
+    ],
+    "expected_exit": 1,
+    "contains": "18 finding(s)"
+  },
+  "21": {
+    "path": "projects/21-sso-app-integration",
+    "args": [
+      "scripts/app_audit.py",
+      "config/sso-standard.json",
+      "data/apps.sample.json",
+      "--today",
+      "2026-11-25"
+    ],
+    "expected_exit": 1,
+    "contains": "20 finding(s)"
+  },
+  "22": {
+    "path": "projects/22-risk-based-signin-protection",
+    "args": [
+      "scripts/policy_lint.py",
+      "config/risk-standard.json",
+      "data/ca-policies.sample.json",
+      "--today",
+      "2026-12-01"
+    ],
+    "expected_exit": 1,
+    "contains": "7 finding(s)"
+  },
+  "23": {
+    "path": "projects/23-workload-identity-security",
+    "args": [
+      "scripts/audit_workload_identities.py",
+      "config/workload-standard.json",
+      "data/app-registrations.sample.json",
+      "--managed-identities",
+      "data/managed-identities.sample.json",
+      "--today",
+      "2026-12-14"
+    ],
+    "expected_exit": 1,
+    "contains": "33 finding(s)"
+  },
+  "24": {
+    "path": "projects/24-identity-attack-detection-response",
+    "args": [
+      "scripts/detect_local.py",
+      "config/detection-standard.json",
+      "data/signins.sample.json",
+      "data/events.sample.json",
+      "--now",
+      "2026-12-16T00:00:00Z"
+    ],
+    "expected_exit": 1,
+    "contains": "ID-04-02"
+  },
+  "25": {
+    "path": "projects/25-identity-posture-assessment",
+    "args": [
+      "scripts/check_assessment.py",
+      "config/assessment-standard.json",
+      "--export",
+      "data/tenant-export.sample.json",
+      "--expected",
+      "data/expected-findings.json"
+    ],
+    "expected_exit": 0,
+    "contains": "69 passed, 0 failed"
+  },
+  "26": {
+    "path": "projects/26-m365-security-baseline",
+    "args": [
+      "scripts/check_baseline.py",
+      "config/baseline-standard.json",
+      "data/m365-settings.sample.json",
+      "--exceptions",
+      "data/exception-register.sample.csv",
+      "--as-of",
+      "2026-12-14"
+    ],
+    "expected_exit": 0,
+    "contains": "16 pass, 16 fail"
+  },
+  "27": {
+    "path": "projects/27-sensitivity-labels",
+    "args": [
+      "scripts/check_labels.py",
+      "config/label-standard.json",
+      "data/labels-export.sample.json",
+      "--exceptions",
+      "data/exception-register.sample.csv",
+      "--as-of",
+      "2026-12-14"
+    ],
+    "expected_exit": 0,
+    "contains": "13 pass, 13 fail"
+  },
+  "28": {
+    "path": "projects/28-purview-dlp-retention-oversharing",
+    "args": [
+      "scripts/check_dlp.py",
+      "config/dlp-standard.json",
+      "data/dlp-export.sample.json",
+      "--exceptions",
+      "data/exception-register.sample.csv",
+      "--as-of",
+      "2026-12-14"
+    ],
+    "expected_exit": 0,
+    "contains": "10 pass, 13 fail"
+  },
+  "29": {
+    "path": "projects/29-copilot-oversharing-reduction",
+    "args": [
+      "scripts/assess_exposure.py",
+      "config/oversharing-standard.json",
+      "data/site-inventory.sample.csv",
+      "--probes",
+      "data/probe-cases.sample.json"
+    ],
+    "expected_exit": 0,
+    "contains": "8 probe leaks"
+  },
+  "30": {
+    "path": "projects/30-hipaa-copilot-rollout",
+    "args": [
+      "scripts/check_copilot.py",
+      "config/copilot-hipaa-standard.json",
+      "data/copilot-export.sample.json",
+      "--exceptions",
+      "data/exception-register.sample.csv",
+      "--as-of",
+      "2026-12-14"
+    ],
+    "expected_exit": 0,
+    "contains": "12 pass, 11 fail"
+  },
+  "46": {
+    "path": "projects/46-ai-agent-threat-modeling",
+    "args": [
+      "scripts/threat_model.py",
+      "config/agent-standard.json",
+      "data/agents.sample.json"
+    ],
+    "expected_exit": 0,
+    "contains": "BLOCK"
+  }
+}

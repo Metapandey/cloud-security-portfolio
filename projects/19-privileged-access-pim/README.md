@@ -53,6 +53,15 @@ Not in this folder: any customer tenant, user, group or role assignment, the app
 
 ## Architecture
 
+[![Role assignments and Review catalog feed Check eligibility. Output and review paths show Privilege register and Stale review.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 19` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Confirm reviewer independence and collect approval history.
+
+### Reference design
+
+
 ```mermaid
 flowchart TB
     subgraph People[People]

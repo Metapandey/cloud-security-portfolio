@@ -52,6 +52,15 @@ Not in this folder: the colocation or exchange provider setup, the physical cros
 
 ## Architecture
 
+[![Network plan and CIDR boundaries feed Check range overlap. Output and review paths show Validated routes and Address collision.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 07` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Validate actual route propagation and asymmetric return paths separately.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     subgraph OnPrem[On-premises 10.0.0.0/16]
@@ -116,12 +125,11 @@ Azure:
 ```bash
 az group create -n rg-hub-network -l westeurope
 az deployment group create -g rg-hub-network -f azure/main.bicep -p peeringSharedKey="$BGP_KEY_AZURE"
-az network express-route show -g rg-hub-network -n contoso-hub-er --query serviceKey -o tsv
 # After the provider reports the circuit as Provisioned:
 az deployment group create -g rg-hub-network -f azure/main.bicep -p deployConnection=true peeringSharedKey="$BGP_KEY_AZURE"
 ```
 
-Give the service key from the second command to the connectivity provider. It is a secret, so the template does not output it. `BGP_KEY_AZURE` must match the `AZURE` neighbor password in `router/frr-transit.conf`.
+Handle circuit activation in a private provider session. Never record activation material in build logs. `BGP_KEY_AZURE` must match the `AZURE` neighbor password in `router/frr-transit.conf`.
 
 AWS:
 
@@ -138,7 +146,6 @@ Google Cloud:
 ```bash
 cd gcp
 terraform init && terraform validate && terraform plan -out tfplan && terraform apply tfplan
-terraform output pairing_key
 ```
 
 Give the pairing key to the partner, then enable the attachment once the partner has completed it. Order two attachments in different availability domains for a redundant pair.
@@ -147,7 +154,7 @@ Router: adapt `router/frr-transit.conf` to your device, load it on the secondary
 
 ### Deploy with Terraform
 
-The Azure side is now also in Terraform, next to the AWS (`P07_AWS_TRANSIT`) and Google Cloud (`P07_GCP_INTERCONNECT`) stacks, so all three clouds go through the same workflow. Keep `deploy_connection = false` until the provider reports the circuit as Provisioned. The circuit service key is a sensitive output: `terraform output -raw circuit_service_key`.
+The Azure side is now also in Terraform, next to the AWS (`P07_AWS_TRANSIT`) and Google Cloud (`P07_GCP_INTERCONNECT`) stacks, so all three clouds go through the same workflow. Keep `deploy_connection = false` until the provider reports the circuit as Provisioned. The templates omit activation values from outputs. Protect remote state and use the private partner portal. Hybrid ingress permits TCP 443 on tagged application targets only.
 
 ```bash
 cd azure/terraform
@@ -189,7 +196,6 @@ cd azure/terraform
 terraform init
 terraform plan -out tfplan
 terraform apply tfplan
-terraform output -raw circuit_service_key
 ```
 
 **Done when:** every provider reports the circuit or attachment as provisioned.

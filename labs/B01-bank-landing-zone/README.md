@@ -2,10 +2,11 @@
 
 Compile a banking landing zone inventory into a routing plan. Verify subscription, address, ownership and logging boundaries before emitting configuration.
 
-```mermaid
-flowchart LR
-    A["Management groups"] --> B["Azure Policy"] --> C["Private workload"]
-```
+[![Zone inventory and Network ranges feed Compare isolation. Output and review paths show Zone register and Overlapping networks.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py B01` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Check actual network policy and tenancy boundaries independently.
 
 ## Run locally
 

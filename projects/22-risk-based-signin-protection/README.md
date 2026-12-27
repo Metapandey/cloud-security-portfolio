@@ -53,6 +53,15 @@ Not in this folder: any customer tenant, user, risk detection, support ticket or
 
 ## Architecture
 
+[![Risk policies and Risk standard feed Evaluate policy. Output and review paths show Readiness evidence and Missing safeguard.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 22` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Measure false positives with a representative reporting period.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     SIG[Sign-in] --> IDP[Entra ID Protection: sign-in risk and user risk]

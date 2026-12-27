@@ -2,10 +2,11 @@
 
 Join a retention schedule to a register of active holds and independent disposition approvals. Create a review queue and a separate preservation list.
 
-```mermaid
-flowchart LR
-    A["Retention clock"] --> B["Hold register"] --> C["Disposition review"]
-```
+[![Retention dates and Legal holds feed Check preservation. Output and review paths show Review candidates and Preserve or escalate.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py L04` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · No records are deleted. Obtain disposition authorization separately.
 
 ## Run locally
 

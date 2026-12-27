@@ -54,6 +54,15 @@ Not in this folder: the Data Factory pipelines, the Synapse workspace and the Pu
 
 ## Architecture
 
+[![Bronze sales rows and Silver quality rules feed Clean and deduplicate. Output and review paths show Gold regional totals and Quarantine bad rows.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 03` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · The local SQL calculation omits Delta transaction and Spark partition behavior.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     S1[(On-premises SQL)] --> ADF

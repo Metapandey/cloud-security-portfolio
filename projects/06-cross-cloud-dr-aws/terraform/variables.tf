@@ -33,8 +33,8 @@ variable "private_subnet_cidrs" {
   default     = ["10.50.1.0/24", "10.50.2.0/24"]
 }
 
-variable "public_subnet_cidrs" {
-  description = "Two public subnets, one per availability zone, for the load balancer."
+variable "ingress_subnet_cidrs" {
+  description = "Two private ingress subnets, one per availability zone, for the load balancer."
   type        = list(string)
   default     = ["10.50.101.0/24", "10.50.102.0/24"]
 }
@@ -91,16 +91,15 @@ variable "db_allocated_storage" {
   default = 50
 }
 
-variable "app_db_secret_arn" {
-  description = "Secrets Manager secret with the application's own database login. Leave null in a lab to let the app read the master login instead."
-  type        = string
-  default     = null
-}
-
 # ---------------------------------------------------------------- DNS and TLS
 
+variable "private_zone_name" {
+  description = "Domain name of the existing private failover zone."
+  type        = string
+}
+
 variable "route53_zone_id" {
-  description = "Hosted zone that holds the application record."
+  description = "Existing private Route 53 zone resolvable by the recovery clients."
   type        = string
 }
 
@@ -117,4 +116,18 @@ variable "primary_public_ip" {
 variable "acm_certificate_arn" {
   description = "ACM certificate in the DR region that covers record_name."
   type        = string
+}
+
+variable "approved_https_sources" {
+  description = "Approved IPv4 client networks for the recovery load balancer. No inbound clients by default."
+  type        = set(string)
+  default     = []
+  validation {
+    condition = alltrue([for prefix in var.approved_https_sources :
+      can(cidrnetmask(prefix)) &&
+      can(regex("^(10[.]|192[.]168[.]|172[.](1[6-9]|2[0-9]|3[01])[.])", prefix)) &&
+      try(tonumber(split("/", prefix)[1]) >= 16 && cidrhost(prefix, 0) == split("/", prefix)[0], false)
+    ])
+    error_message = "Provide canonical RFC 1918 IPv4 sources with a prefix length of 16 or greater."
+  }
 }

@@ -40,6 +40,13 @@ def carve(space):
 def validate(rows):
     problems, seen, nets = [], set(), []
     for i, r in enumerate(rows, start=2):
+        if not all(r.get(k) for k in ("customer_code","environment","address_space","owner","cost_centre","subscription_id")):
+            problems.append(f"line {i}: incomplete customer")
+            continue
+        if not re.fullmatch(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", r["subscription_id"]):
+            problems.append(f"line {i}: invalid subscription ID")
+        if any(not re.fullmatch(r"[a-zA-Z0-9_.@+ -]{1,128}",r[k]) for k in ("owner","cost_centre")):
+            problems.append(f"line {i}: use plain text for the owner and cost centre")
         key = (r["customer_code"], r["environment"])
         if not re.fullmatch(r"[a-z]{3,8}", r["customer_code"]):
             problems.append(f"line {i}: customer_code '{r['customer_code']}' must be 3 to 8 lowercase letters")
@@ -50,6 +57,9 @@ def validate(rows):
         seen.add(key)
         try:
             net = ipaddress.ip_network(r["address_space"])
+            if net.version != 4:
+                problems.append(f"line {i}: need an IPv4 range")
+                continue
             if net.prefixlen > 22:
                 problems.append(f"line {i}: {net} is smaller than a /22")
             for other_key, other in nets:
@@ -72,7 +82,7 @@ def tfvars(r, subnets):
         "",
         "subnets = {",
     ]
-    lines += [f'  "{k}" = "{v}"' for k, v in subnets.items()]
+    lines += [f'  "{k}"{(9-len(k))*" "} = "{v}"' for k, v in subnets.items()]
     lines += ["}", ""]
     return "\n".join(lines)
 

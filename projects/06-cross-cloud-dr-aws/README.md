@@ -41,9 +41,9 @@ Not in this folder: the Azure side of the VPN, the application image build, the 
 
 ## What it builds
 
-- A VPC with public and private subnets across two availability zones, with no internet route for the private subnets
+- Two private ingress subnets and two workload subnets across two availability zones. Neither tier has an internet gateway.
 - A site to site VPN to the primary environment
-- A load balancer with HTTPS, a launch template and an auto scaling group that stays at zero servers
+- An internal load balancer with HTTPS, a launch template and an auto scaling group that stays at zero servers
 - A PostgreSQL database that receives replicated data, with the master password in Secrets Manager
 - Interface endpoints so servers can be reached with Session Manager and no SSH
 - Route 53 health check and failover records between the primary and the load balancer
@@ -51,11 +51,20 @@ Not in this folder: the Azure side of the VPN, the application image build, the 
 
 ## Architecture
 
+[![Primary site CIDR and Recovery VPC defaults feed Compare address space. Output and review paths show Four recovery subnets and Overlapping ranges.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 06` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Network arithmetic cannot confirm VPN readiness or recovery time.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
-    U[Users] --> DNS[Route 53<br/>failover records]
+    U[Private clients] --> DNS[Private Route 53<br/>failover records]
     DNS -->|healthy| P[Primary site in Azure]
-    DNS -.->|primary fails health check| ALB[AWS load balancer]
+    DNS -.->|primary fails health check| ALB[Internal AWS load balancer]
     subgraph AWS[AWS DR site, pilot light]
       ALB --> ASG[App servers<br/>auto scaling group<br/>zero until failover]
       ASG --> DB[(PostgreSQL<br/>subscriber)]
@@ -94,11 +103,26 @@ terraform plan -out tfplan
 terraform apply tfplan
 ```
 
-Prerequisites: an AWS account and region, a hosted zone in Route 53, an ACM certificate for the application name, an AMI for the application server and the public IP of the Azure VPN gateway.
+The recovery endpoint serves clients with private routing and DNS. The client-facing listener accepts HTTPS only. The existing Route 53 zone must be private and resolvable from the client network. Supply its domain as `private_zone_name` and confirm its identifier in `route53_zone_id`. The primary still has an externally reachable health-check address. Verify the client path independently of the primary site before rehearsing failover.
+
+The allowed client list starts empty. Provide only approved private client ranges in `approved_https_sources`. Existing deployments need a migration plan. Rename `public_subnet_cidrs` to `ingress_subnet_cidrs`, plan load balancer replacement, and verify the private routes before retiring public DNS. Do not apply this example to a public service without redesigning access.
+
+The database uses Standard Database Insights with the [included seven-day history](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.Overview.cost.html). No API polling, paid retention or additional monitoring agents are configured. Deploying the reference stack itself would still incur normal AWS charges.
+
+Prerequisites: an AWS account and region, a private hosted zone in Route 53, an ACM certificate for the application name, an AMI for the application server and the public IP of the Azure VPN gateway.
+
+### Verify without cloud access
+
+From the Terraform directory, use Terraform 1.7 or later with the AWS provider installed. The four plans use a mock provider. No state backend, login or application credentials are needed.
+
+```sh
+terraform init -backend=false
+terraform test
+```
 
 ## After deploy
 
-1. Configure the Azure end of the VPN with the tunnel addresses and keys from `terraform output`. The keys are sensitive, so use `terraform output -raw vpn_tunnel1_preshared_key`.
+1. Configure the Azure end of the VPN with the tunnel addresses and the approved private handoff process. Keep generated credentials out of logs and protect remote state.
 2. Reboot the database once so the logical replication setting applies.
 3. On the primary database, create a publication. On the AWS database, create a subscription to it over the VPN. Wait for the initial copy to finish.
 4. Test the load balancer by scaling up a single server for a short time, then scaling back to zero.
@@ -130,7 +154,7 @@ Start with the application owner: agree the recovery time and data loss targets,
 
 #### Step 2. Fill in the variables
 
-Gather the prerequisites: a Route 53 hosted zone, an ACM certificate for the application name, an AMI built from the same pipeline as the primary, and the public IP of the Azure VPN gateway. Copy `terraform/terraform.tfvars.example` and fill in real values, never committing the result.
+Gather the prerequisites: a private Route 53 hosted zone, an ACM certificate for the application name, an AMI built from the same pipeline as the primary, and the public IP of the Azure VPN gateway. Copy `terraform/terraform.tfvars.example` and fill in real values, never committing the result.
 
 ```bash
 cd terraform
@@ -141,13 +165,12 @@ cp terraform.tfvars.example terraform.tfvars   # fill in real values
 
 #### Step 3. Build the lab site
 
-Deploy into a lab account first. Then configure the Azure end of the VPN with the tunnel addresses and keys from `terraform output`, reboot the database once so logical replication applies, and create the publication on the primary and the subscription on the AWS database.
+Deploy into a lab account first. Then configure the Azure end of the VPN with the approved private VPN handoff, reboot the database once so logical replication applies, and create the publication on the primary and the subscription on the AWS database.
 
 ```bash
 terraform init
 terraform plan -out tfplan
 terraform apply tfplan
-terraform output -raw vpn_tunnel1_preshared_key
 ```
 
 **Done when:** the tunnels are up and the initial database copy has finished.
@@ -222,7 +245,7 @@ Then run a drill with `runbooks/failover.md` and fill in `runbooks/dr-test-repor
 | DNS failover with a 60 second TTL | Clients move quickly, and Route 53 can switch on its own or be forced. |
 | Health check is not the only trigger | A failed check can be a network blip. A person confirms before the database is promoted. |
 | No internet route and no SSH | Servers are reached through Session Manager and talk only to the VPC and the primary over the VPN. |
-| Master password in Secrets Manager | No password in code or Terraform state. The app servers may read that one secret, through a private endpoint. For production, create a database user with only the rights the app needs and pass its secret as `app_db_secret_arn`. |
+| Application database identity | The instance role can connect only as `dr_app`. In a private deployment, provision that PostgreSQL role with `rds_iam` and minimum schema grants. The application must request temporary IAM authentication and verify the database TLS certificate. Keep the RDS-managed administrator separate. See [AWS IAM database access](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.IAMPolicy.html). |
 | Standalone security group rule resources | Inline and standalone rules together make Terraform overwrite rules. |
 | Sequence fix in the runbook | Logical replication copies rows but not sequence values, so new rows could reuse old ids. |
 

@@ -69,6 +69,15 @@ Not in this folder: any customer taxonomy, label name, policy, group, domain, se
 
 ## Architecture
 
+[![Label export and Publication standard feed Check label policy. Output and review paths show Coverage score and Publication gap.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 27` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Confirm behavior in the relevant Office clients before enforcement.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     STD[label-standard.json: taxonomy, policies, rules, controls] --> PUB[publish-labels.ps1: preview, then -Apply]

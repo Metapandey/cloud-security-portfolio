@@ -149,6 +149,7 @@ resource erConnection 'Microsoft.Network/connections@2023-09-01' = if (deployCon
     connectionType: 'ExpressRoute'
     virtualNetworkGateway1: {
       id: erGateway.id
+      properties: {}
     }
     peer: {
       id: circuit.id

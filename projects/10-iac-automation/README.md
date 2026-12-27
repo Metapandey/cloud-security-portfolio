@@ -53,6 +53,15 @@ Not in this folder: the real module library, customer variable files, the state 
 
 ## Architecture
 
+[![Customer CSV and Subnet rules feed Validate allocation. Output and review paths show Customer matrix plan and Duplicate allocation.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 10` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Check mode writes no configuration and makes no cloud changes.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     CSV[data/customers.csv] --> GEN[new_customer.py]

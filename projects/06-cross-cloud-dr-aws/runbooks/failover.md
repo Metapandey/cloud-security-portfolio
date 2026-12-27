@@ -6,6 +6,8 @@ Roles: **Incident lead** decides and records times. **Operator** runs the steps.
 
 ## 0. Decide
 
+- [ ] Confirm the approved private client network can still resolve the private zone and reach the recovery subnets while the primary site is unavailable. If it cannot, hold the DNS cutover. The external primary health check does not validate this path.
+
 - [ ] Incident lead confirms the primary is down from two places (the DNS health check and a manual test from a different network). A failed health check alone is not enough.
 - [ ] Incident lead approves the failover and writes down the start time. This starts the recovery time clock.
 - [ ] If the primary database is still reachable, set the application to read-only or stop writes. This avoids two databases accepting writes (split brain).

@@ -2,10 +2,11 @@
 
 Transform an exported mailbox into an importable mbox archive. Apply a tenant address map, deduplicate stable message IDs and reconcile against a destination inventory.
 
-```mermaid
-flowchart LR
-    A["Source mail"] --> B["Address mapping"] --> C["Verified archive"]
-```
+[![Message export and Account mapping feed Map and deduplicate. Output and review paths show Text mail archive and Unmapped address.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 31` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Verify message counts and archive integrity. Attachments and calendars are out of scope.
 
 ## Run locally
 

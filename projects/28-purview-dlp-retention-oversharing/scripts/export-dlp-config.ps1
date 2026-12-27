@@ -50,9 +50,48 @@ if (-not (Get-Command Get-DlpCompliancePolicy -ErrorAction SilentlyContinue)) {
     throw 'Get-DlpCompliancePolicy is not available. Run Connect-IPPSSession first.'
 }
 
+# @($null).Count is 1 in PowerShell, so an empty property would count as a value and a missing setting would
+# look like a PASS. Everything that is counted goes through this function first.
+function Get-Values {
+    param($Value)
+    foreach ($v in $Value) { if ($null -ne $v -and "$v" -ne '') { $v } }
+}
+
 function Test-Location {
     param($Policy, [string]$Property)
-    return @($Policy.$Property).Count -gt 0
+    return @(Get-Values $Policy.$Property).Count -gt 0
+}
+
+function Test-All {
+    param($Policy, [string]$Property)
+    return @(Get-Values $Policy.$Property | Where-Object { "$_" -eq 'All' -or "$($_.Name)" -eq 'All' }).Count -gt 0
+}
+
+# A rule condition is either a plain list of types, or groups that hold types and labels. Returns one entry for each.
+function Get-RuleConditions {
+    param($Rule)
+    $confidence = @{ High = 85; Medium = 75; Low = 65 }
+    $types = @()
+    foreach ($c in @(Get-Values $Rule.ContentContainsSensitiveInformation)) {
+        if ($c.groups) {
+            foreach ($g in @(Get-Values $c.groups)) {
+                $types += @(Get-Values $g.sensitivetypes)
+                foreach ($l in @(Get-Values $g.labels)) {
+                    $name = "$($l.name)"
+                    if ($labelNames[$name]) { $name = $labelNames[$name] }
+                    [ordered]@{ label = $name }
+                }
+            }
+        } else { $types += $c }
+    }
+    foreach ($s in $types) {
+        [ordered]@{
+            sit           = $s.name
+            minCount      = if ($s.mincount) { [int]$s.mincount } else { 1 }
+            maxCount      = if ($s.maxcount -and [int]$s.maxcount -gt 0) { [int]$s.maxcount } else { $null }
+            minConfidence = if ($s.minconfidence) { [int]$s.minconfidence } else { [int]$confidence["$($s.confidencelevel)"] }
+        }
+    }
 }
 
 function Join-Ordered {
@@ -66,21 +105,28 @@ function Join-Ordered {
 function ConvertTo-RuleAction {
     param($Rule)
     if ($Rule.BlockAccess -eq $true) {
-        if ("$($Rule.NotifyAllowOverride)" -match 'WithJustification|WithoutJustification|FalsePositive') { return 'block_override' }
+        if ("$($Rule.NotifyAllowOverride)" -match 'WithJustification|WithoutJustification|WithAcknowledgement|FalsePositive') { return 'block_override' }
         return 'block'
     }
-    if (@($Rule.NotifyUser).Count -gt 0) { return 'tip' }
+    if (@(Get-Values $Rule.NotifyUser).Count -gt 0) { return 'tip' }
     return 'audit'
 }
 
 # ---------------------------------------------------------------- DLP policies and rules
+$labelNames = @{}   # rules hold the label GUID, the standard uses the name
+try { foreach ($l in @(Get-Label)) { $labelNames["$($l.Guid)"] = "$($l.Name)" } } catch { Write-Warning 'Cannot read sensitivity labels, rules will show the label GUID.' }
 $dlp = foreach ($p in @(Get-DlpCompliancePolicy)) {
     $locations = @()
     if (Test-Location $p 'ExchangeLocation')   { $locations += 'Exchange' }
     if (Test-Location $p 'SharePointLocation') { $locations += 'SharePoint' }
     if (Test-Location $p 'OneDriveLocation')   { $locations += 'OneDrive' }
     if (Test-Location $p 'TeamsLocation')      { $locations += 'Teams' }
-    $allUsers = (@($p.ExchangeLocation).Name -contains 'All') -or (@($p.TeamsLocation).Name -contains 'All')
+    # The policy covers everyone only when no location in it is limited to a group or a list.
+    $groups = @(@(Get-Values $p.ExchangeSenderMemberOf) + @(Get-Values $p.OneDriveSharedByMemberOf) | ForEach-Object { "$_" })
+    $limited = @('ExchangeLocation', 'SharePointLocation', 'OneDriveLocation', 'TeamsLocation' |
+        Where-Object { (Test-Location $p $_) -and -not (Test-All $p $_) })
+    if ($limited -contains 'TeamsLocation') { $groups += @(Get-Values $p.TeamsLocation | ForEach-Object { if ($_.Name) { "$($_.Name)" } else { "$_" } }) }
+    $allUsers = ($groups.Count -eq 0) -and ($limited.Count -eq 0)
     $rules = foreach ($r in @(Get-DlpComplianceRule -Policy $p.Name)) {
         $audience = 'any'
         if ($r.AccessScope -eq 'NotInOrganization') { $audience = 'external' }
@@ -89,31 +135,21 @@ $dlp = foreach ($p in @(Get-DlpCompliancePolicy)) {
             name                          = $r.Name
             audience                      = $audience
             action                        = ConvertTo-RuleAction $r
-            notifyUser                    = (@($r.NotifyUser).Count -gt 0)
+            notifyUser                    = (@(Get-Values $r.NotifyUser).Count -gt 0)
             overrideRequiresJustification = ("$($r.NotifyAllowOverride)" -match 'WithJustification')
-            alert                         = (@($r.GenerateAlert).Count -gt 0)
+            alert                         = (@(Get-Values $r.GenerateAlert | Where-Object { "$_" -ne 'False' }).Count -gt 0)
             severity                      = "$($r.ReportSeverityLevel)"
         }
-        $sensitive = @($r.ContentContainsSensitiveInformation)
-        if ($sensitive.Count -eq 0) {
-            Join-Ordered $base ([ordered]@{ label = $null })
-            continue
-        }
-        foreach ($s in $sensitive) {
-            Join-Ordered $base ([ordered]@{
-                sit           = $s.name
-                minCount      = [int]$s.mincount
-                maxCount      = if ($s.maxcount -and [int]$s.maxcount -gt 0) { [int]$s.maxcount } else { $null }
-                minConfidence = [int]$s.minconfidence
-            })
-        }
+        $conditions = @(Get-RuleConditions $r)
+        if (-not $conditions) { $conditions = @([ordered]@{ label = $null }) }
+        foreach ($c in $conditions) { Join-Ordered $base $c }
     }
     $item = [ordered]@{
         name      = $p.Name
         mode      = "$($p.Mode)"
         modeSince = ([datetime]$p.WhenChangedUTC).ToString('yyyy-MM-dd')
         locations = $locations
-        scope     = if ($allUsers) { @{ type = 'All' } } else { @{ type = 'Group'; groups = @($p.ExchangeLocation).Name } }
+        scope     = if ($allUsers) { @{ type = 'All' } } else { @{ type = 'Group'; groups = @($groups | Select-Object -Unique) } }
         rules     = @($rules)
     }
     if ($HelpUrl) { $item.helpUrl = $HelpUrl }
@@ -121,11 +157,25 @@ $dlp = foreach ($p in @(Get-DlpCompliancePolicy)) {
 }
 
 # ---------------------------------------------------------------- retention policies and labels
+function ConvertTo-Days {
+    param($Duration)
+    $days = 0
+    if ([int]::TryParse("$Duration", [ref]$days)) { return $days }
+    if ("$Duration" -eq 'Unlimited') { return 'unlimited' }
+    return 0
+}
+
 $published = @{}
 $retPolicies = foreach ($p in @(Get-RetentionCompliancePolicy)) {
-    $rule = Get-RetentionComplianceRule -Policy $p.Name | Select-Object -First 1
-    foreach ($tag in @($rule.PublishComplianceTag)) { if ($tag) { $published["$tag"] = $true } }
-    if (-not $rule.RetentionDuration) { continue }   # a policy that only publishes labels
+    $rules = @(Get-RetentionComplianceRule -Policy $p.Name)
+    if ($p.Enabled -ne $false) {
+        # One rule for each label, published or applied automatically. The value can be "guid,name".
+        foreach ($tag in @(Get-Values $rules.PublishComplianceTag) + @(Get-Values $rules.ApplyComplianceTag)) {
+            foreach ($part in "$tag" -split ',') { $published[$part.Trim()] = $true }
+        }
+    }
+    $rule = $rules | Where-Object { $_.RetentionDuration } | Select-Object -First 1
+    if (-not $rule) { continue }   # a policy that only publishes labels
     $locations = @()
     if (Test-Location $p 'ExchangeLocation')     { $locations += 'Exchange' }
     if (Test-Location $p 'SharePointLocation')   { $locations += 'SharePoint' }
@@ -135,17 +185,18 @@ $retPolicies = foreach ($p in @(Get-RetentionCompliancePolicy)) {
     [ordered]@{
         name         = $p.Name
         locations    = $locations
-        durationDays = [int]$rule.RetentionDuration
+        durationDays = ConvertTo-Days $rule.RetentionDuration
+        enabled      = ($p.Enabled -ne $false)
         action       = "$($rule.RetentionComplianceAction)"
     }
 }
 $retLabels = foreach ($t in @(Get-ComplianceTag)) {
     [ordered]@{
         name              = $t.Name
-        durationDays      = if ($t.RetentionDuration -is [ValueType]) { [int]$t.RetentionDuration } else { 0 }
+        durationDays      = ConvertTo-Days $t.RetentionDuration
         action            = "$($t.RetentionAction)"
         record            = [bool]$t.IsRecordLabel
-        dispositionReview = (@($t.ReviewerEmail).Count -gt 0)
+        dispositionReview = (@(Get-Values $t.ReviewerEmail).Count -gt 0)
         published         = [bool]$published["$($t.Name)"]
     }
 }
@@ -153,7 +204,9 @@ $retLabels = foreach ($t in @(Get-ComplianceTag)) {
 # ---------------------------------------------------------------- eDiscovery cases and role groups
 $reviews = @{}
 if ($CaseReviewFile) { foreach ($row in Import-Csv $CaseReviewFile) { $reviews[$row.name] = $row.lastReviewed } }
-$cases = foreach ($c in @(Get-ComplianceCase)) {
+$allCases = @(Get-ComplianceCase)   # standard cases only, premium cases need their own call
+try { $allCases += @(Get-ComplianceCase -CaseType AdvancedEdiscovery) } catch { Write-Warning 'Cannot read eDiscovery Premium cases, DSC-01 covers the standard ones only.' }
+$cases = foreach ($c in $allCases) {
     [ordered]@{
         name         = $c.Name
         status       = if ("$($c.Status)" -eq 'Active') { 'Active' } else { "$($c.Status)" }

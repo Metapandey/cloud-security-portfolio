@@ -2,10 +2,11 @@
 
 Find supporting sentences in text PDFs and cite page numbers. Use a trusted PDF or the supplied extracted page fixture. No document upload or hosted inference is involved.
 
-```mermaid
-flowchart LR
-    A["PDF text layer"] --> B["Local retrieval"] --> C["Page citations"]
-```
+[![Text pages and Local question feed Rank passages. Output and review paths show Page citations and No supporting text.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 59` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Use trusted small text PDFs only. Scanned images require a separate OCR process.
 
 ## Run locally
 

@@ -2,10 +2,11 @@
 
 Reconcile exported disk and public IP inventories with protection flags. Produce an owner-level opportunity ledger for idle resources.
 
-```mermaid
-flowchart LR
-    A["Resource export"] --> B["Retention screen"] --> C["Monthly opportunity"]
-```
+[![Resource inventory and Retention rules feed Exclude protected items. Output and review paths show Owner cost estimate and Cleanup candidate.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 56` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Confirm dependencies and backup ownership before deleting any asset.
 
 ## Run locally
 

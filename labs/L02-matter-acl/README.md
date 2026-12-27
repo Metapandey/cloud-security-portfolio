@@ -2,10 +2,11 @@
 
 Reconcile actual document readers against matter membership. Generate a removal-only correction plan without granting access to anyone.
 
-```mermaid
-flowchart LR
-    A["Matter membership"] --> B["Label policy"] --> C["SharePoint access"]
-```
+[![Matter members and Document access feed Compare recipients. Output and review paths show Action summary and Excess access.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py L02` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Confirm ethical walls and inherited access with the matter owner.
 
 ## Run locally
 

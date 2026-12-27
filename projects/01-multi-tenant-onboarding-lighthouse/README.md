@@ -51,6 +51,15 @@ Not in this folder: the GDAP consent automation, the daily reporting and the lan
 
 ## Architecture
 
+[![Customer register and Azure account export feed Match subscriptions. Output and review paths show Delegation record and Missing or unlisted.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 01` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Verify the provider tenant before treating a subscription as managed.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     subgraph Provider[Provider tenant]

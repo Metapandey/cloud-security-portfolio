@@ -44,7 +44,7 @@ Not in this folder: the session host image and its build pipeline, the session h
 
 - A host pool, desktop application group, workspace and role assignments in Bicep
 - A scaling plan with weekday ramp-up, peak, ramp-down and off-peak, with start VM on connect
-- A premium Azure Files share for FSLogix profiles, with Entra Kerberos authentication, share soft delete and an optional private endpoint that switches off public access
+- A premium Azure Files share for FSLogix profiles, with Entra Kerberos authentication, share soft delete and a private endpoint for host access
 - Diagnostics to Log Analytics for the pool and the workspace
 - A sizing script for session hosts and the profile share
 - An FSLogix configuration script and a folder redirections file
@@ -53,6 +53,15 @@ Not in this folder: the session host image and its build pipeline, the session h
 - Runbooks for go-live validation, operations and DR, and a validation record template
 
 ## Architecture
+
+[![User concurrency and Host capacity feed Calculate peak load. Output and review paths show Host and IOPS budget and Logon surge.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 09` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Validate sizing with representative application and profile load.
+
+### Reference design
+
 
 ```mermaid
 flowchart LR
@@ -106,7 +115,7 @@ az deployment group create -g rg-avd -f bicep/main.bicep \
      privateEndpointSubnetId=<spoke-pe-subnet-id> filePrivateDnsZoneId=<privatelink-file-zone-id>
 ```
 
-Replace the placeholder object IDs and workspace ID first. With a subnet passed, the storage account turns off public access and session hosts reach the share through the private endpoint. Without one (a quick lab), the share keeps its public endpoint and relies on Kerberos authentication only, which is not a production setting. Then:
+Replace the placeholder object IDs and workspace ID first. The share disables public and shared-key access. Provide a private endpoint subnet and configure private DNS before hosts connect. Without a private path the share stays unreachable. Then:
 
 1. Build the session host image and add hosts to the pool with a registration token from your own process.
 2. Prepare the profile share. The template gives the user group the Storage File Data SMB Share Contributor role. Three steps are left to an administrator: grant admin consent to the storage account's app registration in Entra ID, exclude that app from Conditional Access policies that require MFA, and set the folder permissions (NTFS) on the share so each user can open only their own profile folder. Until these are done, users cannot sign in, because the FSLogix settings refuse a temporary profile.

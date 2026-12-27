@@ -2,10 +2,11 @@
 
 Score labelled response fixtures for required terms, forbidden disclosures and unsupported citations. Compare results against a release threshold.
 
-```mermaid
-flowchart LR
-    A["Labelled cases"] --> B["Output checks"] --> C["Release decision"]
-```
+[![Labeled cases and Quality floor feed Score responses. Output and review paths show Release score and Failed expectation.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 48` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · The small fixture is a regression check. Add held-out cases for quality claims.
 
 ## Run locally
 

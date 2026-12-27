@@ -2,10 +2,11 @@
 
 Process an event stream through a stateless batch handler. Deduplicate retries, reconcile order totals and route suspicious checkout bursts to review.
 
-```mermaid
-flowchart LR
-    A["Checkout events"] --> B["Rolling account windows"] --> C["Review queue"]
-```
+[![Order journal and Velocity window feed Suppress retries. Output and review paths show Settled totals and Threshold exceeded.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 55` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · A flagged payment requires human review. No payment processor is connected.
 
 ## Run locally
 

@@ -1,5 +1,7 @@
 # Terraform workflow
 
+Public portfolio CI validates examples without a cloud login. Cloud jobs can run only from the main branch of a private repository with the variable `ENABLE_CLOUD_JOBS` set to `true`. Do not enable them for a sample run. Terraform state and plans can contain sensitive values even when outputs omit them. Protect both separately.
+
 Every project that deploys infrastructure has a Terraform root module, and one set of GitHub Actions workflows covers all of them. Projects that also have Bicep keep it, so you can use whichever tool your team runs.
 
 ## The stacks
@@ -33,7 +35,7 @@ The list lives in `.github/terraform-stacks.json`. The repo checks fail if a fol
 flowchart LR
     subgraph CI[terraform-ci: every push and pull request]
       D[Pick changed stacks] --> F[fmt] --> I[init, no backend] --> V[validate]
-      V --> L[TFLint and Checkov<br/>reported]
+      V --> L[TFLint and Trivy<br/>reported]
       R[Repo checks: registry, JSON, YAML,<br/>Python, shell, policy samples, writing rules]
     end
     subgraph DEP[terraform-deploy: run by hand]
@@ -56,7 +58,7 @@ flowchart LR
 | `terraform-deploy` | Run by hand: pick a stack, plan or apply, optional destroy | Plan errors, policy findings, missing approval | Yes |
 | `terraform-drift` | Mondays, or by hand | Nothing. It reports. | Yes |
 
-TFLint and Checkov run on every stack but do not block yet. Their findings are in the job summary and in a SARIF artifact. Once the findings for a stack are fixed or accepted, remove `continue-on-error` from those steps to make them blocking.
+Each selected stack gets a TFLint report and a Trivy configuration report. Trivy runs with a read-only source mount, built-in checks and no network. Tool failures block the job. Policy findings are advisory and appear in the job summary and SARIF artifact. TFLint is advisory.
 
 ## One-time set up for deployments
 
@@ -68,6 +70,16 @@ You only need this for `terraform-deploy` and `terraform-drift`. The CI workflow
 4. **Repository variables:** `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `TFSTATE_RESOURCE_GROUP`, `TFSTATE_STORAGE_ACCOUNT`, and when used `AWS_ROLE_ARN`, `AWS_REGION`, `GCP_WIF_PROVIDER`, `GCP_SERVICE_ACCOUNT`.
 5. **Secrets per stack:** `TFVARS_<STACK_ID>`, for example `TFVARS_P09_AVD`, holding the real `terraform.tfvars` content. Real IDs never go in the repository. Secret inputs such as the paging webhook for P12 go in as `TF_VAR_` style lines in the same secret. P01 and P10 are deployed once per customer, so they need one secret for each: `TFVARS_P01_LIGHTHOUSE_CONTOSO`.
 6. **Environments:** `plan` with no reviewers, and `production` with required reviewers who are not the people running the plan.
+
+## Checks for the rest of the code
+
+The `code-checks` workflow runs on every pull request and on `main`. It needs no cloud credentials and deploys nothing:
+
+- **Bicep:** compiles every file. An error fails the check, a linter warning is listed.
+- **PowerShell:** parses every script and runs PSScriptAnalyzer. Errors fail the check, warnings are listed.
+- **Samples:** runs the sample checks of every project that has them, and fails on a crash or a failed self-check.
+
+The scripts are in `.github/scripts`. They show that the code is well formed, not that it works in a tenant.
 
 ## Running a deployment
 

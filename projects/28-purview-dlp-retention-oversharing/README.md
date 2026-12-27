@@ -72,6 +72,15 @@ Not in this folder: any customer policy, rule, sensitive information type, reten
 
 ## Architecture
 
+[![DLP export and Protection standard feed Review policy scope. Output and review paths show Protection score and Unverified setting.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 28` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Test label conditions and reporting in simulation mode before enforcement.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     STD[dlp-standard.json: types, policies, retention, oversharing model, controls] --> PUB[publish-dlp.ps1: preview, then -Apply]
@@ -211,7 +220,7 @@ python3 scripts/dlp_tests.py config/dlp-standard.json data/dlp-test-cases.sample
 
 #### Step 3. Enforce ring by ring
 
-Send the user notice, switch one policy to enforce for the pilot group, watch for a week, then widen. Patient data and top labels go first. Follow `runbooks/03-enforce-by-ring.md`.
+Send the user notice, enforce a separate pilot policy for the pilot group, watch for a week, then enforce the full policy and remove the pilot one. Patient data and top labels go first. Follow `runbooks/03-enforce-by-ring.md`.
 
 ```powershell
 ./scripts/publish-dlp.ps1 -Policies DLP-P3 -PilotGroup dlp-lab@contoso-lab.example -AlertAddress soc@contoso-lab.example -Enforce -Apply

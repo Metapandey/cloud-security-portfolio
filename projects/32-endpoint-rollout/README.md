@@ -2,10 +2,11 @@
 
 Reconcile an endpoint inventory with a version floor and required safeguards. Create a staged update schedule that keeps noncompliant devices out of the release.
 
-```mermaid
-flowchart LR
-    A["Device export"] --> B["Compliance review"] --> C["Deployment rings"]
-```
+[![Device inventory and Version floor feed Select update ring. Output and review paths show Deployment batches and Remediation queue.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 32` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Use a separate pilot and rollback test before deploying a real update.
 
 ## Run locally
 

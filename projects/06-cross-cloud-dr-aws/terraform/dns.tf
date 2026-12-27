@@ -1,3 +1,16 @@
+# Never publish the internal recovery endpoint in a public hosted zone.
+data "aws_route53_zone" "clients" {
+  name         = var.private_zone_name
+  private_zone = true
+
+  lifecycle {
+    postcondition {
+      condition     = self.zone_id == var.route53_zone_id
+      error_message = "The private zone does not match the approved hosted zone ID."
+    }
+  }
+}
+
 # DNS failover. Users always connect to record_name. While the primary passes its health
 # check, the name points at the primary. When the check fails, Route 53 answers with the
 # load balancer in AWS instead.
@@ -15,7 +28,7 @@ resource "aws_route53_health_check" "primary" {
 }
 
 resource "aws_route53_record" "primary" {
-  zone_id         = var.route53_zone_id
+  zone_id         = data.aws_route53_zone.clients.zone_id
   name            = var.record_name
   type            = "A"
   ttl             = 60
@@ -29,7 +42,7 @@ resource "aws_route53_record" "primary" {
 }
 
 resource "aws_route53_record" "secondary" {
-  zone_id        = var.route53_zone_id
+  zone_id        = data.aws_route53_zone.clients.zone_id
   name           = var.record_name
   type           = "A"
   set_identifier = "secondary"

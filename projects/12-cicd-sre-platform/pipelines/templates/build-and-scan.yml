@@ -17,13 +17,13 @@ jobs:
     pool:
       vmImage: ubuntu-latest
     variables:
-      trivyVersion: 0.56.2
+      trivyVersion: 0.77.0
     steps:
       - checkout: self
 
       - bash: |
           set -euo pipefail
-          python3 -m pip install -q -r requirements.txt pytest
+          python3 -m pip install -q -r requirements.txt pytest==9.2.0
           python3 -m pytest -q --junitxml=test-results.xml
         displayName: Unit tests
 
@@ -34,13 +34,15 @@ jobs:
 
       - bash: |
           set -euo pipefail
-          python3 -m pip install -q semgrep
+          python3 -m pip install -q semgrep==1.190.0
           semgrep scan --config p/default --sarif --output sast.sarif --error --severity ERROR
         displayName: SAST (Semgrep)
 
       - bash: |
           set -euo pipefail
-          curl -sSL "https://github.com/aquasecurity/trivy/releases/download/v$(trivyVersion)/trivy_$(trivyVersion)_Linux-64bit.tar.gz" | tar xz trivy
+          curl -fsSL "https://github.com/aquasecurity/trivy/releases/download/v$(trivyVersion)/trivy_$(trivyVersion)_Linux-64bit.tar.gz" -o trivy.tar.gz
+          echo "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6  trivy.tar.gz" | sha256sum -c -
+          tar xzf trivy.tar.gz trivy
           sev="${{ parameters.failOnSeverity }}"
           [ "$sev" = "MEDIUM" ] && sev="MEDIUM,HIGH,CRITICAL"
           [ "$sev" = "HIGH" ] && sev="HIGH,CRITICAL"

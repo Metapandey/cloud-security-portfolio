@@ -2,7 +2,7 @@
 
 ## Start with a local run
 
-Use Python 3.11 or newer from the repository root. On Windows use `py -3` instead of `python` if needed. The sample runs use only the standard library. Each project has its own implementation and fixtures. [Browse the directory](local-projects.md).
+Use Python 3.11 or newer from the repository root. On Windows use `py -3` instead of `python` if needed. The 52 paired examples use only the standard library. For the full atlas, first install PyYAML with `python -m pip install --require-hashes --only-binary=:all: -r requirements.txt`. The optional PDF file reader has its own pinned requirements. Project 59 uses synthetic text pages by default. Each project has its own implementation and fixtures. [Browse the directory](local-projects.md).
 
 ```sh
 python portfolio.py --list

@@ -1,0 +1,19 @@
+title = "Portfolio credential hygiene"
+
+[extend]
+useDefault = true
+
+# Microsoft published identifiers. Match both the file and the exact public ID.
+# https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference
+[[allowlists]]
+description = "Conditional Access Administrator built-in role"
+condition = "AND"
+paths = ['''^projects/18-conditional-access-privileged-access/config/baseline\.json$''']
+regexes = ['''^b1be1c3e-b65d-4f19-8427-f6fa0d97feb9$''']
+
+# https://learn.microsoft.com/en-us/entra/id-governance/lifecycle-workflow-tasks
+[[allowlists]]
+description = "Remove all access package assignments lifecycle task definition"
+condition = "AND"
+paths = ['''^projects/20-identity-lifecycle-governance/scripts/render_lifecycle\.py$''']
+regexes = ['''^42ae2956-193d-4f39-be06-691b8ac4fa1d$''']

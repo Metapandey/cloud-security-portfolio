@@ -15,19 +15,15 @@ resource "aws_vpc" "dr" {
   tags = { Name = "vpc-${local.name}" }
 }
 
-resource "aws_internet_gateway" "dr" {
-  vpc_id = aws_vpc.dr.id
-  tags   = { Name = "igw-${local.name}" }
-}
-
-resource "aws_subnet" "public" {
+# Both tiers use the VPN-propagated private route table. No Internet gateway.
+resource "aws_subnet" "ingress" {
   count                   = 2
   vpc_id                  = aws_vpc.dr.id
-  cidr_block              = var.public_subnet_cidrs[count.index]
+  cidr_block              = var.ingress_subnet_cidrs[count.index]
   availability_zone       = local.azs[count.index]
   map_public_ip_on_launch = false
 
-  tags = { Name = "snet-${local.name}-public-${count.index + 1}" }
+  tags = { Name = "snet-${local.name}-ingress-${count.index + 1}" }
 }
 
 resource "aws_subnet" "private" {
@@ -39,21 +35,10 @@ resource "aws_subnet" "private" {
   tags = { Name = "snet-${local.name}-private-${count.index + 1}" }
 }
 
-resource "aws_route_table" "public" {
-  vpc_id = aws_vpc.dr.id
-
-  route {
-    cidr_block = "0.0.0.0/0"
-    gateway_id = aws_internet_gateway.dr.id
-  }
-
-  tags = { Name = "rt-${local.name}-public" }
-}
-
-resource "aws_route_table_association" "public" {
+resource "aws_route_table_association" "ingress" {
   count          = 2
-  subnet_id      = aws_subnet.public[count.index].id
-  route_table_id = aws_route_table.public.id
+  subnet_id      = aws_subnet.ingress[count.index].id
+  route_table_id = aws_route_table.private.id
 }
 
 # Private subnets have no internet route. They reach the primary site over the VPN.
@@ -73,46 +58,38 @@ resource "aws_route_table_association" "private" {
 # Terraform overwrite rules on every apply.
 
 resource "aws_security_group" "alb" {
-  name        = "sg-${local.name}-alb"
+  name        = "recovery-${local.name}-alb"
   description = "Load balancer"
   vpc_id      = aws_vpc.dr.id
 }
 
 resource "aws_security_group" "app" {
-  name        = "sg-${local.name}-app"
+  name        = "recovery-${local.name}-app"
   description = "Application tier"
   vpc_id      = aws_vpc.dr.id
 }
 
 resource "aws_security_group" "db" {
-  name        = "sg-${local.name}-db"
+  name        = "recovery-${local.name}-db"
   description = "PostgreSQL database"
   vpc_id      = aws_vpc.dr.id
 }
 
 resource "aws_security_group" "endpoints" {
-  name        = "sg-${local.name}-endpoints"
+  name        = "recovery-${local.name}-endpoints"
   description = "VPC interface endpoints"
   vpc_id      = aws_vpc.dr.id
 }
 
 # Load balancer
 resource "aws_vpc_security_group_ingress_rule" "alb_https" {
+  for_each          = var.approved_https_sources
   security_group_id = aws_security_group.alb.id
-  description       = "HTTPS from the internet"
+  description       = "HTTPS from an approved source"
   from_port         = 443
   to_port           = 443
   ip_protocol       = "tcp"
-  cidr_ipv4         = "0.0.0.0/0"
-}
-
-resource "aws_vpc_security_group_ingress_rule" "alb_http" {
-  security_group_id = aws_security_group.alb.id
-  description       = "HTTP, redirected to HTTPS"
-  from_port         = 80
-  to_port           = 80
-  ip_protocol       = "tcp"
-  cidr_ipv4         = "0.0.0.0/0"
+  cidr_ipv4         = each.value
 }
 
 resource "aws_vpc_security_group_egress_rule" "alb_to_app" {
@@ -185,4 +162,10 @@ resource "aws_vpc_security_group_ingress_rule" "endpoints_https" {
   to_port           = 443
   ip_protocol       = "tcp"
   cidr_ipv4         = var.vpc_cidr
+}
+
+# New VPC only. Workloads use explicitly scoped groups.
+resource "aws_default_security_group" "closed" {
+  vpc_id = aws_vpc.dr.id
+  tags   = { Name = "default-deny" }
 }

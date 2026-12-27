@@ -2,10 +2,11 @@
 
 Authorize AI requests against caller entitlements and a cumulative token quota. Produce a routing manifest only for accepted requests, without accepting prompt bodies.
 
-```mermaid
-flowchart LR
-    A["Managed identity"] --> B["APIM gateway"] --> C["Private model"]
-```
+[![Client allowlist and Model requests feed Apply quota rules. Output and review paths show Approved routes and Denied request.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py A01` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · No real identity token or model endpoint is used by the fixture.
 
 ## Run locally
 

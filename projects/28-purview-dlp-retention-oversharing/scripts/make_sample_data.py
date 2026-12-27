@@ -45,7 +45,7 @@ def ideal_export(std):
             "sharingDomainRestrictionMode": "AllowList"},
         "dlpPolicies": policies,
         "retentionPolicies": [{"name": p["name"], "locations": list(p["locations"]), "durationDays": p["durationDays"],
-                               "action": p["action"]} for p in ret["policies"]],
+                               "enabled": True, "action": p["action"]} for p in ret["policies"]],
         "retentionLabels": [{"name": l["name"], "durationDays": l["durationDays"], "action": l["action"],
                              "record": l["record"], "dispositionReview": l["dispositionReview"],
                              "published": l["published"]} for l in ret["labels"]],

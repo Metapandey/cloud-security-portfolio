@@ -2,10 +2,11 @@
 
 Price usage per team and model using separate input and output rates. Include failed tasks in spend, forecast the full period and calculate cost per successful task.
 
-```mermaid
-flowchart LR
-    A["APIM token totals"] --> B["Model rate card"] --> C["Budget decision"]
-```
+[![Token counters and Model price sheet feed Forecast by team. Output and review paths show Period forecast and Budget exceeded.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py F02` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · A linear forecast assumes comparable usage for the rest of the period.
 
 ## Run locally
 

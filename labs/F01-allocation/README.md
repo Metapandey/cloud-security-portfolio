@@ -2,10 +2,11 @@
 
 Reconcile effective charges against an invoice and distribute shared costs to teams without losing fractional cents.
 
-```mermaid
-flowchart LR
-    A["Cost export"] --> B["Team ledger"] --> C["Budget review"]
-```
+[![Cost export and Allocation weights feed Reconcile charges. Output and review paths show Team ledger and Invoice mismatch.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py F01` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Reconcile currency, credits and tax adjustments before posting costs.
 
 ## Run locally
 

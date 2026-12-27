@@ -57,6 +57,15 @@ Not in this folder: the real forests, server names, addresses and sites, the app
 
 ## Architecture
 
+[![Controller inventory and Target requirements feed Assess readiness. Output and review paths show Role transfer plan and Blocking dependency.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 14` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Capture a current replication check before moving operations roles.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     subgraph Before[Before]

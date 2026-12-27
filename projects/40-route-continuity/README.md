@@ -2,10 +2,11 @@
 
 Calculate primary and alternate egress choices from an authored route table. Require a second healthy firewall vendor for each destination.
 
-```mermaid
-flowchart LR
-    A["Route table"] --> B["Failover calculation"] --> C["Continuity matrix"]
-```
+[![Approved paths and Destinations feed Choose alternate. Output and review paths show Continuity matrix and No independent path.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 40` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Vendor diversity alone cannot prove physical circuit diversity.
 
 ## Run locally
 

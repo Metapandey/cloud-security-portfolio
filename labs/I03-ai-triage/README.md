@@ -2,10 +2,11 @@
 
 Calculate release-specific policy regressions against baseline traffic. Generate incident records and distinguish low sample sizes from confirmed quality regressions.
 
-```mermaid
-flowchart LR
-    A["Gateway counters"] --> B["Rate monitor"] --> C["Incident review"]
-```
+[![Model baseline and Release counters feed Compare versions. Output and review paths show Error trend and Rate regression.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py I03` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Use comparable traffic groups before attributing a regression to a release.
 
 ## Run locally
 

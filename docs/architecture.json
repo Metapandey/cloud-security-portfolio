@@ -1,0 +1,749 @@
+{
+  "01": {
+    "context": "Azure account export",
+    "decision": "Match subscriptions",
+    "evidence": "Delegation record",
+    "input": "Customer register",
+    "limit": "Verify the provider tenant before treating a subscription as managed.",
+    "review": "Missing or unlisted",
+    "title": "Lighthouse delegation"
+  },
+  "02": {
+    "context": "HPA and disruption budget",
+    "decision": "Calculate headroom",
+    "evidence": "Peak CPU demand",
+    "input": "Deployment",
+    "limit": "Check node capacity and availability zones separately before a drain.",
+    "review": "Disruption floor",
+    "title": "AKS rollout capacity"
+  },
+  "03": {
+    "context": "Silver quality rules",
+    "decision": "Clean and deduplicate",
+    "evidence": "Gold regional totals",
+    "input": "Bronze sales rows",
+    "limit": "The local SQL calculation omits Delta transaction and Spark partition behavior.",
+    "review": "Quarantine bad rows",
+    "title": "Lakehouse quality"
+  },
+  "04": {
+    "context": "Tag and retention rules",
+    "decision": "Check baseline",
+    "evidence": "Plan count",
+    "input": "Bicep parameters",
+    "limit": "Confirm inherited policies and firewall routing in the target subscription.",
+    "review": "Coverage gaps",
+    "title": "Landing zone readiness"
+  },
+  "05": {
+    "context": "App dependencies",
+    "decision": "Group by dependency",
+    "evidence": "Ordered waves",
+    "input": "Server inventory",
+    "limit": "Rehearse cutover times and rollback for each dependency group.",
+    "review": "Capacity constraint",
+    "title": "Migration waves"
+  },
+  "06": {
+    "context": "Recovery VPC defaults",
+    "decision": "Compare address space",
+    "evidence": "Four recovery subnets",
+    "input": "Primary site CIDR",
+    "limit": "Network arithmetic cannot confirm VPN readiness or recovery time.",
+    "review": "Overlapping ranges",
+    "title": "Cross-cloud recovery"
+  },
+  "07": {
+    "context": "CIDR boundaries",
+    "decision": "Check range overlap",
+    "evidence": "Validated routes",
+    "input": "Network plan",
+    "limit": "Validate actual route propagation and asymmetric return paths separately.",
+    "review": "Address collision",
+    "title": "Hybrid addressing"
+  },
+  "08": {
+    "context": "Protection records",
+    "decision": "Compare service tiers",
+    "evidence": "Coverage summary",
+    "input": "Asset inventory",
+    "limit": "Use a timed isolated restore to establish recoverability.",
+    "review": "Overdue restore test",
+    "title": "Backup coverage"
+  },
+  "09": {
+    "context": "Host capacity",
+    "decision": "Calculate peak load",
+    "evidence": "Host and IOPS budget",
+    "input": "User concurrency",
+    "limit": "Validate sizing with representative application and profile load.",
+    "review": "Logon surge",
+    "title": "Virtual desktop sizing"
+  },
+  "10": {
+    "context": "Subnet rules",
+    "decision": "Validate allocation",
+    "evidence": "Customer matrix plan",
+    "input": "Customer CSV",
+    "limit": "Check mode writes no configuration and makes no cloud changes.",
+    "review": "Duplicate allocation",
+    "title": "Tenant provisioning"
+  },
+  "11": {
+    "context": "Dated exceptions",
+    "decision": "Apply change rules",
+    "evidence": "Policy decision",
+    "input": "Terraform plan",
+    "limit": "Review the full plan before approval. Checks cover the named rules only.",
+    "review": "Expired exception",
+    "title": "Infrastructure policy"
+  },
+  "12": {
+    "context": "Service objectives",
+    "decision": "Compute burn rates",
+    "evidence": "Budget remaining",
+    "input": "Hourly request counts",
+    "limit": "Hourly samples can hide short spikes. Preserve finer latency measurements.",
+    "review": "Page threshold",
+    "title": "Service reliability"
+  },
+  "13": {
+    "context": "Required tags",
+    "decision": "Attribute spend",
+    "evidence": "Coverage ratio",
+    "input": "Resource inventory",
+    "limit": "Reconcile the export with billing totals before allocating actual spend.",
+    "review": "Missing owner",
+    "title": "FinOps ownership"
+  },
+  "14": {
+    "context": "Target requirements",
+    "decision": "Assess readiness",
+    "evidence": "Role transfer plan",
+    "input": "Controller inventory",
+    "limit": "Capture a current replication check before moving operations roles.",
+    "review": "Blocking dependency",
+    "title": "Directory migration"
+  },
+  "15": {
+    "context": "SQL target baseline",
+    "decision": "Assess compatibility",
+    "evidence": "Migration notes",
+    "input": "Database export",
+    "limit": "Validate application behavior and restore duration with a rehearsal.",
+    "review": "Blocking feature",
+    "title": "SQL modernization"
+  },
+  "16": {
+    "context": "Service accounts",
+    "decision": "Compare baseline",
+    "evidence": "Severity report",
+    "input": "IAM policy export",
+    "limit": "Include inherited organization roles in a deployment review.",
+    "review": "Excess privilege",
+    "title": "Google Cloud access"
+  },
+  "17": {
+    "context": "Control baseline",
+    "decision": "Measure coverage",
+    "evidence": "Evidence summary",
+    "input": "Access policies",
+    "limit": "Confirm policy interactions with report-only sign-in results.",
+    "review": "Uncovered condition",
+    "title": "Zero Trust coverage"
+  },
+  "18": {
+    "context": "Rollout baseline",
+    "decision": "Lint decisions",
+    "evidence": "Policy checks",
+    "input": "Policy snapshot",
+    "limit": "Test emergency access exclusions with the identity team.",
+    "review": "Scope exception",
+    "title": "Conditional access"
+  },
+  "19": {
+    "context": "Review catalog",
+    "decision": "Check eligibility",
+    "evidence": "Privilege register",
+    "input": "Role assignments",
+    "limit": "Confirm reviewer independence and collect approval history.",
+    "review": "Stale review",
+    "title": "Privileged access"
+  },
+  "20": {
+    "context": "Access reviews",
+    "decision": "Compare lifecycle",
+    "evidence": "Entitlement inventory",
+    "input": "Users and assignments",
+    "limit": "Reconcile against authoritative HR changes before removal.",
+    "review": "Orphaned access",
+    "title": "Identity lifecycle"
+  },
+  "21": {
+    "context": "SSO standard",
+    "decision": "Check registrations",
+    "evidence": "Integration review",
+    "input": "Application inventory",
+    "limit": "Validate the actual sign-in and provisioning lifecycle in an isolated tenant.",
+    "review": "Invalid configuration",
+    "title": "Application SSO"
+  },
+  "22": {
+    "context": "Risk standard",
+    "decision": "Evaluate policy",
+    "evidence": "Readiness evidence",
+    "input": "Risk policies",
+    "limit": "Measure false positives with a representative reporting period.",
+    "review": "Missing safeguard",
+    "title": "Risk-based sign-in"
+  },
+  "23": {
+    "context": "Managed identities",
+    "decision": "Check ownership",
+    "evidence": "Migration priorities",
+    "input": "App registrations",
+    "limit": "Verify workload cutover before retiring the old identity.",
+    "review": "Expiring credential",
+    "title": "Workload identity"
+  },
+  "24": {
+    "context": "Directory events",
+    "decision": "Correlate timelines",
+    "evidence": "Alert summaries",
+    "input": "Sign-in samples",
+    "limit": "The replay uses a fixed clock and cannot measure live ingestion delays.",
+    "review": "Analyst escalation",
+    "title": "Identity detection"
+  },
+  "25": {
+    "context": "Expected findings",
+    "decision": "Verify assessment",
+    "evidence": "Regression results",
+    "input": "Tenant snapshot",
+    "limit": "Revisit weights when tenant scope or control requirements change.",
+    "review": "Control mismatch",
+    "title": "Identity posture"
+  },
+  "26": {
+    "context": "Exception register",
+    "decision": "Compare controls",
+    "evidence": "Baseline score",
+    "input": "Settings snapshot",
+    "limit": "Confirm collection completeness before interpreting the score.",
+    "review": "Failed setting",
+    "title": "Microsoft 365 baseline"
+  },
+  "27": {
+    "context": "Publication standard",
+    "decision": "Check label policy",
+    "evidence": "Coverage score",
+    "input": "Label export",
+    "limit": "Confirm behavior in the relevant Office clients before enforcement.",
+    "review": "Publication gap",
+    "title": "Sensitivity labels"
+  },
+  "28": {
+    "context": "Protection standard",
+    "decision": "Review policy scope",
+    "evidence": "Protection score",
+    "input": "DLP export",
+    "limit": "Test label conditions and reporting in simulation mode before enforcement.",
+    "review": "Unverified setting",
+    "title": "Data loss prevention"
+  },
+  "29": {
+    "context": "Synthetic probes",
+    "decision": "Rank exposure",
+    "evidence": "Site priority list",
+    "input": "Site inventory",
+    "limit": "Verify access changes with site owners before changing sharing.",
+    "review": "Shared sensitive data",
+    "title": "Copilot exposure"
+  },
+  "30": {
+    "context": "Rollout standard",
+    "decision": "Evaluate evidence",
+    "evidence": "Readiness score",
+    "input": "Pilot snapshot",
+    "limit": "A synthetic score cannot establish HIPAA compliance.",
+    "review": "Unmet safeguard",
+    "title": "Health data rollout"
+  },
+  "31": {
+    "context": "Account mapping",
+    "decision": "Map and deduplicate",
+    "evidence": "Text mail archive",
+    "input": "Message export",
+    "limit": "Verify message counts and archive integrity. Attachments and calendars are out of scope.",
+    "review": "Unmapped address",
+    "title": "Mailbox migration"
+  },
+  "32": {
+    "context": "Version floor",
+    "decision": "Select update ring",
+    "evidence": "Deployment batches",
+    "input": "Device inventory",
+    "limit": "Use a separate pilot and rollback test before deploying a real update.",
+    "review": "Remediation queue",
+    "title": "Endpoint deployment"
+  },
+  "33": {
+    "context": "Required controls",
+    "decision": "Trace protected paths",
+    "evidence": "Reachability result",
+    "input": "Design edges",
+    "limit": "The authored graph cannot establish the state of a live network.",
+    "review": "Missing inspection",
+    "title": "Trust boundaries"
+  },
+  "34": {
+    "context": "Correlation window",
+    "decision": "Join events",
+    "evidence": "Precision and recall",
+    "input": "Labeled observations",
+    "limit": "Recheck results against an independent labeled sample to avoid overfitting.",
+    "review": "Missed observation",
+    "title": "Detection quality"
+  },
+  "35": {
+    "context": "Owner capacity",
+    "decision": "Schedule work",
+    "evidence": "Assigned slots",
+    "input": "Ticket register",
+    "limit": "Reprioritize using asset criticality when the queue exceeds available slots.",
+    "review": "Overflow backlog",
+    "title": "Remediation planning"
+  },
+  "36": {
+    "context": "Pod baseline",
+    "decision": "Compare settings",
+    "evidence": "Patch proposals",
+    "input": "Workload manifests",
+    "limit": "Check application compatibility and admission policies before applying a patch.",
+    "review": "Workload review",
+    "title": "Container posture"
+  },
+  "37": {
+    "context": "Dated evidence",
+    "decision": "Match evidence",
+    "evidence": "Coverage summary",
+    "input": "Required controls",
+    "limit": "Verify artifact origin and reviewer independence separately.",
+    "review": "Rejected evidence",
+    "title": "Audit evidence"
+  },
+  "38": {
+    "context": "Approval rules",
+    "decision": "Replay transitions",
+    "evidence": "Accepted timeline",
+    "input": "Case journal",
+    "limit": "The journal records decisions but does not execute containment actions.",
+    "review": "Invalid transition",
+    "title": "Incident timeline"
+  },
+  "39": {
+    "context": "Trust dependencies",
+    "decision": "Order release waves",
+    "evidence": "Ready tasks",
+    "input": "Recovery tasks",
+    "limit": "Validate signed approvals and clean recovery media separately.",
+    "review": "Blocked dependencies",
+    "title": "Recovery sequencing"
+  },
+  "40": {
+    "context": "Destinations",
+    "decision": "Choose alternate",
+    "evidence": "Continuity matrix",
+    "input": "Approved paths",
+    "limit": "Vendor diversity alone cannot prove physical circuit diversity.",
+    "review": "No independent path",
+    "title": "Route continuity"
+  },
+  "41": {
+    "context": "Response target",
+    "decision": "Group by rule",
+    "evidence": "On-call queue",
+    "input": "Sensor events",
+    "limit": "Validate sensor clocks and alert ownership before using the SLA results.",
+    "review": "Overdue response",
+    "title": "Firewall operations"
+  },
+  "42": {
+    "context": "Session claims",
+    "decision": "Check device scope",
+    "evidence": "Session decisions",
+    "input": "Application catalog",
+    "limit": "The sample consumes supplied claims and does not authenticate a user.",
+    "review": "Denied session",
+    "title": "Zero Trust sessions"
+  },
+  "43": {
+    "context": "Session demand",
+    "decision": "Model a zone loss",
+    "evidence": "Usable capacity",
+    "input": "Host pools",
+    "limit": "Check actual host start times and profile storage failover.",
+    "review": "Session shortfall",
+    "title": "Desktop resilience"
+  },
+  "44": {
+    "context": "Workload requests",
+    "decision": "Compare approvals",
+    "evidence": "Approved workloads",
+    "input": "Model catalog",
+    "limit": "Model approval still needs an owner and periodic re-evaluation.",
+    "review": "Policy exception",
+    "title": "AI workload policy"
+  },
+  "45": {
+    "context": "Training roster",
+    "decision": "Allocate capacity",
+    "evidence": "Seat assignments",
+    "input": "Seat inventory",
+    "limit": "Confirm consent records and current licensing before making assignments.",
+    "review": "Consent or training",
+    "title": "AI adoption"
+  },
+  "46": {
+    "context": "Agent control catalog",
+    "decision": "Score data paths",
+    "evidence": "Risk register",
+    "input": "Agent inventory",
+    "limit": "Use independent review for tool permissions and data handling.",
+    "review": "Release hold",
+    "title": "AI threat modeling"
+  },
+  "47": {
+    "context": "Rate threshold",
+    "decision": "Aggregate windows",
+    "evidence": "Model error rate",
+    "input": "Gateway counters",
+    "limit": "Batch counters cannot explain the content or cause of individual errors.",
+    "review": "Incident ticket",
+    "title": "AI incident monitor"
+  },
+  "48": {
+    "context": "Quality floor",
+    "decision": "Score responses",
+    "evidence": "Release score",
+    "input": "Labeled cases",
+    "limit": "The small fixture is a regression check. Add held-out cases for quality claims.",
+    "review": "Failed expectation",
+    "title": "Model evaluation"
+  },
+  "49": {
+    "context": "Approved namespace",
+    "decision": "Check private routes",
+    "evidence": "Proposed policy",
+    "input": "Endpoint list",
+    "limit": "Verify actual DNS resolution and egress enforcement separately.",
+    "review": "Unknown endpoint",
+    "title": "AI network policy"
+  },
+  "50": {
+    "context": "Recorded completion",
+    "decision": "Check grounding",
+    "evidence": "Cited answer",
+    "input": "Source document",
+    "limit": "The adapter uses recorded text. It never calls a hosted model.",
+    "review": "Unsupported text",
+    "title": "Grounded summaries"
+  },
+  "51": {
+    "context": "Group membership",
+    "decision": "Rank allowed text",
+    "evidence": "Quoted passage",
+    "input": "Passage index",
+    "limit": "The caller supplies trusted groups. Production identity binding is external.",
+    "review": "No visible support",
+    "title": "Scoped retrieval"
+  },
+  "52": {
+    "context": "Allowed groups",
+    "decision": "Filter before ranking",
+    "evidence": "Read-only results",
+    "input": "Startup document set",
+    "limit": "Use one process per principal. Restart when permissions change.",
+    "review": "No visible match",
+    "title": "MCP search"
+  },
+  "53": {
+    "context": "Team limits",
+    "decision": "Aggregate in SQLite",
+    "evidence": "Team dashboard",
+    "input": "Ticket sample",
+    "limit": "The database lives in memory and the optional viewer binds to loopback.",
+    "review": "Backlog over limit",
+    "title": "Service desk"
+  },
+  "54": {
+    "context": "Current snapshot",
+    "decision": "Compare properties",
+    "evidence": "Change record",
+    "input": "Approved snapshot",
+    "limit": "The report proposes review only. Apply changes through normal approval.",
+    "review": "Protected setting",
+    "title": "Configuration drift"
+  },
+  "55": {
+    "context": "Velocity window",
+    "decision": "Suppress retries",
+    "evidence": "Settled totals",
+    "input": "Order journal",
+    "limit": "A flagged payment requires human review. No payment processor is connected.",
+    "review": "Threshold exceeded",
+    "title": "Checkout review"
+  },
+  "56": {
+    "context": "Retention rules",
+    "decision": "Exclude protected items",
+    "evidence": "Owner cost estimate",
+    "input": "Resource inventory",
+    "limit": "Confirm dependencies and backup ownership before deleting any asset.",
+    "review": "Cleanup candidate",
+    "title": "Idle cost review"
+  },
+  "57": {
+    "context": "Role assignments",
+    "decision": "Trace request",
+    "evidence": "Decision trace",
+    "input": "Route table",
+    "limit": "Validate runtime identity and route propagation separately.",
+    "review": "Missing access",
+    "title": "Connectivity triage"
+  },
+  "58": {
+    "context": "Website address",
+    "decision": "Render escaped HTML",
+    "evidence": "Offline page",
+    "input": "Profile record",
+    "limit": "Verify destination ownership separately. The renderer never visits a link.",
+    "review": "Invalid web link",
+    "title": "Static profile"
+  },
+  "59": {
+    "context": "Local question",
+    "decision": "Rank passages",
+    "evidence": "Page citations",
+    "input": "Text pages",
+    "limit": "Use trusted small text PDFs only. Scanned images require a separate OCR process.",
+    "review": "No supporting text",
+    "title": "Document questions"
+  },
+  "A01": {
+    "context": "Model requests",
+    "decision": "Apply quota rules",
+    "evidence": "Approved routes",
+    "input": "Client allowlist",
+    "limit": "No real identity token or model endpoint is used by the fixture.",
+    "review": "Denied request",
+    "title": "AI gateway"
+  },
+  "A02": {
+    "context": "Evaluation floor",
+    "decision": "Assess readiness",
+    "evidence": "Approval register",
+    "input": "Release records",
+    "limit": "Confirm sign-off and evaluation independence outside the sample.",
+    "review": "Held release",
+    "title": "Model release"
+  },
+  "B01": {
+    "context": "Network ranges",
+    "decision": "Compare isolation",
+    "evidence": "Zone register",
+    "input": "Zone inventory",
+    "limit": "Check actual network policy and tenancy boundaries independently.",
+    "review": "Overlapping networks",
+    "title": "Bank landing zones"
+  },
+  "B02": {
+    "context": "Handling rules",
+    "decision": "Separate records",
+    "evidence": "Accepted totals",
+    "input": "Classified rows",
+    "limit": "Synthetic classification does not demonstrate PCI compliance.",
+    "review": "Withheld record",
+    "title": "Payment records"
+  },
+  "B03": {
+    "context": "Review intervals",
+    "decision": "Calculate due dates",
+    "evidence": "Oversight schedule",
+    "input": "Supplier register",
+    "limit": "Verify the supplier evidence and rehearsal scope before closure.",
+    "review": "Late evidence",
+    "title": "Supplier oversight"
+  },
+  "B04": {
+    "context": "Velocity limits",
+    "decision": "Group by account",
+    "evidence": "Case register",
+    "input": "Transfer events",
+    "limit": "Use analyst adjudication before making a customer decision.",
+    "review": "Threshold reached",
+    "title": "Transaction review"
+  },
+  "B05": {
+    "context": "Restored ledger",
+    "decision": "Reconcile balances",
+    "evidence": "Recovery timings",
+    "input": "Reference ledger",
+    "limit": "Time objectives alone cannot confirm financial reconciliation.",
+    "review": "Ledger mismatch",
+    "title": "Ledger recovery"
+  },
+  "D01": {
+    "context": "Dated artifacts",
+    "decision": "Check freshness",
+    "evidence": "Framework summary",
+    "input": "Control catalog",
+    "limit": "Mapped controls require independent assessment before attestation.",
+    "review": "Stale evidence",
+    "title": "Control evidence"
+  },
+  "D02": {
+    "context": "Data inventory",
+    "decision": "Plan response",
+    "evidence": "Review timeline",
+    "input": "Request queue",
+    "limit": "Validate identity and jurisdiction outside this sample.",
+    "review": "Verification gap",
+    "title": "Privacy requests"
+  },
+  "D03": {
+    "context": "Risk weights",
+    "decision": "Rank exposure",
+    "evidence": "Owner priorities",
+    "input": "Store inventory",
+    "limit": "Confirm the inventory includes replicas, exports and backups.",
+    "review": "Exposure backlog",
+    "title": "Data posture"
+  },
+  "D04": {
+    "context": "Volume threshold",
+    "decision": "Group by day",
+    "evidence": "Aggregate counts",
+    "input": "Aliased transfers",
+    "limit": "Volume alone cannot establish intent. Keep actor identities restricted.",
+    "review": "Independent review",
+    "title": "Insider review"
+  },
+  "F01": {
+    "context": "Allocation weights",
+    "decision": "Reconcile charges",
+    "evidence": "Team ledger",
+    "input": "Cost export",
+    "limit": "Reconcile currency, credits and tax adjustments before posting costs.",
+    "review": "Invoice mismatch",
+    "title": "Cloud allocation"
+  },
+  "F02": {
+    "context": "Model price sheet",
+    "decision": "Forecast by team",
+    "evidence": "Period forecast",
+    "input": "Token counters",
+    "limit": "A linear forecast assumes comparable usage for the rest of the period.",
+    "review": "Budget exceeded",
+    "title": "AI token budgets"
+  },
+  "F03": {
+    "context": "Approved allowance",
+    "decision": "Measure cost delta",
+    "evidence": "Change breakdown",
+    "input": "Component estimate",
+    "limit": "Verify price validity and authorization against the final change.",
+    "review": "Approval required",
+    "title": "Change economics"
+  },
+  "F04": {
+    "context": "Shared capacity",
+    "decision": "Allocate pool costs",
+    "evidence": "Team chargeback",
+    "input": "Namespace usage",
+    "limit": "Account for idle capacity and equal measurement intervals.",
+    "review": "Capacity shortfall",
+    "title": "AKS chargeback"
+  },
+  "F05": {
+    "context": "Retention safeguards",
+    "decision": "Rank opportunities",
+    "evidence": "Advisory queue",
+    "input": "Usage history",
+    "limit": "Verify peak demand and commitments before resizing any workload.",
+    "review": "Owner review",
+    "title": "Cost recommendations"
+  },
+  "F06": {
+    "context": "Unusual charges",
+    "decision": "Join time windows",
+    "evidence": "Linked signals",
+    "input": "Identity signals",
+    "limit": "Events close in time do not establish who caused a charge.",
+    "review": "Analyst triage",
+    "title": "Cost and identity"
+  },
+  "I01": {
+    "context": "Custody records",
+    "decision": "Check approvals",
+    "evidence": "Recovery metrics",
+    "input": "Case chronology",
+    "limit": "Use separate custodians and verify actual collection records.",
+    "review": "Custody gap",
+    "title": "Incident response"
+  },
+  "I02": {
+    "context": "Loss tolerance",
+    "decision": "Choose eligible copy",
+    "evidence": "Loss estimate",
+    "input": "Restore points",
+    "limit": "Test recovered data integrity before allowing service traffic.",
+    "review": "RPO exceeded",
+    "title": "Recovery selection"
+  },
+  "I03": {
+    "context": "Release counters",
+    "decision": "Compare versions",
+    "evidence": "Error trend",
+    "input": "Model baseline",
+    "limit": "Use comparable traffic groups before attributing a regression to a release.",
+    "review": "Rate regression",
+    "title": "AI incident triage"
+  },
+  "L01": {
+    "context": "Source register",
+    "decision": "Verify hold coverage",
+    "evidence": "Preserved sources",
+    "input": "Custodian list",
+    "limit": "Counsel must confirm the scope and preservation acknowledgement.",
+    "review": "Unconfirmed hold",
+    "title": "Legal preservation"
+  },
+  "L02": {
+    "context": "Document access",
+    "decision": "Compare recipients",
+    "evidence": "Action summary",
+    "input": "Matter members",
+    "limit": "Confirm ethical walls and inherited access with the matter owner.",
+    "review": "Excess access",
+    "title": "Matter workspace"
+  },
+  "L03": {
+    "context": "Document excerpts",
+    "decision": "Filter and rank",
+    "evidence": "Cited draft",
+    "input": "Matter permissions",
+    "limit": "The draft requires legal review and does not verify legal authority.",
+    "review": "No authorized source",
+    "title": "Legal research"
+  },
+  "L04": {
+    "context": "Legal holds",
+    "decision": "Check preservation",
+    "evidence": "Review candidates",
+    "input": "Retention dates",
+    "limit": "No records are deleted. Obtain disposition authorization separately.",
+    "review": "Preserve or escalate",
+    "title": "Records disposal"
+  }
+}

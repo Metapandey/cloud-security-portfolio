@@ -52,6 +52,15 @@ Not in this folder: any customer tenant, user, group, application or HR system, 
 
 ## Architecture
 
+[![Users and assignments and Access reviews feed Compare lifecycle. Output and review paths show Entitlement inventory and Orphaned access.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 20` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Reconcile against authoritative HR changes before removal.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     HR[HR system: start, move and leave dates] --> DIR[Entra ID user record: manager, department, dates]

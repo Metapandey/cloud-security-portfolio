@@ -2,10 +2,11 @@
 
 Choose the newest verified, protected recovery point before a cutoff and reconstruct its text files into an isolated ZIP archive. Check the archive before release.
 
-```mermaid
-flowchart LR
-    A["Immutable copy"] --> B["Isolated restore"] --> C["Release gate"]
-```
+[![Restore points and Loss tolerance feed Choose eligible copy. Output and review paths show Loss estimate and RPO exceeded.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py I02` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Test recovered data integrity before allowing service traffic.
 
 ## Run locally
 
