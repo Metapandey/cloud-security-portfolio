@@ -30,7 +30,7 @@ variable "user_group_object_id" {
 }
 
 variable "private_endpoint_subnet_id" {
-  description = "Subnet for the storage private endpoint. Empty for a lab, which keeps the public endpoint."
+  description = "Subnet for the storage private endpoint. Leave empty for offline validation only. Public access stays disabled."
   type        = string
   default     = ""
 }

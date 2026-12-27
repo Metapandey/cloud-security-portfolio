@@ -1,6 +1,6 @@
 # Validates every Terraform stack a change touches. No cloud credentials needed.
 # Blocking: terraform fmt, init (no backend) and validate.
-# Reported: TFLint and Checkov findings go to the job summary and a SARIF artifact.
+# Reported: TFLint and Trivy findings go to the job summary and a SARIF artifact.
 name: terraform-ci
 
 on:
@@ -109,12 +109,24 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
-      - name: Checkov (reported)
-        continue-on-error: true
+      - name: Terraform policy report (Trivy 0.77.0)
         run: |
-          python3 -m pip install -q checkov==3.4.18
-          checkov -d . --framework terraform --quiet --compact --soft-fail \
-            --output cli --output sarif --output-file-path console,checkov.sarif | tee checkov.txt
+          set -euo pipefail
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+            --tmpfs /tmp:rw,noexec,nosuid,size=256m -e TRIVY_CACHE_DIR=/tmp/cache \
+            -v "$PWD:/src:ro" aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            config --skip-check-update --skip-dirs /src/.terraform --format sarif /src > trivy.sarif
+          python3 - <<'PY'
+          import json
+          from collections import Counter
+          records = [r for item in json.load(open("trivy.sarif"))["runs"] for r in item.get("results", [])]
+          counts = Counter(item["ruleId"] for item in records)
+          with open("trivy.txt","w") as report:
+              print(f"{len(records)} advisory findings",file=report)
+              for code,n in sorted(counts.items()):
+                  print(code,n,file=report)
+          PY
+          cat trivy.txt
 
       - name: Summary
         if: always()
@@ -124,7 +136,7 @@ jobs:
             echo "fmt, init and validate passed if this job is green."
             echo
             echo "<details><summary>TFLint</summary>"; echo; echo '```'; cat tflint.txt 2>/dev/null || echo "not run"; echo '```'; echo "</details>"
-            echo "<details><summary>Checkov failed checks</summary>"; echo; echo '```'; grep -E "^Check:|FAILED" checkov.txt 2>/dev/null | head -80 || echo "not run"; echo '```'; echo "</details>"
+            echo "<details><summary>Trivy policies</summary>"; echo; echo '```'; cat trivy.txt 2>/dev/null || echo "not run"; echo '```'; echo "</details>"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -132,7 +144,7 @@ jobs:
         with:
           name: scan-${{ matrix.id }}
           path: |
-            ${{ matrix.path }}/checkov.sarif
+            ${{ matrix.path }}/trivy.sarif
             ${{ matrix.path }}/tflint.txt
           if-no-files-found: ignore
           retention-days: 14

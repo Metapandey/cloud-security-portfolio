@@ -20,7 +20,7 @@ param logAnalyticsWorkspaceId string = '/subscriptions/00000000-0000-0000-0000-0
 @description('Time zone of the working day for the scaling plan.')
 param scalingTimeZone string = 'GMT Standard Time'
 
-@description('Subnet for the storage private endpoint. Leave empty for a lab: the share then stays reachable over the public endpoint with Kerberos auth only.')
+@description('Subnet for the storage private endpoint. Omit only for offline validation. Network access requires a private path.')
 param privateEndpointSubnetId string = ''
 
 @description('Resource ID of the privatelink.file.core.windows.net DNS zone. Needed with a private endpoint.')
@@ -136,7 +136,8 @@ resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' = {
     minimumTlsVersion: 'TLS1_2'
     allowBlobPublicAccess: false
     supportsHttpsTrafficOnly: true
-    publicNetworkAccess: usePrivateEndpoint ? 'Disabled' : 'Enabled'
+    publicNetworkAccess: 'Disabled'
+    allowSharedKeyAccess: false
     azureFilesIdentityBasedAuthentication: {
       directoryServiceOptions: 'AADKERB'
     }

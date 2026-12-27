@@ -10,6 +10,11 @@ resource "aws_db_parameter_group" "logical" {
   name   = "pg-${local.name}-logical"
   family = "postgres16"
 
+  parameter {
+    name  = "rds.force_ssl"
+    value = "1"
+  }
+
   # Static parameter: takes effect after a reboot of the instance.
   parameter {
     name         = "rds.logical_replication"

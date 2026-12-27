@@ -186,3 +186,9 @@ resource "aws_vpc_security_group_ingress_rule" "endpoints_https" {
   ip_protocol       = "tcp"
   cidr_ipv4         = var.vpc_cidr
 }
+
+# New VPC only. Workloads use explicitly scoped groups.
+resource "aws_default_security_group" "closed" {
+  vpc_id = aws_vpc.dr.id
+  tags   = { Name = "default-deny" }
+}
