@@ -255,3 +255,7 @@ Then run the KQL in `queries/` in the Log Analytics workspace, run a restore tes
 - Automate restore tests on a schedule for gold tier VMs and write results to a report.
 - Add a Site Recovery recovery plan in code once the replication set up is standard.
 - Feed test results into the audit evidence pack (see project 37).
+
+Related lab [B05 Bank recovery exercise](../../labs#b05)
+
+Related lab [I02 Ransomware recovery](../../labs#i02)

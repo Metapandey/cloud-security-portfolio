@@ -328,3 +328,9 @@ Two gaps are left on purpose. A steered answer with no tool call passes the gate
 - Give the agent its own identity with short-lived credentials, using project 23.
 - Keep patient data out of the assistant that agents are built on, using project 30.
 - Send the results of Q-02 and Q-03 to the alert process of project 24.
+
+Related lab [L03 Legal AI research assistant](../../labs#l03)
+
+Related lab [I03 AI incident monitoring](../../labs#i03)
+
+Related lab [A02 Model risk approval](../../labs#a02)

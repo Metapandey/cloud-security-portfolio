@@ -267,3 +267,5 @@ Then open a pull request with a known vulnerable package and confirm the depende
 - Add synthetic availability tests from several regions as a second SLI source.
 - Add a service dashboard per SLO with budget left and burn rate.
 - Add DAST against the staging slot before the swap.
+
+Related lab [B04 Transaction fraud triage](../../labs#b04)

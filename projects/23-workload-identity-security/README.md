@@ -396,3 +396,5 @@ You should see the identity and, only if you gave a GitHub organisation, one fed
 - Restrict application permissions for mail and files with Exchange application access policies and SharePoint selected-site permissions, so `Mail.Send` and `Sites.FullControl.All` stop meaning "everything".
 - Use the AKS platform (project 02) to run the workload identity federation pattern for clusters.
 - Run the audit on a schedule and open a ticket for each new HIGH finding.
+
+Related lab [A01 Zero Trust AI gateway](../../labs#a01)
