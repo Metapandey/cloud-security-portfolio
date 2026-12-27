@@ -42,6 +42,11 @@ resource "aws_db_instance" "dr" {
   publicly_accessible                 = false
   iam_database_authentication_enabled = true
 
+  # Standard includes seven days. No paid retention, enhanced monitoring or custom KMS key.
+  database_insights_mode                = "standard"
+  performance_insights_enabled          = true
+  performance_insights_retention_period = 7
+
   multi_az                = false
   backup_retention_period = 7
   deletion_protection     = true

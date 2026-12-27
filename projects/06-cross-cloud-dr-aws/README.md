@@ -41,9 +41,9 @@ Not in this folder: the Azure side of the VPN, the application image build, the 
 
 ## What it builds
 
-- A VPC with public and private subnets across two availability zones, with no internet route for the private subnets
+- Two private ingress subnets and two workload subnets across two availability zones. Neither tier has an internet gateway.
 - A site to site VPN to the primary environment
-- A load balancer with HTTPS, a launch template and an auto scaling group that stays at zero servers
+- An internal load balancer with HTTPS, a launch template and an auto scaling group that stays at zero servers
 - A PostgreSQL database that receives replicated data, with the master password in Secrets Manager
 - Interface endpoints so servers can be reached with Session Manager and no SSH
 - Route 53 health check and failover records between the primary and the load balancer
@@ -62,9 +62,9 @@ Not in this folder: the Azure side of the VPN, the application image build, the 
 
 ```mermaid
 flowchart LR
-    U[Users] --> DNS[Route 53<br/>failover records]
+    U[Private clients] --> DNS[Private Route 53<br/>failover records]
     DNS -->|healthy| P[Primary site in Azure]
-    DNS -.->|primary fails health check| ALB[AWS load balancer]
+    DNS -.->|primary fails health check| ALB[Internal AWS load balancer]
     subgraph AWS[AWS DR site, pilot light]
       ALB --> ASG[App servers<br/>auto scaling group<br/>zero until failover]
       ASG --> DB[(PostgreSQL<br/>subscriber)]
@@ -103,9 +103,13 @@ terraform plan -out tfplan
 terraform apply tfplan
 ```
 
-The public DNS failover pattern uses an internet-facing load balancer. The application security group admits no client traffic by default. For a private rehearsal, specify only approved client networks in `approved_https_sources` and confirm access from that location.
+The recovery endpoint serves clients with private routing and DNS. The client-facing listener accepts HTTPS only. The existing Route 53 zone must be private and resolvable from the client network. The primary still has an externally reachable health-check address. Verify the client path independently of the primary site before rehearsing failover.
 
-Prerequisites: an AWS account and region, a hosted zone in Route 53, an ACM certificate for the application name, an AMI for the application server and the public IP of the Azure VPN gateway.
+The allowed client list starts empty. Provide only approved private client ranges in `approved_https_sources`. Existing deployments need a migration plan. Rename `public_subnet_cidrs` to `ingress_subnet_cidrs`, plan load balancer replacement, and verify the private routes before retiring public DNS. Do not apply this example to a public service without redesigning access.
+
+The database uses Standard Database Insights with the [included seven-day history](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.Overview.cost.html). No API polling, paid retention or additional monitoring agents are configured. Deploying the reference stack itself would still incur normal AWS charges.
+
+Prerequisites: an AWS account and region, a private hosted zone in Route 53, an ACM certificate for the application name, an AMI for the application server and the public IP of the Azure VPN gateway.
 
 ## After deploy
 
@@ -141,7 +145,7 @@ Start with the application owner: agree the recovery time and data loss targets,
 
 #### Step 2. Fill in the variables
 
-Gather the prerequisites: a Route 53 hosted zone, an ACM certificate for the application name, an AMI built from the same pipeline as the primary, and the public IP of the Azure VPN gateway. Copy `terraform/terraform.tfvars.example` and fill in real values, never committing the result.
+Gather the prerequisites: a private Route 53 hosted zone, an ACM certificate for the application name, an AMI built from the same pipeline as the primary, and the public IP of the Azure VPN gateway. Copy `terraform/terraform.tfvars.example` and fill in real values, never committing the result.
 
 ```bash
 cd terraform

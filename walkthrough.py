@@ -114,7 +114,7 @@ def recovery(folder):
     vpc = ip_network(default("vpc_cidr"))
     parts = [
         ip_network(x)
-        for x in default("private_subnet_cidrs") + default("public_subnet_cidrs")
+        for x in default("private_subnet_cidrs") + default("ingress_subnet_cidrs")
     ]
     ensure(all(n.subnet_of(vpc) for n in parts), "Subnet outside recovery network")
     return {

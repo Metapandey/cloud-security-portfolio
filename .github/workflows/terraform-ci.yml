@@ -97,6 +97,10 @@ jobs:
             echo "::warning title=terraform validate ${{ matrix.id }}::$(sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g' validate.txt | head -c 3000)"
           fi
 
+      - name: Private recovery defaults (mock provider)
+        if: matrix.id == 'P06_AWS_DR_SITE'
+        run: terraform test -no-color
+
       - uses: terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337 # v6.3.2
         with:
           tflint_version: v0.66.0
@@ -121,6 +125,13 @@ jobs:
           from collections import Counter
           records = [r for item in json.load(open("trivy.sarif"))["runs"] for r in item.get("results", [])]
           counts = Counter(item["ruleId"] for item in records)
+          # Record the affected resource location without logging any source content.
+          for item in records:
+              for entry in item.get("locations", []):
+                  loc = entry.get("physicalLocation", {})
+                  uri = loc.get("artifactLocation", {}).get("uri", "")
+                  line = loc.get("region", {}).get("startLine", 0)
+                  print("Policy location", item["ruleId"], ascii(uri), line)
           with open("trivy.txt","w") as report:
               print(f"{len(records)} advisory findings",file=report)
               for code,n in sorted(counts.items()):
