@@ -1,0 +1,25 @@
+site_url,site_name,workload,owner,items,sensitive_items,label,everyone_except_external,org_wide_links,anyone_links,guests,members,last_activity_days,rcd,copilot_cited_30d
+https://contoso.example/sites/hr-compensation,HR Compensation,SharePoint,People Operations,640,410,,1,85,0,0,1200,5,0,38
+https://contoso.example/sites/customer-onboarding-2024,Customer Onboarding 2024,SharePoint,Customer Operations,3100,910,,0,60,14,12,85,9,0,22
+https://contoso.example/sites/legal-matters,Legal Matters Archive,SharePoint,Legal,4200,2100,Confidential,0,3,1,0,14,20,0,6
+https://contoso.example/sites/finance-reporting,Finance Reporting,SharePoint,Finance Operations,5200,640,Confidential,0,3,0,0,22,2,0,61
+https://contoso.example/sites/leadership-board,Leadership and Board,SharePoint,Executive Office,300,180,,0,64,0,0,18,3,0,4
+https://contoso.example/sites/sales-pricing,Sales Pricing,SharePoint,Sales Operations,900,120,,1,20,0,6,140,12,0,15
+https://contoso.example/sites/vendor-collab,Vendor Collaboration,SharePoint,Procurement,1500,60,General,0,5,0,9,40,7,0,3
+https://contoso.example/sites/intranet-news,Company Intranet,SharePoint,Communications,2000,0,Public,1,300,0,0,5000,1,0,80
+https://contoso.example/sites/hr-policies,HR Policies,SharePoint,People Operations,220,0,General,1,4,0,0,5000,30,0,55
+https://contoso.example/sites/marketing-assets,Marketing Assets,SharePoint,Marketing Operations,12000,15,,1,150,220,3,900,4,0,9
+https://contoso.example/sites/engineering-wiki,Engineering Wiki,SharePoint,Platform Engineering,7800,90,,1,0,0,0,700,1,0,44
+https://contoso.example/sites/it-admin-runbooks,IT Admin Runbooks,SharePoint,IT Operations,460,130,Internal,0,0,0,0,12,2,0,8
+https://contoso.example/sites/project-falcon,Project Falcon (archived),Teams,,2600,300,,1,0,0,2,60,410,0,0
+https://contoso.example/sites/team-sales-escalations,Sales Escalations,Teams,Sales,300,25,General,0,0,0,0,45,1,0,17
+https://contoso.example/sites/team-finance-close,Finance Close,Teams,Finance Operations,880,260,Confidential,0,0,0,0,12,1,0,33
+https://contoso.example/sites/team-all-hands,All Hands,Teams,Communications,150,0,General,1,6,0,0,5000,2,0,11
+https://contoso.example/sites/team-corp-dev,Corporate Development,Teams,Executive Office,410,300,,0,0,0,0,8,3,0,2
+https://contoso.example/sites/team-hr-cases,HR Cases,Teams,People Operations,520,400,Highly Confidential,0,0,0,0,6,2,0,0
+https://contoso-my.example/aggregates/line-managers,"OneDrive, line managers",OneDrive,IT Operations,31000,2900,,0,380,55,0,90,3,0,71
+https://contoso-my.example/aggregates/finance-staff,"OneDrive, finance staff",OneDrive,IT Operations,18000,1500,Confidential,0,90,4,0,22,1,0,40
+https://contoso-my.example/aggregates/sales-staff,"OneDrive, sales staff",OneDrive,IT Operations,22000,600,,0,140,30,0,55,2,0,12
+https://contoso-my.example/aggregates/engineering-staff,"OneDrive, engineering staff",OneDrive,IT Operations,40000,200,,0,20,2,0,150,1,0,5
+https://contoso.example/sites/legal-intake,Legal Intake,SharePoint,,150,90,,0,0,0,0,6,220,0,0
+https://contoso.example/sites/company-templates,Company Templates,SharePoint,Communications,90,0,Public,1,12,0,0,5000,8,0,6

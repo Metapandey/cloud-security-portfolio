@@ -1,0 +1,14 @@
+// Q-04 Who used Copilot on the sites that the plan calls Critical or High. Use it to ask owners "was this expected?".
+// Replace the list with the site addresses from your own plan (the ones below are placeholders).
+// Table: CopilotActivity (Microsoft Sentinel, Copilot data connector). Not run against a workspace.
+// Field names inside LLMEventData come from the audit schema. Check them against one event of your own.
+let WatchedSites = dynamic([
+    "https://contoso.example/sites/hr-compensation",
+    "https://contoso.example/sites/customer-onboarding-2024"
+]);
+CopilotActivity
+| where TimeGenerated > ago(30d) and RecordType == "CopilotInteraction"
+| mv-expand Item = LLMEventData.AccessedResources
+| where tostring(Item.SiteUrl) in (WatchedSites)
+| summarize Citations = count(), Files = dcount(tostring(Item.Name)), LastSeen = max(TimeGenerated) by ActorName, Site = tostring(Item.SiteUrl)
+| order by Citations desc

@@ -1,0 +1,11 @@
+// Q-01 Which sites Copilot cited most in the last 30 days. Fills the copilot_cited_30d column of the inventory.
+// Start with the top rows of the list: those are the sites where an oversharing mistake gets found first.
+// Table: CopilotActivity (Microsoft Sentinel, Copilot data connector). Not run against a workspace.
+// Field names inside LLMEventData come from the audit schema. Check them against one event of your own.
+CopilotActivity
+| where TimeGenerated > ago(30d) and RecordType == "CopilotInteraction"
+| mv-expand Item = LLMEventData.AccessedResources
+| extend Site = tostring(Item.SiteUrl)
+| where isnotempty(Site)
+| summarize Citations = count(), People = dcount(ActorName), Files = dcount(tostring(Item.Name)) by Site
+| order by Citations desc

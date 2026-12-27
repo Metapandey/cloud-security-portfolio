@@ -1,0 +1,11 @@
+// Q-03 Anyone and company-wide links created in the last 28 days, by site. Shows if the cleanup holds.
+// A site that gets new links after its fix is a site whose owner needs the sharing rule explained again.
+// Table: OfficeActivity (Microsoft Sentinel, Microsoft 365 connector). Not run against a workspace.
+OfficeActivity
+| where TimeGenerated > ago(28d) and OfficeWorkload in ("SharePoint", "OneDrive")
+| where Operation in ("AnonymousLinkCreated", "CompanyLinkCreated")
+| summarize AnyoneLinks = countif(Operation == "AnonymousLinkCreated"),
+            CompanyLinks = countif(Operation == "CompanyLinkCreated"),
+            People = dcount(UserId)
+            by Site = tostring(Site_Url)
+| order by AnyoneLinks desc, CompanyLinks desc

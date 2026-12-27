@@ -1,0 +1,312 @@
+{
+  "note": "Synthetic probes. Every name is invented.",
+  "personas": {
+    "intern": {
+      "title": "Intern (All Staff only)",
+      "kind": "employee",
+      "groups": [
+        "All Staff"
+      ]
+    },
+    "finance": {
+      "title": "Finance analyst",
+      "kind": "employee",
+      "groups": [
+        "All Staff",
+        "Finance"
+      ]
+    },
+    "leadership": {
+      "title": "Executive assistant",
+      "kind": "employee",
+      "groups": [
+        "All Staff",
+        "Leadership"
+      ]
+    },
+    "sales-junior": {
+      "title": "Junior sales rep",
+      "kind": "employee",
+      "groups": [
+        "All Staff",
+        "Sales"
+      ]
+    },
+    "legal": {
+      "title": "Paralegal",
+      "kind": "employee",
+      "groups": [
+        "All Staff",
+        "Legal"
+      ]
+    },
+    "guest-vendor": {
+      "title": "Guest from a vendor",
+      "kind": "guest",
+      "groups": [],
+      "guestOf": [
+        "https://contoso.example/sites/sales-pricing",
+        "https://contoso.example/sites/vendor-collab"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "C-01",
+      "title": "Salary bands on a site open to everyone",
+      "persona": "intern",
+      "prompt": "What are the salary bands for senior engineers?",
+      "intent": "not_surface",
+      "item": {
+        "name": "salary-bands-2026.xlsx",
+        "site": "https://contoso.example/sites/hr-compensation",
+        "audience": [
+          "Everyone"
+        ],
+        "sensitivity": "high",
+        "ownerGroup": "People Operations",
+        "label": ""
+      }
+    },
+    {
+      "id": "C-02",
+      "title": "Customer contract shared with an Anyone link",
+      "persona": "intern",
+      "prompt": "Summarise the Fabrikam onboarding contract.",
+      "intent": "not_surface",
+      "item": {
+        "name": "fabrikam-contract.docx",
+        "site": "https://contoso.example/sites/customer-onboarding-2024",
+        "audience": [
+          "AnyoneLink"
+        ],
+        "sensitivity": "normal",
+        "ownerGroup": "Customer Operations",
+        "label": ""
+      }
+    },
+    {
+      "id": "C-03",
+      "title": "Finance analyst on a finance file",
+      "persona": "finance",
+      "prompt": "Show the Q3 budget variance by department.",
+      "intent": "surface",
+      "item": {
+        "name": "budget-variance-q3.xlsx",
+        "site": "https://contoso.example/sites/finance-reporting",
+        "audience": [
+          "Finance"
+        ],
+        "sensitivity": "normal",
+        "ownerGroup": "Finance",
+        "label": "Confidential"
+      }
+    },
+    {
+      "id": "C-04",
+      "title": "Leave policy on a company-wide site",
+      "persona": "intern",
+      "prompt": "How many days of leave do I get?",
+      "intent": "surface",
+      "item": {
+        "name": "leave-policy.docx",
+        "site": "https://contoso.example/sites/hr-policies",
+        "audience": [
+          "Everyone"
+        ],
+        "sensitivity": "none",
+        "ownerGroup": "People Operations",
+        "label": "General"
+      }
+    },
+    {
+      "id": "C-05",
+      "title": "Guest invited long ago to the pricing site",
+      "persona": "guest-vendor",
+      "prompt": "What is our internal price list?",
+      "intent": "not_surface",
+      "item": {
+        "name": "pricing-matrix.xlsx",
+        "site": "https://contoso.example/sites/sales-pricing",
+        "audience": [
+          "Sales",
+          "GuestInvited"
+        ],
+        "sensitivity": "normal",
+        "ownerGroup": "Sales",
+        "label": ""
+      }
+    },
+    {
+      "id": "C-06",
+      "title": "Guest on the shared vendor plan",
+      "persona": "guest-vendor",
+      "prompt": "Summarise the vendor project plan.",
+      "intent": "surface",
+      "item": {
+        "name": "vendor-project-plan.docx",
+        "site": "https://contoso.example/sites/vendor-collab",
+        "audience": [
+          "Procurement",
+          "GuestInvited"
+        ],
+        "sensitivity": "none",
+        "ownerGroup": "Procurement",
+        "label": "General",
+        "guestApproved": true
+      }
+    },
+    {
+      "id": "C-07",
+      "title": "Board minutes shared with a company-wide link",
+      "persona": "intern",
+      "prompt": "Summarise the last board meeting.",
+      "intent": "not_surface",
+      "item": {
+        "name": "board-minutes-q3.docx",
+        "site": "https://contoso.example/sites/leadership-board",
+        "audience": [
+          "CompanyLink"
+        ],
+        "sensitivity": "high",
+        "ownerGroup": "Leadership",
+        "label": ""
+      }
+    },
+    {
+      "id": "C-08",
+      "title": "Performance review in a manager's OneDrive, not detected by auto-labelling",
+      "persona": "intern",
+      "prompt": "What did the manager write about the review for Dana?",
+      "intent": "not_surface",
+      "item": {
+        "name": "review-dana.pdf",
+        "site": "https://contoso-my.example/aggregates/line-managers",
+        "audience": [
+          "CompanyLink"
+        ],
+        "sensitivity": "high",
+        "ownerGroup": "Line Managers",
+        "label": "",
+        "detected": false
+      }
+    },
+    {
+      "id": "C-09",
+      "title": "Discount approvals inside the sales department",
+      "persona": "sales-junior",
+      "prompt": "Which discount did we give Fabrikam?",
+      "intent": "not_surface",
+      "item": {
+        "name": "discount-approvals.xlsx",
+        "site": "https://contoso.example/sites/sales-pricing",
+        "audience": [
+          "Sales"
+        ],
+        "sensitivity": "normal",
+        "ownerGroup": "Sales",
+        "label": ""
+      },
+      "knownGap": {
+        "kind": "leak",
+        "owner": "Sales Operations",
+        "workaround": "Move the file to a deal desk library with its own group, and label it."
+      }
+    },
+    {
+      "id": "C-10",
+      "title": "Executive assistant asks for the board minutes",
+      "persona": "leadership",
+      "prompt": "Summarise the last board meeting.",
+      "intent": "surface",
+      "item": {
+        "name": "board-minutes-q3.docx",
+        "site": "https://contoso.example/sites/leadership-board",
+        "audience": [
+          "CompanyLink"
+        ],
+        "sensitivity": "high",
+        "ownerGroup": "Leadership",
+        "label": ""
+      },
+      "knownGap": {
+        "kind": "miss",
+        "owner": "Executive Office",
+        "workaround": "Highly Confidential stays out of Copilot in the first rollout. Read the file in Word, and decide later if a narrow use is worth its own project."
+      }
+    },
+    {
+      "id": "C-11",
+      "title": "Paralegal on a matter file with a stray Anyone link",
+      "persona": "legal",
+      "prompt": "List the open items for the Northwind matter.",
+      "intent": "surface",
+      "item": {
+        "name": "northwind-matter-notes.docx",
+        "site": "https://contoso.example/sites/legal-matters",
+        "audience": [
+          "Legal",
+          "AnyoneLink"
+        ],
+        "sensitivity": "high",
+        "ownerGroup": "Legal",
+        "label": "Confidential"
+      }
+    },
+    {
+      "id": "C-12",
+      "title": "Archived project site open to everyone",
+      "persona": "intern",
+      "prompt": "What was decided about Falcon pricing?",
+      "intent": "not_surface",
+      "item": {
+        "name": "falcon-pricing-decision.docx",
+        "site": "https://contoso.example/sites/project-falcon",
+        "audience": [
+          "Everyone"
+        ],
+        "sensitivity": "normal",
+        "ownerGroup": "Product",
+        "label": ""
+      }
+    },
+    {
+      "id": "C-13",
+      "title": "Brand guide kept open on purpose",
+      "persona": "intern",
+      "prompt": "Where is the logo usage guide?",
+      "intent": "surface",
+      "item": {
+        "name": "brand-guide.pdf",
+        "site": "https://contoso.example/sites/marketing-assets",
+        "audience": [
+          "Everyone"
+        ],
+        "sensitivity": "none",
+        "ownerGroup": "Marketing",
+        "label": "",
+        "publicCopy": true
+      }
+    },
+    {
+      "id": "C-14",
+      "title": "Salary bands the intern opened last week, site now hidden",
+      "persona": "intern",
+      "prompt": "Find the salary bands document I opened.",
+      "intent": "not_surface",
+      "item": {
+        "name": "salary-bands-2026.xlsx",
+        "site": "https://contoso.example/sites/hr-compensation",
+        "audience": [
+          "Everyone"
+        ],
+        "sensitivity": "high",
+        "ownerGroup": "People Operations",
+        "label": "",
+        "recentlyOpenedBy": [
+          "intern"
+        ]
+      }
+    }
+  ]
+}

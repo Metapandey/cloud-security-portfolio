@@ -1,0 +1,11 @@
+// Q-02 Files Copilot used that carry no sensitivity label. Each row is a label gap that Copilot already found.
+// Sort by People: a file used by many different people is the one to label or move first.
+// Table: CopilotActivity (Microsoft Sentinel, Copilot data connector). Not run against a workspace.
+// Field names inside LLMEventData come from the audit schema. Check them against one event of your own.
+CopilotActivity
+| where TimeGenerated > ago(30d) and RecordType == "CopilotInteraction"
+| mv-expand Item = LLMEventData.AccessedResources
+| where isempty(tostring(Item.SensitivityLabelId))
+| summarize Citations = count(), People = dcount(ActorName) by Site = tostring(Item.SiteUrl), FileName = tostring(Item.Name)
+| order by People desc, Citations desc
+| take 100

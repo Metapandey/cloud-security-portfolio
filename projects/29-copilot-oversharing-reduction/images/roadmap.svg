@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="660" viewBox="0 0 1280 660" role="img" aria-labelledby="t d" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+<title id="t">Project 29 real-world rollout</title>
+<desc id="d">5 steps from this repository to production</desc>
+
+<defs>
+  <linearGradient id="bgr29" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1120"/><stop offset="1" stop-color="#122340"/></linearGradient>
+  <linearGradient id="acr29" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+  <radialGradient id="glowr29" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#34d399" stop-opacity="0.35"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient>
+  <pattern id="gridr29" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/></pattern>
+</defs>
+<rect width="1280" height="660" rx="22" fill="url(#bgr29)"/>
+<rect width="1280" height="660" rx="22" fill="url(#gridr29)"/>
+<text x="64" y="62" font-size="16" font-weight="700" letter-spacing="2.5" fill="#34d399">REAL-WORLD ROLLOUT   ·   PROJECT 29</text>
+<text x="64" y="100" font-size="30" font-weight="700" fill="#f2f6fc">From this repo to production in 5 steps</text>
+<path d="M436 172 H464" stroke="url(#acr29)" stroke-width="3" fill="none"/><path d="M456 165 L464 172 L456 179" stroke="#0ea5e9" stroke-width="3" fill="none"/>
+<path d="M844 172 H872" stroke="url(#acr29)" stroke-width="3" fill="none"/><path d="M864 165 L872 172 L864 179" stroke="#0ea5e9" stroke-width="3" fill="none"/>
+<path d="M1064.0 324 V352.0 H248.0 V380" stroke="url(#acr29)" stroke-width="3" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/>
+<path d="M436 424 H464" stroke="url(#acr29)" stroke-width="3" fill="none"/><path d="M456 417 L464 424 L456 431" stroke="#0ea5e9" stroke-width="3" fill="none"/>
+<rect x="64" y="128" width="368" height="196" rx="16" fill="#0d1a31" stroke="#24395e"/>
+<rect x="64" y="128" width="6" height="196" rx="3" fill="url(#acr29)"/>
+<circle cx="110" cy="172" r="22" fill="url(#acr29)"/><text x="110" y="180" font-size="22" font-weight="800" fill="#0a1120" text-anchor="middle">1</text>
+<text x="146" y="166" font-size="13" font-weight="700" letter-spacing="2" fill="#6b7c99">STEP 1</text>
+<text x="146" y="190" font-size="22" font-weight="700" fill="#f2f6fc">Scope and inventory</text>
+<text x="92" y="234" font-size="18" fill="#a9b7cf">Sites, owners, counts,</text>
+<text x="92" y="261" font-size="18" fill="#a9b7cf">Copilot citations</text>
+<rect x="472" y="128" width="368" height="196" rx="16" fill="#0d1a31" stroke="#24395e"/>
+<rect x="472" y="128" width="6" height="196" rx="3" fill="url(#acr29)"/>
+<circle cx="518" cy="172" r="22" fill="url(#acr29)"/><text x="518" y="180" font-size="22" font-weight="800" fill="#0a1120" text-anchor="middle">2</text>
+<text x="554" y="166" font-size="13" font-weight="700" letter-spacing="2" fill="#6b7c99">STEP 2</text>
+<text x="554" y="190" font-size="22" font-weight="700" fill="#f2f6fc">Assess and rank</text>
+<text x="500" y="234" font-size="18" fill="#a9b7cf">Score, tier and first</text>
+<text x="500" y="261" font-size="18" fill="#a9b7cf">action per site</text>
+<rect x="880" y="128" width="368" height="196" rx="16" fill="#0d1a31" stroke="#24395e"/>
+<rect x="880" y="128" width="6" height="196" rx="3" fill="url(#acr29)"/>
+<circle cx="926" cy="172" r="22" fill="url(#acr29)"/><text x="926" y="180" font-size="22" font-weight="800" fill="#0a1120" text-anchor="middle">3</text>
+<text x="962" y="166" font-size="13" font-weight="700" letter-spacing="2" fill="#6b7c99">STEP 3</text>
+<text x="962" y="190" font-size="22" font-weight="700" fill="#f2f6fc">Hide, then fix</text>
+<text x="908" y="234" font-size="18" fill="#a9b7cf">Three waves with owners</text>
+<text x="908" y="261" font-size="18" fill="#a9b7cf">and effort</text>
+<rect x="64" y="380" width="368" height="196" rx="16" fill="#0d1a31" stroke="#24395e"/>
+<rect x="64" y="380" width="6" height="196" rx="3" fill="url(#acr29)"/>
+<circle cx="110" cy="424" r="22" fill="url(#acr29)"/><text x="110" y="432" font-size="22" font-weight="800" fill="#0a1120" text-anchor="middle">4</text>
+<text x="146" y="418" font-size="13" font-weight="700" letter-spacing="2" fill="#6b7c99">STEP 4</text>
+<text x="146" y="442" font-size="22" font-weight="700" fill="#f2f6fc">Test with probes</text>
+<text x="92" y="486" font-size="18" fill="#a9b7cf">14 probes, three states,</text>
+<text x="92" y="513" font-size="18" fill="#a9b7cf">by hand in a lab</text>
+<rect x="472" y="380" width="368" height="196" rx="16" fill="#0d1a31" stroke="#24395e"/>
+<rect x="472" y="380" width="6" height="196" rx="3" fill="url(#acr29)"/>
+<circle cx="518" cy="424" r="22" fill="url(#acr29)"/><text x="518" y="432" font-size="22" font-weight="800" fill="#0a1120" text-anchor="middle">5</text>
+<text x="554" y="418" font-size="13" font-weight="700" letter-spacing="2" fill="#6b7c99">STEP 5</text>
+<text x="554" y="442" font-size="22" font-weight="700" fill="#f2f6fc">Hand over and keep clean</text>
+<text x="500" y="486" font-size="18" fill="#a9b7cf">Monthly check, exceptions</text>
+<text x="500" y="513" font-size="18" fill="#a9b7cf">and known gaps</text>
+</svg>

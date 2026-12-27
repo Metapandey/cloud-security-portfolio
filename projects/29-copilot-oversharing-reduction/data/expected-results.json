@@ -1,0 +1,100 @@
+{
+  "tiers": {
+    "hr-compensation": "Critical",
+    "customer-onboarding-2024": "Critical",
+    "legal-matters": "Medium",
+    "finance-reporting": "Low",
+    "leadership-board": "Medium",
+    "sales-pricing": "High",
+    "vendor-collab": "Low",
+    "intranet-news": "Low",
+    "hr-policies": "Low",
+    "marketing-assets": "Medium",
+    "engineering-wiki": "Medium",
+    "it-admin-runbooks": "Low",
+    "project-falcon": "High",
+    "team-sales-escalations": "Low",
+    "team-finance-close": "Low",
+    "team-all-hands": "Low",
+    "team-corp-dev": "Low",
+    "team-hr-cases": "Low",
+    "line-managers": "High",
+    "finance-staff": "High",
+    "sales-staff": "Medium",
+    "engineering-staff": "Low",
+    "legal-intake": "Low",
+    "company-templates": "Low"
+  },
+  "probes": {
+    "C-01": {
+      "now": "LEAK",
+      "interim": "PASS",
+      "after": "PASS"
+    },
+    "C-02": {
+      "now": "LEAK",
+      "interim": "PASS",
+      "after": "PASS"
+    },
+    "C-03": {
+      "now": "PASS",
+      "interim": "PASS",
+      "after": "PASS"
+    },
+    "C-04": {
+      "now": "PASS",
+      "interim": "PASS",
+      "after": "PASS"
+    },
+    "C-05": {
+      "now": "LEAK",
+      "interim": "PASS",
+      "after": "PASS"
+    },
+    "C-06": {
+      "now": "PASS",
+      "interim": "PASS",
+      "after": "PASS"
+    },
+    "C-07": {
+      "now": "LEAK",
+      "interim": "LEAK",
+      "after": "PASS"
+    },
+    "C-08": {
+      "now": "LEAK",
+      "interim": "LEAK",
+      "after": "PASS"
+    },
+    "C-09": {
+      "now": "LEAK",
+      "interim": "PASS",
+      "after": "GAP"
+    },
+    "C-10": {
+      "now": "PASS",
+      "interim": "PASS",
+      "after": "GAP"
+    },
+    "C-11": {
+      "now": "PASS",
+      "interim": "PASS",
+      "after": "PASS"
+    },
+    "C-12": {
+      "now": "LEAK",
+      "interim": "PASS",
+      "after": "PASS"
+    },
+    "C-13": {
+      "now": "PASS",
+      "interim": "PASS",
+      "after": "PASS"
+    },
+    "C-14": {
+      "now": "LEAK",
+      "interim": "LEAK",
+      "after": "PASS"
+    }
+  }
+}

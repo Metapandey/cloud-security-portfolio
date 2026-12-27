@@ -1,0 +1,187 @@
+{
+  "name": "Copilot oversharing reduction standard",
+  "tenant": "Contoso (synthetic)",
+  "version": "1.0",
+  "note": "Every weight, threshold, wave and label rule used by the scripts lives here, so the ranking is a decision written down in one place.",
+  "exposure": {
+    "cap": 100,
+    "audience": {
+      "everyoneExceptExternal": 30,
+      "anyoneLinks": 20,
+      "orgWideLinksAny": 10,
+      "orgWideLinksMany": 10,
+      "orgWideLinksManyThreshold": 50,
+      "guestsAny": 5,
+      "guestsAnyThreshold": 3,
+      "guestsMany": 5,
+      "guestsManyThreshold": 10,
+      "largeAudience": 5,
+      "largeAudienceThreshold": 1000,
+      "audienceCap": 70
+    },
+    "sensitivity": {
+      "floor": 0.3,
+      "shareForFull": 0.1,
+      "noLabelBonus": 0.2
+    },
+    "hygiene": {
+      "noOwner": 5,
+      "stale": 5,
+      "staleDays": 180
+    },
+    "copilotUse": {
+      "anyFactor": 1.1,
+      "manyFactor": 1.2,
+      "manyThreshold": 20
+    },
+    "rcdFactor": 0.5,
+    "openLabels": [
+      "Public"
+    ],
+    "tiers": {
+      "Critical": 60,
+      "High": 40,
+      "Medium": 20
+    }
+  },
+  "labels": {
+    "copilotExcluded": [
+      "Highly Confidential"
+    ],
+    "forHighSensitivity": "Highly Confidential",
+    "forNormalSensitivity": "Confidential",
+    "note": "Highly Confidential encrypts and gives broad staff no EXTRACT right, so Copilot cannot use the file. Project 30 builds that pair of controls in full."
+  },
+  "actions": [
+    {
+      "id": "A1",
+      "title": "Remove Anyone links on a site that holds sensitive items",
+      "effortDays": 0.5,
+      "owner": "Site owner"
+    },
+    {
+      "id": "A2",
+      "title": "Replace Everyone except external users with a named group",
+      "effortDays": 1.0,
+      "owner": "Site owner"
+    },
+    {
+      "id": "A3",
+      "title": "Turn company-wide links into links for specific people",
+      "effortDays": 1.0,
+      "owner": "Site owner"
+    },
+    {
+      "id": "A4",
+      "title": "Set a default label and run auto-labelling on sensitive items",
+      "effortDays": 1.5,
+      "owner": "Compliance lead"
+    },
+    {
+      "id": "A5",
+      "title": "Run an access review for guests and remove the ones nobody approved",
+      "effortDays": 0.5,
+      "owner": "Site owner"
+    },
+    {
+      "id": "A6",
+      "title": "Name two owners for the site",
+      "effortDays": 0.25,
+      "owner": "IT lead"
+    },
+    {
+      "id": "A7",
+      "title": "Archive or delete content nobody has touched for the stale period",
+      "effortDays": 1.0,
+      "owner": "Site owner"
+    },
+    {
+      "id": "A8",
+      "title": "No action now, review at the next quarterly check",
+      "effortDays": 0.0,
+      "owner": "IT lead"
+    }
+  ],
+  "interim": {
+    "title": "Hide the site from Copilot with Restricted Content Discovery until the fix is done",
+    "tiers": [
+      "Critical",
+      "High"
+    ],
+    "effortDays": 0.1,
+    "note": "Restricted Content Discovery keeps a SharePoint site out of organisation-wide search and Copilot answers. It does not change who can open the files, it does not work on OneDrive, and a person who owns a file or opened it recently can still get it in an answer. OneDrive sites get the quick fix instead: remove the Anyone links.",
+    "workloads": [
+      "SharePoint",
+      "Teams"
+    ],
+    "fallbackAction": "A1"
+  },
+  "fix": {
+    "tiers": [
+      "Critical",
+      "High",
+      "Medium"
+    ],
+    "approvedGuestsKept": 2,
+    "alwaysActions": [
+      "A1"
+    ],
+    "note": "Sites in the listed tiers get every action. Any other site still gets the always actions, because the gate allows no Anyone link on a site with sensitive items."
+  },
+  "waves": [
+    {
+      "id": "W0",
+      "name": "Hide the worst sites from Copilot",
+      "tiers": [
+        "Critical",
+        "High"
+      ],
+      "interim": true,
+      "dueDays": 2
+    },
+    {
+      "id": "W1",
+      "name": "Fix Critical sites",
+      "tiers": [
+        "Critical"
+      ],
+      "interim": false,
+      "dueDays": 14
+    },
+    {
+      "id": "W2",
+      "name": "Fix High sites",
+      "tiers": [
+        "High"
+      ],
+      "interim": false,
+      "dueDays": 28
+    },
+    {
+      "id": "W3",
+      "name": "Fix Medium sites",
+      "tiers": [
+        "Medium"
+      ],
+      "interim": false,
+      "dueDays": 56
+    },
+    {
+      "id": "Monitor",
+      "name": "Watch Low sites",
+      "tiers": [
+        "Low"
+      ],
+      "interim": false,
+      "dueDays": 90
+    }
+  ],
+  "gate": {
+    "name": "Ready to give Copilot to the wider company",
+    "maxCriticalSites": 0,
+    "maxHighSites": 0,
+    "maxAnyoneLinksOnSensitiveSites": 0,
+    "maxProbeLeaks": 0,
+    "note": "Probe leaks that sit on the known gap list do not count, because the privacy owner accepted them in writing."
+  }
+}

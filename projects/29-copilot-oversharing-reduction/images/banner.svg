@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-labelledby="t d" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+<title id="t">Project 29: Copilot data security and oversharing reduction</title>
+<desc id="d">Find what Copilot can reach, hide the worst sites first, fix them in waves and test what it should and should not surface</desc>
+
+<defs>
+  <linearGradient id="bgb29" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1120"/><stop offset="1" stop-color="#122340"/></linearGradient>
+  <linearGradient id="acb29" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+  <radialGradient id="glowb29" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#34d399" stop-opacity="0.35"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient>
+  <pattern id="gridb29" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/></pattern>
+</defs>
+<rect width="1280" height="380" rx="22" fill="url(#bgb29)"/>
+<rect width="1280" height="380" rx="22" fill="url(#gridb29)"/>
+<circle cx="1110" cy="90" r="260" fill="url(#glowb29)"/>
+<rect x="0" y="0" width="1280" height="6" fill="url(#acb29)"/>
+<text x="64" y="66" font-size="16" font-weight="700" letter-spacing="2.5" fill="#34d399">PROJECT 29 OF 52   ·   MICROSOFT 365</text>
+<text x="62" y="134" font-size="46" font-weight="700" fill="#f2f6fc">Copilot oversharing reduction</text>
+<text x="64" y="196" font-size="22" fill="#a9b7cf">Find what Copilot can already reach, hide the worst sites</text>
+<text x="64" y="227" font-size="22" fill="#a9b7cf">first, fix them in waves, and test what it should and</text>
+<text x="64" y="258" font-size="22" fill="#a9b7cf">should not surface</text>
+<rect x="64" y="304" width="223" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#34d399" stroke-opacity="0.55"/><text x="175.5" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Microsoft 365 Copilot</text>
+<rect x="297" y="304" width="300" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#34d399" stroke-opacity="0.55"/><text x="447" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">SharePoint Advanced Management</text>
+<rect x="607" y="304" width="186" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#34d399" stroke-opacity="0.55"/><text x="700" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Microsoft Purview</text>
+<rect x="803" y="304" width="103" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#34d399" stroke-opacity="0.55"/><text x="854.5" y="328" font-size="17" fill="#f2f6fc" text-anchor="middle">Sentinel</text>
+<rect x="950" y="42" width="270" height="296" rx="18" fill="#000000" fill-opacity="0.28" stroke="#24395e"/>
+<text x="972" y="128" font-size="92" font-weight="800" fill="url(#acb29)">29</text>
+<text x="974" y="176" font-size="28" font-weight="700" fill="#f2f6fc">6</text><text x="1026" y="174" font-size="18" fill="#a9b7cf">Python tools</text>
+<text x="974" y="210" font-size="28" font-weight="700" fill="#f2f6fc">4</text><text x="1026" y="208" font-size="18" fill="#a9b7cf">queries</text>
+<text x="974" y="244" font-size="28" font-weight="700" fill="#f2f6fc">14</text><text x="1026" y="242" font-size="18" fill="#a9b7cf">tested probes</text>
+<text x="974" y="320" font-size="15" fill="#6b7c99">synthetic data only</text>
+</svg>
