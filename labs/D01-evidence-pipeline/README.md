@@ -2,10 +2,11 @@
 
 Group evidence freshness and exception status across multiple framework mappings. Track aging records and assign remediation owners.
 
-```mermaid
-flowchart LR
-    A["Control inventory"] --> B["Evidence register"] --> C["Exception queue"]
-```
+[![Control catalog and Dated artifacts feed Check freshness. Output and review paths show Framework summary and Stale evidence.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py D01` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Mapped controls require independent assessment before attestation.
 
 ## Run locally
 

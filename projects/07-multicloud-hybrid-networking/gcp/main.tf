@@ -110,22 +110,15 @@ resource "google_compute_firewall" "allow_remote" {
   priority  = 1000
 
   source_ranges = values(var.remote_prefixes)
+  target_tags   = ["hybrid-https"]
 
   allow {
     protocol = "tcp"
-    ports    = ["22", "443"]
+    ports    = ["443"]
   }
 
-  allow {
-    protocol = "icmp"
-  }
 
   log_config {
     metadata = "INCLUDE_ALL_METADATA"
   }
-}
-
-output "pairing_key" {
-  description = "Give this key to the connectivity partner so it can finish the attachment."
-  value       = google_compute_interconnect_attachment.partner.pairing_key
 }

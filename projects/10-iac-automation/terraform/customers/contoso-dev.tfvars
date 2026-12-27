@@ -6,8 +6,8 @@ owner           = "platform-team"
 cost_centre     = "CC-1001"
 
 subnets = {
-  "snet-app" = "10.50.4.0/24"
+  "snet-app"  = "10.50.4.0/24"
   "snet-data" = "10.50.5.0/24"
-  "snet-pe" = "10.50.6.0/25"
+  "snet-pe"   = "10.50.6.0/25"
   "snet-mgmt" = "10.50.6.128/26"
 }

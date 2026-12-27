@@ -1,6 +1,6 @@
 # Validates every Terraform stack a change touches. No cloud credentials needed.
 # Blocking: terraform fmt, init (no backend) and validate.
-# Reported: TFLint and Checkov findings go to the job summary and a SARIF artifact.
+# Reported: TFLint and Trivy findings go to the job summary and a SARIF artifact.
 name: terraform-ci
 
 on:
@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  TF_VERSION: 1.9.8
+  TF_VERSION: 1.17.3
   TF_IN_AUTOMATION: "true"
 
 jobs:
@@ -27,8 +27,9 @@ jobs:
       matrix: ${{ steps.pick.outputs.matrix }}
       count: ${{ steps.pick.outputs.count }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 0
 
       - name: Pick stacks
@@ -62,9 +63,11 @@ jobs:
       run:
         working-directory: ${{ matrix.path }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_version: ${{ env.TF_VERSION }}
           terraform_wrapper: false
@@ -94,9 +97,13 @@ jobs:
             echo "::warning title=terraform validate ${{ matrix.id }}::$(sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g' validate.txt | head -c 3000)"
           fi
 
-      - uses: terraform-linters/setup-tflint@v4
+      - name: Private recovery defaults (mock provider)
+        if: matrix.id == 'P06_AWS_DR_SITE'
+        run: terraform test -no-color
+
+      - uses: terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337 # v6.3.2
         with:
-          tflint_version: v0.53.0
+          tflint_version: v0.66.0
 
       - name: TFLint (reported)
         continue-on-error: true
@@ -106,12 +113,31 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
-      - name: Checkov (reported)
-        continue-on-error: true
+      - name: Terraform policy report (Trivy 0.77.0)
         run: |
-          pip install -q checkov
-          checkov -d . --framework terraform --quiet --compact --soft-fail \
-            --output cli --output sarif --output-file-path console,checkov.sarif | tee checkov.txt
+          set -euo pipefail
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+            --tmpfs /tmp:rw,noexec,nosuid,size=256m -e TRIVY_CACHE_DIR=/tmp/cache \
+            -v "$PWD:/src:ro" aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            config --skip-check-update --skip-dirs /src/.terraform --format sarif /src > trivy.sarif
+          python3 - <<'PY'
+          import json
+          from collections import Counter
+          records = [r for item in json.load(open("trivy.sarif"))["runs"] for r in item.get("results", [])]
+          counts = Counter(item["ruleId"] for item in records)
+          # Record the affected resource location without logging any source content.
+          for item in records:
+              for entry in item.get("locations", []):
+                  loc = entry.get("physicalLocation", {})
+                  uri = loc.get("artifactLocation", {}).get("uri", "")
+                  line = loc.get("region", {}).get("startLine", 0)
+                  print("Policy location", item["ruleId"], ascii(uri), line)
+          with open("trivy.txt","w") as report:
+              print(f"{len(records)} advisory findings",file=report)
+              for code,n in sorted(counts.items()):
+                  print(code,n,file=report)
+          PY
+          cat trivy.txt
 
       - name: Summary
         if: always()
@@ -121,15 +147,15 @@ jobs:
             echo "fmt, init and validate passed if this job is green."
             echo
             echo "<details><summary>TFLint</summary>"; echo; echo '```'; cat tflint.txt 2>/dev/null || echo "not run"; echo '```'; echo "</details>"
-            echo "<details><summary>Checkov failed checks</summary>"; echo; echo '```'; grep -E "^Check:|FAILED" checkov.txt 2>/dev/null | head -80 || echo "not run"; echo '```'; echo "</details>"
+            echo "<details><summary>Trivy policies</summary>"; echo; echo '```'; cat trivy.txt 2>/dev/null || echo "not run"; echo '```'; echo "</details>"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: scan-${{ matrix.id }}
           path: |
-            ${{ matrix.path }}/checkov.sarif
+            ${{ matrix.path }}/trivy.sarif
             ${{ matrix.path }}/tflint.txt
           if-no-files-found: ignore
           retention-days: 14
@@ -137,16 +163,33 @@ jobs:
   repo-checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.15.3'
+      - name: Check published tree for credential patterns
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          curl -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o "$work/tool.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $work/tool.tar.gz" | sha256sum -c -
+          tar xzf "$work/tool.tar.gz" -C "$work" gitleaks
+          "$work/gitleaks" dir --redact --no-banner .
+      - name: Install verified wheels
+        run: |
+          python3 -m pip install --require-hashes --only-binary=:all: -r requirements.txt -r projects/59-pdf-questions/requirements.txt
       - name: Local projects and integration tests
         run: |
           python3 -m unittest discover -s tests_local
+          python3 walkthrough.py all
           python3 gallery.py
           docker build --network none -t portfolio-desk -f projects/53-service-desk/Dockerfile .
           docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges portfolio-desk
 
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_version: ${{ env.TF_VERSION }}
           terraform_wrapper: false
@@ -170,7 +213,6 @@ jobs:
       - name: JSON, YAML and Python syntax
         run: |
           set -euo pipefail
-          pip install -q pyyaml
           find . -name '*.json' -not -path './.git/*' -print0 | xargs -0 -n1 python3 -m json.tool > /dev/null
           python3 - <<'PY'
           import glob, yaml

@@ -57,6 +57,15 @@ Not in this folder: any customer tenant, policy, user, export, finding, score or
 
 ## Architecture
 
+[![Tenant snapshot and Expected findings feed Verify assessment. Output and review paths show Regression results and Control mismatch.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 25` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Revisit weights when tenant scope or control requirements change.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     TEN[Entra ID tenant, read-only Graph scopes] -->|collect-export.ps1| EXP[tenant-export.json]

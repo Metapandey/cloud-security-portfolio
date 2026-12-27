@@ -40,11 +40,17 @@ def obj(pairs):
     return dict(pairs)
 
 
+def invalid_constant(value):
+    raise ValueError("Non-finite number")
+
+
 def read(path):
     with path.open("rb") as file:
         data = file.read(2_000_001)
     ensure(len(data) <= 2_000_000, "Input limit is 2 MB")
-    return json.loads(data.decode("utf-8-sig"), object_pairs_hook=obj)
+    return json.loads(
+        data.decode("utf-8-sig"), object_pairs_hook=obj, parse_constant=invalid_constant
+    )
 
 
 def validate(x, template, field="input"):
@@ -95,7 +101,9 @@ def import_rows(folder, payload, bindings):
             ensure(None not in row and None not in row.values(), "CSV row")
             for field, value in row.items():
                 if type(template[0][field]) is not str:
-                    row[field] = json.loads(value, object_pairs_hook=obj)
+                    row[field] = json.loads(
+                        value, object_pairs_hook=obj, parse_constant=invalid_constant
+                    )
             rows.append(row)
             ensure(len(rows) <= 2500, "Too many rows")
         payload[key] = rows
@@ -176,6 +184,10 @@ def export(destination, record, artifacts):
             + "</h1>"
             + table(record)
             + "</html>"
+        )
+        ensure(
+            not {"report.html", "result.json"}.intersection(artifacts),
+            "Reserved report filename",
         )
         files = {
             "report.html": report,

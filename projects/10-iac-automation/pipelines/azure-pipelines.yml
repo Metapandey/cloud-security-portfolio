@@ -14,7 +14,7 @@ pr:
 variables:
   root: projects/10-iac-automation
   serviceConnection: sc-iac-federated   # placeholder name
-  tfVersion: 1.9.8
+  tfVersion: 1.17.3
 
 stages:
   - stage: Validate

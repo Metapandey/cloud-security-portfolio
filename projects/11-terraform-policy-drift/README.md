@@ -59,6 +59,15 @@ Full rule text and the reason for each is in `policy/rules.md`.
 
 ## Architecture
 
+[![Terraform plan and Dated exceptions feed Apply change rules. Output and review paths show Policy decision and Expired exception.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 11` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Review the full plan before approval. Checks cover the named rules only.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     subgraph PR[Pull request]

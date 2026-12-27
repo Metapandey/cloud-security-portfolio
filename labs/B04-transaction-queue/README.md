@@ -2,10 +2,11 @@
 
 Process transaction batches and group high-velocity activity into one analyst case per account, with the peak window and supporting order references.
 
-```mermaid
-flowchart LR
-    A["Event stream"] --> B["Velocity window"] --> C["Analyst queue"]
-```
+[![Transfer events and Velocity limits feed Group by account. Output and review paths show Case register and Threshold reached.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py B04` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Use analyst adjudication before making a customer decision.
 
 ## Run locally
 

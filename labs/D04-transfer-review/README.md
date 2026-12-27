@@ -2,10 +2,11 @@
 
 Aggregate sensitive file transfers by pseudonymous subject and day. Route high-volume unmanaged activity for independent review without reproducing document content.
 
-```mermaid
-flowchart LR
-    A["DLP signals"] --> B["Privacy filter"] --> C["Reviewer queue"]
-```
+[![Aliased transfers and Volume threshold feed Group by day. Output and review paths show Aggregate counts and Independent review.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py D04` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Volume alone cannot establish intent. Keep actor identities restricted.
 
 ## Run locally
 

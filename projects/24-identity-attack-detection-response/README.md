@@ -57,6 +57,15 @@ Not in this folder: any customer tenant, workspace, alert, incident, user, appli
 
 ## Architecture
 
+[![Sign-in samples and Directory events feed Correlate timelines. Output and review paths show Alert summaries and Analyst escalation.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 24` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · The replay uses a fixed clock and cannot measure live ingestion delays.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     LOGS[SigninLogs, AuditLogs, OfficeActivity, IdentityInfo] --> RULES[Sentinel scheduled rules ID-01 to ID-04]

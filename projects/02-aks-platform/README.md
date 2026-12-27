@@ -52,6 +52,15 @@ Not in this folder: Helm charts, the GitOps setup, the ingress controller and Pr
 
 ## Architecture
 
+[![Deployment and HPA and disruption budget feed Calculate headroom. Output and review paths show Peak CPU demand and Disruption floor.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 02` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Check node capacity and availability zones separately before a drain.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     Dev[Engineers via Entra ID] -->|private endpoint or VPN| API[AKS API server<br/>private]

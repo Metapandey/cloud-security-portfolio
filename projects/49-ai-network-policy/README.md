@@ -2,10 +2,11 @@
 
 Compile a private inference endpoint inventory into a Kubernetes egress NetworkPolicy. Reject public, ambiguous or unapproved destinations.
 
-```mermaid
-flowchart LR
-    A["Endpoint register"] --> B["Private route validation"] --> C["Network policy"]
-```
+[![Endpoint list and Approved namespace feed Check private routes. Output and review paths show Proposed policy and Unknown endpoint.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 49` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Verify actual DNS resolution and egress enforcement separately.
 
 ## Run locally
 

@@ -2,10 +2,11 @@
 
 Compare before and after resource quantities, derive deployment cost deltas and require a scoped independent approval for over-budget releases.
 
-```mermaid
-flowchart LR
-    A["Plan estimate"] --> B["Delta check"] --> C["Pull request"]
-```
+[![Component estimate and Approved allowance feed Measure cost delta. Output and review paths show Change breakdown and Approval required.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py F03` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Verify price validity and authorization against the final change.
 
 ## Run locally
 

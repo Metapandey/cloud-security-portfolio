@@ -2,10 +2,11 @@
 
 Reconcile restored ledger entries with a reference snapshot by transaction ID and amount. Report recovery and data-loss objectives separately.
 
-```mermaid
-flowchart LR
-    A["Recovery point"] --> B["Isolated restore"] --> C["Ledger check"]
-```
+[![Reference ledger and Restored ledger feed Reconcile balances. Output and review paths show Recovery timings and Ledger mismatch.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py B05` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Time objectives alone cannot confirm financial reconciliation.
 
 ## Run locally
 

@@ -6,16 +6,25 @@ Reference builds for the cloud, identity, Microsoft 365, security, network and A
 
 ## Run the local portfolio
 
-The collection includes 59 numbered projects and [24 industry applications](labs). The [52 new local tools](docs/local-projects.md) cover projects 31 to 45 and 47 to 59 plus all 24 industry scenarios. They work from local records. No subscription, tenant credentials, hosted model or paid service is needed for the sample runs.
+[**Open the architecture atlas**](docs/atlas.md) · [Security review](docs/review.md) · [Local tools](docs/local-projects.md)
+
+Explore 83 projects using synthetic inputs. The 31 reference exercises run focused checks against the architecture samples. Each of the other 52 applications compares a normal case with a case that needs review. No keys, passwords, subscription, hosted model or external database are required. The database examples use disposable in-memory SQLite.
+
+[![Service desk architecture with a ticket sample and team limits flowing to SQLite, a dashboard and a review decision](projects/53-service-desk/architecture.svg)](projects/53-service-desk)
+
+Use a virtual environment with Python 3.11 or newer. CI uses Python 3.15.3. Install the pinned PyYAML wheel once for projects 02 and 12. For an air-gapped machine, stage that wheel locally and add `--no-index --find-links path/to/wheels` to the install command.
 
 ```sh
-python portfolio.py --list
-python portfolio.py F02
-python portfolio.py 31 --out mail-report
+python -m pip install --require-hashes --only-binary=:all: -r requirements.txt
+python walkthrough.py 03
+python walkthrough.py F02
+python walkthrough.py all
 python gallery.py
 ```
 
-Open `.local-output/index.html` for 104 generated reports. See the [operating guide](docs/local-guide.md) for CSV import, cost boundaries and test commands.
+Open `.local-output/index.html` for 83 maps and 135 exercise results. Use a new directory for each repeat, for example `python gallery.py another-run`. Click a map to enlarge it. On the paired examples, expand the changed fields and compare the result and review reason. [Operating guide](docs/local-guide.md).
+
+The exercises run locally. Cloud deployment sections are optional reference material. Provisioning the templates would require a private environment and may incur charges.
 
 ## Who this is for
 
@@ -51,11 +60,11 @@ The earlier cloud reference builds use the sections below. Local tools have a sh
 
 ## Terraform workflow
 
-Every project that deploys infrastructure has a Terraform root module (16 stacks across Azure, Microsoft Entra ID, AWS and Google Cloud), and one set of GitHub Actions workflows covers them all:
+Public CI only validates templates. The cloud jobs below require a private repository with explicit opt-in. Every project that deploys infrastructure has a Terraform root module (16 stacks across Azure, Microsoft Entra ID, AWS and Google Cloud), and one set of GitHub Actions workflows covers them all:
 
 | Workflow | What it does |
 |---|---|
-| `terraform-ci` | On every pull request and push: `terraform fmt`, `init` and `validate` for each stack a change touches, TFLint and Checkov reports, and repo checks |
+| `terraform-ci` | On every pull request and push: `terraform fmt`, `init` and `validate` for each stack a change touches, TFLint and Trivy reports, and repo checks |
 | `terraform-deploy` | Run by hand for one stack: OIDC login, remote state, plan, policy gate from project 11, then apply of the saved plan after a reviewer approves |
 | `terraform-drift` | Weekly refresh-only plan for deployed stacks, ranked by risk and raised as an issue, never fixed automatically |
 

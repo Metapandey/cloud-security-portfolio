@@ -60,6 +60,15 @@ Not in this folder: customer inventories, discovery tool output, the on-premises
 
 ## Architecture
 
+[![Server inventory and App dependencies feed Group by dependency. Output and review paths show Ordered waves and Capacity constraint.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 05` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Rehearse cutover times and rollback for each dependency group.
+
+### Reference design
+
+
 ### Programme flow
 
 ```mermaid

@@ -56,6 +56,15 @@ Not in this folder: any real server, database, share or partner names, the actua
 
 ## Architecture
 
+[![Database export and SQL target baseline feed Assess compatibility. Output and review paths show Migration notes and Blocking feature.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 15` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Validate application behavior and restore duration with a rehearsal.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     subgraph Old[Old platforms]

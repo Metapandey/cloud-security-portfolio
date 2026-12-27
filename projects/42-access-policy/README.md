@@ -2,10 +2,11 @@
 
 Evaluate session requests against a per-service access policy. Return a decision, reason codes and a bounded expiry for each request.
 
-```mermaid
-flowchart LR
-    A["Identity claims"] --> B["Device and scope policy"] --> C["Session decisions"]
-```
+[![Application catalog and Session claims feed Check device scope. Output and review paths show Session decisions and Denied session.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 42` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · The sample consumes supplied claims and does not authenticate a user.
 
 ## Run locally
 

@@ -2,10 +2,11 @@
 
 Price namespace usage from metered CPU and memory pools. Keep idle capacity separate and reconcile every cent to the invoice.
 
-```mermaid
-flowchart LR
-    A["Namespace usage"] --> B["Shared pool"] --> C["Chargeback"]
-```
+[![Namespace usage and Shared capacity feed Allocate pool costs. Output and review paths show Team chargeback and Capacity shortfall.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py F04` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Account for idle capacity and equal measurement intervals.
 
 ## Run locally
 

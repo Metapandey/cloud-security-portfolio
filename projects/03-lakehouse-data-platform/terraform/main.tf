@@ -36,6 +36,13 @@ resource "azurerm_storage_account" "lake" {
   account_replication_type = "ZRS"
   is_hns_enabled           = true # ADLS Gen2
 
+  infrastructure_encryption_enabled = true
+
+  network_rules {
+    default_action = "Deny"
+    bypass         = ["None"]
+  }
+
   min_tls_version                 = "TLS1_2"
   https_traffic_only_enabled      = true
   shared_access_key_enabled       = false
@@ -72,8 +79,12 @@ resource "azurerm_key_vault" "this" {
   sku_name            = "standard"
   tags                = local.tags
 
-  rbac_authorization_enabled    = true
-  purge_protection_enabled      = true
+  rbac_authorization_enabled = true
+  purge_protection_enabled   = true
+  network_acls {
+    default_action = "Deny"
+    bypass         = "None"
+  }
   soft_delete_retention_days    = 30
   public_network_access_enabled = false
 }

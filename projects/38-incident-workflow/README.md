@@ -2,10 +2,11 @@
 
 Replay an incident journal as a state machine. Track custody, require independent approval before containment and compute response and recovery times.
 
-```mermaid
-flowchart LR
-    A["Case journal"] --> B["Transition checks"] --> C["Incident timeline"]
-```
+[![Case journal and Approval rules feed Replay transitions. Output and review paths show Accepted timeline and Invalid transition.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 38` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · The journal records decisions but does not execute containment actions.
 
 ## Run locally
 

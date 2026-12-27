@@ -101,7 +101,7 @@ resource "google_compute_firewall" "allow_iap_ssh" {
   }
 }
 
-# Google documented health check ranges for load balancers.
+# HTTPS health checks from the documented load balancer probe networks.
 resource "google_compute_firewall" "allow_health_checks" {
   name                    = "${var.name_prefix}-allow-health-checks"
   network                 = google_compute_network.main.name
@@ -112,7 +112,7 @@ resource "google_compute_firewall" "allow_health_checks" {
 
   allow {
     protocol = "tcp"
-    ports    = ["80", "443"]
+    ports    = ["443"]
   }
 
   log_config {
@@ -198,7 +198,8 @@ resource "google_compute_firewall" "allow_egress_vpc" {
   destination_ranges = [for s in var.subnets : s.cidr]
 
   allow {
-    protocol = "all"
+    protocol = "tcp"
+    ports    = ["8080", "5432"]
   }
 
   log_config {

@@ -58,6 +58,15 @@ Not in this folder: real cost data, customer price agreements, the reservations 
 
 ## Architecture
 
+[![Resource inventory and Required tags feed Attribute spend. Output and review paths show Coverage ratio and Missing owner.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 13` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Reconcile the export with billing totals before allocating actual spend.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     subgraph Estate[Customer subscriptions]

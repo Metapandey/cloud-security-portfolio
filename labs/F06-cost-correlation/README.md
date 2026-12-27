@@ -2,10 +2,11 @@
 
 Join spending deviations with identity events in the same subscription and time window. Preserve unpaired anomalies for cost review.
 
-```mermaid
-flowchart LR
-    A["Cost anomaly"] --> B["Identity join"] --> C["SOC triage"]
-```
+[![Identity signals and Unusual charges feed Join time windows. Output and review paths show Linked signals and Analyst triage.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py F06` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Events close in time do not establish who caused a charge.
 
 ## Run locally
 

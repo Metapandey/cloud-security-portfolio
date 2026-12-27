@@ -65,6 +65,15 @@ Not in this folder: any customer name, site, user, report, policy or screenshot.
 
 ## Architecture
 
+[![Site inventory and Synthetic probes feed Rank exposure. Output and review paths show Site priority list and Shared sensitive data.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 29` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Verify access changes with site owners before changing sharing.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     TEN[Tenant] -->|collect-oversharing-data.ps1| LIST[site-list.csv]

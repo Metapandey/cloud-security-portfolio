@@ -2,10 +2,11 @@
 
 Compare model evaluation results with release criteria, outstanding risks and reviewer independence. Generate a promotion record only for approved versions.
 
-```mermaid
-flowchart LR
-    A["Evaluation suite"] --> B["Risk register"] --> C["Release review"]
-```
+[![Release records and Evaluation floor feed Assess readiness. Output and review paths show Approval register and Held release.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py A02` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Confirm sign-off and evaluation independence outside the sample.
 
 ## Run locally
 

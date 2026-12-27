@@ -2,10 +2,11 @@
 
 Match an evidence manifest to a control register. Reject stale or unreviewed evidence and export a control-by-control reviewer pack.
 
-```mermaid
-flowchart LR
-    A["Control scope"] --> B["Evidence reconciliation"] --> C["Review pack"]
-```
+[![Required controls and Dated evidence feed Match evidence. Output and review paths show Coverage summary and Rejected evidence.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 37` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Verify artifact origin and reviewer independence separately.
 
 ## Run locally
 

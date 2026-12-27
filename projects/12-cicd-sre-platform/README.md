@@ -54,6 +54,15 @@ Not in this folder: the application code and Dockerfile, the real service SLO ta
 
 ## Architecture
 
+[![Hourly request counts and Service objectives feed Compute burn rates. Output and review paths show Budget remaining and Page threshold.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 12` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Hourly samples can hide short spikes. Preserve finer latency measurements.
+
+### Reference design
+
+
 ```mermaid
 flowchart LR
     subgraph Repo[Azure Repos]

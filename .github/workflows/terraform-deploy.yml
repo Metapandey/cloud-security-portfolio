@@ -60,7 +60,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TF_VERSION: 1.9.8
+  TF_VERSION: 1.17.3
   TF_IN_AUTOMATION: "true"
   ARM_USE_OIDC: "true"
   ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
@@ -69,6 +69,7 @@ env:
 
 jobs:
   plan:
+    if: github.event.repository.private && github.ref == 'refs/heads/main' && vars.ENABLE_CLOUD_JOBS == 'true'
     runs-on: ubuntu-latest
     environment: plan
     outputs:
@@ -77,7 +78,9 @@ jobs:
       state: ${{ steps.stack.outputs.state }}
       changes: ${{ steps.plan.outputs.changes }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Resolve stack
         id: stack
@@ -108,25 +111,25 @@ jobs:
           TFVARS: ${{ secrets[format('TFVARS_{0}', steps.stack.outputs.state)] }}
 
       # State always lives in Azure storage, so the Azure login runs for every stack.
-      - uses: azure/login@v2
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         if: steps.stack.outputs.cloud == 'aws'
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
 
-      - uses: google-github-actions/auth@v2
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
         if: steps.stack.outputs.cloud == 'gcp'
         with:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
           service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
 
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_version: ${{ env.TF_VERSION }}
           terraform_wrapper: false
@@ -160,7 +163,6 @@ jobs:
             ${{ inputs.destroy && '-destroy' || '' }} -out tfplan > plan.txt
           code=$?
           set -e
-          cat plan.txt
           [ $code -eq 1 ] && exit 1
           echo "changes=$([ $code -eq 2 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
           terraform show -json tfplan > tfplan.json
@@ -186,7 +188,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       # The plan file can hold sensitive values, so it is kept for one day only.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tfplan-${{ steps.stack.outputs.state }}
           path: |
@@ -201,32 +203,34 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: azure/login@v2
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         if: needs.plan.outputs.cloud == 'aws'
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
 
-      - uses: google-github-actions/auth@v2
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
         if: needs.plan.outputs.cloud == 'gcp'
         with:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
           service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
 
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_version: ${{ env.TF_VERSION }}
           terraform_wrapper: false
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: tfplan-${{ needs.plan.outputs.state }}
           path: ${{ needs.plan.outputs.path }}

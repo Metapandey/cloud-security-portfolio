@@ -54,6 +54,15 @@ Not in this folder: any customer tenant, group names, policy names, user lists o
 
 ## Architecture
 
+[![Access policies and Control baseline feed Measure coverage. Output and review paths show Evidence summary and Uncovered condition.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 17` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Confirm policy interactions with report-only sign-in results.
+
+### Reference design
+
+
 ```mermaid
 flowchart TB
     subgraph Personas[Personas, each a group with an owner]

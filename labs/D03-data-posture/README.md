@@ -2,10 +2,11 @@
 
 Rank data stores by classification, reach, encryption and sharing. Build an owner-level remediation backlog with a reason for every score.
 
-```mermaid
-flowchart LR
-    A["Store inventory"] --> B["Exposure ranking"] --> C["Owner queue"]
-```
+[![Store inventory and Risk weights feed Rank exposure. Output and review paths show Owner priorities and Exposure backlog.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py D03` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Confirm the inventory includes replicas, exports and backups.
 
 ## Run locally
 

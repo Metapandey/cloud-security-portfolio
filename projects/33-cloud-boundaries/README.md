@@ -2,10 +2,11 @@
 
 Review a proposed trust graph for missing inspection boundaries. Return a concrete shortest policy-violating path for each reachable protected service.
 
-```mermaid
-flowchart LR
-    A["Design edges"] --> B["Boundary traversal"] --> C["Routing exceptions"]
-```
+[![Design edges and Required controls feed Trace protected paths. Output and review paths show Reachability result and Missing inspection.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 33` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · The authored graph cannot establish the state of a live network.
 
 ## Run locally
 

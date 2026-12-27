@@ -169,3 +169,9 @@ resource "aws_flow_log" "workload" {
   log_destination      = aws_cloudwatch_log_group.flow.arn
   iam_role_arn         = aws_iam_role.flow.arn
 }
+
+# New VPC only. Workloads use explicitly scoped groups.
+resource "aws_default_security_group" "closed" {
+  vpc_id = aws_vpc.workload.id
+  tags   = { Name = "default-deny" }
+}

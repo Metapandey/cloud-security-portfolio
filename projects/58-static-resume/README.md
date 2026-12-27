@@ -2,10 +2,11 @@
 
 Build a standalone accessible resume from structured career data. Escape all content, exclude unsupported links and generate one offline HTML file.
 
-```mermaid
-flowchart LR
-    A["Profile record"] --> B["HTML renderer"] --> C["Static resume"]
-```
+[![Profile record and Website address feed Render escaped HTML. Output and review paths show Offline page and Invalid web link.](architecture.svg)](architecture.svg)
+
+**Local exercise** · Run `python walkthrough.py 58` from the [repository root](../../README.md#run-the-local-portfolio). The blue paths carry sample inputs. Green shows the evidence and amber marks the review path.
+
+**Before deployment** · Verify destination ownership separately. The renderer never visits a link.
 
 ## Run locally
 
