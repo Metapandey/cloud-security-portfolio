@@ -1,4 +1,6 @@
 // S-04 Content search for mail and chat a leaver sent to outside people in the last 90 days.
 // Use it with a legal hold decision, never on a hunch. Replace the user and the dates.
-// Not run in a tenant. participants matches sender and recipients, so the domain filter keeps outside traffic.
-(kind:email OR kind:im) AND from:"user1@contoso.example" AND sent>=2026-09-15 AND NOT participants:"@contoso.example"
+// Not run in a tenant. recipients leaves out the sender. participants would match the leaver's own
+// address and return nothing. A message to both colleagues and outsiders is left out too: to find those, search
+// recipients for each partner domain by name.
+(kind:email OR kind:im) AND from:"user1@contoso.example" AND sent>=2026-09-15 AND NOT recipients:"@contoso.example"

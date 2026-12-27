@@ -6,7 +6,7 @@
 // DLP events. Check them against a match you create yourself in a lab, because they differ by workload.
 CloudAppEvents
 | where Timestamp > ago(30d)
-| where ActionType in ("DlpRuleMatch", "DLPRuleMatch", "DlpRuleUndo")
+| where ActionType in ("DlpRuleMatch", "DLPRuleMatch")
 | extend Raw = parse_json(RawEventData)
 | mv-expand Policy = Raw.PolicyDetails
 | mv-expand Rule = Policy.Rules
